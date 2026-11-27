@@ -64,9 +64,8 @@
   },
   {
    "file": "AGB-ARNJ-JPN-0012.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-ARNJ-JPN-0013.minigsf",
@@ -88,9 +87,8 @@
   },
   {
    "file": "AGB-ARNJ-JPN-0016.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Prologue - Cherry Blossom Grove",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-ARNJ-JPN-0017.minigsf",
@@ -178,9 +176,8 @@
   },
   {
    "file": "AGB-ARNJ-JPN-0031.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Opening - Character Portraits",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   }
  ]
 }

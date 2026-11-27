@@ -4,21 +4,18 @@
  "tracks": [
   {
    "file": "01 BGM #01.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Title Screen (\"Kantele!\")",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "02 BGM #02.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Difficulty Select",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "03 BGM #03.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Stage 1 - Akai Kuchibiru no Anchikushou",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "04 BGM #04.minigsf",
@@ -88,9 +85,8 @@
   },
   {
    "file": "15 Jingle #01.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Stage Title Card",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "16 Jingle #02.minigsf",

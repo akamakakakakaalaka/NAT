@@ -4,33 +4,28 @@
  "tracks": [
   {
    "file": "AGB-BRDE-USA-0002.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Red Ranger Stage Theme",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0003.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Blue Ranger Stage Theme",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0004.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Green Ranger Stage Theme",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0005.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Yellow Ranger Stage Theme",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0006.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Pink Ranger Stage Theme",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0007.minigsf",
@@ -46,21 +41,18 @@
   },
   {
    "file": "AGB-BRDE-USA-0009.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Delta Runner Highway Chase",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0010.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Delta Runner Shooting Gallery",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0011.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Megazord Battle",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0012.minigsf",
@@ -82,15 +74,13 @@
   },
   {
    "file": "AGB-BRDE-USA-0015.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Story Cutscene",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0016.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Episode 0 Prologue",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0017.minigsf",
@@ -106,21 +96,18 @@
   },
   {
    "file": "AGB-BRDE-USA-0019.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0020.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Main Menu",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0021.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Episode Start",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-BRDE-USA-0022.minigsf",

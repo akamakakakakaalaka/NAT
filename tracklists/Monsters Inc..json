@@ -4,15 +4,13 @@
  "tracks": [
   {
    "file": "AGB-AMXE-USA-0002.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-AMXE-USA-0003.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Difficulty Select",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-AMXE-USA-0004.minigsf",
@@ -28,9 +26,8 @@
   },
   {
    "file": "AGB-AMXE-USA-0006.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Corridor of Closet Doors (first stage)",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-AMXE-USA-0007.minigsf",
@@ -52,9 +49,8 @@
   },
   {
    "file": "AGB-AMXE-USA-0010.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Apartment Crates Stage",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-AMXE-USA-0011.minigsf",

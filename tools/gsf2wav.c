@@ -10,6 +10,10 @@
  *
  * usage: gsf2wav <file.minigsf> <out.wav> [rate=48000] [seconds] [fade]
  *        seconds/fade default to the file's length=/fade= tags.
+ *        gsf2wav --probe <file.minigsf> <out.bin> <frames> <ptr> <off> <stride> <count>
+ *        runs <frames> video frames and, after each, writes <count> u32 words read
+ *        from (*(u32*)ptr) + off + i*stride: for the Natsume driver these are the
+ *        per-track sequence pointers, used to find exact loop points.
  */
 #include <mgba/core/core.h>
 #include <mgba/core/blip_buf.h>
@@ -98,24 +102,7 @@ static void quietLog(struct mLogger *l, int c, enum mLogLevel lv, const char *fm
 }
 static struct mLogger quietLogger = { .log = quietLog };
 
-static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
-static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
-
-int main(int argc, char **argv) {
-	if (argc < 3) { fprintf(stderr, "usage: %s in.minigsf out.wav [rate] [seconds] [fade]\n", argv[0]); return 1; }
-	int rate = argc > 3 ? atoi(argv[3]) : 48000;
-	rom = calloc(1, ROM_MAX);
-	char *tags = loadPSF(argv[1], 0);
-	char v[256];
-	double len = 150, fade = 10;
-	if (getTag(tags, "length", v, sizeof v)) len = parseTime(v);
-	if (getTag(tags, "fade", v, sizeof v)) fade = parseTime(v);
-	if (argc > 4) len = atof(argv[4]);
-	if (argc > 5) fade = atof(argv[5]);
-	if ((entryPoint & 0xFF000000) != 0x08000000) { fprintf(stderr, "entry %08x: multiboot GSF not handled\n", entryPoint); return 1; }
-	/* round ROM size to a power of two like a real mask ROM */
-	uint32_t romSize = 0x100000; while (romSize < romEnd) romSize <<= 1;
-
+static struct mCore *bootCore(uint32_t romSize) {
 	mLogSetDefaultLogger(&quietLogger);
 	struct mCore *core = GBACoreCreate();
 	core->init(core);
@@ -132,11 +119,62 @@ int main(int argc, char **argv) {
 	mCoreConfigSetDefaultIntValue(&core->config, "mute", 0);
 	mCoreLoadConfig(core);
 	unsigned w, h; core->desiredVideoDimensions(core, &w, &h);
-	color_t *vbuf = calloc(w * h, sizeof(color_t));
-	core->setVideoBuffer(core, vbuf, w);
+	core->setVideoBuffer(core, calloc(w * h, sizeof(color_t)), w);
 	core->setAudioBufferSize(core, 4096);
 	struct VFile *vf = VFileFromMemory(rom, romSize);
-	if (!core->loadROM(core, vf)) { fprintf(stderr, "loadROM failed\n"); return 1; }
+	if (!core->loadROM(core, vf)) { fprintf(stderr, "loadROM failed\n"); exit(1); }
+	return core;
+}
+
+static uint32_t loadGame(const char *path) {
+	rom = calloc(1, ROM_MAX);
+	free(loadPSF(path, 0));
+	if ((entryPoint & 0xFF000000) != 0x08000000) { fprintf(stderr, "entry %08x: multiboot GSF not handled\n", entryPoint); exit(1); }
+	uint32_t romSize = 0x100000; while (romSize < romEnd) romSize <<= 1;
+	return romSize;
+}
+
+static int probe(int argc, char **argv) {
+	if (argc < 9) { fprintf(stderr, "usage: --probe in.minigsf out.bin frames ptr off stride count\n"); return 1; }
+	uint32_t romSize = loadGame(argv[2]);
+	long frames = atol(argv[4]);
+	uint32_t ptr = strtoul(argv[5], 0, 0), off = strtoul(argv[6], 0, 0), stride = strtoul(argv[7], 0, 0);
+	int count = atoi(argv[8]);
+	struct mCore *core = bootCore(romSize);
+	core->reset(core);
+	FILE *out = fopen(argv[3], "wb"); if (!out) { perror(argv[3]); return 1; }
+	uint32_t *row = calloc(count, 4);
+	for (long f = 0; f < frames; f++) {
+		core->runFrame(core);
+		uint32_t base = core->busRead32(core, ptr);
+		for (int i = 0; i < count; i++) row[i] = core->busRead32(core, base + off + i * stride);
+		fwrite(row, 4, count, out);
+	}
+	fclose(out);
+	core->deinit(core);
+	return 0;
+}
+
+static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
+static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
+
+static int probe(int argc, char **argv);
+
+int main(int argc, char **argv) {
+	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
+	if (argc < 3) { fprintf(stderr, "usage: %s in.minigsf out.wav [rate] [seconds] [fade]\n", argv[0]); return 1; }
+	int rate = argc > 3 ? atoi(argv[3]) : 48000;
+	rom = calloc(1, ROM_MAX);
+	char *tags = loadPSF(argv[1], 0);   /* reloaded below by loadGame for size calc */
+	char v[256];
+	double len = 150, fade = 10;
+	if (getTag(tags, "length", v, sizeof v)) len = parseTime(v);
+	if (getTag(tags, "fade", v, sizeof v)) fade = parseTime(v);
+	if (argc > 4) len = atof(argv[4]);
+	if (argc > 5) fade = atof(argv[5]);
+	free(rom); entryPoint = 0; romEnd = 0;
+	uint32_t romSize = loadGame(argv[1]);   /* ROM image rounded up to a power of two, like a mask ROM */
+	struct mCore *core = bootCore(romSize);
 	struct blip_t *L = core->getAudioChannel(core, 0), *R = core->getAudioChannel(core, 1);
 	blip_set_rates(L, core->frequency(core), rate);
 	blip_set_rates(R, core->frequency(core), rate);

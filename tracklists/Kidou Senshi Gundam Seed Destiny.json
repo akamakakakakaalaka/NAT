@@ -10,21 +10,18 @@
   },
   {
    "file": "AGB-B42J-JPN-0003.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "G.U.N.D.A.M. M.O.S. Main Menu",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-B42J-JPN-0004.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Next Stage",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-B42J-JPN-0005.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "VS Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-B42J-JPN-0006.minigsf",
@@ -58,9 +55,8 @@
   },
   {
    "file": "AGB-B42J-JPN-0011.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Battle - Heliopolis",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-B42J-JPN-0012.minigsf",
@@ -178,15 +174,13 @@
   },
   {
    "file": "AGB-B42J-JPN-0031.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Opening - Mobile Suit Roll Call",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   },
   {
    "file": "AGB-B42J-JPN-0032.minigsf",
-   "title": null,
-   "title_source": null,
-   "status": "UNRESOLVED - no verifiable published title"
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
   }
  ]
 }

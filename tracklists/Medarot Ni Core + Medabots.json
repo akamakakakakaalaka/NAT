@@ -1,0 +1,338 @@
+{
+ "game": "Medarot Ni Core (Kabuto / Kuwagata) + Medabots: Metabee / Rokusho",
+ "album": "Medarot Ni Core + Medabots",
+ "gsf_dir": "Medarot Ni Core + Medabots",
+ "composers": "Iku Mizutani et al. (Natsume)",
+ "notes": "GSF sets ripped in this repo from user-supplied ROMs (tools/rip_natsume.py). Songs 0, 1, 53 are silent and omitted. Medabots: Rokusho not supplied; it is expected to match Metabee except possibly song 5/37.",
+ "tracks": [
+  {
+   "file": "AGB-A8BE-0002.minigsf",
+   "title": "Theme song (Medabots, USA)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5KJ-0002.minigsf",
+   "title": "Theme song (Medarot Ni Core, Japan)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles); Japanese counterpart of the same index, differs in audio",
+   "variant_note": "Kabuto and Kuwagata identical"
+  },
+  {
+   "file": "AGB-A8BE-0003.minigsf",
+   "title": "Medaforce, Medaparts, Medafighters (Medabots, USA)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5KJ-0003.minigsf",
+   "title": "Medaforce, Medaparts, Medafighters (Medarot Ni Core, Japan)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles); Japanese counterpart of the same index, differs in audio",
+   "variant_note": "Kabuto and Kuwagata identical"
+  },
+  {
+   "file": "AGB-A5KJ-0004.minigsf",
+   "title": "Medashow",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0005.minigsf",
+   "title": "Ending theme (Kabuto Version)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5QJ-0005.minigsf",
+   "title": "Ending theme (Kuwagata Version)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A8BE-0005.minigsf",
+   "title": "Ending theme (Medabots, USA)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5KJ-0006.minigsf",
+   "title": "Settings",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0007.minigsf",
+   "title": "Medawatch",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0008.minigsf",
+   "title": "Robattle Pre-Battle",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0009.minigsf",
+   "title": "Battle theme 1",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0010.minigsf",
+   "title": "Battle theme 2",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0011.minigsf",
+   "title": "Battle theme 3",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0012.minigsf",
+   "title": "Rubberobo Boss Theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0013.minigsf",
+   "title": "Final Battle theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0014.minigsf",
+   "title": "Robattle Victory",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0015.minigsf",
+   "title": "Robattle defeat",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0016.minigsf",
+   "title": "Medal level up",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0017.minigsf",
+   "title": "Robattle Time's up",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0018.minigsf",
+   "title": "Game over",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0019.minigsf",
+   "title": "Medarace",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0020.minigsf",
+   "title": "Protect the Select Corp.",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0021.minigsf",
+   "title": "RollerCoaster - Medacoaster",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0022.minigsf",
+   "title": "Harbor Boat theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0023.minigsf",
+   "title": "Medarace, Start!",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0024.minigsf",
+   "title": "Link Menu",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0025.minigsf",
+   "title": "Medal Evolution",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0026.minigsf",
+   "title": "Medabots Laboratory",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0027.minigsf",
+   "title": "Ninja Park",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0028.minigsf",
+   "title": "Robattle Victory (alternate fanfare)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0029.minigsf",
+   "title": "Home town",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0030.minigsf",
+   "title": "Home theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0031.minigsf",
+   "title": "Research lab",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0032.minigsf",
+   "title": "Medabots Island",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0033.minigsf",
+   "title": "Cave - Haunted House theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0034.minigsf",
+   "title": "Kodine Kingdom",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0035.minigsf",
+   "title": "Mt.Odoro",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0036.minigsf",
+   "title": "Rubberobo Research lab",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0037.minigsf",
+   "title": "Spaceship (Kabuto / Metabee)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5QJ-0037.minigsf",
+   "title": "Spaceship (Kuwagata)",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)"
+  },
+  {
+   "file": "AGB-A5KJ-0038.minigsf",
+   "title": "Witch's Castle",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0039.minigsf",
+   "title": "More power",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0040.minigsf",
+   "title": "Erika",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0041.minigsf",
+   "title": "Karin",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0042.minigsf",
+   "title": "Kouji",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0043.minigsf",
+   "title": "The Screws",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0044.minigsf",
+   "title": "Phantom Renegade",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0045.minigsf",
+   "title": "Dr. Armond",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0046.minigsf",
+   "title": "Encounter Rubberobo",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0047.minigsf",
+   "title": "Encounter Select. Corps",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0048.minigsf",
+   "title": "Encounter Rubberobo Boss",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0049.minigsf",
+   "title": "School Theme",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0050.minigsf",
+   "title": "MedaMart",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0051.minigsf",
+   "title": "City",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  },
+  {
+   "file": "AGB-A5KJ-0052.minigsf",
+   "title": "MedaMall - MedaShop",
+   "title_source": "https://downloads.khinsider.com/game-soundtracks/album/medabots-rpg-ost (album order = driver song index 2-52; durations = intro + 2 loops from the driver's own loop points, all agree to within 1 s except short jingles)",
+   "variant_note": "identical in Kabuto, Kuwagata and Medabots Metabee (full-length render compared)"
+  }
+ ]
+}

@@ -70,7 +70,7 @@ def main():
         tracks = [t for t in tl['tracks'] if not t.get('skip')]
         n = len(tracks)
         for i, t in enumerate(tracks, 1):
-            src = os.path.join(gdir, t['file'])
+            src = os.path.join(a.gsf_root, t['gsf_dir'], t['file']) if 'gsf_dir' in t else os.path.join(gdir, t['file'])
             gt = tags_of(src)
             title = t.get('title') or f"[untitled] {os.path.splitext(t['file'])[0]}"
             meta = {
