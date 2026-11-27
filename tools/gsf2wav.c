@@ -10,10 +10,14 @@
  *
  * usage: gsf2wav <file.minigsf> <out.wav> [rate=48000] [seconds] [fade]
  *        seconds/fade default to the file's length=/fade= tags.
+ *        A "skip=" tag (seconds, this repo's extension) discards that much emulated
+ *        lead-in first: used by sets that let the game boot to its own first BGM call
+ *        (length= is still measured from power-on; the output is length-skip+fade long).
  *        gsf2wav --probe <file.minigsf> <out.bin> <frames> <ptr> <off> <stride> <count>
  *        runs <frames> video frames and, after each, writes <count> u32 words read
  *        from (*(u32*)ptr) + off + i*stride: for the Natsume driver these are the
  *        per-track sequence pointers, used to find exact loop points.
+ *        With ptr = 0, off is taken as an absolute address.
  */
 #include <mgba/core/core.h>
 #include <mgba/core/blip_buf.h>
@@ -146,7 +150,7 @@ static int probe(int argc, char **argv) {
 	uint32_t *row = calloc(count, 4);
 	for (long f = 0; f < frames; f++) {
 		core->runFrame(core);
-		uint32_t base = core->busRead32(core, ptr);
+		uint32_t base = ptr ? core->busRead32(core, ptr) : 0;   /* ptr 0: off is an absolute address */
 		for (int i = 0; i < count; i++) row[i] = core->busRead32(core, base + off + i * stride);
 		fwrite(row, 4, count, out);
 	}
@@ -167,9 +171,10 @@ int main(int argc, char **argv) {
 	rom = calloc(1, ROM_MAX);
 	char *tags = loadPSF(argv[1], 0);   /* reloaded below by loadGame for size calc */
 	char v[256];
-	double len = 150, fade = 10;
+	double len = 150, fade = 10, skip = 0;
 	if (getTag(tags, "length", v, sizeof v)) len = parseTime(v);
 	if (getTag(tags, "fade", v, sizeof v)) fade = parseTime(v);
+	if (getTag(tags, "skip", v, sizeof v)) skip = parseTime(v);
 	if (argc > 4) len = atof(argv[4]);
 	if (argc > 5) fade = atof(argv[5]);
 	free(rom); entryPoint = 0; romEnd = 0;
@@ -180,7 +185,17 @@ int main(int argc, char **argv) {
 	blip_set_rates(R, core->frequency(core), rate);
 	core->reset(core);
 
-	uint64_t total = (uint64_t)((len + fade) * rate + 0.5), fadeStart = (uint64_t)(len * rate + 0.5);
+	if (skip > len) skip = len;
+	uint64_t skipN = (uint64_t)(skip * rate + 0.5);
+	uint64_t total = (uint64_t)((len - skip + fade) * rate + 0.5), fadeStart = (uint64_t)((len - skip) * rate + 0.5);
+	{   /* discard the lead-in */
+		int16_t junk[4096]; uint64_t dropped = 0;
+		while (dropped < skipN) {
+			core->runFrame(core);
+			int n;
+			while ((n = blip_samples_avail(L)) > 0) { if (n > 4096) n = 4096; blip_read_samples(L, junk, n, 0); blip_read_samples(R, junk, n, 0); dropped += n; }
+		}
+	}
 	FILE *out = fopen(argv[2], "wb"); if (!out) { perror(argv[2]); return 1; }
 	fwrite("RIFF", 1, 4, out); wr32(out, 36 + total * 4); fwrite("WAVEfmt ", 1, 8, out);
 	wr32(out, 16); wr16(out, 1); wr16(out, 2); wr32(out, rate); wr32(out, rate * 4); wr16(out, 4); wr16(out, 16);

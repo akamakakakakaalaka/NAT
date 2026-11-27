@@ -10,7 +10,8 @@ periods).  Finite repeat commands therefore can't be mistaken for loops.  A song
 for the last 15 s is treated as non-looping and ends at its last event.
 
 usage: time_natsume.py <gsf2wav> <ptr> <off> <stride> <count> <minigsf>... [--minutes 12]
-prints: file  kind  intro_s  loop_s  length_tag  fade_tag
+prints: file  kind  intro_s  loop_s  length_tag  fade_tag  start_s
+        (start_s = first frame with any active track: the lead-in before the song begins)
 """
 import argparse, os, struct, subprocess, sys, tempfile
 
@@ -72,14 +73,16 @@ def main():
         vals = struct.unpack('<%dI' % (len(raw) // 4), raw)
         seq = [vals[i:i + w] for i in range(0, len(vals), w)]
         kind, s, L = analyse(seq)
+        act = [i for i, t in enumerate(seq) if any(0x08000000 <= x < 0x0a000000 for x in t)]
+        st = f'{act[0] / FPS:.3f}' if act else '-'
         if kind == 'loop':
             length = (s + 2 * L) / FPS; fade = a.fade
-            print(f'{os.path.basename(f)}\tloop\t{s / FPS:.3f}\t{L / FPS:.3f}\t{length:.3f}\t{fade:g}')
+            print(f'{os.path.basename(f)}\tloop\t{s / FPS:.3f}\t{L / FPS:.3f}\t{length:.3f}\t{fade:g}\t{st}')
         elif kind == 'end':
             length = s / FPS + 1.0
-            print(f'{os.path.basename(f)}\tend\t{s / FPS:.3f}\t-\t{length:.3f}\t0')
+            print(f'{os.path.basename(f)}\tend\t{s / FPS:.3f}\t-\t{length:.3f}\t0\t{st}')
         else:
-            print(f'{os.path.basename(f)}\tunknown\t-\t-\t-\t-')
+            print(f'{os.path.basename(f)}\tunknown\t-\t-\t-\t-\t{st}')
         sys.stdout.flush()
 
 

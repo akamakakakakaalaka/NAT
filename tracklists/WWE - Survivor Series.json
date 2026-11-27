@@ -1,0 +1,209 @@
+{
+ "game": "WWE - Survivor Series",
+ "album": "WWE - Survivor Series",
+ "gsf_dir": "WWE - Survivor Series",
+ "notes": "Ripped here from a user-supplied ROM. play-BGM 0x0804C420 (table 0x08273974, 36 entries); main() patched at 0x08000600 after the IRQ handler is copied to IWRAM. In-game tempo check: frame-exact.",
+ "tracks": [
+  {
+   "file": "AGB-BWWE-0002.minigsf",
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-BWWE-0003.minigsf",
+   "title": "Main Select Menu",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-BWWE-0004.minigsf",
+   "title": "Story Intro - Vince McMahon",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-BWWE-0005.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0006.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0007.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0008.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0009.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0010.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0011.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0012.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0013.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0014.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0015.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0016.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0017.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0018.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0019.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0020.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0021.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0022.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0023.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0024.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0025.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0026.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0027.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0028.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0029.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0030.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0031.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0032.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0033.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0034.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-BWWE-0035.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  }
+ ]
+}

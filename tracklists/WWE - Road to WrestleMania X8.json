@@ -1,0 +1,171 @@
+{
+ "game": "WWE - Road to WrestleMania X8",
+ "album": "WWE - Road to WrestleMania X8",
+ "gsf_dir": "WWE - Road to WrestleMania X8",
+ "notes": "Ripped here from a user-supplied ROM. play-BGM 0x0805BD10 (table 0x082D2580, 31 entries); the game's own BGM wrapper at 0x08000BAC is patched, so the game boots normally (13.7 s, removed with skip=) and then plays the selected song forever. Song 15 is silent.",
+ "tracks": [
+  {
+   "file": "AGB-AW8E-0002.minigsf",
+   "title": "Title Screen",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AW8E-0003.minigsf",
+   "title": "Mode Select Menu",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AW8E-0004.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0005.minigsf",
+   "title": "Select Superstar",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AW8E-0006.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0007.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0008.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0009.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0010.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0011.minigsf",
+   "title": "In-Match - The Rock vs. Christian (attract demo)",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AW8E-0012.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0013.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0014.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0016.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0017.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0018.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0019.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0020.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0021.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0022.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0023.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0024.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0025.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0026.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0027.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0028.minigsf",
+   "title": "Match Start (attract demo)",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AW8E-0029.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AW8E-0030.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  }
+ ]
+}

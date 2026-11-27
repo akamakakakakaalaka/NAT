@@ -33,7 +33,7 @@ Games released in pairs (Kabuto/Kuwagata, Metabee/Rokusho, Power/Speed) are one 
 | Medarot Navi (Kabuto / Kuwagata) | GSF (AVIJ) | 61 | 61 |
 | Power Rangers: Wild Force | GSF (APWE) | 19 | 19 |
 | WWF Road to WrestleMania | GSF (AWFE) | 33 | 33 |
-| Keitai Denjuu Telefang 2 (Power / Speed) | GSF (ATPJ) | 105 | 43 |
+| Keitai Denjuu Telefang 2 (Power / Speed) | **ripped here** from the Speed ROM (ATSJ); see note | 105 | 43 |
 | Power Rangers S.P.D. | GSF (BRDE) | 23 | 13 |
 | Power Rangers: Dino Thunder | GSF (BPOE) | 20 | 8 |
 | Mobile Suit Gundam SEED: Battle Assault | GSF (BGNE) | 22 | 7 |
@@ -45,9 +45,9 @@ Games released in pairs (Kabuto/Kuwagata, Metabee/Rokusho, Power/Speed) are one 
 | Monsters, Inc. | GSF (AMXE) | 18 | 4 |
 | Samurai Deeper Kyo | GSF (AOSJ) | 22 | 4 |
 | Neoromance Game: Harukanaru Toki no Naka de | GSF (ARNJ) | 30 | 3 |
-| Angelique (AAGJ) | no GSF, no dump supplied | – | – |
-| WWE Road to WrestleMania X8 | no GSF, no dump supplied | – | – |
-| WWE Survivor Series | no GSF, no dump supplied | – | – |
+| WWE Survivor Series | **ripped here** (BWWE) | 34 | 3 |
+| WWE Road to WrestleMania X8 | **ripped here** (AW8E) | 28 | 5 |
+| Angelique (AAGJ) | **ripped here** (AAGJ) | 32 | 3 |
 
 "Angelique" (AAGJ) is a different game from *Fushigi no Kuni no Angelique* (AFAJ), which uses MP2000 and is excluded as requested.
 
@@ -61,13 +61,42 @@ Games released in pairs (Kabuto/Kuwagata, Metabee/Rokusho, Power/Speed) are one 
 
   ```sh
   D="gsf/Medarot Ni Core + Medabots"
-  tools/rip_natsume.py "Medarot Ni Core - Kabuto (Japan) (Rev 1).gba" "$D" 0x2b0 0x080758d8 0 53
-  tools/rip_natsume.py "Medarot Ni Core - Kuwagata (Japan).gba"       "$D" 0x2b0 0x080758f0 0 53
-  tools/rip_natsume.py "Medabots - Metabee (USA).gba"                 "$D" 0x2b0 0x080749f4 0 53
+  tools/rip_natsume.py "Medarot Ni Core - Kabuto (Japan) (Rev 1).gba" "$D" 0x2b0 0x080758d8 0 53 --literal
+  tools/rip_natsume.py "Medarot Ni Core - Kuwagata (Japan).gba"       "$D" 0x2b0 0x080758f0 0 53 --literal
+  tools/rip_natsume.py "Medabots - Metabee (USA).gba"                 "$D" 0x2b0 0x080749f4 0 53 --literal
   tools/time_natsume.py tools/gsf2wav 0x03007014 0x14 0x74 13 "$D"/*.minigsf > "$D/time.tsv"
   tools/settags.py --timing "$D/time.tsv"
   ```
 * Timing: `time_natsume.py`. It was validated on the human-timed Medarot G set, where it matches the rippers' tags to within 0.1 s on 29 of 30 songs.
+
+### WWE Survivor Series, WWE Road to WrestleMania X8, Angelique, Telefang 2 (Speed)
+
+| Game | play-BGM | BGM table | Patch | Notes |
+|---|---|---|---|---|
+| WWE Survivor Series | `0x0804C420` | `0x08273974` (36) | `main()` at `0x08000600` | Must come after `0x080005EC`, which copies the IRQ handler into IWRAM. |
+| WWE Road to WrestleMania X8 | `0x0805BD10` | `0x082D2580` (31) | the game's BGM wrapper at `0x08000BAC` (`--frame-call 0x0805A4E8`) | Patching `main()` gives silence: the sequencer only runs once the game's later init has happened. Instead the game boots normally, and its first BGM request plays the selected song forever. The 13.7 s boot is cut with the `skip=` tag. Song 15 is silent. |
+| Angelique | `0x0803A6E4` | `0x08053FC0` (34) | `main()` at `0x0800046A` | The Telefang 2 driver revision. Of three look-alike play routines, this one drives the multi-track BGM; `0x0803A818` drives a single track (SFX). |
+| Telefang 2 Speed | `0x081DB2EC` | – | `0x08127410` (same place as the Power set's patch) | Songs 107–110 are past the table. |
+
+```sh
+tools/rip_natsume.py "WWE - Survivor Series (USA, Europe).gba" "gsf/WWE - Survivor Series" 0x600 0x0804c420 0 35
+tools/rip_natsume.py "WWE - Road to WrestleMania X8 (USA, Europe).gba" "gsf/WWE - Road to WrestleMania X8" 0xbac 0x0805bd10 0 30 --frame-call 0x0805a4e8
+tools/rip_natsume.py "Angelique (Japan).gba" gsf/Angelique 0x46a 0x0803a6e4 0 33
+tools/rip_natsume.py "Keitai Denjuu Telefang 2 - Speed (Japan).gba" "gsf/Keitai Denjuu Telefang 2 - Speed" 0x127410 0x081db2ec 0 106
+# timing with absolute track-table addresses (ptr 0):
+#   SS 0x03006904, X8 0x030046B4 (then settags ... skip=13.6), Angelique 0x03001138, Telefang Speed 0x030043D8
+tools/time_natsume.py tools/gsf2wav 0 0x03006904 0x74 13 "gsf/WWE - Survivor Series"/*.minigsf > ss.tsv
+tools/settags.py --timing ss.tsv --cap 240
+```
+
+`--cap 240`: if intro + 2 loops runs past 4 minutes, the length becomes intro + 1 loop. A few songs have channels that loop at different lengths, so the whole song only repeats after 5–6 minutes.
+
+### Telefang 2: why the Speed rip replaces the gsf.joshw.info Power set
+
+* **Same music.** Every song's sequence data in Speed matches Power's at a constant 0x314-byte relocation. The only byte differences are embedded jump/loop addresses, which are exactly 0x314 apart. The song indices are the same too, so the existing titles still apply.
+* **Different tempo.** I compared the driver's sequence positions in the real Speed game with both rips. My Speed rip stays frame-exact with the game (constant offset, zero spread). The Power GSF set drifts by about 3% (a 115-frame spread over one song).
+* **The same check on every other community set,** using attract-mode demos with no input, matched the real game frame for frame: SPD, Dino Thunder, Ninja Storm, Monsters Inc., Hachiemon, Samurai Deeper Kyo, Buffy, Gundam SEED Battle Assault, Harukanaru and Family Tennis all had zero spread; SEED Destiny had a 3-frame spread. So Telefang 2's Power set was the only outlier.
+* **My own rips:** WWE Survivor Series, Angelique and Medarot Ni Core were checked the same way and match the real games.
 
 ## How titles were assigned
 
@@ -76,6 +105,7 @@ Every title records its source in the tracklist JSON:
 * **Published listings tied to exact indices.** KHInsider game rips (Medarot G/AX, Medarot Navi, Medabots Metabee, Wild Force, WWF): the album order and durations match the GSF/driver timings track for track. For Medabots Metabee, KHInsider's durations equal my intro + 2 loops for most tracks. Telefang 2: YouTube chapter list made from the same GSF set.
 * **Emulator trace (ROM dumps).** `tools/trace/` runs the real game and fingerprints every song by the sequence addresses its tracks visit. It logs which song starts on which frame, and takes a screenshot of the scene. Titles such as "Title Screen", "M.O.S. Main Menu", "Red Ranger Stage Theme" or "Battle - Heliopolis" are named after what is on screen when that song plays. SPD's stage themes follow the playable Ranger: setting the character byte at `0x030000B0` switches both the sprite and the song.
 * **Not yet reached:** songs that only play deeper in a game (later stages, bosses, endings). The input bot can't get past platforming sections, so these stay `[untitled]` with `"status": "UNRESOLVED"`. Reaching them needs per-game stage-select hacks or passwords. **No titles were invented.**
+* WWE X8 / Survivor Series: KHInsider has gamerip albums for both. The pages block automated fetching from this environment, so their titles have not been applied yet. Only trace-confirmed scene titles are used for now.
 * KHInsider lists two tracks as "Robattle Victory" (songs 14 and 28). Song 14 is played from the main Robattle module. Song 28 is played only from `0x08031008`, which also plays "Robattle Time's up", so it is labelled "(alternate fanfare)" until its scene is confirmed.
 
 ## Hardware accuracy

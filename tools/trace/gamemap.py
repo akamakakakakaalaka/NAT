@@ -11,4 +11,9 @@ G = {  # gsf dir : rom glob
  "Power Rangers SPD": "Power Rangers S.P.D*",
  "Samurai Deeper Kyo": "Samurai*",
  "Power Rangers Wild Force": "Power Rangers - Wild*",
+"WWE - Road to WrestleMania X8": "WWE - Road*",
+ "WWE - Survivor Series": "WWE - Survivor*",
+ "Angelique (B)": "Angelique*",
+ "Keitai Denjuu Telefang 2 - Speed": "Keitai Denjuu Telefang 2 - Speed*",
+ "Medarot Ni Core + Medabots": "Medarot Ni Core - Kabuto*",
 }

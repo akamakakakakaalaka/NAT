@@ -6,3 +6,4 @@ gsf/
 *.7z
 tools/gsf2wav
 tools/gbarun
+__pycache__/

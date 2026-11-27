@@ -19,3 +19,9 @@ Pipeline:
 
 `callsites.py`, `xref.py`, `tdis.py` and `fulldis.py` are small Thumb disassembly and cross-reference
 helpers (capstone), used to find play-BGM call sites and song-selection tables.
+
+Tempo verification:
+
+* `tempo_all.py "<Game>"` runs the real ROM (no input, so attract demos play without pausing), picks the GSF song with the most shared sequence addresses, and compares the frame at which each address is first reached, game vs. rip. A constant offset with zero spread means the rip plays at exactly the game's tempo.
+* `tempocheck.py` is the same check with an explicit track-table address, for the sets ripped here.
+* Don't use `--mash` for tempo checks: Start pauses most games in-stage, and the pause stops the music too.

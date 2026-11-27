@@ -1,0 +1,197 @@
+{
+ "game": "Angelique",
+ "album": "Angelique",
+ "gsf_dir": "Angelique",
+ "notes": "AAGJ (Ruby Party / Koei; licensed Natsume driver). Not Fushigi no Kuni no Angelique (AFAJ, MP2000), which is excluded. play-BGM 0x0803A6E4 (table 0x08053FC0, 34 entries); main() patched at 0x0800046A. In-game tempo check: identical.",
+ "tracks": [
+  {
+   "file": "AGB-AAGJ-0002.minigsf",
+   "title": "Opening Cutscene",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AAGJ-0003.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0004.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0005.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0006.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0007.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0008.minigsf",
+   "title": "Audience Hall - The Guardians Assembled",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AAGJ-0009.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0010.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0011.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0012.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0013.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0014.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0015.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0016.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0017.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0018.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0019.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0020.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0021.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0022.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0023.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0024.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0025.minigsf",
+   "title": "Starry Sky Sequence",
+   "title_source": "emulator trace (tools/gbarun + per-frame driver track-pointer fingerprinting); scene identified from a screenshot taken when the song started"
+  },
+  {
+   "file": "AGB-AAGJ-0026.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0027.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0028.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0029.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0030.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0031.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0032.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  },
+  {
+   "file": "AGB-AAGJ-0033.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - not reached by the trace yet"
+  }
+ ]
+}

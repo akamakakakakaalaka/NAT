@@ -10,6 +10,7 @@
  *   --dump F A LEN OUT write LEN bytes at address A after frame F to OUT (repeatable)
  *   --poke F A V       write u32 V to address A before frame F (repeatable)
  *   --hold F1 F2 A V   write byte V to address A before every frame in [F1,F2) (repeatable)
+ *   --pc FILE          after every frame append the CPU's pc and lr (u32 each)
  */
 #include <mgba/core/core.h>
 #include <mgba/core/config.h>
@@ -74,7 +75,7 @@ int main(int argc, char **argv) {
 	uint32_t romSize = 0x100000; while (romSize < romEnd) romSize <<= 1;
 	long frames = atol(argv[2]);
 	long *kf = NULL; unsigned *km = NULL; int nk = 0, mash = 0;
-	FILE *watch = NULL; uint32_t wa = 0; int wn = 0;
+	FILE *watch = NULL; uint32_t wa = 0; int wn = 0; FILE *pcf = NULL;
 	struct ev shots[256], dumps[64], pokes[256], holds[64]; int ns = 0, nd = 0, np = 0, nh = 0;
 	for (int i = 3; i < argc; i++) {
 		if (!strcmp(argv[i], "--keys")) {
@@ -82,6 +83,7 @@ int main(int argc, char **argv) {
 			while (fscanf(f, "%ld %x", &a, &m) == 2) { kf = realloc(kf, (nk + 1) * sizeof *kf); km = realloc(km, (nk + 1) * sizeof *km); kf[nk] = a; km[nk++] = m; }
 			fclose(f);
 		} else if (!strcmp(argv[i], "--mash")) mash = 1;
+		else if (!strcmp(argv[i], "--pc")) pcf = fopen(argv[++i], "wb");
 		else if (!strcmp(argv[i], "--watch")) { watch = fopen(argv[++i], "wb"); wa = strtoul(argv[++i], 0, 0); wn = atoi(argv[++i]); }
 		else if (!strcmp(argv[i], "--shot")) { shots[ns].f = atol(argv[++i]); shots[ns++].s = argv[++i]; }
 		else if (!strcmp(argv[i], "--dump")) { dumps[nd].f = atol(argv[++i]); dumps[nd].a = strtoul(argv[++i], 0, 0); dumps[nd].len = strtoul(argv[++i], 0, 0); dumps[nd++].s = argv[++i]; }
@@ -109,6 +111,7 @@ int main(int argc, char **argv) {
 		else { while (ki + 1 < nk && kf[ki + 1] <= f) ki++; if (ki >= 0) keys = km[ki]; }
 		core->setKeys(core, keys);
 		core->runFrame(core);
+		if (pcf) { uint32_t r[2] = { 0, 0 }; core->readRegister(core, "pc", &r[0]); core->readRegister(core, "lr", &r[1]); fwrite(r, 4, 2, pcf); }
 		if (watch) { for (int i = 0; i < wn; i++) row[i] = core->busRead32(core, wa + 4 * i); fwrite(row, 4, wn, watch); }
 		for (int i = 0; i < nd; i++) if (dumps[i].f == f) {
 			FILE *o = fopen(dumps[i].s, "wb");
@@ -129,6 +132,7 @@ int main(int argc, char **argv) {
 		}
 	}
 	if (watch) fclose(watch);
+	if (pcf) fclose(pcf);
 	core->deinit(core);
 	return 0;
 }
