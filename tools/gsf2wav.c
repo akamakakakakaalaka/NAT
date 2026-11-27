@@ -13,6 +13,12 @@
  *        A "skip=" tag (seconds, this repo's extension) discards that much emulated
  *        lead-in first: used by sets that let the game boot to its own first BGM call
  *        (length= is still measured from power-on; the output is length-skip+fade long).
+ *        add  --io FILE  anywhere to also log, after every frame, 10 u16 sound/timer/DMA
+ *        registers: SOUNDCNT_L, SOUNDCNT_H, SOUNDCNT_X, SOUNDBIAS, TM0CNT_L/H, TM1CNT_L/H,
+ *        DMA1CNT_H, DMA2CNT_H (used for driver statistics: mixing rate, PSG usage, ...)
+ *        add  --timers FILE  to single-step 30000 instructions after frames 120, 600, 1200,
+ *        1800 and 2400 and write, for each, u16 min/max of TM0CNT_L and TM1CNT_L seen while
+ *        the timer was enabled (the min is the reload value) plus the sample counts
  *        gsf2wav --probe <file.minigsf> <out.bin> <frames> <ptr> <off> <stride> <count>
  *        runs <frames> video frames and, after each, writes <count> u32 words read
  *        from (*(u32*)ptr) + off + i*stride: for the Natsume driver these are the
@@ -166,6 +172,17 @@ static int probe(int argc, char **argv);
 
 int main(int argc, char **argv) {
 	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
+	FILE *iof = NULL, *tmf = NULL;
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--timers")) {
+		tmf = fopen(argv[i + 1], "wb"); if (!tmf) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--io")) {
+		iof = fopen(argv[i + 1], "wb"); if (!iof) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
 	if (argc < 3) { fprintf(stderr, "usage: %s in.minigsf out.wav [rate] [seconds] [fade]\n", argv[0]); return 1; }
 	int rate = argc > 3 ? atoi(argv[3]) : 48000;
 	rom = calloc(1, ROM_MAX);
@@ -202,8 +219,26 @@ int main(int argc, char **argv) {
 	fwrite("data", 1, 4, out); wr32(out, total * 4);
 	int16_t buf[2 * 4096]; int16_t lb[4096], rb[4096];
 	uint64_t done = 0;
+	int frameNo = 0;
+	static const uint32_t ioRegs[10] = { 0x04000080, 0x04000082, 0x04000084, 0x04000088, 0x04000100, 0x04000102, 0x04000104, 0x04000106, 0x040000C6, 0x040000D2 };
 	while (done < total) {
 		core->runFrame(core);
+		++frameNo;
+		if (tmf && (frameNo == 120 || frameNo == 600 || frameNo == 1200 || frameNo == 1800 || frameNo == 2400)) {
+			uint16_t mn[2] = { 0xFFFF, 0xFFFF }, mx[2] = { 0, 0 }, cnt[2] = { 0, 0 };
+			for (int k = 0; k < 30000; k++) {
+				core->step(core);
+				for (int t = 0; t < 2; t++) {
+					if (!(core->busRead16(core, 0x04000102 + 4 * t) & 0x80)) continue;
+					uint16_t v = core->busRead16(core, 0x04000100 + 4 * t);
+					if (v < mn[t]) mn[t] = v;
+					if (v > mx[t]) mx[t] = v;
+					if (cnt[t] < 0xFFFF) cnt[t]++;
+				}
+			}
+			uint16_t o[6] = { mn[0], mx[0], cnt[0], mn[1], mx[1], cnt[1] }; fwrite(o, 2, 6, tmf);
+		}
+		if (iof) { uint16_t r[10]; for (int i = 0; i < 10; i++) r[i] = core->busRead16(core, ioRegs[i]); fwrite(r, 2, 10, iof); }
 		int n;
 		while ((n = blip_samples_avail(L)) > 0 && done < total) {
 			if (n > 4096) n = 4096;
