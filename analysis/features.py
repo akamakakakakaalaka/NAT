@@ -4,7 +4,7 @@
 usage: features.py <jobs.jsonl> <out.jsonl> [-j N]
 jobs: {"group": ..., "game": ..., "file": path, "length": s, "skip": s}
 
-Each track is rendered with tools/gsf2wav (32768 Hz, first 45 s of music, no fade),
+Each track is rendered with tools/gsf2wav (32768 Hz, first FEATURE_SECONDS (default 20) s of music, no fade),
 with --io (sound/timer/DMA registers every frame) and --timers (timer reload values,
 sampled by single-stepping). Results are appended as JSON lines, so the run can resume.
 """
@@ -15,7 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 warnings.filterwarnings('ignore')
 GSF2WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'gsf2wav')
 SR = 32768
-SECONDS = 45.0
+SECONDS = float(os.environ.get('FEATURE_SECONDS', '20'))   # music analysed per track
 BANDS = [(0, 150), (150, 600), (600, 2400), (2400, 6000), (6000, 10000), (10000, 16384)]
 
 
@@ -37,7 +37,7 @@ def audio_stats(x):
     f['silence_frac'] = float(np.mean(sdb < -50))
     act = sdb[sdb > -70]
     f['loudness_range_db'] = float(np.percentile(act, 95) - np.percentile(act, 10)) if len(act) > 5 else 0.0
-    S = np.abs(librosa.stft(m, n_fft=2048, hop_length=1024)) + eps
+    S = np.abs(librosa.stft(m, n_fft=2048, hop_length=1024)) + eps   # one STFT feeds every spectral feature
     freqs = librosa.fft_frequencies(sr=SR, n_fft=2048)
     P = S ** 2
     tot = P.sum(axis=0)
@@ -55,11 +55,12 @@ def audio_stats(x):
     f['zcr'] = float(np.mean(np.abs(np.diff(np.sign(m))) > 0))
     f['stereo_corr'] = float(np.corrcoef(L, R)[0, 1]) if np.std(L) > 0 and np.std(R) > 0 else 1.0
     f['side_mid_db'] = float(10 * np.log10((np.mean(s ** 2) + eps) / (np.mean(m ** 2) + eps)))
-    oenv = librosa.onset.onset_strength(y=m, sr=SR, hop_length=512)
-    ons = librosa.onset.onset_detect(onset_envelope=oenv, sr=SR, hop_length=512)
+    mel_db = librosa.power_to_db(librosa.feature.melspectrogram(S=P, sr=SR, n_mels=40))
+    oenv = librosa.onset.onset_strength(S=mel_db, sr=SR, hop_length=1024)   # reuses the same spectrogram
+    ons = librosa.onset.onset_detect(onset_envelope=oenv, sr=SR, hop_length=1024)
     f['onset_rate'] = len(ons) / (len(m) / SR)
-    f['tempo_bpm'] = float(np.atleast_1d(librosa.feature.tempo(onset_envelope=oenv, sr=SR, hop_length=512))[0])
-    mf = librosa.feature.mfcc(S=librosa.power_to_db(librosa.feature.melspectrogram(S=P, sr=SR, n_mels=40)), n_mfcc=13)
+    f['tempo_bpm'] = float(np.atleast_1d(librosa.feature.tempo(onset_envelope=oenv, sr=SR, hop_length=1024))[0])
+    mf = librosa.feature.mfcc(S=mel_db, n_mfcc=13)
     for i in range(13):
         f[f'mfcc{i + 1}'] = float(np.mean(mf[i][loud]))
     ch = librosa.feature.chroma_stft(S=P, sr=SR, tuning=0.0)   # tuning estimation crashes numba here
