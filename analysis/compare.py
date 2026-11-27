@@ -84,7 +84,7 @@ def main():
     votes = {}
     for z in Z[nat]:
         dd = (((Zm - z) ** 2) * W).sum(1)
-        win = gm[int(np.argmin(dd))]; votes[win] = votes.get(win, 0) + 1
+        win = str(gm[int(np.argmin(dd))]); votes[win] = votes.get(win, 0) + 1
     for r in res: r['nn_votes'] = votes.get(r['game'], 0)
     res.sort(key=lambda r: r['d_overall'])
     for i, r in enumerate(res, 1): r['rank'] = i
@@ -108,6 +108,13 @@ def main():
     json.dump({'n_tracks_natsume': int(nat.sum()), 'n_tracks_mp2000': int(mp.sum()), 'n_games_ranked': len(res),
                'natsume_games': natgames, 'top': res[:25], 'votes': sorted(votes.items(), key=lambda x: -x[1])[:15]},
               open(os.path.join(outdir, 'summary.json'), 'w'), indent=1)
+    # closest MP2000 game for each Natsume game
+    per_nat = []
+    for ng in natgames:
+        p = Z[nat & (game == ng)].mean(0)
+        best = min(((gdist(Z[mp & (game == g)].mean(0), p)['overall'], g) for g in [r['game'] for r in res]))
+        per_nat.append((ng, best[1], best[0]))
+    write_report(outdir, res, votes, per_nat, A_nat, A_mp, A_top, prof_track, top, int(nat.sum()), int(mp.sum()))
     # per-group winners
     print(f'Natsume tracks {nat.sum()}  MP2000 tracks {mp.sum()}  MP2000 games ranked {len(res)}')
     print('Top 15 overall (track-weighted Natsume profile):')
@@ -118,6 +125,49 @@ def main():
         b = sorted(res, key=lambda r: r['d_' + g])[:3]
         print(f'closest by {g}:', '; '.join(f"{x['game'][:40]} ({x['d_' + g]:.2f})" for x in b))
     print('nearest-neighbour votes:', sorted(votes.items(), key=lambda x: -x[1])[:8])
+
+
+def short(g):
+    import re
+    return re.sub(r'\s*\(\d{4}.*$', '', g)
+
+
+def write_report(outdir, res, votes, per_nat, A_nat, A_mp, A_top, prof, top, nn, nm):
+    L = []
+    L.append('# Which MP2000 game sounds most like the Natsume driver?\n')
+    L.append(f'{nn} Natsume-driver tracks (20 entries) vs {nm} tracks from {len(res)} MP2000 games on gsf.joshw.info '
+             '(MP2000 identified by the `Smsh` engine signature in each GSF lib; up to 12 BGM tracks per game, '
+             'first 20 s of music each, rendered on the mGBA core at 32768 Hz).\n')
+    L.append('Every statistic is z-scored over all tracks; the distance is the RMS z-difference within each group, '
+             'and the overall distance is the mean of the five group distances (each group weighted equally). '
+             'The Natsume profile is the mean of every Natsume track; "game-weighted rank" uses each Natsume game equally instead. '
+             '"NN votes" = how many Natsume tracks have their single nearest MP2000 track in that game.\n')
+    L.append('## Closest MP2000 games\n')
+    L.append('| # | Game | Tracks | Overall | Loudness | Spectrum/timbre | Stereo | Rhythm/length | Driver/hardware | Game-weighted rank | NN votes |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|')
+    for r in res[:20]:
+        L.append(f"| {r['rank']} | {short(r['game'])} | {r['tracks']} | {r['d_overall']:.3f} | " +
+                 ' | '.join(f"{r['d_' + g]:.2f}" for g in GROUPS) + f" | {r['rank_gameweighted']} | {r['nn_votes']} |")
+    L.append('\n## Closest by group\n')
+    for g in GROUPS:
+        b = sorted(res, key=lambda r: r['d_' + g])[:5]
+        L.append(f'* **{g}:** ' + '; '.join(f"{short(x['game'])} ({x['d_' + g]:.2f})" for x in b))
+    L.append('\n## Most nearest-neighbour votes\n')
+    for g, v in sorted(votes.items(), key=lambda x: -x[1])[:10]:
+        L.append(f'* {short(g)}: {v}')
+    L.append('\n## Closest MP2000 game for each Natsume entry\n')
+    L.append('| Natsume entry | Closest MP2000 game | Distance |')
+    L.append('|---|---|---|')
+    for ng, g, d in per_nat:
+        L.append(f'| {ng} | {short(g)} | {d:.3f} |')
+    L.append(f'\n## Every statistic: Natsume average vs MP2000 average vs {short(top)}\n')
+    L.append('| Group | Statistic | Natsume | All MP2000 | ' + short(top) + ' | Natsume z |')
+    L.append('|---|---|---|---|---|---|')
+    for g, fs in GROUPS.items():
+        for f in fs:
+            j = FEATS.index(f)
+            L.append(f'| {g} | {LABEL[f]} | {A_nat[j]:.3f} | {A_mp[j]:.3f} | {A_top[j]:.3f} | {prof[j]:+.2f} |')
+    open(os.path.join(outdir, 'report.md'), 'w').write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':
