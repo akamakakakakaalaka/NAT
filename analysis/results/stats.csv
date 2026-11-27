@@ -1,0 +1,51 @@
+group,stat,natsume_mean,mp2000_mean,closest_game_mean,natsume_z_vs_all
+"loudness & dynamics","RMS level (dBFS)",-21.2426,-28.1161,-24.4350,1.835
+"loudness & dynamics","Peak level (dBFS)",-7.6465,-12.8681,-9.6243,1.611
+"loudness & dynamics","Crest factor (dB)",13.5961,15.2480,14.8107,-0.834
+"loudness & dynamics","Loudness range p95-p10 (dB)",3.5602,4.7562,4.5389,-0.350
+"loudness & dynamics","Silent fraction",0.0015,0.0050,0.0017,-0.141
+"spectrum & timbre","Spectral centroid (Hz)",598.4000,652.9876,594.0536,-0.171
+"spectrum & timbre","Centroid variation (Hz)",228.3557,282.6329,290.5920,-0.256
+"spectrum & timbre","Spectral bandwidth (Hz)",1000.7441,894.7362,965.0743,0.325
+"spectrum & timbre","85% rolloff (Hz)",898.5130,1019.3458,896.3724,-0.214
+"spectrum & timbre","Spectral flatness",0.3075,0.2461,0.2693,0.924
+"spectrum & timbre","Zero-crossing rate",0.0575,0.0560,0.0561,0.063
+"spectrum & timbre","Chroma clarity",0.2562,0.2739,0.2736,-0.190
+"spectrum & timbre","Energy < 150 Hz",0.4151,0.3444,0.4331,0.324
+"spectrum & timbre","Energy 150-600 Hz",0.3485,0.3769,0.3353,-0.166
+"spectrum & timbre","Energy 600-2400 Hz",0.1951,0.2384,0.1966,-0.257
+"spectrum & timbre","Energy 2.4-6 kHz",0.0333,0.0323,0.0272,0.029
+"spectrum & timbre","Energy 6-10 kHz",0.0059,0.0061,0.0054,-0.023
+"spectrum & timbre","Energy > 10 kHz",0.0021,0.0019,0.0023,0.150
+"spectrum & timbre","MFCC 1",-72.0596,-128.1984,-103.9434,1.691
+"spectrum & timbre","MFCC 2",63.9451,69.2482,65.1951,-0.409
+"spectrum & timbre","MFCC 3",-1.7733,-1.4952,3.6551,-0.030
+"spectrum & timbre","MFCC 4",13.6366,11.7733,12.6731,0.239
+"spectrum & timbre","MFCC 5",1.1668,1.6051,4.2687,-0.082
+"spectrum & timbre","MFCC 6",5.5249,5.2759,5.1039,0.048
+"spectrum & timbre","MFCC 7",-0.8205,-1.2575,0.6652,0.096
+"spectrum & timbre","MFCC 8",3.5708,3.0944,4.5634,0.109
+"spectrum & timbre","MFCC 9",-1.5271,-1.6016,-1.2012,0.019
+"spectrum & timbre","MFCC 10",2.4830,2.3200,3.1903,0.046
+"spectrum & timbre","MFCC 11",-1.1503,-1.1069,-1.1155,-0.013
+"spectrum & timbre","MFCC 12",2.5813,2.1114,2.2751,0.155
+"spectrum & timbre","MFCC 13",-0.6669,-0.8957,-1.2307,0.079
+"stereo image","L/R correlation",0.9955,0.9535,0.9738,0.443
+"stereo image","Side/mid energy (dB)",-95.5585,-41.8650,-81.4723,-1.453
+"rhythm & length","Note onsets per second",3.6948,3.4447,4.0667,0.137
+"rhythm & length","Tempo estimate (BPM)",127.7669,123.3038,126.0733,0.175
+"rhythm & length","Track length tag (s)",75.8533,100.5292,71.9117,-0.344
+"driver / hardware usage","DirectSound active (frames)",0.9238,0.9997,1.0000,-2.201
+"driver / hardware usage","FIFOs on two timers",0.9709,0.0000,0.0000,3.711
+"driver / hardware usage","FIFO A/B split L/R",0.0017,0.6914,0.0000,-1.348
+"driver / hardware usage","FIFO sent to both sides",0.9966,0.3086,1.0000,1.344
+"driver / hardware usage","DirectSound at 100% volume",0.5227,0.9999,1.0000,-2.702
+"driver / hardware usage","DirectSound sample rate (Hz)",18065.7652,16080.0213,13368.2996,0.367
+"driver / hardware usage","Sample-rate spread (max/min)",1.6367,1.0127,1.0000,2.019
+"driver / hardware usage","PSG square 1 active",0.9291,0.9938,1.0000,-0.787
+"driver / hardware usage","PSG square 2 active",0.9682,0.9942,1.0000,-0.354
+"driver / hardware usage","PSG wave active",0.9973,0.2025,0.1679,1.910
+"driver / hardware usage","PSG noise active",0.2544,0.9847,1.0000,-3.118
+"driver / hardware usage","Any PSG active",0.9973,0.9971,1.0000,0.003
+"driver / hardware usage","PSG master volume",0.9987,0.9922,1.0000,0.098
+"driver / hardware usage","SOUNDBIAS resolution code",0.0000,0.9373,1.0000,-2.336

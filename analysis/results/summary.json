@@ -1,0 +1,441 @@
+{
+ "n_tracks_natsume": 585,
+ "n_tracks_mp2000": 8315,
+ "n_games_ranked": 727,
+ "natsume_games": [
+  "Angelique",
+  "Buffy the Vampire Slayer - Wrath of the Darkhul King",
+  "Family Tennis Advance",
+  "Hachiemon",
+  "Harukanaru Toki no Naka de",
+  "Keitai Denjuu Telefang 2",
+  "Kidou Senshi Gundam Seed Destiny",
+  "Medarot G + Medabots AX",
+  "Medarot Navi",
+  "Medarot Ni Core + Medabots",
+  "Mobile Suit Gundam Seed Battle Assault",
+  "Monsters Inc.",
+  "Power Rangers - Dino Thunder",
+  "Power Rangers Ninja Storm",
+  "Power Rangers SPD",
+  "Power Rangers Wild Force",
+  "Samurai Deeper Kyo",
+  "WWE - Road to WrestleMania X8",
+  "WWE - Survivor Series",
+  "WWF Road to Wrestlemania"
+ ],
+ "top": [
+  {
+   "game": "Kouchu Ouja Mushiking - Greatest Champion he no Michi (2005-06-23)(Mushiking Team, Intense)(Sega)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.5972618344629328,
+   "d_spectrum & timbre": 0.32530064232582334,
+   "d_stereo image": 0.3365537936213042,
+   "d_rhythm & length": 0.13644707938237566,
+   "d_driver / hardware usage": 2.067073925673356,
+   "d_overall": 0.6925274550931584,
+   "d_overall_gameweighted": 0.6718354294106659,
+   "nn_votes": 28,
+   "rank": 1,
+   "rank_gameweighted": 1
+  },
+  {
+   "game": "Summon Night - Craft Sword Monogatari - Hajimari no Ishi (2005-12-08)(Flight-Plan)(Banpresto)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6284508324974434,
+   "d_spectrum & timbre": 0.4271126996917218,
+   "d_stereo image": 0.03626515831577891,
+   "d_rhythm & length": 0.4557451565434034,
+   "d_driver / hardware usage": 1.9833409414423575,
+   "d_overall": 0.706182957698141,
+   "d_overall_gameweighted": 0.7024610817937174,
+   "nn_votes": 45,
+   "rank": 2,
+   "rank_gameweighted": 3
+  },
+  {
+   "game": "Shiren Monsters Netsal (2004-04-22)(-)(Chunsoft)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.4938128911813104,
+   "d_spectrum & timbre": 0.49970134377843956,
+   "d_stereo image": 0.03762016381316524,
+   "d_rhythm & length": 0.517023790142887,
+   "d_driver / hardware usage": 2.0016619945328555,
+   "d_overall": 0.7099640366897315,
+   "d_overall_gameweighted": 0.6841218401850447,
+   "nn_votes": 109,
+   "rank": 3,
+   "rank_gameweighted": 2
+  },
+  {
+   "game": "Mr. Driller 2 (2001-03-21)(Namco)[GBA]",
+   "tracks": 7,
+   "d_loudness & dynamics": 0.8731611229386396,
+   "d_spectrum & timbre": 0.5716710021395945,
+   "d_stereo image": 0.04104499442856811,
+   "d_rhythm & length": 0.1687713752295625,
+   "d_driver / hardware usage": 2.072226498394547,
+   "d_overall": 0.7453749986261824,
+   "d_overall_gameweighted": 0.745603248367028,
+   "nn_votes": 0,
+   "rank": 4,
+   "rank_gameweighted": 6
+  },
+  {
+   "game": "Shaman King - Chou Senjiryakketsu 2 (2002-07-26)(Studio Saizensen)(King Records)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.7571817808754561,
+   "d_spectrum & timbre": 0.6836897583206631,
+   "d_stereo image": 0.03926301719907645,
+   "d_rhythm & length": 0.25357654866068713,
+   "d_driver / hardware usage": 2.020296472179138,
+   "d_overall": 0.7508015154470042,
+   "d_overall_gameweighted": 0.7419204895265705,
+   "nn_votes": 5,
+   "rank": 5,
+   "rank_gameweighted": 5
+  },
+  {
+   "game": "Bubble Bobble - Old & New (2002-07-25)(Taito)(Media Kite)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.893654685244022,
+   "d_spectrum & timbre": 0.47593937392264424,
+   "d_stereo image": 0.16166826094962342,
+   "d_rhythm & length": 0.20490872745355773,
+   "d_driver / hardware usage": 2.027205485048079,
+   "d_overall": 0.7526753065235853,
+   "d_overall_gameweighted": 0.751129448944116,
+   "nn_votes": 10,
+   "rank": 6,
+   "rank_gameweighted": 9
+  },
+  {
+   "game": "Bakuten Shoot Beyblade 2002 - Gekisen! Team Battle!! Seiryuu no Shou Takao-hen (2002-12-06)(A.I)(Broccoli)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.7745480004217495,
+   "d_spectrum & timbre": 0.34662284334056076,
+   "d_stereo image": 0.038608789635929404,
+   "d_rhythm & length": 0.4906513602372484,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7551192300669053,
+   "d_overall_gameweighted": 0.732365493643564,
+   "nn_votes": 1,
+   "rank": 7,
+   "rank_gameweighted": 4
+  },
+  {
+   "game": "Boxing Fever (2001-10-11)(digital Fiction)(Majesco)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.5141564625515356,
+   "d_spectrum & timbre": 0.6409938117268885,
+   "d_stereo image": 0.038393031093486005,
+   "d_rhythm & length": 0.44780743160952113,
+   "d_driver / hardware usage": 2.136992211713528,
+   "d_overall": 0.7556685897389918,
+   "d_overall_gameweighted": 0.7478941291840674,
+   "nn_votes": 6,
+   "rank": 8,
+   "rank_gameweighted": 7
+  },
+  {
+   "game": "Hamster Club 4 - Shigetchi Daidassou (2003-07-18)(Jorudan)[GBA]",
+   "tracks": 8,
+   "d_loudness & dynamics": 0.497875780158527,
+   "d_spectrum & timbre": 0.8876460488308782,
+   "d_stereo image": 0.04368674852163759,
+   "d_rhythm & length": 0.27792015683125887,
+   "d_driver / hardware usage": 2.0928772097267783,
+   "d_overall": 0.760001188813816,
+   "d_overall_gameweighted": 0.7624982480300118,
+   "nn_votes": 4,
+   "rank": 9,
+   "rank_gameweighted": 13
+  },
+  {
+   "game": "Nicktoons - Freeze Frame Frenzy [SpongeBob SquarePants and Friends in Freeze Frame Frenzy] (2004-09-27)(Altron)(THQ)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.8969758272050861,
+   "d_spectrum & timbre": 0.5452157706917958,
+   "d_stereo image": 0.050436452155783004,
+   "d_rhythm & length": 0.20077624069059072,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7637138894884588,
+   "d_overall_gameweighted": 0.7525834396845557,
+   "nn_votes": 0,
+   "rank": 10,
+   "rank_gameweighted": 11
+  },
+  {
+   "game": "Bakuten Shoot Beyblade 2002 - Ikuze! Gekitou! Chou Jiryoku Battle! (2002-06-27)(A.I)(Broccoli)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.846282986645912,
+   "d_spectrum & timbre": 0.3672332493015717,
+   "d_stereo image": 0.04008669983374773,
+   "d_rhythm & length": 0.44759283714922155,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7652721859258982,
+   "d_overall_gameweighted": 0.7484693582121417,
+   "nn_votes": 1,
+   "rank": 11,
+   "rank_gameweighted": 8
+  },
+  {
+   "game": "Futari wa Pretty Cure - Arienaai! Yume no Sono wa Daimeikyuu (2004-12-09)(Open Sesame)(Bandai)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.7174296626185064,
+   "d_spectrum & timbre": 0.5134370083857761,
+   "d_stereo image": 0.037588293547197324,
+   "d_rhythm & length": 0.5848276611765706,
+   "d_driver / hardware usage": 1.9771557305544454,
+   "d_overall": 0.7660876712564992,
+   "d_overall_gameweighted": 0.7772488491515979,
+   "nn_votes": 14,
+   "rank": 12,
+   "rank_gameweighted": 19
+  },
+  {
+   "game": "Summon Night - Swordcraft Story 2 [Summon Night - Craft Sword Monogatari 2] (2004-08-20)(Flight-Plan)(Banpresto)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.7443352408692954,
+   "d_spectrum & timbre": 0.3888894122419343,
+   "d_stereo image": 0.04009276530281468,
+   "d_rhythm & length": 0.6719072958456407,
+   "d_driver / hardware usage": 1.989274526804658,
+   "d_overall": 0.7668998482128686,
+   "d_overall_gameweighted": 0.7822663874741806,
+   "nn_votes": 15,
+   "rank": 13,
+   "rank_gameweighted": 20
+  },
+  {
+   "game": "Futari wa Pretty Cure Max Heart - Maji Maji! Fight de IN Janai (2005-07-28)(Open Sesame)(Bandai)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.5805639829467596,
+   "d_spectrum & timbre": 0.5619775000699464,
+   "d_stereo image": 0.036083828099045014,
+   "d_rhythm & length": 0.5948892207833003,
+   "d_driver / hardware usage": 2.0731790947914255,
+   "d_overall": 0.7693387253380953,
+   "d_overall_gameweighted": 0.783484025160643,
+   "nn_votes": 3,
+   "rank": 14,
+   "rank_gameweighted": 21
+  },
+  {
+   "game": "Flushed Away (2006-10-24)(Altron)(D3 Publisher)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.8071972378473123,
+   "d_spectrum & timbre": 0.43880280324512977,
+   "d_stereo image": 0.036289258758703064,
+   "d_rhythm & length": 0.457913819892639,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7730736552885645,
+   "d_overall_gameweighted": 0.7725638402991866,
+   "nn_votes": 0,
+   "rank": 15,
+   "rank_gameweighted": 17
+  },
+  {
+   "game": "Vattroller X (2004-10-28)(Ganbarion)(Bandai)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.9057625501100245,
+   "d_spectrum & timbre": 0.5783769907848985,
+   "d_stereo image": 0.050933204387548066,
+   "d_rhythm & length": 0.31892097382323686,
+   "d_driver / hardware usage": 2.056906120525711,
+   "d_overall": 0.7821799679262837,
+   "d_overall_gameweighted": 0.7584887684585306,
+   "nn_votes": 3,
+   "rank": 16,
+   "rank_gameweighted": 12
+  },
+  {
+   "game": "Nakayoshi Mahjong - Kabu Richi (2001-10-25)(KCE Tokyo)(Konami)[GBA]",
+   "tracks": 9,
+   "d_loudness & dynamics": 0.8524388731104913,
+   "d_spectrum & timbre": 0.4747977448133596,
+   "d_stereo image": 0.2040316228664192,
+   "d_rhythm & length": 0.30748699302095506,
+   "d_driver / hardware usage": 2.078235802325015,
+   "d_overall": 0.7833982072272481,
+   "d_overall_gameweighted": 0.7671224169202231,
+   "nn_votes": 0,
+   "rank": 17,
+   "rank_gameweighted": 16
+  },
+  {
+   "game": "Bakuten Shoot Beyblade - Gekitou! Saikyou Blade (2001-12-06)(A.I)(Broccoli)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.8685265908299629,
+   "d_spectrum & timbre": 0.3646022701946972,
+   "d_stereo image": 0.04833518393310458,
+   "d_rhythm & length": 0.515923650200129,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7845105703713864,
+   "d_overall_gameweighted": 0.7668591522862829,
+   "nn_votes": 0,
+   "rank": 18,
+   "rank_gameweighted": 14
+  },
+  {
+   "game": "Woody Woodpecker in Crazy Castle 5 (2002-12-06)(Tantalus)(Kemco)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6916342739466241,
+   "d_spectrum & timbre": 0.635393656776954,
+   "d_stereo image": 0.07831064470308383,
+   "d_rhythm & length": 0.5356136007048864,
+   "d_driver / hardware usage": 2.0005003136456754,
+   "d_overall": 0.7882904979554448,
+   "d_overall_gameweighted": 0.7523617760977593,
+   "nn_votes": 26,
+   "rank": 19,
+   "rank_gameweighted": 10
+  },
+  {
+   "game": "All Grown Up! - Express Yourself (2004-10-19)(Altron)(THQ)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.8802385738060897,
+   "d_spectrum & timbre": 0.3659444650444069,
+   "d_stereo image": 0.04978303528956271,
+   "d_rhythm & length": 0.5315712031464792,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7905404867971153,
+   "d_overall_gameweighted": 0.7880102429599601,
+   "nn_votes": 0,
+   "rank": 20,
+   "rank_gameweighted": 23
+  },
+  {
+   "game": "Inukko Club - Fukumaru no Daibouken (2002-12-13)(-)(Jorudan)[GBA]",
+   "tracks": 11,
+   "d_loudness & dynamics": 0.5115490360123064,
+   "d_spectrum & timbre": 0.8487971845241413,
+   "d_stereo image": 0.04010624584344866,
+   "d_rhythm & length": 0.47347222626858176,
+   "d_driver / hardware usage": 2.0928772097267783,
+   "d_overall": 0.7933603804750513,
+   "d_overall_gameweighted": 0.7669628811356797,
+   "nn_votes": 0,
+   "rank": 21,
+   "rank_gameweighted": 15
+  },
+  {
+   "game": "Tekken Advance (2001-12-21)(Eighting)(Namco)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6196245381986618,
+   "d_spectrum & timbre": 0.5569216637338733,
+   "d_stereo image": 0.03591725509966272,
+   "d_rhythm & length": 0.7136134954065082,
+   "d_driver / hardware usage": 2.052502243012181,
+   "d_overall": 0.7957158390901775,
+   "d_overall_gameweighted": 0.7883792260574869,
+   "nn_votes": 10,
+   "rank": 22,
+   "rank_gameweighted": 24
+  },
+  {
+   "game": "Mech Platoon [Kikaika Guntai - Mech Platoon] (2001-11-30)(Will)(Kemco)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.3786209508987267,
+   "d_spectrum & timbre": 0.552826738965749,
+   "d_stereo image": 0.6275531264472254,
+   "d_rhythm & length": 0.26680561715861995,
+   "d_driver / hardware usage": 2.1635360706908533,
+   "d_overall": 0.7978685008322348,
+   "d_overall_gameweighted": 0.7877815636872014,
+   "nn_votes": 0,
+   "rank": 23,
+   "rank_gameweighted": 22
+  },
+  {
+   "game": "Danny Phantom - The Ultimate Enemy (2005-09-08)(Altron)(THQ)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.9320332358540334,
+   "d_spectrum & timbre": 0.4996977129043179,
+   "d_stereo image": 0.04704202279397392,
+   "d_rhythm & length": 0.3941184573545783,
+   "d_driver / hardware usage": 2.125165156699038,
+   "d_overall": 0.7996113171211883,
+   "d_overall_gameweighted": 0.7939452264902741,
+   "nn_votes": 0,
+   "rank": 24,
+   "rank_gameweighted": 25
+  },
+  {
+   "game": "Rebelstar - Tactical Command (2005-09-06)(Codo Technologies)(Namco)[GBA]",
+   "tracks": 10,
+   "d_loudness & dynamics": 0.8892822584015433,
+   "d_spectrum & timbre": 0.5366172372137303,
+   "d_stereo image": 0.05056025669427577,
+   "d_rhythm & length": 0.4272277797950793,
+   "d_driver / hardware usage": 2.1306871203354785,
+   "d_overall": 0.8068749304880214,
+   "d_overall_gameweighted": 0.8006072550140555,
+   "nn_votes": 0,
+   "rank": 25,
+   "rank_gameweighted": 27
+  }
+ ],
+ "votes": [
+  [
+   "Shiren Monsters Netsal (2004-04-22)(-)(Chunsoft)[GBA]",
+   109
+  ],
+  [
+   "Castlevania - Harmony of Dissonance [Castlevania - Byakuya no Concerto] (2002-06-06)(KCE Tokyo)(Konami)[GBA]",
+   87
+  ],
+  [
+   "Summon Night - Craft Sword Monogatari - Hajimari no Ishi (2005-12-08)(Flight-Plan)(Banpresto)[GBA]",
+   45
+  ],
+  [
+   "Shaun Palmer's Pro Snowboarder (2001-11-27)(Natsume)(Activision)[GBA]",
+   32
+  ],
+  [
+   "One Piece - Going Baseball Kaizoku Yakyuu (2004-03-11)(Now Production)(Bandai)[GBA]",
+   30
+  ],
+  [
+   "Kouchu Ouja Mushiking - Greatest Champion he no Michi (2005-06-23)(Mushiking Team, Intense)(Sega)[GBA]",
+   28
+  ],
+  [
+   "Mr. Driller A - Fushigi na Pacteria (2002-08-23)(-)(Namco)[GBA]",
+   28
+  ],
+  [
+   "Woody Woodpecker in Crazy Castle 5 (2002-12-06)(Tantalus)(Kemco)[GBA]",
+   26
+  ],
+  [
+   "Summon Night - Swordcraft Story 2 [Summon Night - Craft Sword Monogatari 2] (2004-08-20)(Flight-Plan)(Banpresto)[GBA]",
+   15
+  ],
+  [
+   "Futari wa Pretty Cure - Arienaai! Yume no Sono wa Daimeikyuu (2004-12-09)(Open Sesame)(Bandai)[GBA]",
+   14
+  ],
+  [
+   "K-1 Pocket Grand Prix 2 (2002-11-28)(KCE Osaka, Daft)(Konami)[GBA]",
+   13
+  ],
+  [
+   "Castlevania - Circle of the Moon [Akumajou Dracula - Circle of the Moon] [Castlevania] (2001-03-21)(KCE Kobe)(Konami)[GBA]",
+   10
+  ],
+  [
+   "Bubble Bobble - Old & New (2002-07-25)(Taito)(Media Kite)[GBA]",
+   10
+  ],
+  [
+   "Tekken Advance (2001-12-21)(Eighting)(Namco)[GBA]",
+   10
+  ],
+  [
+   "Legend of Zelda, The - The Minish Cap [Zelda no Densetsu - Fushigi no Boushi] (2004-11-04)(Flagship)(Nintendo)[GBA]",
+   9
+  ]
+ ]
+}
