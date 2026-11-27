@@ -1,0 +1,134 @@
+{
+ "game": "Buffy the Vampire Slayer - Wrath of the Darkhul King",
+ "candidate_sources": "KHInsider uses generic 'Track n' names.",
+ "tracks": [
+  {
+   "file": "AGB-AVYE-USA-0000.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "SKIPPED - renders pure silence (1 s); not music. KHInsider's 19-track album also omits these two entries.",
+   "skip": true
+  },
+  {
+   "file": "AGB-AVYE-USA-0001.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "SKIPPED - renders pure silence (1 s); not music. KHInsider's 19-track album also omits these two entries.",
+   "skip": true
+  },
+  {
+   "file": "AGB-AVYE-USA-0002.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0003.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0004.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0005.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0006.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0007.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0008.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0009.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0010.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0011.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0012.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0013.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0014.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0015.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0016.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0017.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0018.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0019.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "AGB-AVYE-USA-0020.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  }
+ ]
+}

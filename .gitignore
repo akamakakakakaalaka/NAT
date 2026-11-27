@@ -1,0 +1,7 @@
+# Rendered audio and downloaded GSF sets are not committed (size + copyright).
+out/
+gsf/
+*.flac
+*.wav
+*.7z
+tools/gsf2wav

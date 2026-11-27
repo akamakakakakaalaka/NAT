@@ -1,0 +1,170 @@
+/*
+ * gsf2wav - render a (mini)GSF to a 16-bit stereo WAV using the mGBA core.
+ *
+ * The GSF's program sections (the _lib chain plus the minigsf overlay) are
+ * assembled into a cartridge image, booted on mGBA's cycle-counted ARM7TDMI +
+ * GBA APU, and the APU's stepped DAC output is captured through mGBA's
+ * band-limited (blip_buf) resampler.  Nothing is "enhanced": no interpolation
+ * of DirectSound samples, no reverb, no PSG remodelling.  What comes out is the
+ * 10-bit, SOUNDBIAS-clamped mix the real hardware puts on its PWM output.
+ *
+ * usage: gsf2wav <file.minigsf> <out.wav> [rate=48000] [seconds] [fade]
+ *        seconds/fade default to the file's length=/fade= tags.
+ */
+#include <mgba/core/core.h>
+#include <mgba/core/blip_buf.h>
+#include <mgba/core/config.h>
+#include <mgba/core/log.h>
+#include <stdarg.h>
+#include <mgba/gba/core.h>
+#include <mgba-util/vfs.h>
+#include <zlib.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <libgen.h>
+
+#define ROM_MAX 0x02000000u
+
+static uint8_t *rom; static uint32_t romEnd; static uint32_t entryPoint;
+
+static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
+
+static double parseTime(const char *s) {
+	/* [[h:]m:]s[.fff] */
+	double t = 0, part = 0; const char *p = s;
+	while (*p) {
+		if (*p == ':') { t = (t + part) * 60; part = 0; p++; continue; }
+		char *e; part = strtod(p, &e); if (e == p) break; p = e;
+	}
+	return t + part;
+}
+
+static int getTag(const char *tags, const char *key, char *out, size_t n) {
+	size_t kl = strlen(key); const char *p = tags;
+	while (p && *p) {
+		const char *eol = strchr(p, '\n'); size_t ll = eol ? (size_t)(eol - p) : strlen(p);
+		while (ll && (p[0] == ' ' || p[0] == '\t')) { p++; ll--; }
+		if (ll > kl && !strncmp(p, key, kl) && p[kl] == '=') {
+			size_t vl = ll - kl - 1; if (vl >= n) vl = n - 1;
+			memcpy(out, p + kl + 1, vl); out[vl] = 0;
+			while (vl && (out[vl - 1] == '\r' || out[vl - 1] == ' ')) out[--vl] = 0;
+			return 1;
+		}
+		p = eol ? eol + 1 : NULL;
+	}
+	return 0;
+}
+
+/* Loads one PSF (version 0x22) file; returns malloc'd tag text. */
+static char *loadPSF(const char *path, int depth) {
+	if (depth > 10) { fprintf(stderr, "lib nesting too deep\n"); exit(1); }
+	FILE *f = fopen(path, "rb"); if (!f) { perror(path); exit(1); }
+	fseek(f, 0, SEEK_END); long sz = ftell(f); fseek(f, 0, SEEK_SET);
+	uint8_t *b = malloc(sz); if (fread(b, 1, sz, f) != (size_t)sz) { perror("read"); exit(1); } fclose(f);
+	if (sz < 16 || memcmp(b, "PSF", 3) || b[3] != 0x22) { fprintf(stderr, "%s: not a GSF\n", path); exit(1); }
+	uint32_t rlen = rd32(b + 4), plen = rd32(b + 8), crc = rd32(b + 12);
+	char *tags = calloc(1, 1);
+	long toff = 16 + rlen + plen;
+	if (toff + 5 <= sz && !memcmp(b + toff, "[TAG]", 5)) {
+		tags = realloc(tags, sz - toff - 5 + 1); memcpy(tags, b + toff + 5, sz - toff - 5); tags[sz - toff - 5] = 0;
+	}
+	/* _lib is loaded first, then this file on top (PSF spec). */
+	char lib[1024], full[2048];
+	if (getTag(tags, "_lib", lib, sizeof lib)) {
+		char *dup = strdup(path); snprintf(full, sizeof full, "%s/%s", dirname(dup), lib); free(dup);
+		free(loadPSF(full, depth + 1));
+	}
+	if (getTag(tags, "_lib2", lib, sizeof lib)) { fprintf(stderr, "_lib2+ not supported\n"); exit(1); }
+	if (plen) {
+		if (crc32(0, b + 16 + rlen, plen) != crc) { fprintf(stderr, "%s: CRC mismatch\n", path); exit(1); }
+		uLongf ulen = ROM_MAX + 12; uint8_t *u = malloc(ulen);
+		if (uncompress(u, &ulen, b + 16 + rlen, plen) != Z_OK || ulen < 12) { fprintf(stderr, "%s: zlib error\n", path); exit(1); }
+		uint32_t ep = rd32(u), off = rd32(u + 4) & (ROM_MAX - 1), size = rd32(u + 8);
+		if (size > ulen - 12) size = ulen - 12;
+		if (off + size > ROM_MAX) { fprintf(stderr, "bad offset\n"); exit(1); }
+		if (depth > 0 || !entryPoint) entryPoint = ep;
+		memcpy(rom + off, u + 12, size); if (off + size > romEnd) romEnd = off + size;
+		free(u);
+	}
+	free(b);
+	return tags;
+}
+
+static void quietLog(struct mLogger *l, int c, enum mLogLevel lv, const char *fmt, va_list a) {
+	(void)l; (void)c;
+	if (lv & mLOG_FATAL) { vfprintf(stderr, fmt, a); fputc('\n', stderr); }
+}
+static struct mLogger quietLogger = { .log = quietLog };
+
+static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
+static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
+
+int main(int argc, char **argv) {
+	if (argc < 3) { fprintf(stderr, "usage: %s in.minigsf out.wav [rate] [seconds] [fade]\n", argv[0]); return 1; }
+	int rate = argc > 3 ? atoi(argv[3]) : 48000;
+	rom = calloc(1, ROM_MAX);
+	char *tags = loadPSF(argv[1], 0);
+	char v[256];
+	double len = 150, fade = 10;
+	if (getTag(tags, "length", v, sizeof v)) len = parseTime(v);
+	if (getTag(tags, "fade", v, sizeof v)) fade = parseTime(v);
+	if (argc > 4) len = atof(argv[4]);
+	if (argc > 5) fade = atof(argv[5]);
+	if ((entryPoint & 0xFF000000) != 0x08000000) { fprintf(stderr, "entry %08x: multiboot GSF not handled\n", entryPoint); return 1; }
+	/* round ROM size to a power of two like a real mask ROM */
+	uint32_t romSize = 0x100000; while (romSize < romEnd) romSize <<= 1;
+
+	mLogSetDefaultLogger(&quietLogger);
+	struct mCore *core = GBACoreCreate();
+	core->init(core);
+	mCoreInitConfig(core, NULL);
+	mCoreConfigSetDefaultIntValue(&core->config, "skipBios", 1);
+	mCoreConfigSetDefaultIntValue(&core->config, "useBios", 0);
+	mCoreConfigSetDefaultIntValue(&core->config, "audioBuffers", 4096);
+	/* Output gain only (applied after the emulated 10-bit SOUNDBIAS clamp).
+	 * The APU's clamped range is +/-0x200 units; mGBA's DC-blocking output
+	 * stage (like the GBA's AC-coupled audio path) can shift a waveform with
+	 * heavy DC by up to the full range, so half gain guarantees the 16-bit
+	 * container never clips where the hardware itself does not. */
+	mCoreConfigSetDefaultIntValue(&core->config, "volume", 0x80);
+	mCoreConfigSetDefaultIntValue(&core->config, "mute", 0);
+	mCoreLoadConfig(core);
+	unsigned w, h; core->desiredVideoDimensions(core, &w, &h);
+	color_t *vbuf = calloc(w * h, sizeof(color_t));
+	core->setVideoBuffer(core, vbuf, w);
+	core->setAudioBufferSize(core, 4096);
+	struct VFile *vf = VFileFromMemory(rom, romSize);
+	if (!core->loadROM(core, vf)) { fprintf(stderr, "loadROM failed\n"); return 1; }
+	struct blip_t *L = core->getAudioChannel(core, 0), *R = core->getAudioChannel(core, 1);
+	blip_set_rates(L, core->frequency(core), rate);
+	blip_set_rates(R, core->frequency(core), rate);
+	core->reset(core);
+
+	uint64_t total = (uint64_t)((len + fade) * rate + 0.5), fadeStart = (uint64_t)(len * rate + 0.5);
+	FILE *out = fopen(argv[2], "wb"); if (!out) { perror(argv[2]); return 1; }
+	fwrite("RIFF", 1, 4, out); wr32(out, 36 + total * 4); fwrite("WAVEfmt ", 1, 8, out);
+	wr32(out, 16); wr16(out, 1); wr16(out, 2); wr32(out, rate); wr32(out, rate * 4); wr16(out, 4); wr16(out, 16);
+	fwrite("data", 1, 4, out); wr32(out, total * 4);
+	int16_t buf[2 * 4096]; int16_t lb[4096], rb[4096];
+	uint64_t done = 0;
+	while (done < total) {
+		core->runFrame(core);
+		int n;
+		while ((n = blip_samples_avail(L)) > 0 && done < total) {
+			if (n > 4096) n = 4096;
+			blip_read_samples(L, lb, n, 0); blip_read_samples(R, rb, n, 0);
+			int k = 0;
+			for (int i = 0; i < n && done < total; i++, done++) {
+				double g = 1.0;
+				if (done >= fadeStart && total > fadeStart) g = 1.0 - (double)(done - fadeStart) / (double)(total - fadeStart);
+				buf[2 * k] = (int16_t)(lb[i] * g); buf[2 * k + 1] = (int16_t)(rb[i] * g); k++;
+			}
+			fwrite(buf, 4, k, out);
+		}
+	}
+	fclose(out);
+	core->deinit(core);
+	return 0;
+}

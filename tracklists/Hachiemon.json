@@ -1,0 +1,108 @@
+{
+ "game": "Hachiemon",
+ "candidate_sources": "KHInsider and https://www.youtube.com/watch?v=KCVFxd_lDHc both use the generic 'BGM #nn' names from the GSF set; https://www.youtube.com/watch?v=REphwAQiA00 names one stage tune 'Swamp (Stage BGM 5)'. Bandai Namco's site names the title theme 「カンテーレ」.",
+ "tracks": [
+  {
+   "file": "01 BGM #01.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "02 BGM #02.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "03 BGM #03.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "04 BGM #04.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "05 BGM #05.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "06 BGM #06.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "07 BGM #07.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "08 BGM #08.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "09 BGM #09.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "10 BGM #10.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "11 BGM #11.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "12 BGM #12.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "13 BGM #13.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "14 BGM #14.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "15 Jingle #01.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "16 Jingle #02.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  },
+  {
+   "file": "17 Jingle #03.minigsf",
+   "title": null,
+   "title_source": null,
+   "status": "UNRESOLVED - no verifiable published title"
+  }
+ ]
+}
