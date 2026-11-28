@@ -8,7 +8,10 @@ side the T6W28 PSG is written at 0x4001 (left / tone) and 0x4000 (right / noise)
 mailbox is read and written at 0x8000, and 0xC000 interrupts the 900H. So a cluster of
 LD (4000h),A / LD (4001h),A within 4 KB marks the driver.
 
-    python3 ngp_z80scan.py ROM [ROM...] [--refs DIR] [--dump OUTDIR] [--disasm N]
+    python3 ngp_z80scan.py ROM [ROM...] [--refs DIR] [--dump OUTDIR] [--disasm N] [--group]
+
+Most commercial games upload the driver with SNK's library loader, which copies a fixed 4 KB
+block; the tool finds that loader first and falls back to the PSG-write scan otherwise.
 
 --refs reads reference drivers from C sources (arrays named in REF_ARRAYS, e.g. homebrew
 drivers) or from .bin files, and reports how similar each found driver is to each reference
@@ -152,39 +155,93 @@ def rom_title(d):
     return '?'
 
 
+# SNK's library routine that uploads the driver: LD XDE,0x7000 ; LD BC,0x0FFF-ish ; LD XHL,<source>
+SNK_LOADER = bytes.fromhex('42007000001ec3ff43')
+SNK_RESET = bytes.fromhex('f331c000c3')
+
+
+def snk_upload(d):
+    """sources of the 4 KB block the SNK library copies to the shared RAM (ROM offsets)."""
+    out = []
+    for o in find_all(d, SNK_LOADER):
+        v = int.from_bytes(d[o + len(SNK_LOADER):o + len(SNK_LOADER) + 4], 'little')
+        if 0x200000 <= v < 0x200000 + len(d) and v - 0x200000 not in out:
+            out.append(v - 0x200000)
+    return out
+
+
+def drivers(d):
+    """[(method, rom offset, blob)], primary first: the block SNK's loader uploads, else the
+    PSG-write cluster scan; copies found by the SNK reset header follow (games with their own
+    upload code, the BIOS, or a copy linked in from the SDK library)."""
+    out = [('snk-loader', o, d[o:o + 0x1000]) for o in snk_upload(d)]
+    if not out:
+        for g in clusters(d):
+            r = locate(d, g)
+            if r: out.append(('psg-scan', r['start'], d[r['start']:r['start'] + r['size']]))
+    for o in find_all(d, SNK_RESET):
+        if len(d) - o >= 0x200 and all(abs(o - q) >= 0x100 for _, q, _ in out):
+            out.append(('snk-reset', o, d[o:o + 0x1000]))
+    return out
+
+
+def group(found):
+    """exact builds first (>= 97 % equal bytes over 0x000-0x5FF, the driver's fixed code area),
+    then families: builds whose opcode skeletons are >= 0.45 similar (single linkage)."""
+    eq = lambda a, b: sum(x == y for x, y in zip(a[:0x600], b[:0x600])) / 0x600
+    builds = []
+    for name, blob in found:
+        for b in builds:
+            if eq(blob, b[0][1]) >= 0.97: b.append((name, blob)); break
+        else: builds.append([(name, blob)])
+    sk = [shingles(skeleton(b[0][1])) for b in builds]
+    fam = list(range(len(builds)))
+    root = lambda x: x if fam[x] == x else root(fam[x])
+    for x in range(len(builds)):
+        for y in range(x):
+            if jaccard(sk[x], sk[y]) >= 0.45: fam[root(x)] = root(y)
+    fams = {}
+    for x in range(len(builds)): fams.setdefault(root(x), []).append(builds[x])
+    for k, bl in enumerate(sorted(fams.values(), key=lambda bl: -sum(map(len, bl)))):
+        print(f'family {chr(65 + k)}: {sum(map(len, bl))} games, {len(bl)} build(s)')
+        for j, b in enumerate(sorted(bl, key=len, reverse=True)):
+            print(f'  build {chr(65 + k)}{j + 1} ({len(b)}, md5 of 0x000-0x5FF {hashlib.md5(b[0][1][:0x600]).hexdigest()[:8]}):')
+            for name, _ in b: print(f'    {name}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('roms', nargs='+')
     ap.add_argument('--refs')
     ap.add_argument('--dump')
     ap.add_argument('--disasm', type=int, default=0)
+    ap.add_argument('--group', action='store_true', help='group all found drivers into families and builds')
     a = ap.parse_args()
     # trailing zeros in a reference are workspace, not code
     refs = {k: shingles(skeleton(code_part(v))) for k, v in (load_refs(a.refs) if a.refs else {}).items()}
+    found = []
     for f in a.roms:
         d = open(f, 'rb').read()
+        name = os.path.splitext(os.path.basename(f))[0]
         print(f'== {os.path.basename(f)}  title "{rom_title(d)}"  {len(d) >> 10} KB')
-        found = 0
-        for g in clusters(d):
-            r = locate(d, g)
-            if not r: continue
-            found += 1
-            blob = d[r['start']:r['start'] + r['size']]
+        res = drivers(d)
+        for method, start, blob in res:
             counts = {k: len(find_all(blob, v)) for k, v in SIGS.items()}
-            print(f"  driver at ROM 0x{r['start']:06X}, {r['size']} bytes, md5 {hashlib.md5(blob).hexdigest()[:12]}, "
-                  f"jumps resolved {r['jumps_ok']}/{r['jumps']}")
+            print(f"  driver at ROM 0x{start:06X} ({method}), {len(blob)} bytes, md5 {hashlib.md5(blob).hexdigest()[:12]}")
             print('   ', ' '.join(f'{k}={v}' for k, v in counts.items()))
             sh = shingles(skeleton(code_part(blob)))
-            for name, rs in sorted(refs.items(), key=lambda kv: -jaccard(sh, kv[1])):
-                print(f'    similarity {jaccard(sh, rs):.2f}  {name}')
+            for rn, rs in sorted(refs.items(), key=lambda kv: -jaccard(sh, kv[1])):
+                print(f'    similarity {jaccard(sh, rs):.2f}  {rn}')
             if a.dump:
                 os.makedirs(a.dump, exist_ok=True)
-                out = os.path.join(a.dump, f"{os.path.splitext(os.path.basename(f))[0]}_{r['start']:06X}.z80")
-                open(out, 'wb').write(blob)
+                open(os.path.join(a.dump, f'{name}_{start:06X}.z80'), 'wb').write(blob)
             for adr, n, m, s in walk(blob)[:a.disasm]:
                 print(f'      {adr:04X}  {blob[adr:adr + n].hex(" "):12s}  {s}')
-        if not found:
-            print('  no Z80 driver cluster found')
+        if res: found.append((name, res[0][2]))
+        else: print('  no Z80 driver found')
+    if a.group and found:
+        print()
+        group(found)
 
 
 if __name__ == '__main__':

@@ -140,3 +140,20 @@ driver and plays it on Medarot 5's sound engine. See the second half of [`port/R
 VGMPF has no detailed reconstruction of this driver. Its "Game Boy Advance sound drivers" page only lists the games. The Natsume and Iku Mizutani pages say that Mizutani reprogrammed his Game Boy driver for the GBA, adding PCM instruments, and that it was licensed to Ruby Party.
 
 The GSF readmes add some details: the Hachiemon set documents `sub_8069E94` as play-BGM (r0 = song index) and `sub_806A07C` as play-SFX, with per-track state at `0x03000174 + N*0x74`. They also note that Family Tennis Advance uses an earlier version of the Hachiemon driver.
+
+## Neo Geo Pocket sound drivers
+
+A survey made with `tools/ngp_z80scan.py --group` over 90 Neo Geo Pocket / Color ROM dumps and both BIOS images (no ROM data is in this repository). It was run to check whether the Magical Houshin / A.I GBA music format (see the lineage notes) has a Neo Geo Pocket ancestor. It does not: no NGP ROM contains that format (at most 8 of its pan commands, against 1,736 in Magical Houshin). No NGP game was published by Quintet, A.I, Red, Tamsoft or Banpresto.
+
+Almost every NGP game uses SNK's own Z80 driver, which also sits at the start of the BIOS. Games upload it with an SNK library routine (`LD XDE,0x7000 … LD XHL,<source>`, a fixed 4 KB block). Builds are told apart by their first 0x600 bytes. Families group builds whose operand-masked opcode sequences are at least 45 % similar.
+
+| Build | Games | Examples |
+|---|---|---|
+| A1 (`1649cc91`) | 60 | Metal Slug 1st Mission, KOF R-1/R-2, Samurai Shodown! 1/2, Last Blade, Neo Turf Masters, Puyo Pop, Rockman Battle & Fighters, Pac-Man, the Aruze pachi-slot games |
+| A2 (`56b01118`) | 16 | early titles: Pocket Tennis, Baseball Stars, Melon-chan, Neo Poke Pro Yakyuu, Tsunagete Pon!/Puzzle Link, Shougi no Tatsujin, and their Color versions |
+| A3, A4 | BIOS | the copy at the start of the BIOS (beta and retail) |
+| B1 (`83f5ffe3`) | 9 | Sonic Pocket Adventure, SNK vs. Capcom Match of the Millennium, Metal Slug 2nd Mission, SNK Gals' Fighters, KOF Battle de Paradise, Big Bang Pro Wrestling |
+| B2 (`7612347e`) | 3 | Cool Cool Jam, Card Fighters 2 Expand Edition, Super Real Mahjong Premium Collection |
+| B3 (`bf9cb4e7`) | 1 | Nige-ron-pa |
+
+Family A (A1–A4) shares one vector layout: reset `DI; LD SP,00C0h; JP`, RST helpers at 08–30, a VBlank IRQ at 38 and the mailbox NMI at 66. Family B is a larger rewrite, with about 2.5 KB of fixed code. B2 and B3 use their own upload code instead of SNK's loader. No driver was found in the Pusher prize-machine program. The homebrew VGMlib test ROM uses its own VGM player, and also carries a copy of build A1, apparently linked in from the official SDK library.
