@@ -167,3 +167,7 @@ Almost every NGP game uses SNK's own Z80 driver, which also sits at the start of
 | B3 (`bf9cb4e7`) | 1 | Nige-ron-pa |
 
 Family A (A1–A4) shares one vector layout: reset `DI; LD SP,00C0h; JP`, RST helpers at 08–30, a VBlank IRQ at 38 and the mailbox NMI at 66. Family B is a larger rewrite, with about 2.5 KB of fixed code. B2 and B3 use their own upload code instead of SNK's loader. No driver was found in the Pusher prize-machine program. The homebrew VGMlib test ROM uses its own VGM player, and also carries a copy of build A1, apparently linked in from the official SDK library.
+
+## GAX Sound Engine (Shin'en)
+
+Coverage of the 139 GAX games in the GBA driver catalog: 51 have hardware GSF rips on JoshW, 9 only XM conversions, 79 nothing. 1,170 tracks from 50 games are rendered on the mGBA core; Tony Hawk's Pro Skater 3 is held back as a broken GAX 2.11 rip. Lists and the render script: [`gax/`](gax/README.md).
