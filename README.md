@@ -143,7 +143,7 @@ The GSF readmes add some details: the Hachiemon set documents `sub_8069E94` as p
 
 ## Neo Geo Pocket sound drivers
 
-A survey made with `tools/ngp_z80scan.py --group` over 90 Neo Geo Pocket / Color ROM dumps and both BIOS images (no ROM data is in this repository). It was run to check whether the Magical Houshin / A.I GBA music format (see the lineage notes) has a Neo Geo Pocket ancestor. It does not: no NGP ROM contains that format (at most 8 of its pan commands, against 1,736 in Magical Houshin). No NGP game was published by Quintet, A.I, Red, Tamsoft or Banpresto.
+A survey made with `tools/ngp_z80scan.py --group` over 90 Neo Geo Pocket / Color ROM dumps and both BIOS images (no ROM data is in this repository). It was run to check whether the Magical Houshin / A.I GBA music format (used by Robot Poncots 2, Super Robot Taisen A/R/D/J, Blender Bros., Chobigurumi and Magical Houshin, 2001–2005) has a Neo Geo Pocket ancestor. It does not: no NGP ROM contains that format (at most 8 of its pan commands, against 1,736 in Magical Houshin). No NGP game was published by Quintet, A.I, Red, Tamsoft or Banpresto.
 
 Almost every NGP game uses SNK's own Z80 driver, which also sits at the start of the BIOS. Games upload it with an SNK library routine (`LD XDE,0x7000 … LD XHL,<source>`, a fixed 4 KB block). Builds are told apart by their first 0x600 bytes. Families group builds whose operand-masked opcode sequences are at least 45 % similar.
 
