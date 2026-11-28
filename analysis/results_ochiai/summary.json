@@ -1,0 +1,429 @@
+{
+ "n_tracks_natsume": 96,
+ "n_tracks_mp2000": 8315,
+ "n_games_ranked": 727,
+ "natsume_games": [
+  "Blender Bros.",
+  "Doubutsu-jima no Chobigurumi",
+  "Magical Houshin",
+  "Robot Poncots 2",
+  "Super Robot Taisen A",
+  "Super Robot Taisen D",
+  "Super Robot Taisen J",
+  "Super Robot Taisen R"
+ ],
+ "top": [
+  {
+   "game": "Sonic Pinball Party (2003-06-01)(Sonic Team, Jupiter)(Sega)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.2681183954335405,
+   "d_spectrum & timbre": 0.4138493988330828,
+   "d_stereo image": 0.21825230767573242,
+   "d_rhythm & length": 0.35381473133150126,
+   "d_driver / hardware usage": 4.030635045918572,
+   "d_overall": 1.056933975838486,
+   "d_overall_gameweighted": 1.0569339758384853,
+   "nn_votes": 1,
+   "rank": 1,
+   "rank_gameweighted": 1
+  },
+  {
+   "game": "Puku Puku Tennen Kairanban - Youkoso! Illusion Land he (2004-12-09)(Will)(Marvelous)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.19142222453698174,
+   "d_spectrum & timbre": 0.7288073953480916,
+   "d_stereo image": 0.048779934100750835,
+   "d_rhythm & length": 0.30364222614838404,
+   "d_driver / hardware usage": 4.031999151462551,
+   "d_overall": 1.0609301863193519,
+   "d_overall_gameweighted": 1.0609301863193512,
+   "nn_votes": 1,
+   "rank": 2,
+   "rank_gameweighted": 2
+  },
+  {
+   "game": "Get Ride! Amdriver Shuggeki! Battle Party (2004-12-16)(KCE Japan)(Konami)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.441283182155889,
+   "d_spectrum & timbre": 0.6038470176366454,
+   "d_stereo image": 0.09398305188549698,
+   "d_rhythm & length": 0.11202601425604006,
+   "d_driver / hardware usage": 4.0628503209403215,
+   "d_overall": 1.0627979173748785,
+   "d_overall_gameweighted": 1.0627979173748783,
+   "nn_votes": 0,
+   "rank": 3,
+   "rank_gameweighted": 3
+  },
+  {
+   "game": "Mega Man & Bass [Rockman & Forte] (2002-08-10)(Capcom)(Klein Computer)(Capcom)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.2501041780069501,
+   "d_spectrum & timbre": 0.3478311208328538,
+   "d_stereo image": 0.09495766810752594,
+   "d_rhythm & length": 0.5666413603564738,
+   "d_driver / hardware usage": 4.069067383866872,
+   "d_overall": 1.065720342234135,
+   "d_overall_gameweighted": 1.0657203422341346,
+   "nn_votes": 0,
+   "rank": 4,
+   "rank_gameweighted": 4
+  },
+  {
+   "game": "Mega Man Battle Network [Battle Network Rockman EXE] (2001-03-21)(Capcom Production Studio 2)(Capcom)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.23327763445615615,
+   "d_spectrum & timbre": 0.4638638077128724,
+   "d_stereo image": 0.17410413557860135,
+   "d_rhythm & length": 0.4456022609233075,
+   "d_driver / hardware usage": 4.025978731837682,
+   "d_overall": 1.068565314101724,
+   "d_overall_gameweighted": 1.0685653141017233,
+   "nn_votes": 0,
+   "rank": 5,
+   "rank_gameweighted": 5
+  },
+  {
+   "game": "Sonic Advance 2 (2002-12-19)(Sonic Team, Dimps)(Sega)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.27422307055423206,
+   "d_spectrum & timbre": 0.486171241523624,
+   "d_stereo image": 0.42260528020755406,
+   "d_rhythm & length": 0.20029730411100855,
+   "d_driver / hardware usage": 4.031222832630173,
+   "d_overall": 1.0829039458053185,
+   "d_overall_gameweighted": 1.082903945805318,
+   "nn_votes": 3,
+   "rank": 6,
+   "rank_gameweighted": 6
+  },
+  {
+   "game": "Mega Man Battle Chip Challenge [Rockman EXE Battle Chip GP] (2003-08-08)(Inti Creates)(Capcom)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.4372515370924614,
+   "d_spectrum & timbre": 0.5391178269572399,
+   "d_stereo image": 0.08634338303278657,
+   "d_rhythm & length": 0.2575861286929619,
+   "d_driver / hardware usage": 4.108088203662074,
+   "d_overall": 1.0856774158875049,
+   "d_overall_gameweighted": 1.0856774158875042,
+   "nn_votes": 0,
+   "rank": 7,
+   "rank_gameweighted": 7
+  },
+  {
+   "game": "Pinobee & Phoebee (2002-07-18)(Artoon)(Hudson)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.32317253468200485,
+   "d_spectrum & timbre": 0.6120325446599976,
+   "d_stereo image": 0.19859890815960465,
+   "d_rhythm & length": 0.35537814214085367,
+   "d_driver / hardware usage": 3.950236352521539,
+   "d_overall": 1.0878836964327998,
+   "d_overall_gameweighted": 1.0878836964327991,
+   "nn_votes": 26,
+   "rank": 8,
+   "rank_gameweighted": 8
+  },
+  {
+   "game": "Sonic Advance (2001-12-20)(Sonic Team, Dimps)(Sega)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.3264318430989344,
+   "d_spectrum & timbre": 0.5217940687140616,
+   "d_stereo image": 0.45716195427797,
+   "d_rhythm & length": 0.19250222836064995,
+   "d_driver / hardware usage": 4.032551649849566,
+   "d_overall": 1.1060883488602364,
+   "d_overall_gameweighted": 1.1060883488602358,
+   "nn_votes": 0,
+   "rank": 9,
+   "rank_gameweighted": 9
+  },
+  {
+   "game": "Sonic Advance 3 (2004-06-07)(Dimps)(THQ)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6395057031060712,
+   "d_spectrum & timbre": 0.5919894205382161,
+   "d_stereo image": 0.03623791432967072,
+   "d_rhythm & length": 0.2524573372011975,
+   "d_driver / hardware usage": 4.025478522877538,
+   "d_overall": 1.109133779610539,
+   "d_overall_gameweighted": 1.1091337796105383,
+   "nn_votes": 0,
+   "rank": 10,
+   "rank_gameweighted": 10
+  },
+  {
+   "game": "Tantei Gakuen Q - Kyuukyoku Trick ni Idome! (2004-03-04)(KCE Japan, Intense)(Konami)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.5238643933337628,
+   "d_spectrum & timbre": 0.6089160542208193,
+   "d_stereo image": 0.18294141937295436,
+   "d_rhythm & length": 0.14216207484830112,
+   "d_driver / hardware usage": 4.103873487461748,
+   "d_overall": 1.1123514858475172,
+   "d_overall_gameweighted": 1.1123514858475168,
+   "nn_votes": 0,
+   "rank": 11,
+   "rank_gameweighted": 11
+  },
+  {
+   "game": "Licca-chan no Oshare Nikki (2004-03-26)(-)(Marvelous)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.633993758323972,
+   "d_spectrum & timbre": 0.4288170512761948,
+   "d_stereo image": 0.16652175843008443,
+   "d_rhythm & length": 0.3226069431371003,
+   "d_driver / hardware usage": 4.032841128895218,
+   "d_overall": 1.116956128012514,
+   "d_overall_gameweighted": 1.1169561280125133,
+   "nn_votes": 0,
+   "rank": 12,
+   "rank_gameweighted": 12
+  },
+  {
+   "game": "Ohanaya-san Monogatari GBA - Iyashikei Ohanaya-san Ikusei Game (2002-07-19)(Ludic)(TDK Core)[GBA]",
+   "tracks": 9,
+   "d_loudness & dynamics": 0.23734295893158233,
+   "d_spectrum & timbre": 0.4716816978080995,
+   "d_stereo image": 0.11305176343143737,
+   "d_rhythm & length": 0.5682493502251288,
+   "d_driver / hardware usage": 4.232586474889222,
+   "d_overall": 1.124582449057094,
+   "d_overall_gameweighted": 1.1245824490570935,
+   "nn_votes": 0,
+   "rank": 13,
+   "rank_gameweighted": 13
+  },
+  {
+   "game": "Puku Puku Tennen Kairanban - Koi no Cupid Daisakusen (2004-03-26)(Will)(Marvelous)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.373077039562608,
+   "d_spectrum & timbre": 0.8489450695770038,
+   "d_stereo image": 0.0902033738709318,
+   "d_rhythm & length": 0.28574182668524817,
+   "d_driver / hardware usage": 4.033728376387029,
+   "d_overall": 1.1263391372165643,
+   "d_overall_gameweighted": 1.1263391372165634,
+   "nn_votes": 0,
+   "rank": 14,
+   "rank_gameweighted": 14
+  },
+  {
+   "game": "GetBackers Dakkanya - Metropolis Dakkan Sakusen! (2003-03-20)(KCE Japan)(Konami)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.8312947580031994,
+   "d_spectrum & timbre": 0.3796742268882534,
+   "d_stereo image": 0.07385806055222136,
+   "d_rhythm & length": 0.24860517108731411,
+   "d_driver / hardware usage": 4.106971796564199,
+   "d_overall": 1.1280808026190374,
+   "d_overall_gameweighted": 1.1280808026190368,
+   "nn_votes": 0,
+   "rank": 15,
+   "rank_gameweighted": 15
+  },
+  {
+   "game": "Little Buster Q (2002-11-29)(Amedio)(Tomy)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.5411320560844153,
+   "d_spectrum & timbre": 0.40051773663197693,
+   "d_stereo image": 0.30504098321497575,
+   "d_rhythm & length": 0.2775885684770627,
+   "d_driver / hardware usage": 4.164159876760609,
+   "d_overall": 1.1376878442338079,
+   "d_overall_gameweighted": 1.1376878442338072,
+   "nn_votes": 0,
+   "rank": 16,
+   "rank_gameweighted": 16
+  },
+  {
+   "game": "Gachasuta! Dino Device 2 - Dragon (2003-12-05)(A.I)(Rocket Company)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.4319635458350217,
+   "d_spectrum & timbre": 0.560451051719901,
+   "d_stereo image": 0.1368563444280059,
+   "d_rhythm & length": 0.474963244624261,
+   "d_driver / hardware usage": 4.108088203662074,
+   "d_overall": 1.1424644780538529,
+   "d_overall_gameweighted": 1.1424644780538524,
+   "nn_votes": 0,
+   "rank": 17,
+   "rank_gameweighted": 17
+  },
+  {
+   "game": "Boboboubo Boubobo - Maji de!! Shinken Shoubu (2003-08-07)(Rokumendo)(Hudson)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.4078223731112655,
+   "d_spectrum & timbre": 0.519869598636157,
+   "d_stereo image": 0.29697465461602174,
+   "d_rhythm & length": 0.4004390740028544,
+   "d_driver / hardware usage": 4.094957702952472,
+   "d_overall": 1.1440126806637543,
+   "d_overall_gameweighted": 1.1440126806637534,
+   "nn_votes": 0,
+   "rank": 18,
+   "rank_gameweighted": 18
+  },
+  {
+   "game": "Naruto RPG - Uketsugareshi Hi no Ishi (2004-07-22)(-)(Tomy)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6666246959384963,
+   "d_spectrum & timbre": 0.4336799507428593,
+   "d_stereo image": 0.31546846647219073,
+   "d_rhythm & length": 0.2472022670873885,
+   "d_driver / hardware usage": 4.066174627730664,
+   "d_overall": 1.14583000159432,
+   "d_overall_gameweighted": 1.145830001594319,
+   "nn_votes": 0,
+   "rank": 19,
+   "rank_gameweighted": 19
+  },
+  {
+   "game": "GetBackers Dakkanya - Jagan Fuuin! (2003-09-04)(KCE Japan)(Konami)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6138871041129719,
+   "d_spectrum & timbre": 0.5828972730407548,
+   "d_stereo image": 0.2266975128838849,
+   "d_rhythm & length": 0.22478347223823536,
+   "d_driver / hardware usage": 4.1054325592860685,
+   "d_overall": 1.150739584312383,
+   "d_overall_gameweighted": 1.1507395843123824,
+   "nn_votes": 0,
+   "rank": 20,
+   "rank_gameweighted": 20
+  },
+  {
+   "game": "Duel Masters (2003-08-07)(A.I)(Takara)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.7620588983889045,
+   "d_spectrum & timbre": 0.4395078608898156,
+   "d_stereo image": 0.3435168255059182,
+   "d_rhythm & length": 0.14506219506062523,
+   "d_driver / hardware usage": 4.081235077079674,
+   "d_overall": 1.1542761713849874,
+   "d_overall_gameweighted": 1.1542761713849867,
+   "nn_votes": 0,
+   "rank": 21,
+   "rank_gameweighted": 21
+  },
+  {
+   "game": "Combat Choro Q - Advance Daisakusen (2002-08-08)(Access)(Takara)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.49178406720181156,
+   "d_spectrum & timbre": 0.8072034224442927,
+   "d_stereo image": 0.1883557724498565,
+   "d_rhythm & length": 0.1745322260334417,
+   "d_driver / hardware usage": 4.139478701547427,
+   "d_overall": 1.1602708379353657,
+   "d_overall_gameweighted": 1.1602708379353652,
+   "nn_votes": 0,
+   "rank": 22,
+   "rank_gameweighted": 22
+  },
+  {
+   "game": "Kinniku Banzuke - Kongou-kun no Daibouken! (2001-07-26)(KCE Studios)(Konami)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.15124793819398916,
+   "d_spectrum & timbre": 0.6572661774600264,
+   "d_stereo image": 0.5201028662886996,
+   "d_rhythm & length": 0.40326319615946,
+   "d_driver / hardware usage": 4.0734343220009395,
+   "d_overall": 1.161062900020623,
+   "d_overall_gameweighted": 1.1610629000206223,
+   "nn_votes": 0,
+   "rank": 23,
+   "rank_gameweighted": 23
+  },
+  {
+   "game": "Legend of Zelda, The - A Link to the Past [Zelda no Densetsu - Kamigami no Triforce + Yotsu no Tsurugi] (2002-12-03)(Nintendo EAD, Flagship)(Nintendo)[GBA]",
+   "tracks": 5,
+   "d_loudness & dynamics": 0.5382239600974487,
+   "d_spectrum & timbre": 0.37113517016193115,
+   "d_stereo image": 0.12499494268540044,
+   "d_rhythm & length": 0.7375031311090624,
+   "d_driver / hardware usage": 4.039113891266963,
+   "d_overall": 1.1621942190641612,
+   "d_overall_gameweighted": 1.1621942190641605,
+   "nn_votes": 1,
+   "rank": 24,
+   "rank_gameweighted": 24
+  },
+  {
+   "game": "Crazy Chase (2003-10-21)(-)(Kemco)[GBA]",
+   "tracks": 12,
+   "d_loudness & dynamics": 0.6519693136541238,
+   "d_spectrum & timbre": 0.5840953341495616,
+   "d_stereo image": 0.18619256509193197,
+   "d_rhythm & length": 0.29424931272395266,
+   "d_driver / hardware usage": 4.104659485244134,
+   "d_overall": 1.1642332021727406,
+   "d_overall_gameweighted": 1.1642332021727402,
+   "nn_votes": 0,
+   "rank": 25,
+   "rank_gameweighted": 25
+  }
+ ],
+ "votes": [
+  [
+   "Pinobee & Phoebee (2002-07-18)(Artoon)(Hudson)[GBA]",
+   26
+  ],
+  [
+   "Mario Golf - Advance Tour [Mario Golf - GBA Tour] (2004-04-22)(Camelot)(Nintendo)[GBA]",
+   16
+  ],
+  [
+   "Super Robot Taisen Original Generation 2 (2005-02-03)(-)(Banpresto)[GBA]",
+   6
+  ],
+  [
+   "Momotarou Dentetsu G - Gold Deck wo Tsukure! (2005-06-30)(-)(Hudson)[GBA]",
+   4
+  ],
+  [
+   "J-League Pocket (2001-03-21)(KCE Osaka, Major A)(Konami)[GBA]",
+   4
+  ],
+  [
+   "Mario Tennis - Power Tour [Mario Tennis Advance] [Mario Power Tennis] (2005-09-13)(Camelot)(Nintendo)[GBA]",
+   3
+  ],
+  [
+   "RPG Tsukuru Advance (2003-04-25)(-)(Enterbrain)[GBA]",
+   3
+  ],
+  [
+   "Sonic Advance 2 (2002-12-19)(Sonic Team, Dimps)(Sega)[GBA]",
+   3
+  ],
+  [
+   "Pinobee - Wings of Adventure [Pinobee no Daibouken - Quest of Heart] (2001-03-21)(Artoon)(Hudson)[GBA]",
+   3
+  ],
+  [
+   "Mother 3 (2006-04-20)(Brownie Brown, HAL Laboratory)(Nintendo)[GBA]",
+   3
+  ],
+  [
+   "Magical Quest Starring Mickey and Minnie [Mickey to Minnie no Magical Quest] (2002-08-09)(Capcom Production Studio 3)(Sun-Tec)(Nintendo)[GBA]",
+   2
+  ],
+  [
+   "Bomberman Tournament [Bomberman Story] (2001-04-27)(A.I, Amble)(Hudson)[GBA]",
+   2
+  ],
+  [
+   "Meitantei Conan - Akatsuki no Monument (2005-04-21)(-)(Banpresto)[GBA]",
+   2
+  ],
+  [
+   "Tactics Ogre - The Knight of Lodis [Tactics Ogre Gaiden - The Knight of Lodis] (2001-06-21)(Quest)(Nintendo)[GBA]",
+   1
+  ],
+  [
+   "Hatena Satena (2001-10-04)(-)(Hudson)[GBA]",
+   1
+  ]
+ ]
+}

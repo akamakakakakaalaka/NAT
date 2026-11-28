@@ -135,6 +135,12 @@ results are in [`port/README.md`](port/README.md).
 `port/` also contains `gba2gbc.py`, which arranges *Monsters, Inc.*'s GBA music for the 2001 Natsume GBC
 driver and plays it on Medarot 5's sound engine. See the second half of [`port/README.md`](port/README.md).
 
+## Ochiai driver vs MP2000
+
+The same comparison (`analysis/compare.py --target`) was run for the GBA driver used by Magical Houshin (Quintet), Robot Poncots 2 (Red), Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (A.I). The driver is named here after composer Takako Ochiai, who is credited on these games. The run used 96 tracks (12 per game) against the same 8,315 MP2000 tracks. Reports: `analysis/results_ochiai/` (all eight games) and `analysis/results_ochiai_1b/` (Magical Houshin + Chobigurumi only, the plainest build).
+
+The closest MP2000 game is *Sonic Pinball Party* (overall distance 1.057). It ranks 1st overall and 1st game-weighted, and ties with *Get Ride! AmDriver* (1.063) on average rank over five views. Those views are: all eight games, game-weighted, all eight without the hardware group, build 1b, and build 1b without the hardware group. Sonic Pinball Party uses the PSG wave channel for 72 % of frames (MP2000 average 20 %) and runs DirectSound at about 10.5 kHz (MP2000 average 16 kHz), both close to the Ochiai driver. The hardware group barely separates MP2000 games here: every one is 3.9–4.2 away. The Ochiai driver clocks its two FIFOs from two timers, keeps DirectSound below full volume half the time and varies its sample rate, and no MP2000 game does any of that.
+
 ## About the driver
 
 VGMPF has no detailed reconstruction of this driver. Its "Game Boy Advance sound drivers" page only lists the games. The Natsume and Iku Mizutani pages say that Mizutani reprogrammed his Game Boy driver for the GBA, adding PCM instruments, and that it was licensed to Ruby Party.

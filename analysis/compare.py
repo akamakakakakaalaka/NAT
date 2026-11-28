@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Compare the Natsume-driver profile with every MP2000 game.
+"""Compare a driver's profile (default: the Natsume driver) with every MP2000 game.
 
-usage: compare.py <features.jsonl> <outdir> [--min-tracks 5]
+usage: compare.py <features.jsonl> <outdir> [--min-tracks 5] [--target GROUP] [--label NAME] [--entries N]
+--target is the "group" value of the target tracks in features.jsonl, --label its display name.
 Writes outdir/ranking.csv, outdir/stats.csv, outdir/report.md
 """
 import json, os, sys, math
@@ -41,6 +42,9 @@ for i in range(1, 14): LABEL[f'mfcc{i}'] = f'MFCC {i}'
 def main():
     src, outdir = sys.argv[1], sys.argv[2]
     mint = int(sys.argv[sys.argv.index('--min-tracks') + 1]) if '--min-tracks' in sys.argv else 5
+    target = sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'natsume'
+    global TL
+    TL = sys.argv[sys.argv.index('--label') + 1] if '--label' in sys.argv else 'Natsume'
     os.makedirs(outdir, exist_ok=True)
     rows = [json.loads(l) for l in open(src)]
     rows = [r for r in rows if 'error' not in r]
@@ -58,7 +62,7 @@ def main():
     mu, sd = X.mean(0), X.std(0); sd[sd == 0] = 1
     Z = (X - mu) / sd
     grp = np.array([r['group'] for r in rows]); game = np.array([r['game'] for r in rows])
-    nat = grp == 'natsume'; mp = grp == 'mp2000'
+    nat = grp == target; mp = grp == 'mp2000'
     gidx = {g: [FEATS.index(f) for f in fs] for g, fs in GROUPS.items()}
 
     def gdist(a, b):
@@ -116,8 +120,8 @@ def main():
         per_nat.append((ng, best[1], best[0]))
     write_report(outdir, res, votes, per_nat, A_nat, A_mp, A_top, prof_track, top, int(nat.sum()), int(mp.sum()))
     # per-group winners
-    print(f'Natsume tracks {nat.sum()}  MP2000 tracks {mp.sum()}  MP2000 games ranked {len(res)}')
-    print('Top 15 overall (track-weighted Natsume profile):')
+    print(f'{TL} tracks {nat.sum()}  MP2000 tracks {mp.sum()}  MP2000 games ranked {len(res)}')
+    print(f'Top 15 overall (track-weighted {TL} profile):')
     for r in res[:15]:
         print(f"{r['rank']:3d} {r['game'][:60]:60s} n={r['tracks']:2d} d={r['d_overall']:.3f}  gw-rank={r['rank_gameweighted']:3d}  nn={r['nn_votes']}  " +
               ' '.join(f"{k[:4]}={r['d_' + k]:.2f}" for k in GROUPS))
@@ -127,6 +131,9 @@ def main():
     print('nearest-neighbour votes:', sorted(votes.items(), key=lambda x: -x[1])[:8])
 
 
+TL = 'Natsume'
+
+
 def short(g):
     import re
     return re.sub(r'\s*\(\d{4}.*$', '', g)
@@ -134,14 +141,14 @@ def short(g):
 
 def write_report(outdir, res, votes, per_nat, A_nat, A_mp, A_top, prof, top, nn, nm):
     L = []
-    L.append('# Which MP2000 game sounds most like the Natsume driver?\n')
-    L.append(f'{nn} Natsume-driver tracks (20 entries) vs {nm} tracks from {len(res)} MP2000 games on gsf.joshw.info '
+    L.append(f'# Which MP2000 game sounds most like the {TL} driver?\n')
+    L.append(f'{nn} {TL}-driver tracks ({len(per_nat)} entries) vs {nm} tracks from {len(res)} MP2000 games on gsf.joshw.info '
              '(MP2000 identified by the `Smsh` engine signature in each GSF lib; up to 12 BGM tracks per game, '
              'first 20 s of music each, rendered on the mGBA core at 32768 Hz).\n')
     L.append('Every statistic is z-scored over all tracks; the distance is the RMS z-difference within each group, '
              'and the overall distance is the mean of the five group distances (each group weighted equally). '
-             'The Natsume profile is the mean of every Natsume track; "game-weighted rank" uses each Natsume game equally instead. '
-             '"NN votes" = how many Natsume tracks have their single nearest MP2000 track in that game.\n')
+             f'The {TL} profile is the mean of every {TL} track; "game-weighted rank" uses each {TL} game equally instead. '
+             f'"NN votes" = how many {TL} tracks have their single nearest MP2000 track in that game.\n')
     L.append('## Closest MP2000 games\n')
     L.append('| # | Game | Tracks | Overall | Loudness | Spectrum/timbre | Stereo | Rhythm/length | Driver/hardware | Game-weighted rank | NN votes |')
     L.append('|---|---|---|---|---|---|---|---|---|---|---|')
@@ -155,13 +162,13 @@ def write_report(outdir, res, votes, per_nat, A_nat, A_mp, A_top, prof, top, nn,
     L.append('\n## Most nearest-neighbour votes\n')
     for g, v in sorted(votes.items(), key=lambda x: -x[1])[:10]:
         L.append(f'* {short(g)}: {v}')
-    L.append('\n## Closest MP2000 game for each Natsume entry\n')
-    L.append('| Natsume entry | Closest MP2000 game | Distance |')
+    L.append(f'\n## Closest MP2000 game for each {TL} entry\n')
+    L.append(f'| {TL} entry | Closest MP2000 game | Distance |')
     L.append('|---|---|---|')
     for ng, g, d in per_nat:
         L.append(f'| {ng} | {short(g)} | {d:.3f} |')
-    L.append(f'\n## Every statistic: Natsume average vs MP2000 average vs {short(top)}\n')
-    L.append('| Group | Statistic | Natsume | All MP2000 | ' + short(top) + ' | Natsume z |')
+    L.append(f'\n## Every statistic: {TL} average vs MP2000 average vs {short(top)}\n')
+    L.append(f'| Group | Statistic | {TL} | All MP2000 | ' + short(top) + f' | {TL} z |')
     L.append('|---|---|---|---|---|---|')
     for g, fs in GROUPS.items():
         for f in fs:
