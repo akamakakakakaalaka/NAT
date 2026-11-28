@@ -178,3 +178,77 @@ within ±1.2 dB, except Track 08 (+2.4 dB), which has two PCM leads. Square and 
 own score 0.90–0.99. The lower scores are the merged lead channel, where a PCM instrument's harmonics
 become a square wave. 84–91 % of drum hits land within 25 ms of the GBA ones. gbsplay renders the GBS
 the same as `gbs2wav` (0.988).
+
+# Action Man: Search for Base X on the 2001 Natsume GBA driver
+
+The reverse trip: `gbc2gba.py` arranges the GBC music of *Action Man: Search for Base X* (Natsume, 2001,
+composed by Iku Mizutani) for the 2001 GBA driver. Only *Medarot Navi*, *Monsters, Inc.* and *WWF
+Road to WrestleMania* use that driver. The songs play on Monsters, Inc.'s engine (its GSF-set stub
+plays song N from the byte at 0x080002C4).
+
+```sh
+python3 port/gbc2gba.py port/plans/action_man.json out/action_man_gba
+```
+
+The plan file (`plans/action_man.json`) names the host, the instruments borrowed from the other two
+games, and, per song, the title, the arrangement style and the PCM instrument.
+
+## How the three GBA games are arranged (from all 120 of their songs)
+
+* The PSG parts are complete GBC-style arrangements: two squares and the wave. Monsters, Inc. puts
+  the bass on the wave; Medarot Navi and WWF put it on square 2 and a melody on the wave.
+* **Slot 8: one melodic PCM voice.** In Monsters, Inc. and Medarot Navi it's a lead, often an
+  independent line that partly doubles a PSG part, mostly in octaves. In WWF it's distorted rock
+  guitar doubling the bass line (60–96 % of its notes in unison or octaves). It's always set up as
+  `E3 n  FB 00 00 00 01  D1`. Level 1–14 is half volume and 15 is full (0 mutes), and the games use 1 or 3.
+  Vibrato is mostly off; when used, it's a long delay at depth 1–2 (`F9 30 25`).
+* **Slot 9: the drum kit** (`FE 02`, level 7). All three games share one 16-key kit (keys 35–50,
+  GM numbering): PCM kick, snares, hats and toms. Each key can also trigger a noise-channel script.
+  The noise slot is usually empty; WWF also plays steady hats on it.
+* **One shared sample library.** The main lead sample is the same file in all three games (Navi 4,
+  Monsters 15, WWF 16), and so are several others and the drum kit.
+
+## What carries over
+
+* **Same bytecode.** The 2001 GBC driver reads it too, so each GBC channel is translated instruction
+  for instruction. Addresses go from 16 to 32 bits, keys get +36, the wave's `E3 00` becomes the
+  identical shared wave (`E3 01`), wave levels map 1/2/3 → 3/7/15, and `FC`/`FD` swap.
+  Loops (`F0`–`F3`), jumps and calls stay. All 92 translated channels replay with identical notes,
+  frames and loop points.
+* **Same drum layout.** Natsume's GBC noise kit uses the same numbering: GBC drum *k* is GBA kit key
+  35 + *k*, with the same noise scripts. The empty GBC entries are the GBA keys that have only a PCM
+  sample. So the drum part moves to slot 9 unchanged, and every hit gains the kit's PCM sound under
+  its noise sound.
+* **The PCM part.** In Action Man, square 2 holds the melody and square 1 harmonises it in parallel
+  fourths or thirds. Slot 8 doubles square 2 (lead style) or the wave bass an octave up (rock style).
+  It picks the octave that lands on the instrument's usual range, preferring octaves to unison as the
+  games do.
+
+## Instrument choices (by game genre and track title)
+
+| Tracks | Style | PCM instrument (source) |
+| --- | --- | --- |
+| Title, Main Menu, Stage Select, Staff Roll, Demo 1, Demo 2 | lead | shared bright lead (Monsters 15 = Navi 4) |
+| Start Demo, Clear Demo, Mission Completed | lead | Monsters 19 (bright fanfare lead) |
+| Jungle, Mine, Secret Base, Boss, Last Boss | rock | WWF 5, distorted guitar, doubling the bass |
+| Snow Mountain | lead | Monsters 53 (bell) |
+| Ruins | lead | Navi 104 (soft hollow lead) |
+| Set Up, Moon Base 1, Moon Base 2 | lead | Navi 97 (slow-attack synth) |
+| Password, Continue | lead | Navi 2 (decaying, electric-piano-like) |
+| Game Over, Ending | lead | WWF 17 (strings) |
+
+These instrument names come from the samples' spectra and from how the games use them (range, role,
+envelope). None of them is labelled in the games.
+
+## Titles
+
+The titles come from the VGMRips pack (23 tracks). They were matched to GBS songs by intro and loop
+lengths, and by the stage order Jungle → Moon Base 2 following GBS songs 12–18. Two songs both loop at
+48.8 s. Song 11 is in D major, so it's "Staff Roll"; song 19 is in D minor and sits next to "Boss",
+so it's "Last Boss".
+
+## Results
+
+Against the GBC originals, mean chroma similarity is 0.94, overall loudness is up 0–1 dB, and nothing
+clips. Per-slot loudness (lead PCM about −31 dB, drums about −30 dB, squares −33/−29, wave −25) and
+the overall spectral balance are within the range of the three games' own songs.

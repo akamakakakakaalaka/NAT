@@ -1,0 +1,123 @@
+{
+ "game": "Action Man: Search for Base X",
+ "system": "Game Boy Color",
+ "driver": "2001 Natsume GBC driver",
+ "gbs": "gbs.joshw.info CGB-BAXE-USA",
+ "tracks": [
+  {
+   "gbs_song": 1,
+   "title": "Title",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 2,
+   "title": "Main Menu",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 3,
+   "title": "Password",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 4,
+   "title": "Stage Select",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 5,
+   "title": "Set Up",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 6,
+   "title": "Start Demo",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 7,
+   "title": "Clear Demo",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 8,
+   "title": "Mission Completed",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 9,
+   "title": "Continue",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 10,
+   "title": "Game Over",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 11,
+   "title": "Staff Roll",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order; songs 11 and 19 both loop at 48.8 s: 11 is in D major (Staff Roll), 19 in D minor next to Boss (Last Boss)"
+  },
+  {
+   "gbs_song": 12,
+   "title": "Jungle",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 13,
+   "title": "Mine",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 14,
+   "title": "Snow Mountain",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 15,
+   "title": "Ruins",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 16,
+   "title": "Secret Base",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 17,
+   "title": "Moon Base 1",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 18,
+   "title": "Moon Base 2",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 19,
+   "title": "Last Boss",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order; songs 11 and 19 both loop at 48.8 s: 11 is in D major (Staff Roll), 19 in D minor next to Boss (Last Boss)"
+  },
+  {
+   "gbs_song": 20,
+   "title": "Boss",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 21,
+   "title": "Demo 1",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 22,
+   "title": "Demo 2",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  },
+  {
+   "gbs_song": 23,
+   "title": "Ending",
+   "title_source": "VGMRips pack 'Action Man: Search for Base X' (GTheGuardian, 2018); matched to the GBS song by intro/loop length and stage order"
+  }
+ ]
+}

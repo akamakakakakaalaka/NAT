@@ -119,3 +119,23 @@ def gba_song(rom, table, n, base=0x08000000):
     slots = [s for s in range(12) if fl & (0x800 >> s)]
     return dict(header=h, flags=fl, prio=rom[h - base + 2], slots=slots,
                 ptrs={s: u32(h + 4 + 4 * i) for i, s in enumerate(slots)})
+
+
+def gbc_song(img, table, idx):
+    """2001 GBC driver song (img: GBS image laid out by address, bank n at n*0x4000).
+    Header: u8 channel flags (0x80 >> ch), u8 priority, u8 bank, u16 track pointers."""
+    def r(a, bank=1):
+        o = a if a < 0x4000 else bank * 0x4000 + a - 0x4000
+        return img[o] if o < len(img) else 0xFF
+    p = r(table + 2 * idx) | r(table + 2 * idx + 1) << 8
+    fl, pr, bank = r(p), r(p + 1), r(p + 2)
+    chans = [c for c in range(8) if fl & (0x80 >> c)]
+    ptrs = {c: r(p + 3 + 2 * i) | r(p + 4 + 2 * i) << 8 for i, c in enumerate(chans)}
+    return dict(header=p, flags=fl, prio=pr, bank=bank, chans=chans, ptrs=ptrs,
+                reader=lambda a, bank=bank: r(a, bank))
+
+
+def gbs_image(path):
+    b = open(path, 'rb').read()
+    load = struct.unpack('<H', b[6:8])[0]
+    return bytearray(load) + bytearray(b[0x70:])

@@ -1,0 +1,50 @@
+{
+ "comment_paths": "paths are relative to the working directory: put your own ROM dumps and the gsf.joshw.info / GBS sets there",
+ "gbs": "gbs/Action Man - Search for Base X/CGB-BAXE-USA.gbs",
+ "gbc_table": "0x4d72",
+ "host_rom": "roms/Monsters, Inc. (USA, Europe).gba",
+ "host_lib": "gsf/Monsters Inc./AGB-AMXE-USA.gsflib",
+ "title": "Action Man: Search for Base X (GBA driver arrangement)",
+ "author": "Iku Mizutani",
+ "year": "2001",
+ "comment": "GBC music arranged for the 2001 Natsume GBA driver (Monsters, Inc. engine) by port/gbc2gba.py",
+ "donors": {
+  "WWF": {"file": "gsf/WWF Road to Wrestlemania/AGB-AWFE-USA.gsflib", "instr": "0x813c2d0"},
+  "Navi": {"file": "gsf/Medarot Navi/AGB-AVIJ-JPN.gsflib", "instr": "0x80e2924"}
+ },
+ "instruments": {
+  "lead":    ["host", 15],
+  "trumpet": ["host", 19],
+  "bell":    ["host", 53],
+  "guitar":  ["WWF", 5],
+  "strings": ["WWF", 17],
+  "ocarina": ["Navi", 104],
+  "synth":   ["Navi", 97],
+  "epiano":  ["Navi", 2]
+ },
+ "songs": [
+  {"gbs_song": 1,  "title": "Title",             "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 2,  "title": "Main Menu",         "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 3,  "title": "Password",          "style": "lead", "instrument": "epiano",  "target_median": 73},
+  {"gbs_song": 4,  "title": "Stage Select",      "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 5,  "title": "Set Up",            "style": "lead", "instrument": "synth",   "target_median": 74, "vibrato": [48, 37]},
+  {"gbs_song": 6,  "title": "Start Demo",        "style": "lead", "instrument": "trumpet", "target_median": 77, "vibrato": [48, 37]},
+  {"gbs_song": 7,  "title": "Clear Demo",        "style": "lead", "instrument": "trumpet", "target_median": 77, "vibrato": [48, 37]},
+  {"gbs_song": 8,  "title": "Mission Completed", "style": "lead", "instrument": "trumpet", "target_median": 77, "vibrato": [48, 37]},
+  {"gbs_song": 9,  "title": "Continue",          "style": "lead", "instrument": "epiano",  "target_median": 73},
+  {"gbs_song": 10, "title": "Game Over",         "style": "lead", "instrument": "strings", "target_median": 62, "vibrato": [48, 37]},
+  {"gbs_song": 11, "title": "Staff Roll",        "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 12, "title": "Jungle",            "style": "rock", "instrument": "guitar",  "target_median": 50},
+  {"gbs_song": 13, "title": "Mine",              "style": "rock", "instrument": "guitar",  "target_median": 50},
+  {"gbs_song": 14, "title": "Snow Mountain",     "style": "lead", "instrument": "bell",    "target_median": 86},
+  {"gbs_song": 15, "title": "Ruins",             "style": "lead", "instrument": "ocarina", "target_median": 72, "vibrato": [48, 37]},
+  {"gbs_song": 16, "title": "Secret Base",       "style": "rock", "instrument": "guitar",  "target_median": 50},
+  {"gbs_song": 17, "title": "Moon Base 1",       "style": "lead", "instrument": "synth",   "target_median": 74, "vibrato": [48, 37]},
+  {"gbs_song": 18, "title": "Moon Base 2",       "style": "lead", "instrument": "synth",   "target_median": 74, "vibrato": [48, 37]},
+  {"gbs_song": 19, "title": "Last Boss",         "style": "rock", "instrument": "guitar",  "target_median": 50},
+  {"gbs_song": 20, "title": "Boss",              "style": "rock", "instrument": "guitar",  "target_median": 50},
+  {"gbs_song": 21, "title": "Demo 1",            "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 22, "title": "Demo 2",            "style": "lead", "instrument": "lead",    "target_median": 73, "vibrato": [48, 37]},
+  {"gbs_song": 23, "title": "Ending",            "style": "lead", "instrument": "strings", "target_median": 62, "vibrato": [48, 37]}
+ ]
+}
