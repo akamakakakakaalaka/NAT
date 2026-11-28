@@ -124,6 +124,13 @@ Limits:
 * The Debian `libmgba` is version 0.10.2. Later mGBA versions refine audio further, notably sampling tied to the SOUNDBIAS resolution.
 * This is emulation. A capture from real hardware would be the only ground truth, and none was compared against.
 
+## Mushiking on the Natsume driver
+
+`analysis/` compares every MP2000 GSF set on gsf.joshw.info with the Natsume rips (`analysis/results/report.md`).
+The closest MP2000 game is *Kouchu Ouja Mushiking: Greatest Champion he no Michi*. `port/` converts its music to
+run on the Natsume driver (Kabuto's sound engine). The method, the driver details it relies on and per-song
+results are in [`port/README.md`](port/README.md).
+
 ## About the driver
 
 VGMPF has no detailed reconstruction of this driver. Its "Game Boy Advance sound drivers" page only lists the games. The Natsume and Iku Mizutani pages say that Mizutani reprogrammed his Game Boy driver for the GBA, adding PCM instruments, and that it was licensed to Ruby Party.

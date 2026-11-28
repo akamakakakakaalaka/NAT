@@ -1,0 +1,120 @@
+# Porting MP2000 music to the Natsume driver
+
+The MP2000 comparison (`analysis/`) found *Kouchu Ouja Mushiking: Greatest Champion he no Michi* to be the MP2000
+game whose music is statistically closest to the Natsume driver's. These tools convert its songs to run on the
+Natsume driver itself: the songs are re-sequenced into the driver's own bytecode, its samples go into the driver's
+instrument and drum tables, and everything plays from the *Medarot Ni Core: Kabuto* (Rev 1, Virtual Console) ROM's
+sound engine. No streaming, no pre-mixing of parts: every note is a driver note.
+
+Nothing here contains game data. You need your own Kabuto ROM (the host) and the Mushiking GSF set.
+
+```sh
+# one step: port every song of the set, rip a GSF set and render FLACs
+python3 port/build_set.py "Medarot Ni Core - Kabuto (Japan) (Rev 1) (Virtual Console).gba" \
+    "<Mushiking GSF set dir>" 0x849d2bc out/mushiking_port port/mushiking_opts.json
+```
+
+| file | purpose |
+| --- | --- |
+| `mp2k.py` | MP2000 reader: song table, track bytecode (notes, ties, loops, tempo, voice, volume, pan, tune, LFO), voicegroups, samples |
+| `natsume_port.py` | the converter (writes an enlarged host ROM + a json report) |
+| `build_set.py` | converter + `tools/rip_natsume.py` + tags from the original set + FLAC rendering |
+| `mp2k_solo.py` | renders each MP2000 track on its own (a stub sets the song's tempo first) |
+| `calibrate.py` | matches each channel group's loudness to the MP2000 solos (median over songs) and writes the gains |
+| `evaluate.py` | chroma similarity and loudness difference between port and original renders |
+| `mushiking_opts.json` | the calibrated gains used for the delivered set |
+
+## What the driver offers, and how MP2000 maps onto it
+
+Things learned from the driver code (Kabuto Rev 1 VC; command table at `0x08073AE0`, index = command − 0xDF) and
+from test renders:
+
+* **Channels.** Square 1, square 2, wave, noise, and two DirectSound FIFOs (slots 8 and 9). That is 6 voices.
+  MP2000 mixes as many PCM voices as it likes in software, while the Natsume driver plays one sample per FIFO.
+  The FIFOs switch between melodic instruments (`FE 00`, `E3` instrument) and the drum kit (`FE 02`) note by note.
+* **Envelope `FB a d c r`.** `a`/`d`: high nibble = frames, low nibble = level change per frame. `c`: the sustain
+  phase lasts until ≤ c frames remain, then the release starts. With c = 0 the release starts immediately, so
+  ported notes use c = 1. `r`: −1 level every `r>>4` frames, `r&15` times, then the channel is cut. MP2000
+  decays 1 level every *d* frames, which the decay phase can't express (1 level/frame minimum). A decay to
+  silence is therefore played as a release that starts on the first frame (`FB 00 00 FF dL`).
+* **Levels.** Square level is linear. The wave channel has 4 output steps: the driver uses level>>2, while
+  MP2000 uses its `gCgb3Vol` table. Levels are mapped step for step. MP2000's envelope goal
+  (`(right+left volume)>>4`) is computed exactly.
+* **Wave pitch.** The wave channel sounds an octave below the squares for the same key, as in MP2000. Ported
+  wave parts keep their keys. PCM parts moved onto the wave channel are raised an octave.
+* **Vibrato `F9 delay, depth<<4|rate`.** Triangle LFO, period 2·(rate+1) frames. The measured peak deviation
+  (≈ ±15–70 cents) is tabulated in `VIB_PEAK`. MP2000 MOD/LFOS/LFODL (±6.25 cents per MOD step, tick-based
+  period and delay) are matched to the nearest setting. The driver's PCM vibrato is far deeper, so it's left off.
+* **Fine tune `F8 n`** adds n to the 11-bit frequency register (raise only). It's used for MP2000 TUNE; a negative
+  tune becomes one semitone down plus a raise.
+* **Pan `EA n`** sets the PSG channel's NR51 bits (3 both, 2 left, 1 right). It follows m4a's CgbPan rule (a side
+  is cut when the other is at least twice as loud).
+* **Noise drums** are per-key scripts in the kit (`e2 NR43`, then `e1 n` + `dL` steps of n frames). Each MP2000
+  noise hit gets a script built from its CGB envelope, its velocity × volume and its gate.
+* **Samples:** 16-byte header (`size, rate@root, fine, root, loop flag, loop start`) + signed 8-bit data.
+  There's no per-note PCM volume and no envelope. So each note's level is baked into a sample copy (1.5 dB
+  steps), and MP2000 DirectSound attack/decay is baked into the sample, unrolling the loop while it decays.
+  Rates above 65535 Hz move the root key down by octaves. A note length of 65536 frames wraps to 0, so long
+  notes are capped at 0xF000.
+
+## Conversion steps
+
+1. **Timing.** MP2000 ticks become frames (ticks/frame = tempo/75). The loop body is unrolled once, so notes
+   ringing over the GOTO are exact the first time round. A TIE held through the loop becomes one very long note
+   (BGM #20 is a single looping sample held forever).
+2. **PSG parts.** Each MP2000 CGB track goes to its channel, with overlaps resolved by track priority.
+3. **PCM allocation.** All PCM and drum notes share the two FIFOs. A new note takes a free FIFO; otherwise it
+   steals the one whose note is currently quietest (decay included). A sustained looping note that loses its FIFO
+   to a short note comes back afterwards, from its loop.
+4. **Re-voicing.** Mushiking often has three or four PCM parts at once. When moving a whole PCM part onto a PSG
+   channel keeps more of the song (two FIFOs plus PSG gaps, weighted 0.7 for the change of timbre), the part
+   moves there. The channel's own part keeps priority, and the moved part resumes in its gaps. Square stands in
+   for leads, a triangle wave for pads and bass. Levels follow the sample's own loudness. A drum hit with no free
+   FIFO can fall back to the noise channel, shaped from the sample's amplitude envelope.
+5. **Levels.** `calibrate.py` renders every channel group solo and every MP2000 track solo, then sets the gains.
+   With the exact envelope and level maths, the square gains come out at about 1.06 (≈ 0.5 dB).
+
+## Results
+
+Chroma similarity (cosine of 12-bin chroma frames over the first 60 s, 1 = same notes at the same time) and
+loudness difference, port vs. the original GSF, both rendered by `tools/gsf2wav`. "First version" is the first
+working converter: fixed routing of all melodic PCM to one FIFO, no envelope or level fixes.
+
+| song | file | first version | final | level (dB) | moved to PSG |
+| --- | --- | --- | --- | --- | --- |
+| 0 | BGM #01 | 0.742 | 0.869 | +0.2 | track 2 → wave |
+| 1 | BGM #02 | 0.877 | 0.933 | −0.1 | |
+| 2 | BGM #03 | 0.917 | 0.953 | −0.1 | |
+| 3 | BGM #04 | 0.868 | 0.924 | +1.1 | |
+| 4 | BGM #05 | 0.878 | 0.955 | +0.6 | |
+| 5 | BGM #06 | 0.911 | 0.919 | +0.0 | track 5 → square 1 |
+| 6 | BGM #07 | 0.746 | 0.924 | +0.3 | |
+| 7 | BGM #08 | 0.894 | 0.939 | −0.3 | track 0 → wave |
+| 8 | BGM #09 | 0.808 | 0.936 | +1.4 | track 3 → wave |
+| 9 | BGM #10 | 0.921 | 0.937 | +0.7 | track 4 → wave, 5 → square 1 |
+| 10 | BGM #11 | 0.685 | 0.878 | −0.4 | track 0 → square 2 |
+| 11 | BGM #12 | 0.883 | 0.935 | −0.1 | track 6 → wave |
+| 12 | BGM #13 | 0.622 | 0.927 | +0.4 | |
+| 13 | BGM #14 | 0.881 | 0.899 | −0.2 | track 6 → wave |
+| 14 | BGM #15 | 0.837 | 0.963 | +0.9 | |
+| 19 | BGM #16 | 0.914 | 0.910 | −0.3 | track 6 → wave |
+| 22 | BGM #17 | 0.580 | 0.958 | +0.2 | track 2 → wave |
+| 23 | BGM #18 | 0.810 | 0.927 | +1.0 | |
+| 24 | BGM #19 | 0.497 | 0.752 | −1.1 | track 5 → wave |
+| 503 | BGM #20 | 0.875 | 0.962 | +0.9 | |
+| 500 | Jingle #01 | 0.978 | 0.978 | +1.6 | |
+| 501 | Jingle #02 | 0.970 | 0.970 | +0.9 | |
+| 504 | Jingle #03 | 0.971 | 0.971 | +1.9 | |
+| | **mean** | 0.829 | **0.927** | | |
+
+Single parts on their own reach 0.93–0.98 (PSG) and 0.88–0.99 (PCM). What remains is the two-FIFO limit. BGM #19
+has drums, bass and a string pad on PCM together. The pad now plays on the wave channel, which keeps the
+harmony but not the string timbre.
+
+## Limits
+
+* Two PCM voices instead of MP2000's software mixer. Parts are moved or, in busy spots, cut short (the json
+  report lists dropped notes per song; BGM #07 loses the most).
+* No reverb: MP2000's reverb (level 50 here) is a mixer effect the driver doesn't have, so PCM sounds drier.
+* No PCM pan or PCM vibrato (FIFOs are centred, and the driver's PCM vibrato is far deeper than MP2000's).
+* PCM dynamics come in 1.5 dB steps (baked sample copies), and quiet copies lose some 8-bit resolution.
