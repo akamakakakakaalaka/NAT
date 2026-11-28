@@ -8,6 +8,7 @@ This repo renders the music of the Game Boy Advance games that use Natsume's in-
 * `tools/rip_natsume.py`: makes a GSF set from a ROM you dumped yourself (Natsume driver).
 * `tools/time_natsume.py`: exact loop and end points, taken from the driver's own state. Lengths are intro + 2 loops, with a 10 s fade on looping songs.
 * `tools/settags.py`: writes `length`/`fade`/`game`… tags into (mini)GSF files.
+* `tools/ngp_z80scan.py`: finds the Z80 sound driver inside a Neo Geo Pocket (Color) ROM you dumped yourself. The 900H copies it into the 4 KB shared RAM, so it is stored verbatim in the ROM. The scanner reports its offset and size, and its similarity to reference drivers (`--refs`: C arrays or .bin files). Tested on the VGMlib homebrew ROM: offset 0x40, 640 bytes (true 638), similarity 0.97 to its own source and at most 0.08 to the others. Needs `pip install z80dis`.
 * `tools/gbarun.c` + `tools/trace/`: a headless emulator runner and the trace scripts used to identify where each song plays (see `tools/trace/README.md`).
 * `tracklists/*.json`: maps each minigsf to its track title, with the source of every title.
 
