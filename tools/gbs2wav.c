@@ -1,0 +1,148 @@
+/*
+ * gbs2wav - render one song of a GBS file to a 16-bit stereo WAV with mGBA's Game Boy core.
+ *
+ * The GBS image is placed in a cartridge (MBC5) exactly where it loads, and a small boot stub
+ * calls the GBS init routine with the song number, then calls the play routine from the VBlank
+ * interrupt (or from the timer interrupt when the GBS header asks for it), as a GBS player does.
+ * The emulated APU output goes through mGBA's band-limited resampler; nothing is enhanced.
+ *
+ * usage: gbs2wav in.gbs out.wav song(1-based) [seconds 150] [fade 10] [rate 48000] [--dmg]
+ *        gbs2wav --probe in.gbs out.bin song frames addr count   (count bytes at addr, each frame)
+ */
+#include <mgba/core/core.h>
+#include <mgba/core/config.h>
+#include <mgba/core/log.h>
+#include <mgba/core/blip_buf.h>
+#include <mgba/gb/core.h>
+#include <mgba-util/vfs.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static uint8_t *rom; static uint32_t romSize;
+
+static void quietLog(struct mLogger *l, int c, enum mLogLevel lv, const char *fmt, va_list a) {
+	(void)l; (void)c;
+	if (lv & mLOG_FATAL) { vfprintf(stderr, fmt, a); fputc('\n', stderr); }
+}
+static struct mLogger quietLogger = { .log = quietLog };
+
+static void build(const char *path, int song) {
+	FILE *f = fopen(path, "rb"); if (!f) { perror(path); exit(1); }
+	fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
+	uint8_t *b = malloc(n); if (fread(b, 1, n, f) != (size_t)n) { perror("read"); exit(1); } fclose(f);
+	if (n < 0x70 || memcmp(b, "GBS", 3)) { fprintf(stderr, "not a GBS file\n"); exit(1); }
+	uint16_t load = b[6] | b[7] << 8, init = b[8] | b[9] << 8, play = b[10] | b[11] << 8, sp = b[12] | b[13] << 8;
+	uint8_t tma = b[14], tac = b[15];
+	if (load < 0x400) { fprintf(stderr, "load address %04x below 0x400 not supported\n", load); exit(1); }
+	uint32_t end = load + (n - 0x70);
+	romSize = 0x8000; while (romSize < end) romSize <<= 1;
+	rom = calloc(1, romSize);
+	memcpy(rom + load, b + 0x70, n - 0x70);
+	for (int r = 0; r < 0x40; r += 8) {                 /* RST n -> load + n */
+		rom[r] = 0xC3; rom[r + 1] = (load + r) & 0xFF; rom[r + 2] = (load + r) >> 8;
+	}
+	const uint16_t H = 0x200;                             /* interrupt handler: call play */
+	rom[0x40] = rom[0x50] = 0xC3; rom[0x41] = rom[0x51] = H & 0xFF; rom[0x42] = rom[0x52] = H >> 8;
+	uint8_t h[] = { 0xF5, 0xC5, 0xD5, 0xE5, 0xCD, play & 0xFF, play >> 8, 0xE1, 0xD1, 0xC1, 0xF1, 0xD9 };
+	memcpy(rom + H, h, sizeof h);
+	rom[0x100] = 0x00; rom[0x101] = 0xC3; rom[0x102] = 0x50; rom[0x103] = 0x01;
+	memcpy(rom + 0x134, "GBS2WAV", 7);
+	rom[0x143] = 0x80; rom[0x147] = 0x19;                  /* CGB-compatible, MBC5 */
+	{ int c = 0; while ((0x8000u << c) < romSize) c++; rom[0x148] = c; }
+	uint8_t s[64]; int k = 0;
+	s[k++] = 0xF3;                                        /* di */
+	s[k++] = 0x31; s[k++] = sp & 0xFF; s[k++] = sp >> 8;  /* ld sp, sp */
+	if (tac & 0x80) {                                     /* CGB double speed */
+		s[k++] = 0x3E; s[k++] = 0x01; s[k++] = 0xE0; s[k++] = 0x4D; s[k++] = 0x10; s[k++] = 0x00;
+	}
+	uint8_t ie;
+	if (tac & 0x04) {
+		s[k++] = 0x3E; s[k++] = tma; s[k++] = 0xE0; s[k++] = 0x06;
+		s[k++] = 0x3E; s[k++] = tac & 7; s[k++] = 0xE0; s[k++] = 0x07; ie = 0x04;
+	} else {
+		s[k++] = 0x3E; s[k++] = 0x80; s[k++] = 0xE0; s[k++] = 0x40; ie = 0x01;   /* LCD on for VBlank */
+	}
+	s[k++] = 0x3E; s[k++] = ie; s[k++] = 0xE0; s[k++] = 0xFF;
+	s[k++] = 0xAF; s[k++] = 0xE0; s[k++] = 0x0F;          /* clear IF */
+	s[k++] = 0x3E; s[k++] = (uint8_t)(song - 1);          /* ld a, song */
+	s[k++] = 0xCD; s[k++] = init & 0xFF; s[k++] = init >> 8;
+	s[k++] = 0xFB;                                        /* ei */
+	s[k++] = 0x76; s[k++] = 0x00; s[k++] = 0x18; s[k++] = 0xFC;   /* 1: halt; nop; jr 1b */
+	memcpy(rom + 0x150, s, k);
+	uint8_t c = 0; for (int i = 0x134; i <= 0x14C; i++) c = c - rom[i] - 1; rom[0x14D] = c;
+	free(b);
+}
+
+static struct mCore *boot(int dmg) {
+	mLogSetDefaultLogger(&quietLogger);
+	struct mCore *core = GBCoreCreate();
+	core->init(core);
+	mCoreInitConfig(core, NULL);
+	mCoreConfigSetDefaultIntValue(&core->config, "skipBios", 1);
+	mCoreConfigSetDefaultIntValue(&core->config, "useBios", 0);
+	mCoreConfigSetDefaultValue(&core->config, "gb.model", dmg ? "DMG" : "CGB");
+	mCoreConfigSetDefaultIntValue(&core->config, "audioBuffers", 4096);
+	mCoreConfigSetDefaultIntValue(&core->config, "volume", 0x80);
+	mCoreConfigSetDefaultIntValue(&core->config, "mute", 0);
+	mCoreLoadConfig(core);
+	unsigned w, hh; core->desiredVideoDimensions(core, &w, &hh);
+	core->setVideoBuffer(core, calloc(w * hh, sizeof(color_t)), w);
+	core->setAudioBufferSize(core, 4096);
+	if (!core->loadROM(core, VFileFromMemory(rom, romSize))) { fprintf(stderr, "loadROM failed\n"); exit(1); }
+	core->reset(core);
+	return core;
+}
+
+static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
+static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
+
+int main(int argc, char **argv) {
+	int dmg = 0;
+	for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--dmg")) { dmg = 1; for (int j = i; j < argc - 1; j++) argv[j] = argv[j + 1]; argc--; break; }
+	if (argc > 1 && !strcmp(argv[1], "--probe")) {
+		if (argc < 8) { fprintf(stderr, "usage: --probe in.gbs out.bin song frames addr count\n"); return 1; }
+		build(argv[2], atoi(argv[4]));
+		struct mCore *core = boot(dmg);
+		long frames = atol(argv[5]); uint32_t addr = strtoul(argv[6], 0, 0); int cnt = atoi(argv[7]);
+		FILE *o = fopen(argv[3], "wb"); uint8_t *row = malloc(cnt);
+		for (long fr = 0; fr < frames; fr++) {
+			core->runFrame(core);
+			for (int i = 0; i < cnt; i++) row[i] = core->busRead8(core, addr + i);
+			fwrite(row, 1, cnt, o);
+		}
+		fclose(o); return 0;
+	}
+	if (argc < 4) { fprintf(stderr, "usage: %s in.gbs out.wav song [seconds] [fade] [rate] [--dmg]\n", argv[0]); return 1; }
+	int song = atoi(argv[3]);
+	double len = argc > 4 ? atof(argv[4]) : 150, fade = argc > 5 ? atof(argv[5]) : 10;
+	int rate = argc > 6 ? atoi(argv[6]) : 48000;
+	build(argv[1], song);
+	struct mCore *core = boot(dmg);
+	struct blip_t *L = core->getAudioChannel(core, 0), *R = core->getAudioChannel(core, 1);
+	blip_set_rates(L, core->frequency(core), rate);
+	blip_set_rates(R, core->frequency(core), rate);
+	uint64_t total = (uint64_t)((len + fade) * rate + 0.5), fadeStart = (uint64_t)(len * rate + 0.5);
+	FILE *out = fopen(argv[2], "wb"); if (!out) { perror(argv[2]); return 1; }
+	fwrite("RIFF", 1, 4, out); wr32(out, 36 + total * 4); fwrite("WAVEfmt ", 1, 8, out);
+	wr32(out, 16); wr16(out, 1); wr16(out, 2); wr32(out, rate); wr32(out, rate * 4); wr16(out, 4); wr16(out, 16);
+	fwrite("data", 1, 4, out); wr32(out, total * 4);
+	int16_t lb[4096], rb[4096], buf[8192]; uint64_t done = 0;
+	while (done < total) {
+		core->runFrame(core);
+		int n;
+		while ((n = blip_samples_avail(L)) > 0 && done < total) {
+			if (n > 4096) n = 4096;
+			blip_read_samples(L, lb, n, 0); blip_read_samples(R, rb, n, 0);
+			int k = 0;
+			for (int i = 0; i < n && done < total; i++, done++) {
+				double g = 1.0;
+				if (done >= fadeStart && total > fadeStart) g = 1.0 - (double)(done - fadeStart) / (double)(total - fadeStart);
+				buf[2 * k] = (int16_t)(lb[i] * g); buf[2 * k + 1] = (int16_t)(rb[i] * g); k++;
+			}
+			fwrite(buf, 4, k, out);
+		}
+	}
+	fclose(out); core->deinit(core);
+	return 0;
+}

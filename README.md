@@ -2,7 +2,7 @@
 
 This repo renders the music of the Game Boy Advance games that use Natsume's in-house sound driver (programmed by Iku Mizutani). The game list comes from `GBA_Audio_Drivers_Expanded_Catalog.xlsx` (every row whose driver finding is "Natsume").
 
-* `tools/gsf2wav.c`: a GSF renderer built on the mGBA emulator core (`libmgba`). `--probe` mode records the driver's per-track state every frame.
+* `tools/gsf2wav.c`: a GSF renderer built on the mGBA emulator core (`libmgba`). `tools/gbs2wav.c` does the same for GBS files on mGBA's Game Boy core. `--probe` mode records the driver's per-track state every frame.
 * `tools/render_all.py`: batch-renders every set to tagged FLAC.
 * `tools/fetch_gsf.sh`: downloads the GSF sets listed in `sources.tsv` from gsf.joshw.info.
 * `tools/rip_natsume.py`: makes a GSF set from a ROM you dumped yourself (Natsume driver).
@@ -130,6 +130,9 @@ Limits:
 The closest MP2000 game is *Kouchu Ouja Mushiking: Greatest Champion he no Michi*. `port/` converts its music to
 run on the Natsume driver (Kabuto's sound engine). The method, the driver details it relies on and per-song
 results are in [`port/README.md`](port/README.md).
+
+`port/` also contains `gba2gbc.py`, which arranges *Monsters, Inc.*'s GBA music for the 2001 Natsume GBC
+driver and plays it on Medarot 5's sound engine. See the second half of [`port/README.md`](port/README.md).
 
 ## About the driver
 

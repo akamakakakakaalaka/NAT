@@ -118,3 +118,63 @@ harmony but not the string timbre.
 * No reverb: MP2000's reverb (level 50 here) is a mixer effect the driver doesn't have, so PCM sounds drier.
 * No PCM pan or PCM vibrato (FIFOs are centred, and the driver's PCM vibrato is far deeper than MP2000's).
 * PCM dynamics come in 1.5 dB steps (baked sample copies), and quiet copies lose some 8-bit resolution.
+
+# Monsters, Inc. on the 2001 Natsume GBC driver
+
+Natsume rewrote its Game Boy Color driver in early 2001 (Action Man, Medarot 4, Power Rangers Time Force,
+Medarot 5), and that rewrite became the first GBA driver a few months later. `gba2gbc.py` takes the
+GBA music of *Monsters, Inc.* (2001 GBA driver) back down to that GBC driver. The songs play on
+Medarot 5's own engine, with its wave instrument and noise drum kit.
+
+```sh
+make -C tools gbs2wav
+python3 port/gba2gbc.py "Monsters, Inc. (USA, Europe).gba" 0x80691b0 2,3,...,19 \
+    "<Medarot 5 GBS>" out.gbs --instruments 0x806a1e0 --json out.json
+tools/gbs2wav out.gbs song.wav 1 60
+```
+
+| file | purpose |
+| --- | --- |
+| `natsume_seq.py` | reader for the shared bytecode (GBA: 32-bit addresses, MIDI keys; GBC: 16-bit, keys − 36) |
+| `gbc_build.py` | adds song headers (bank 0, below the host code) and track banks to a host GBS, and repoints its song table |
+| `gba2gbc.py` | the arranger |
+| `../tools/gbs2wav.c` | GBS renderer: the GBS is wrapped in an MBC5 cartridge and run on mGBA's Game Boy core (CGB) |
+
+## The two drivers side by side
+
+* **Song header.** GBC: `u8 channel flags, u8 priority, u8 bank, u16 pointers`. GBA: `u16 flags,
+  u8 priority, u8 0, u32 pointers`. Track data must sit in the bank named in the header.
+* **Notes, rests, levels, duty, transpose, loops, jump/call, vibrato (`F9`), fine tune (`F8`), the
+  `FB` envelope, `E9` and `FE`** read the same way. Keys index the same C2-based frequency table: the
+  first 67 entries are identical, and GBC key = MIDI − 36.
+* **Differences that matter:**
+  * Envelope on/off are swapped: GBA `FC` on / `FD` off, GBC `FD` on / `FC` off.
+  * The GBC wave level uses the low 2 bits (1 = 25 %, 2 = 50 %, 3 = 100 %, 0 = mute). The GBA
+    driver uses `level >> 2`, so a GBA wave release (−1 per step from 15) is silent there. The
+    arrangement keeps wave notes at full level until they end.
+  * GBC noise drums are kit scripts with `E0` step length / `E1` NR43. The GBA kit uses `E1`/`E2`;
+    the scripts are otherwise the same sounds.
+  * The GBA's `EA` (PSG pan) doesn't exist on the GBC driver.
+* **Shared instruments.** Monsters, Inc.'s only wave instrument is byte-identical to Medarot 5's. The GBA
+  kit's noise layers for snare, second snare and hats use the same noise-register sequences as
+  Medarot 5's kit entries #3, #5 and #9/#12.
+
+## Arrangement
+
+Each Monsters, Inc. song uses square 1, square 2, wave, a melodic PCM part (usually the lead) and a
+drum-kit PCM part, six voices in all. The Game Boy has four, so the songs are reduced to the
+lead/harmony/bass/drums layout Natsume's own GBC songs use:
+
+* **Squares.** The PCM lead takes over the square whose part it overlaps least, and that square's part
+  plays in the lead's gaps (it resumes after each lead note). Re-voiced leads take duty 25 % (bright
+  instruments) or 50 %, with Medarot 5's lead envelope `FB 11 13 03 12`. Decaying (piano/bell) samples
+  get a whole-note release instead.
+* **Wave.** The GBA wave part, with the levels remapped.
+* **Noise.** Every drum-kit part, on Medarot 5's kit. Kick → #0, snares → #3/#5, closed/pedal/open
+  hat → #9/#7/#12, toms → #1. Kick and snare win over hats while they ring.
+
+Against the GBA originals (`evaluate.py`, first 60 s): mean chroma similarity 0.88. Overall loudness is
+within ±1.2 dB, except Track 08 (+2.4 dB), which has two PCM leads. Square and wave parts on their
+own score 0.90–0.99. The lower scores are the merged lead channel, where a PCM instrument's harmonics
+become a square wave. 84–91 % of drum hits land within 25 ms of the GBA ones. gbsplay renders the GBS
+the same as `gbs2wav` (0.988).

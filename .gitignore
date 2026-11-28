@@ -7,3 +7,4 @@ gsf/
 tools/gsf2wav
 tools/gbarun
 __pycache__/
+tools/gbs2wav
