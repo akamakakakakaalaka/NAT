@@ -1,0 +1,79 @@
+# Sonic Pinball Party on the Ochiai driver (Magical Houshin style)
+
+`mp2k2ochiai.py` arranges MP2000 songs for the GBA sound driver of Magical Houshin (Quintet/Koei, 2002). The same driver is used by Robot Poncots 2, Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (see "Ochiai driver vs MP2000" in the main README). Sonic Pinball Party was chosen because it is the closest MP2000 game to this driver (`analysis/results_ochiai/`). All 49 songs are arranged. Nothing here contains game data. You need the Sonic Pinball Party GSF set and the Magical Houshin GSF library.
+
+```
+python3 port/ochiai/mp2k2ochiai.py <SPP set>/AGB-A3VE-USA.gsflib 0x080F9F74 <SPP set> <Magical Houshin set> <out_dir>
+#   OCHIAI_STRATEGY_MAP=port/ochiai/spp_strategy.json   per-song PCM allocation strategy (see below)
+python3 port/ochiai/compare_renders.py <SPP set> <out_dir> 45      # renders both, prints chroma / mel / level
+```
+
+| File | What it does |
+|---|---|
+| `ochiai_seq.py` | reader for the driver's sound archive, songs and track bytecode (full command reference in its docstring) |
+| `ochiai_write.py` | track encoder: exact note/rest lengths (fewest pieces, dotted lengths and ties), song blobs |
+| `ochiai_host.py` | builds a GSF set on the Magical Houshin rip: one archive per song in a gsflib, one boot stub per minigsf |
+| `mp2k2ochiai.py` | the arranger |
+| `spp_strategy.json` | the PCM allocation strategy chosen for each Sonic Pinball Party song |
+| `compare_renders.py` | renders originals and arrangements and compares them (aligned chroma, log-mel, loudness) |
+
+## The driver
+
+* **Sound archive:** chunks of `[u32 size][data]`: BGM, SE, waves, macros 0, macros 1, samples 0, samples 1. The game registers it once (`0x08049104`). Samples are `[u32 size incl. header][u16 rate][int8 data]`. The driver registers at most 128 per bank, and BGM channels use bank 0.
+* **Song:** `[u16 size][6 x u16 track offset]`. The six tracks are square 1, square 2, wave, noise, PCM A (FIFO A) and PCM B (FIFO B). Each FIFO plays one sample at its own timer rate; there is no software mixer.
+* **Notes:** a byte's high nibble is the length (384 / {1,2,3,4,6,8,12,16,24,32,48,64,128} ticks). Its low nibble is the pitch class in the current octave, C (re-attack) or D (rest). `D1` adds a dot and `D4` ties. Frames = ticks × 37 / tempo.
+* **Gotchas found the hard way:**
+  * the volume envelope `D2` divides by its attack time, so 0 crashes the CPU;
+  * a rest on a PCM track stops the sample;
+  * PCM pitch-table entries 50–52 are broken (usable index 0–49, with 24 = the sample's own rate);
+  * `E7 start end loop` (percent of the sample) is the only way to loop a sample.
+
+## Host
+
+Each minigsf replaces the Magical Houshin rip's boot code at `0x0800A660` (registers the game's resource 0 and plays song N). The new code registers that song's own archive and plays it. All archives sit back to back from `0x08800000` in `spp_ochiai.gsflib`, whose `_lib` is `AGB-AJOJ-JPN.gsflib`. A relocated copy of the game's own archive renders sample-identical to the original rip, which validates the method.
+
+## What the arrangement keeps and what it changes
+
+Kept from Sonic Pinball Party:
+* notes, timing, tempo and loop points;
+* the square duties and the 19 wave shapes;
+* every DirectSound sample (at 10.5 kHz, loops unrolled and resampled so they land exactly on the driver's percent loop points, with the rate adjusted so pitch is unchanged);
+* the levels: PCM through the driver's 50 % / 100 % step combined with gain baked into sample variants, so velocity × volume still comes through.
+
+Changed to the Magical Houshin style:
+* **Channel roles:**
+  * squares stay squares, the wave stays the bass;
+  * PCM B carries the drum kit;
+  * the noise drums use Magical Houshin's own hat macros;
+  * the strongest melodic PCM part gets PCM A.
+* **One sample per FIFO:** PCM notes beyond that go to PCM B when no drum plays, then to free wave time (bass notes, on Magical Houshin's bass wave 3) or free square time, and are dropped otherwise. Of 27,057 melodic PCM notes:
+
+  | Destination | Share |
+  |---|---|
+  | PCM A | 36 % |
+  | PCM B | 10 % |
+  | squares | 21 % |
+  | wave | 3 % |
+  | dropped | 31 % |
+
+  Four allocation strategies (drums or lead first × energy or note-count scoring) were rendered for every song, and the closest to the original was kept.
+* **The house echo:** a square note of an 8th or longer gives its last 16th to a copy two steps quieter, panned to alternating sides. PCM A does the same with a half-volume retrigger.
+* **Hard L/R/C panning.** PCM B side hits (everything but kick and snare) follow Magical Houshin's centre, right, centre, left pattern.
+* **Squares:** the duty "pluck" (`DE 02 02 01` style), a delayed vibrato (`DF 14 0E 03`), and envelopes that settle at 80 % or less.
+* **Lo-fi PCM:** samples played high are stored decimated (2:1 up to 16:1, low-passed), keeping timer rates near 13 kHz or below as Quintet's own samples do.
+* Every song is checked against the 128-sample limit. Only Neo Green Hill Zone (163 distinct samples) had to drop its 19 least-used ones.
+
+## Results (first 45 s of every song against the original, aligned)
+
+* **Closeness:** mean chroma similarity 0.867 (best Chu-Chu Rocket 0.948, lowest Burning Hearts 0.778), log-mel similarity 0.992, loudness +1.5 dB.
+* **Style:** z-scored distance per feature group (same statistics as `analysis/`):
+
+| Group | Arrangement to SPP | Arrangement to Ochiai games | SPP to Ochiai games |
+|---|---|---|---|
+| loudness & dynamics | 0.44 | **0.39** | 0.26 |
+| spectrum & timbre | **0.27** | 0.57 | 0.41 |
+| stereo image | 0.35 | **0.21** | 0.21 |
+| rhythm & length | 0.66 | **0.60** | 0.35 |
+| driver / hardware usage | 3.73 | **1.61** | 3.16 |
+
+The timbre stays Sonic Pinball Party's. Loudness, stereo image, rhythm and hardware use move to the Ochiai driver: two FIFO timers, the wave always on, sparse noise, a 9.7 kHz median PCM rate (Ochiai games 8.1 kHz, SPP 10.5 kHz) and side/mid −12.9 dB (Ochiai games −15.7 dB, SPP −27.4 dB). No song crashes the driver; each was run for 45 s with the CPU checked every frame.

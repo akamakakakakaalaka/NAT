@@ -141,6 +141,10 @@ The same comparison (`analysis/compare.py --target`) was run for the GBA driver 
 
 The closest MP2000 game is *Sonic Pinball Party* (overall distance 1.057). It ranks 1st overall and 1st game-weighted, and ties with *Get Ride! AmDriver* (1.063) on average rank over five views. Those views are: all eight games, game-weighted, all eight without the hardware group, build 1b, and build 1b without the hardware group. Sonic Pinball Party uses the PSG wave channel for 72 % of frames (MP2000 average 20 %) and runs DirectSound at about 10.5 kHz (MP2000 average 16 kHz), both close to the Ochiai driver. The hardware group barely separates MP2000 games here: every one is 3.9–4.2 away. The Ochiai driver clocks its two FIFOs from two timers, keeps DirectSound below full volume half the time and varies its sample rate, and no MP2000 game does any of that.
 
+## Sonic Pinball Party on the Ochiai driver
+
+`port/ochiai/` arranges all 49 Sonic Pinball Party songs for the Ochiai GBA driver in the Magical Houshin style. It includes a full decode of the driver's sound archive and bytecode, a host built on the Magical Houshin rip, and the arranger. Against the originals: mean chroma similarity 0.867, log-mel 0.992. The timbre stays close to Sonic Pinball Party while stereo, rhythm and hardware use move to the Ochiai driver (see `port/ochiai/README.md`).
+
 ## About the driver
 
 VGMPF has no detailed reconstruction of this driver. Its "Game Boy Advance sound drivers" page only lists the games. The Natsume and Iku Mizutani pages say that Mizutani reprogrammed his Game Boy driver for the GBA, adding PCM instruments, and that it was licensed to Ruby Party.
