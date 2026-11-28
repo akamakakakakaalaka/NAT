@@ -135,15 +135,15 @@ results are in [`port/README.md`](port/README.md).
 `port/` also contains `gba2gbc.py`, which arranges *Monsters, Inc.*'s GBA music for the 2001 Natsume GBC
 driver and plays it on Medarot 5's sound engine. See the second half of [`port/README.md`](port/README.md).
 
-## Ochiai driver vs MP2000
+## Quintet ("Ochiai") driver vs MP2000
 
-The same comparison (`analysis/compare.py --target`) was run for the GBA driver used by Magical Houshin (Quintet), Robot Poncots 2 (Red), Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (A.I). The driver is named here after composer Takako Ochiai, who is credited on these games. The run used 96 tracks (12 per game) against the same 8,315 MP2000 tracks. Reports: `analysis/results_ochiai/` (all eight games) and `analysis/results_ochiai_1b/` (Magical Houshin + Chobigurumi only, the plainest build).
+The same comparison (`analysis/compare.py --target`) was run for the GBA driver used by Magical Houshin (Quintet), Robot Poncots 2 (Red), Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (A.I). It is Quintet's driver: the Super Robot Taisen A/R credits list the whole sound staff as Quintet employees, with *sound program* by Masaya Hashimoto (Quintet's co-founder, director and programmer of ActRaiser), and Quintet's staff list credits him with Magical Houshin's sound driver. Quintet supplied the sound for the A.I and Red games as a contractor. The code and file names here say "Ochiai" (after composer Takako Ochiai, credited on all eight games) because that name was chosen before the credits were found. The run used 96 tracks (12 per game) against the same 8,315 MP2000 tracks. Reports: `analysis/results_ochiai/` (all eight games) and `analysis/results_ochiai_1b/` (Magical Houshin + Chobigurumi only, the plainest build).
 
 The closest MP2000 game is *Sonic Pinball Party* (overall distance 1.057). It ranks 1st overall and 1st game-weighted, and ties with *Get Ride! AmDriver* (1.063) on average rank over five views. Those views are: all eight games, game-weighted, all eight without the hardware group, build 1b, and build 1b without the hardware group. Sonic Pinball Party uses the PSG wave channel for 72 % of frames (MP2000 average 20 %) and runs DirectSound at about 10.5 kHz (MP2000 average 16 kHz), both close to the Ochiai driver. The hardware group barely separates MP2000 games here: every one is 3.9–4.2 away. The Ochiai driver clocks its two FIFOs from two timers, keeps DirectSound below full volume half the time and varies its sample rate, and no MP2000 game does any of that.
 
 ## Sonic Pinball Party on the Ochiai driver
 
-`port/ochiai/` arranges all 49 Sonic Pinball Party songs for the Ochiai GBA driver in the Magical Houshin style. It includes a full decode of the driver's sound archive and bytecode, a host built on the Magical Houshin rip, and the arranger. Against the originals: mean chroma similarity 0.867, log-mel 0.992. The timbre stays close to Sonic Pinball Party while stereo, rhythm and hardware use move to the Ochiai driver (see `port/ochiai/README.md`).
+`port/ochiai/` arranges all 49 Sonic Pinball Party songs for Quintet's GBA driver (called "Ochiai" in the code) in the Magical Houshin style. It includes a full decode of the driver's sound archive and bytecode, a host built on the Magical Houshin rip, and the arranger. Against the originals: mean chroma similarity 0.867, log-mel 0.992. The timbre stays close to Sonic Pinball Party while stereo, rhythm and hardware use move to the Ochiai driver (see `port/ochiai/README.md`).
 
 ## About the driver
 

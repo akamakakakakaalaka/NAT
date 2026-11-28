@@ -1,6 +1,6 @@
 # Sonic Pinball Party on the Ochiai driver (Magical Houshin style)
 
-`mp2k2ochiai.py` arranges MP2000 songs for the GBA sound driver of Magical Houshin (Quintet/Koei, 2002). The same driver is used by Robot Poncots 2, Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (see "Ochiai driver vs MP2000" in the main README). Sonic Pinball Party was chosen because it is the closest MP2000 game to this driver (`analysis/results_ochiai/`). All 49 songs are arranged. Nothing here contains game data. You need the Sonic Pinball Party GSF set and the Magical Houshin GSF library.
+`mp2k2ochiai.py` arranges MP2000 songs for the GBA sound driver of Magical Houshin (Quintet/Koei, 2002). It is Quintet's driver, written by Masaya Hashimoto (credited with Magical Houshin's sound driver and the sound program of Super Robot Taisen A/R). "Ochiai" in the file names refers to composer Takako Ochiai, credited on every game that uses it. The same driver is used by Robot Poncots 2, Super Robot Taisen A/R/D/J, Blender Bros. and Doubutsu-jima no Chobigurumi (see "Quintet (\"Ochiai\") driver vs MP2000" in the main README). Sonic Pinball Party was chosen because it is the closest MP2000 game to this driver (`analysis/results_ochiai/`). All 49 songs are arranged. Nothing here contains game data. You need the Sonic Pinball Party GSF set and the Magical Houshin GSF library.
 
 ```
 python3 port/ochiai/mp2k2ochiai.py <SPP set>/AGB-A3VE-USA.gsflib 0x080F9F74 <SPP set> <Magical Houshin set> <out_dir>
@@ -77,3 +77,18 @@ Changed to the Magical Houshin style:
 | driver / hardware usage | 3.73 | **1.61** | 3.16 |
 
 The timbre stays Sonic Pinball Party's. Loudness, stereo image, rhythm and hardware use move to the Ochiai driver: two FIFO timers, the wave always on, sparse noise, a 9.7 kHz median PCM rate (Ochiai games 8.1 kHz, SPP 10.5 kHz) and side/mid −12.9 dB (Ochiai games −15.7 dB, SPP −27.4 dB). No song crashes the driver; each was run for 45 s with the CPU checked every frame.
+
+## Origins
+
+* **Author:** the Super Robot Taisen A/R credits list *sound program* by Masaya Hashimoto (Quintet), with sound manager Ushio Ōtsuki and composers Akihiro Juichiya (ex-Konami) and Takako Ochiai. Quintet's staff list credits Hashimoto with Magical Houshin's sound driver. He co-founded Quintet as director and programmer of ActRaiser, Soul Blazer and ActRaiser 2.
+* **No inherited data:** a search of 1,627 GBS and 169 WonderSwan (WSR) sets found none of the driver's tables. That covers the note-length table (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 128), the 16 wave shapes (two that match elsewhere are a plain triangle and a common shape), the noise drum macros and the square tuning table. Quintet made no Game Boy or WonderSwan games.
+* **PSG behaviour:** per-frame sound-register snapshots of 4,153 songs, with 21 s of up to three songs per GBS set and 96 songs from the eight GBA games, compared on 24 features. The GBA driver stands out for:
+
+  | Trait | This driver | Game Boy average |
+  |---|---|---|
+  | Square frames on a software envelope (fixed volume, hardware envelope off) | 91–93 % | 32 % |
+  | Duty changes per second | 5 | 0.8 |
+  | Noise-register steps per second (macro drums) | 23 | 5.5 |
+  | Frames with a channel panned to one side | 45 % | 19 % |
+
+  Only 35 of 1,288 Game Boy sets (2.7 %) combine software envelopes with duty switching. The densest group is Graphic Research's 1991–1994 games (5 of 13 sets: Xerd no Densetsu, Bakenou V3, Bakenou TV '94, Ippatsu Gyakuten DX Bakenou, GI King), followed by Koei's 1999 GBC Nobunaga no Yabou and Gakkyuu Ou Yamazaki. None of them shares any data with the GBA driver, so this is a likeness in technique, not a proven ancestor.
