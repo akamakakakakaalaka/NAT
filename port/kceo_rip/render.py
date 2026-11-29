@@ -65,6 +65,7 @@ def run_extras(d, out, ex):
     for i, p in enumerate(parts, 1):
         z = os.path.join(out, f'{name} - unlisted songs (FLAC){" part %d" % i if len(parts) > 1 else ""}.zip')
         subprocess.run(['zip', '-q', '-9', '-j', z] + p, check=True)
+    shutil.rmtree(gd)
     print(name, 'unlisted:', len(fl), 'tracks', len(parts), 'zip(s)', flush=True)
 
 
@@ -102,6 +103,7 @@ def run(d, out, extra_ids=()):
     for i, p in enumerate(parts, 1):
         z = os.path.join(out, f'{name} (FLAC){" part %d" % i if len(parts) > 1 else ""}.zip')
         subprocess.run(['zip', '-q', '-9', '-j', z] + p, check=True)
+    import shutil; shutil.rmtree(gd)
     print(name, n, 'tracks', len(parts), 'zip(s)', flush=True)
     return name, n
 
