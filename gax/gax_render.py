@@ -6,7 +6,7 @@
 SETS_DIR holds one extracted GSF set per folder. Every (mini)gsf is rendered with tools/gsf2wav
 using the set's own length/fade tags; nothing is resampled, filtered or remixed. Tracks quieter
 than -45 dB RMS are reported as suspect (a broken rip renders, but near-silent). The output is
-OUT_DIR/flac/<set>/<track>.flac, OUT_DIR/qc.json and OUT_DIR/zips/GAX_PartNN_of_MM.zip, each
+OUT_DIR/flac/<set>/<track>.flac, OUT_DIR/qc.json and OUT_DIR/zips/<prefix>_PartNN_of_MM.zip, each
 zip stored (FLAC does not compress further) and split only between files.
 """
 import argparse, glob, json, os, re, struct, subprocess, zipfile
@@ -63,6 +63,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sets'); ap.add_argument('out')
     ap.add_argument('--jobs', type=int, default=4); ap.add_argument('--cap-mb', type=float, default=95)
+    ap.add_argument('--prefix', default='GAX', help='zip name prefix')
     a = ap.parse_args()
     jobs = []
     for s in sorted(os.listdir(a.sets)):
@@ -88,7 +89,7 @@ def main():
         parts[-1].append(f); size += n
     zd = os.path.join(a.out, 'zips'); os.makedirs(zd, exist_ok=True)
     for i, part in enumerate(parts, 1):
-        zp = os.path.join(zd, f'GAX_Part{i:02d}_of_{len(parts):02d}.zip')
+        zp = os.path.join(zd, f'{a.prefix}_Part{i:02d}_of_{len(parts):02d}.zip')
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
             for f in part: z.write(f, os.path.relpath(f, os.path.join(a.out, 'flac')))
         print(os.path.basename(zp), f'{os.path.getsize(zp) / 2 ** 20:.1f} MB', len(part), 'tracks')

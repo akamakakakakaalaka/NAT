@@ -1,12 +1,125 @@
-# GAX Sound Engine (Shin'en) coverage
+# GAX Sound Engine (Shin'en)
 
-The catalog lists 139 GBA games on GAX. JoshW's GSF archive (all 1,087 GBA sets checked) has a hardware rip for 51 of them, XM conversions only for 9, and nothing for 79. Matching uses each catalog game's cartridge codes against the sets' gsflib names (`AGB-XXXX-...`), then names. JoshW trims its libs, so searching for GAX strings misses most of them.
+The driver catalog lists 139 GBA games on GAX. 116 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
 
-Renders: every minigsf in each chosen set (the `[tagged]` set when JoshW has two) is run on the mGBA core with `tools/gsf2wav` at 48 kHz, using the set's own `length`/`fade` tags, and saved as FLAC with tags. Nothing is resampled, filtered or remixed. 1,170 tracks (24.5 h) from 50 games; F1 2002 (no length tags, looped with `looptime`) was done before.
+| Source | Games |
+|---|---|
+| ripped from the ROMs here (`gaxrip.py`) | 68 |
+| JoshW GSF sets only | 47 |
+| Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` | 1 |
+| not covered | 23 |
 
-Render and package: `python3 gax/gax_render.py <sets dir> <out dir>` (see the script).
+Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`tools/gsf2wav`) at 48 kHz and saved as FLAC. Three catalog rows are matched by both: That's So Raven is the same game ripped twice. The other two rows hold codes of two different games each, so the ROM rip and the JoshW set are different games. The Kim Possible row has AEYE (Revenge of Monkey Fist, on JoshW) and BKME (Kim Possible 2: Drakken's Demise, ripped here). The Cat in the Hat row has AQTE (on JoshW) and BCTE (ripped here; different song list).
 
-## Hardware rips rendered
+## Ripping from ROMs: `gaxrip.py`
+
+`gaxrip.py` is a Python port of Gaxtapper (loveemu, GPL-3.0; this file is GPL-3.0 too). It reads Gaxtapper's GSF driver blocks from a Gaxtapper source checkout instead of copying them. On top of the port it fixes the cases where a Gaxtapper-style rip is silent or wrong:
+
+* **Driver placement.** Gaxtapper writes its driver over the game's entry point. Some games keep library routines there that the engine calls (Vicarious Visions' divide veneer at 0x0800024C), so those rips crash. The driver goes into padding at the end of the ROM instead.
+* **The game's RAM image.** Most of these games copy code (the divide routine, GAX's IWRAM mixer) and data into IWRAM/EWRAM at start-up. A GSF driver never runs that code, so the engine jumps into empty RAM. `gaxrip.py` boots the real ROM on the mGBA core (`tools/gbarun`), dumps RAM after frames 0, 10 and 60, finds each block in the ROM, and adds a short ARM prelude that copies those blocks back before the driver starts.
+* **GAX 2.1x.** Its init parameters have no flags field: the game sets `+0x08` = mixing rate and `+0x0E` = 4 FX voices. Gaxtapper's v2 driver writes the 2.2/2.3 layout, which leaves no FX voices and an invalid rate, so output is about 38 dB too quiet. This is why JoshW's THPS3 set was broken. The driver's Thumb code is patched for 2.1x and the song's own rate is passed. Checked against the real game: the DirectSound timer reload is now 0xFCE1 (21.0 kHz) instead of 0xFF41 (87.8 kHz).
+* **GAX 2.0x** (2.01a–2.02C), which Gaxtapper does not identify. The entry points were found by matching code shape against the 2.11 functions (table below); for Downforce they agree with the calls the game itself makes. These engines use the 2.1x parameter layout.
+* **GAX 2.x work area.** 0x3000 bytes instead of 0x2000. Songs with many channels at 21 kHz need about 0x2800, and with less the engine's init fails silently.
+* **GAX 2.x shared FX/sample set.** Read from the game's own code (the value it stores at `+0x2C` after calling `gax2_new`). Without it, some songs have no instruments.
+* **Full 32 MB ROMs** (Happy Feet, My Animal Centre in Africa) get the driver inside their own padding.
+
+Checked against JoshW's That's So Raven set, a custom rip that runs the game's own code: waveform correlation 0.99 at zero offset. The ROM rips play about 2 dB louder because they use each song's authored volume, while that game applies its own music-volume setting on top.
+
+Lengths: each song is rendered for 8 minutes and its loop measured, by RMS envelope and by log-spectrogram self-similarity for the songs the envelope could not settle. Songs get the intro plus two loops and a 10 s fade, or the intro plus one loop when that would pass 7 minutes. Jingles, which these rips repeat, get one pass and a 1 s fade, and one-shots end with the music. One song with no loop found (CT Special Forces World1) gets 5:00 plus the fade.
+
+GAX 2.0x entry points:
+
+| Game | gax2_new | gax2_init | gax_irq | gax_play |
+|---|---|---|---|---|
+| American Tail, An - Fievel's Gold Rush (USA) (En,Es) | 0x80010c4 | 0x8001400 | 0x8001a6c | 0x8001b8c |
+| Caesars Palace Advance - Millennium Gold Edition (USA, Europe) | 0x80229ac | 0x8022ca4 | 0x8023260 | 0x8023350 |
+| Dark Arena (USA, Europe) | 0x8015530 | 0x8015828 | 0x8015dfc | 0x8015eec |
+| Dexter's Laboratory - Deesaster Strikes! (USA) (En,Fr,De,Es,It) (Rev 1) | 0x8018ca8 | 0x8018fa0 | 0x8019574 | 0x8019664 |
+| Downforce (Europe) (En,Fr,De,Es,It) | 0x800e6ec | 0x800e9e4 | 0x800efb8 | 0x800f0a8 |
+| FILA Decathlon (Europe) (En,Fr,De,Es,It,Sv) | 0x8030ff0 | 0x803132c | 0x8031998 | 0x8031ab8 |
+| M&M's - Blast! (USA) | 0x801680c | 0x8016b04 | 0x80170d8 | 0x80171c8 |
+| Mike Tyson Boxing (USA) (En,Fr,De,Es,It) | 0x801c8c4 | 0x801cc00 | 0x801d26c | 0x801d3ac |
+| Planet of the Apes (USA) (En,Fr,De,Es,It,Nl) | 0x800ec24 | 0x800ef1c | 0x800f4f0 | 0x800f5e0 |
+| Power Rangers - Time Force (USA, Europe) | 0x801e4dc | 0x801e7d4 | 0x801eda0 | 0x801ee90 |
+| Powerpuff Girls, The - Mojo Jojo A-Go-Go (USA) (En,Fr,De,Es,It,Nl) | 0x8050808 | 0x8050b14 | 0x8051144 | 0x8051264 |
+| Tang Tang (USA) | 0x8023c20 | 0x8023f18 | 0x80244d4 | 0x80245c4 |
+
+## Ripped from ROMs
+
+| ROM | GAX | Songs | Minutes |
+|---|---|---|---|
+| Action Man - Robot Atak (Europe) (En,Fr,De,Es,It) | 3.05 | 10 | 32.5 |
+| Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (USA, Europe) | 3.05 | 18 | 86.2 |
+| American Tail, An - Fievel's Gold Rush (USA) (En,Es) | 2.02B | 12 | 51.6 |
+| Ant Bully, The (USA) (En,Fr) | 3.05A | 15 | 46.8 |
+| Baldur's Gate - Dark Alliance (USA) | 3.05 | 7 | 1.8 |
+| Barbie in the 12 Dancing Princesses (USA) | 3.05A | 18 | 59.2 |
+| Bibi Blocksberg - Der Magische Hexenkreis (Germany) | 3.05A | 12 | 46.7 |
+| Bibi und Tina - Ferien auf dem Martinshof (Germany) (Rev 1) | 3.05A | 19 | 79.2 |
+| CT Special Forces (USA) (En,Fr,De,Es,It,Nl) | 2.3B | 11 | 43.4 |
+| CT Special Forces 2 - Back in the Trenches (USA) (En,Fr,De,Es,It,Nl) | 3.03A | 23 | 75.5 |
+| Cabbage Patch Kids - The Patch Puppy Rescue (USA) | 3.05A-ND | 10 | 22.0 |
+| Caesars Palace Advance - Millennium Gold Edition (USA, Europe) | v2.01a | 2 | 0.8 |
+| Camp Lazlo - Leaky Lake Games (USA) | 3.05A | 25 | 55.6 |
+| Cars - Mater-National Championship (USA) (En,Fr) | 3.05B | 10 | 30.7 |
+| Cat in the Hat, The (USA) | 3.05 | 8 | 23.2 |
+| Catwoman (USA, Europe) (En,Fr,De,Es,It,Nl) | 3.05 | 8 | 24.4 |
+| Chicken Little (USA, Europe) (En,Fr,De,Es,It,Nl) | 3.05A | 26 | 82.1 |
+| Dark Arena (USA, Europe) | v2.01b | 7 | 30.3 |
+| Dexter's Laboratory - Deesaster Strikes! (USA) (En,Fr,De,Es,It) (Rev 1) | v2.01b | 11 | 33.5 |
+| Downforce (Europe) (En,Fr,De,Es,It) | v2.01b | 9 | 44.8 |
+| Drake & Josh (USA) (En,Fr) | 3.05A | 14 | 32.8 |
+| Ed, Edd n Eddy - The Mis-Edventures (USA) (En,Fr) | 3.05A | 13 | 38.6 |
+| Enchanted - Once Upon Andalasia (USA) (En,Fr) | 3.05A | 20 | 37.1 |
+| FILA Decathlon (Europe) (En,Fr,De,Es,It,Sv) | 2.02 | 23 | 40.0 |
+| Ford Racing 3 (USA) | 3.05 | 8 | 29.5 |
+| Foster's Home for Imaginary Friends (USA) | 3.05A | 13 | 36.8 |
+| Ghost Rider (USA, Europe) (En,Fr,De,Es,It,Nl) | 3.05A | 7 | 21.8 |
+| Happy Feet (USA) (En,Fr) | 3.05B | 11 | 53.3 |
+| Harry Potter - Quidditch World Cup (USA, Europe) (En,Fr,De,Es,It,Nl,Da) | 3.03A | 1 | 0.4 |
+| Harry Potter and the Goblet of Fire (USA, Europe) (En,Fr,De,Es,It,Nl,Da) | 3.05A | 35 | 93.5 |
+| Herbie - Fully Loaded (USA) | 3.05A | 7 | 30.8 |
+| Justice League Heroes - The Flash (USA) | 3.05A | 25 | 73.6 |
+| Kill Switch (USA) | 3.05 | 11 | 41.7 |
+| Kim Possible 2 - Drakken's Demise (USA) (En,Fr) | 3.05 | 19 | 49.9 |
+| Kim Possible 3 - Team Possible (USA) (En,Fr) | 3.05A | 23 | 67.7 |
+| Kong - King of Atlantis (USA) | 3.05A | 5 | 17.3 |
+| Lizzie McGuire 2 - Lizzie Diaries (USA) (En,Fr) | 3.05 | 6 | 26.6 |
+| Looney Tunes Double Pack (USA) | 3.05A | 18 | 57.8 |
+| M&M's - Blast! (USA) | v2.01b | 21 | 53.7 |
+| Mighty Beanz - Pocket Puzzles (USA) | 3.05 | 8 | 38.8 |
+| Mike Tyson Boxing (USA) (En,Fr,De,Es,It) | 2.02C | 3 | 9.5 |
+| Monster House (USA) (En,Fr) | 3.05A | 19 | 59.7 |
+| Monster Truck Madness (USA, Europe) | 3.03A | 6 | 8.5 |
+| My Animal Centre in Africa (Europe) (En,Fr,De,Es,It) | 3.05A | 6 | 16.8 |
+| NBA Jam 2002 (USA, Europe) | 2.11 | 2 | 5.7 |
+| Next Generation Tennis (Europe) (En,Fr,De,Es,It,Pt) | 2.11 | 7 | 11.9 |
+| Pinky and the Brain - The Master Plan (Europe) (En,Fr,De,Es,It) | 2.2 | 22 | 70.9 |
+| Planet of the Apes (USA) (En,Fr,De,Es,It,Nl) | v2.01b | 5 | 16.2 |
+| Polar Express, The (USA, Europe) (En,Fr,De,Es,It) | 3.05 | 25 | 25.7 |
+| Power Rangers - Time Force (USA, Europe) | v2.01b | 13 | 36.5 |
+| Powerpuff Girls, The - Him and Seek (USA) | 3.0 | 16 | 53.6 |
+| Powerpuff Girls, The - Mojo Jojo A-Go-Go (USA) (En,Fr,De,Es,It,Nl) | 2.01C | 11 | 43.4 |
+| Road Rash - Jailbreak (USA) | 3.03A | 1 | 0.3 |
+| Scooby-Doo! - Mystery Mayhem (USA) (En,Fr) | 3.03A | 15 | 50.9 |
+| Scooby-Doo! - Unmasked (USA) (En,Fr) | 3.05A | 22 | 61.3 |
+| Sims 2, The - Pets (USA, Europe) | 3.05A | 38 | 137.6 |
+| Tang Tang (USA) | v2.01a | 10 | 25.6 |
+| Teen Titans (USA) (En,Fr) | 3.05A | 13 | 36.1 |
+| Teen Titans 2 (USA) (En,Fr) | 3.05A | 13 | 55.9 |
+| That's So Raven (USA) | 3.05 | 19 | 55.8 |
+| That's So Raven 2 - Supernatural Style (USA) (En,Fr) | 3.05A | 12 | 30.8 |
+| Tony Hawk's Pro Skater 3 (USA) | 2.11 | 14 | 53.0 |
+| Tony Hawk's Underground (USA, Europe) | 3.03A | 7 | 25.0 |
+| Top Gear Rally (USA) | 3.01 | 6 | 7.1 |
+| Top Spin 2 (USA) (En,Fr,De,Es,It) | 3.05A | 4 | 8.2 |
+| Trick Star (Europe) (En,Fr,De,Es,It) | 3.05 | 11 | 11.9 |
+| Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf (Germany) | 3.05A | 14 | 39.0 |
+| Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land (Germany) | 3.05B | 24 | 81.4 |
+| X-Men - The Official Game (USA) | 3.05A | 27 | 68.7 |
+| everGirl (USA) | 3.05A | 12 | 46.9 |
+
+## From JoshW GSF sets
 
 | Game | Set | Tracks | Minutes |
 |---|---|---|---|
@@ -59,107 +172,39 @@ Render and package: `python3 gax/gax_render.py <sets dir> <out dir>` (see the sc
 | Treasure Planet | Treasure Planet (2002-10-31)(Bizzare Creations)(Disney Interactive, Ubisoft)[GBA] | 14 | 32.4 |
 | Ultimate Spider-Man | Ultimate Spider-Man (2005-09-22)(Vicarious Visions)(Activision)[GBA] | 22 | 30.3 |
 | X2 - Wolverine's Revenge | X-Men 2 - Wolverine's Revenge (2003-04-15)(Vicarious Visions)(Activision)[GBA][tagged] | 20 | 28.0 |
-| F1 2002 | F1 2002 (2003-01)(Magic Pockets SAS)(Electronic Arts)[GBA] | rendered earlier | |
+| F1 2002 | F1 2002 (2003-01)(Magic Pockets SAS)(Electronic Arts)[GBA] | 1 (rendered earlier) | |
 
-## Held back
+## Not covered
 
-* **Tony Hawk's Pro Skater 3** (GAX 2.11, Gaxtapper set): plays about 38 dB too quietly. Its DirectSound timer runs at about 87.8 kHz (reload 0xFF41) instead of a GAX mixing rate, and putting a real rate in the parameter block's mixing-rate field (offset 0x0C) either changes nothing or silences it. Gaxtapper's own README says GAX 2.x support is unstable (issue #25: GAX 2.1 extracts but is broken), so the rip itself is at fault.
-* **Ed, Edd n Eddy - Jawbreakers!** was matched by name but is an MP2000 game, so it is not part of this.
+* **GAX 1.99d** (Fortress, European Super League): the ROMs were provided, but this engine generation has a different song header (no volume field, so the pointers shift) and different engine code. Not supported.
+* **No ROM or GSF set available:**
 
-## XM conversions only (no GSF, not rendered as GBA audio)
-
-* Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies
-* Cars - Mater-National Championship
-* Downforce
-* Drake & Josh
-* Ed, Edd n Eddy - The Mis-Edventures
-* Monster Truck Madness
-* NBA Jam 2002
-* Tony Hawk's Underground
-* Top Gear Rally
-
-## Not on JoshW (need a ROM dump to rip)
-
-| Game | Codes |
-|---|---|
-| Action Man - Robot Atak | BACP |
-| American Dragon - Jake Long - Rise of the Huntsclan | BAPE |
-| American Tail, An - Fievel's Gold Rush | AFGE; AFGP |
-| Ant Bully, The | BUYE; BUYP |
-| Baldur's Gate - Dark Alliance | BGDE; BGDP |
-| Barbie - The Princess and the Pauper | BAUE; BAUP |
-| Barbie and the Magic of Pegasus | BE5E; BE5P |
-| Barbie in the 12 Dancing Princesses | BB3E; BB3P |
-| Bibi Blocksberg - Der Magische Hexenkreis | BBXD |
-| Bibi und Tina - Ferien auf dem Martinshof | BUXD |
-| Cabbage Patch Kids - The Patch Puppy Rescue | BCGE; BCGP |
-| Caesars Palace Advance - Millennium Gold Edition | ACPE |
-| Camp Lazlo - Leaky Lake Games | BLCE; BLCP |
-| Catwoman | BCWE |
-| Chicken Little | BCHE; BCHJ |
-| Corvette | AVCE |
-| Crash Bandicoot Advance | ACUJ |
-| Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! | BKDJ |
-| CT Special Forces | AC7E; AC7P |
-| CT Special Forces 2 - Back in the Trenches | A9CE; A9CP |
-| Dark Arena | ADAE |
-| Dexter's Laboratory - Deesaster Strikes! | ADLE; ADLP |
-| Enchanted - Once Upon Andalasia | BZRE |
-| European Super League | AELP |
-| everGirl | BEVE |
-| F-14 Tomcat | AFTE |
-| FILA Decathlon | AFLP |
-| Ford Racing 3 | BF3E; BF3P |
-| Fortress | AFOE |
-| Foster's Home for Imaginary Friends | BFYE; BFYP |
-| Frogger Advance - The Great Quest | AFQE; AFQP |
-| Ghost Rider | BR8E |
-| Golden Nugget Casino | BGGE |
-| Happy Feet | BH3E; BH3P |
-| Harry Potter - Quidditch World Cup | BHPE; BHPJ |
-| Harry Potter and the Goblet of Fire | BH8E |
-| Herbie - Fully Loaded | B8FE; B8FP |
-| Home on the Range | BHME; BHMP |
-| Justice League Heroes - The Flash | BJHE; BJHP |
-| Kill Switch | BKHE; BKHP |
-| Kim Possible 3 - Team Possible | BQPE |
-| Kong - King of Atlantis | BK7E; BK7P |
-| Lizzie McGuire 2 - Lizzie Diaries | BL2E |
-| M&M's - Blast! | AMLE |
-| Mighty Beanz - Pocket Puzzles | BMBE |
-| Mike Tyson Boxing | AM6E; AM9P |
-| Monster House | BQ7E; BQ7P; BQ7X |
-| Mortal Kombat Advance | AM5E; AM5P |
-| My Animal Centre in Africa | BFRP |
-| Next Generation Tennis | ATXP |
-| Pinky and the Brain - The Master Plan | APIP |
-| Planet of the Apes | AYNE; AYNP |
-| Polar Express, The | BPXE |
-| Power Rangers - Time Force | APRD; APRE; APRF |
-| Powerpuff Girls, The - Him and Seek | AP5E; AP5P |
-| Powerpuff Girls, The - Mojo Jojo A-Go-Go | APTE; APTP |
-| Road Rash - Jailbreak | A9RE; A9RP |
-| Salt Lake 2002 | AS5E; AWGP |
-| Scooby-Doo! - Mystery Mayhem | BMME; BMMP |
-| Scooby-Doo! - Unmasked | B25E; B25X; B25Y |
-| Sims 2, The - Pets | B4OE; B4OX |
-| Spyro Advance - Wakuwaku Tomodachi Daisakusen! | BS8J |
-| SSX 3 | BSXE |
-| Suite Life of Zack & Cody, The - Tipton Caper | BZCE |
-| Super Hornet FA 18F | BF8E |
-| Tak - The Great Juju Challenge | BJWE; BJWX |
-| Tang Tang | ATAE; ATAP |
-| Teen Titans | BBLE |
-| Teen Titans 2 | BZUE |
-| That's So Raven 2 - Supernatural Style | BZSE |
-| Tony Hawk's Downhill Jam | BXSE; BXSP |
-| Tony Hawk's Pro Skater 2 | ATHD; ATHE; ATHF; ATHJ |
-| Tony Hawk's Pro Skater 4 | AT6E |
-| Top Spin 2 | B27E; B27P |
-| Trick Star | B9SP |
-| Unfabulous | BU4E |
-| Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf | BWUD |
-| Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land | BXWD |
-| X-Men - The Official Game | B3XE; B3XP |
+  * American Dragon - Jake Long - Rise of the Huntsclan (BAPE)
+  * Barbie - The Princess and the Pauper (BAUE; BAUP)
+  * Barbie and the Magic of Pegasus (BE5E; BE5P)
+  * Corvette (AVCE)
+  * Crash Bandicoot Advance (ACUJ)
+  * Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (BKDJ)
+  * F-14 Tomcat (AFTE)
+  * Frogger Advance - The Great Quest (AFQE; AFQP)
+  * Golden Nugget Casino (BGGE)
+  * Home on the Range (BHME; BHMP)
+  * Mortal Kombat Advance (AM5E; AM5P)
+  * Salt Lake 2002 (AS5E; AWGP)
+  * Spyro Advance - Wakuwaku Tomodachi Daisakusen! (BS8J)
+  * SSX 3 (BSXE)
+  * Suite Life of Zack & Cody, The - Tipton Caper (BZCE)
+  * Super Hornet FA 18F (BF8E)
+  * Tak - The Great Juju Challenge (BJWE; BJWX)
+  * Tony Hawk's Downhill Jam (BXSE; BXSP)
+  * Tony Hawk's Pro Skater 2 (ATHD; ATHE; ATHF; ATHJ)
+  * Tony Hawk's Pro Skater 4 (AT6E)
+  * Unfabulous (BU4E)
 
 Crash Bandicoot Advance (ACUJ) is the Japanese release of The Huge Adventure, so its music is covered by that set.
+
+## Files
+
+* `gaxrip.py`: the ripper (above).
+* `gax_render.py`: renders GSF sets to tagged FLAC, flags near-silent tracks and packs zips under 100 MB.
+
