@@ -418,6 +418,19 @@ def build(rom, p, blocks, outdir, name, sections=()):
     return entry, files
 
 
+def plays(minigsf, secs=10):
+    """True when the first seconds of a render are not silent; None when gsf2wav is missing."""
+    import subprocess, tempfile, wave
+    exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'gsf2wav')
+    if not os.path.exists(exe): return None
+    fd, w = tempfile.mkstemp(suffix='.wav'); os.close(fd)
+    subprocess.run([exe, minigsf, w, '16384', str(secs), '0'], capture_output=True)
+    try:
+        with wave.open(w) as f: data = f.readframes(f.getnframes())
+    finally: os.remove(w)
+    return any(b not in (0, 0xFF) for b in data[::2][:]) and max(abs(int.from_bytes(data[i:i + 2], 'little', signed=True)) for i in range(0, len(data) - 1, 64)) > 32
+
+
 def unpack_gsflib(path, blocks):
     """a (Gaxtapper-made) .gsflib as a plain ROM image: the program section unpacked, an installed
     GSF driver (recognised by its first 0x28 bytes) erased and the ROM header branch pointed back
@@ -480,7 +493,18 @@ def main():
     secs = [] if a.no_boot_image else boot_sections(rom_path, a.outdir)
     if rom_path != a.rom: os.remove(rom_path)
     for d, s_, n in secs: print(f'  boot image: {n:#x} bytes ROM {s_:#x} -> RAM {d:#x}')
-    entry, files = build(rom, p, driver_blocks(a.gaxtapper), a.outdir, name, secs)
+    blocks = driver_blocks(a.gaxtapper)
+    entry, files = build(rom, p, blocks, a.outdir, name, secs)
+    if secs and files and plays(os.path.join(a.outdir, files[0])) is False:
+        # the restored image can also break a game (Mortal Kombat Advance): try without it
+        print('  first song is silent with the start-up RAM image; rebuilding without it')
+        for f in files: os.remove(os.path.join(a.outdir, f))
+        entry, files2 = build(rom, p, blocks, a.outdir, name, [])
+        if plays(os.path.join(a.outdir, files2[0])) is False:
+            print('  still silent without it; keeping the RAM image')
+            for f in files2: os.remove(os.path.join(a.outdir, f))
+            entry, files2 = build(rom, p, blocks, a.outdir, name, secs)
+        files = files2
     print(f'driver at {entry:#x}, {len(files)} minigsf written to {a.outdir}')
 
 

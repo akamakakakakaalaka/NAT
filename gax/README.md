@@ -1,14 +1,15 @@
 # GAX Sound Engine (Shin'en)
 
-The driver catalog lists 139 GBA games on GAX. 130 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
+The driver catalog lists 139 GBA games on GAX. 134 of them are now rendered, and the other 5 share their music with games that are on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
 
 | Source | Games |
 |---|---|
-| ripped from the ROMs here (`gaxrip.py`) | 78 |
+| ripped from the ROMs here (`gaxrip.py`) | 82 |
 | GAX 1.99 games ripped with `gaxrip_v1.py` | 4 |
 | JoshW GSF sets only | 47 |
 | Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` (`gaxrip.py AGB-AT3E-USA.gsflib out --gaxtapper ...`) | 1 |
-| not covered | 9 |
+| same soundtrack as a rendered game (below) | 5 |
+| not covered | 0 |
 
 Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`tools/gsf2wav`) at 48 kHz and saved as FLAC. Three catalog rows are matched by both: That's So Raven is the same game ripped twice. The other two rows hold codes of two different games each, so the ROM rip and the JoshW set are different games. The Kim Possible row has AEYE (Revenge of Monkey Fist, on JoshW) and BKME (Kim Possible 2: Drakken's Demise, ripped here). The Cat in the Hat row has AQTE (on JoshW) and BCTE (ripped here; different song list).
 
@@ -189,21 +190,20 @@ GAX 1.99d (Fortress, European Super League, Tony Hawk's Pro Skater 2) and 1.99f 
 * **Music start.** The game boots with no input. The first sample where the renders of two different songs differ is the music start, written as `skip`. It is 0.39 s for F-14, 5.88 s for THPS2 and 8.86 s for Fortress; for European Super League (one song) it is the first sound.
 * **Lengths.** Fortress, F-14 and European Super League are measured as for the other games. THPS2's tracks never loop within 15 minutes; the only repeat is the game's 326.8 s attract cycle, which starts 33.75 s after the music. So THPS2 tracks get a fixed 3:00 from the music start plus a 10 s fade. Game sound effects from the attract demo could be mixed in after the first 34 s; this was not ruled out.
 
-## Not covered
+## Same soundtrack as a rendered game
 
-* **No ROM or GSF set available:**
+Per the requester, these five carry the same music as a game rendered here, so they are not ripped separately:
 
-  * Barbie - The Princess and the Pauper (BAUE; BAUP): the uploaded archive was truncated
-  * Crash Bandicoot Advance (ACUJ)
-  * Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (BKDJ)
-  * Frogger Advance - The Great Quest (AFQE; AFQP)
-  * Golden Nugget Casino (BGGE)
-  * Mortal Kombat Advance (AM5E; AM5P)
-  * Spyro Advance - Wakuwaku Tomodachi Daisakusen! (BS8J)
-  * Super Hornet FA 18F (BF8E)
-  * Tony Hawk's Downhill Jam (BXSE; BXSP)
+* Golden Nugget Casino: Caesars Palace Advance - Millennium Gold Edition
+* Super Hornet FA 18F: F-14 Tomcat
+* Crash Bandicoot Advance (Japan, ACUJ): Crash Bandicoot - The Huge Adventure
+* Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (Japan): Crash Bandicoot Purple - Ripto's Rampage
+* Spyro Advance - Wakuwaku Tomodachi Daisakusen! (Japan): Spyro Orange - The Cortex Conspiracy
 
-Crash Bandicoot Advance (ACUJ) is the Japanese release of The Huge Adventure, so its music is covered by that set.
+## Notes on single games
+
+* Mortal Kombat Advance (GAX 2.01b): restoring the game's start-up RAM image breaks its driver (the CPU ends in the exception vectors), so `gaxrip.py` now test-renders the first song and rebuilds without the image when the result is silent.
+* Frogger Advance (GAX 2.11): the game's code passes no shared FX set; the songs play without one.
 
 ## Files
 
