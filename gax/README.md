@@ -1,13 +1,13 @@
 # GAX Sound Engine (Shin'en)
 
-The driver catalog lists 139 GBA games on GAX. 116 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
+The driver catalog lists 139 GBA games on GAX. 120 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
 
 | Source | Games |
 |---|---|
-| ripped from the ROMs here (`gaxrip.py`) | 68 |
+| ripped from the ROMs here (`gaxrip.py`) | 72 |
 | JoshW GSF sets only | 47 |
 | Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` (`gaxrip.py AGB-AT3E-USA.gsflib out --gaxtapper ...`) | 1 |
-| not covered | 23 |
+| not covered | 19 |
 
 Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`tools/gsf2wav`) at 48 kHz and saved as FLAC. Three catalog rows are matched by both: That's So Raven is the same game ripped twice. The other two rows hold codes of two different games each, so the ROM rip and the JoshW set are different games. The Kim Possible row has AEYE (Revenge of Monkey Fist, on JoshW) and BKME (Kim Possible 2: Drakken's Demise, ripped here). The Cat in the Hat row has AQTE (on JoshW) and BCTE (ripped here; different song list).
 
@@ -49,6 +49,10 @@ GAX 2.0x entry points:
 
 | ROM | GAX | Songs | Minutes |
 |---|---|---|---|
+| American Dragon - Jake Long - Rise of the Huntsclan (USA, Europe) | 3.05A | 28 | |
+| Barbie and the Magic of Pegasus (USA) | 3.05A | 19 | |
+| Salt Lake 2002 (USA) | 2.11 | 6 | |
+| Tak - The Great Juju Challenge (USA, Europe) | 3.05A | 30 | |
 | Action Man - Robot Atak (Europe) (En,Fr,De,Es,It) | 3.05 | 10 | 32.5 |
 | Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (USA, Europe) | 3.05 | 18 | 86.2 |
 | American Tail, An - Fievel's Gold Rush (USA) (En,Es) | 2.02B | 12 | 51.6 |
@@ -180,9 +184,7 @@ GAX 2.0x entry points:
 * **GAX 1.99d** (Fortress, European Super League): the ROMs were provided, but this engine generation has a different song header (no volume field, so the pointers shift) and different engine code. Not supported.
 * **No ROM or GSF set available:**
 
-  * American Dragon - Jake Long - Rise of the Huntsclan (BAPE)
   * Barbie - The Princess and the Pauper (BAUE; BAUP)
-  * Barbie and the Magic of Pegasus (BE5E; BE5P)
   * Corvette (AVCE)
   * Crash Bandicoot Advance (ACUJ)
   * Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (BKDJ)
@@ -191,12 +193,10 @@ GAX 2.0x entry points:
   * Golden Nugget Casino (BGGE)
   * Home on the Range (BHME; BHMP)
   * Mortal Kombat Advance (AM5E; AM5P)
-  * Salt Lake 2002 (AS5E; AWGP)
   * Spyro Advance - Wakuwaku Tomodachi Daisakusen! (BS8J)
   * SSX 3 (BSXE)
   * Suite Life of Zack & Cody, The - Tipton Caper (BZCE)
   * Super Hornet FA 18F (BF8E)
-  * Tak - The Great Juju Challenge (BJWE; BJWX)
   * Tony Hawk's Downhill Jam (BXSE; BXSP)
   * Tony Hawk's Pro Skater 2 (ATHD; ATHE; ATHF; ATHJ)
   * Tony Hawk's Pro Skater 4 (AT6E)
