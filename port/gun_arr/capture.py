@@ -177,3 +177,47 @@ if __name__ == '__main__':
     mg, frames = sys.argv[1], int(sys.argv[2])
     lib = None
     si, pcm, cgb = capture(mg, frames, '/tmp/_cap.bin' if len(sys.argv) < 4 else sys.argv[3])
+
+
+# ---------------------------------------------------------------- KCE Osaka (J-League Pocket) PSG
+# J-League Pocket's own sequencer writes the PSG registers itself (not through MP2000's CGB channels).
+# Its voice structs (0x6C bytes, in IWRAM) start with the channel's SOUNDCNT bit mask and the two
+# register addresses it writes; +0x33 is the note (pulse sounds at note + 36, wave at note + 24, via the
+# table at 0x080626BC), +0x2A the channel volume (0 = silent).
+KCEO_REGS = {0x04000064: 'sq1', 0x0400006C: 'sq2', 0x04000074: 'wave', 0x0400007C: 'noise'}
+KCEO_GAIN = {'sq1': 1, 'sq2': 1, 'wave': 3, 'noise': 4}
+
+
+def kceo_structs(minigsf, tmp, frame=300):
+    w = probe(minigsf, frame, 0x03000000, 0x2000, tmp)[-1]
+    W = struct.unpack('<%dI' % (len(w) // 4), w)
+    found = {}
+    for i in range(2, len(W)):
+        k = KCEO_REGS.get(W[i])
+        if k and k not in found and W[i - 1] == W[i] - (4 if k in ('sq2', 'noise') else 2) and W[i - 2] & 0xFF == 0:
+            found[k] = 0x03000000 + 4 * i - 8
+    return found
+
+
+def kceo_psg(minigsf, frames, tmp):
+    S = kceo_structs(minigsf, tmp)
+    if not S: return []
+    lo = min(S.values()); hi = max(S.values()) + 0x6C
+    rows = probe(minigsf, frames, lo, (hi - lo) // 4, tmp)
+    notes = []
+    for kind, base in S.items():
+        o = base - lo; cur = None; pv = 0; pn = None
+        for f, r in enumerate(rows):
+            v = r[o + 0x2A]; n = r[o + 0x33]
+            start = v > 0 and (pv == 0 or v > pv or (n != pn and kind != 'noise'))
+            if cur is not None and (start or v == 0):
+                cur['f1'] = f; notes.append(cur); cur = None
+            if start:
+                midi = None if kind == 'noise' else float(n + (24 if kind == 'wave' else 36))
+                cur = dict(f0=f, ch=kind, kind=kind, wave=0, freqs=[n], level=v, env=[v * KCEO_GAIN[kind]], key=n, mk=0, vel=0,
+                           track=0, midi=midi, freq=n, peak_env=v * KCEO_GAIN[kind])
+            elif cur is not None:
+                cur['env'].append(v * KCEO_GAIN[kind]); cur['peak_env'] = max(cur['peak_env'], v * KCEO_GAIN[kind])
+            pv, pn = v, n
+        if cur is not None: cur['f1'] = len(rows); notes.append(cur)
+    return notes

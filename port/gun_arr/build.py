@@ -24,7 +24,7 @@ def transcribe_set(src, work):
     cache = os.path.join(work, 'transcripts.pkl')
     if os.path.exists(cache):
         T = pickle.load(open(cache, 'rb'))
-        if all(t.get('retried') for t in T): return T
+        if all(t.get('retried') and t.get('psg_checked') for t in T): return T
         lib = [f for f in os.listdir(src) if f.endswith('.gsflib')][0]
         rom = load(os.path.join(src, lib))[2]
         for t in T:                      # earlier caches: retry long songs without a loop
@@ -35,6 +35,13 @@ def transcribe_set(src, work):
                 si, pcm, cgb = capture.capture(os.path.join(src, t['file']), frames, os.path.join(work, '_probe.bin'))
                 t['notes'] = capture.transcribe(si, pcm, cgb, rom); t['frames'] = frames
                 t['loop'] = capture.find_loop(t['notes'], frames); print('retry', t['file'], t['loop'], flush=True)
+        for t in T:                      # earlier caches: add PSG a sequencer drives itself
+            if t.get('psg_checked'): continue
+            t['psg_checked'] = True
+            if not any(n['kind'] != 'pcm' for n in t['notes']):
+                ps = capture.kceo_psg(os.path.join(src, t['file']), t['frames'], os.path.join(work, '_probe.bin'))
+                t['notes'] = sorted(t['notes'] + ps, key=lambda n: (n['f0'], str(n['ch'])))
+                print('psg', t['file'], len(ps), flush=True)
         pickle.dump(T, open(cache, 'wb'))
         return T
     lib = [f for f in os.listdir(src) if f.endswith('.gsflib')][0]
@@ -46,13 +53,17 @@ def transcribe_set(src, work):
         frames = int((L + 6) * FPS)
         si, pcm, cgb = capture.capture(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin'))
         notes = capture.transcribe(si, pcm, cgb, rom)
+        if not cgb or not any(n['kind'] != 'pcm' for n in notes):   # a sequencer that drives the PSG itself
+            notes = sorted(notes + capture.kceo_psg(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin')), key=lambda n: (n['f0'], str(n['ch'])))
         loop = capture.find_loop(notes, frames) if notes else None
         if loop is None and L > 20:      # a long loop: capture long enough to hold two of them
             frames = int(L * 2.5 * FPS)
             si, pcm, cgb = capture.capture(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin'))
             notes = capture.transcribe(si, pcm, cgb, rom)
+            if not any(n['kind'] != 'pcm' for n in notes):
+                notes = sorted(notes + capture.kceo_psg(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin')), key=lambda n: (n['f0'], str(n['ch'])))
             loop = capture.find_loop(notes, frames)
-        out.append(dict(file=mg, tags=tg, frames=frames, notes=notes, loop=loop, retried=True))
+        out.append(dict(file=mg, tags=tg, frames=frames, notes=notes, loop=loop, retried=True, psg_checked=True))
         print(mg, len(notes), loop, flush=True)
     pickle.dump(out, open(cache, 'wb'))
     return out
@@ -69,6 +80,14 @@ def main():
     hrom = gun.load_psf(os.path.join(hostdir, H['lib']))[1]
     hinst = json.load(open(os.path.join(HERE, 'data', f'{code}_inst.json')))
     A = arrange.Arranger(hrom, hinst, srom)
+    shp = os.path.join(work, 'sample_shift.json')        # tune.py: per-sample pitch-class corrections
+    shift = {int(k, 16): v for k, v in json.load(open(shp)).items()} if os.path.exists(shp) else {}
+    for s in T:
+        for n in s['notes']:
+            if n['kind'] == 'pcm' and n['midi'] is not None and not n.get('shifted'):
+                n['midi_raw'] = n['midi']; n['shifted'] = True
+            if n.get('shifted'):
+                n['midi'] = n['midi_raw'] + shift.get(n['wave'], 0)
     songs, meta = [], []
     for i, s in enumerate(T):
         if only and i not in only: continue

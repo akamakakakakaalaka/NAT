@@ -19,6 +19,8 @@ Nothing here contains game data or audio. You need:
 ```sh
 python3 port/gun_arr/audition.py ARVJ "<Rave GSF set>/" work     # measure the host's instruments -> data/ARVJ_inst.json
 python3 port/gun_arr/build.py "<Battle B-Daman set>" ARVJ "<Rave set>/" out_bd "Battle B-Daman"
+python3 port/gun_arr/tune.py "<Battle B-Daman set>" out_bd/work                 # optional: sample tuning from the audio,
+python3 port/gun_arr/build.py ...                                                 #   then rebuild
 python3 port/gun_arr/render.py out_bd "<Battle B-Daman set>"     # FLACs (intro + 2 loops + fade) and chroma scores
 ```
 
@@ -29,6 +31,7 @@ python3 port/gun_arr/render.py out_bd "<Battle B-Daman set>"     # FLACs (intro 
 | `gun.py` | GUN (2002) song reader / writer, table locator, GSF set builder |
 | `capture.py` | note transcription of any MP2000-mixer game from the mixer's channel structs, plus exact loop finding |
 | `audition.py` | host instrument measurement on the real driver: pitch, pitch class, chord samples, timbre, drum spectra |
+| `tune.py` | per-sample pitch-class correction against the original audio |
 | `arrange.py` | the arranger: sample matching, voice allocation, levels |
 | `build.py`, `render.py` | the pipeline |
 | `data/` | the measured host instrument tables |
@@ -97,6 +100,21 @@ sample's own tuning measured by YIN on its PCM. All of J-League Pocket's samples
 (15768 Hz) and sound at whatever pitch they were recorded at; its most-used sample plays an A where the
 rate says C. Without that correction the arrangement's chroma score halves. CGB notes use the channel's
 MIDI key.
+
+**J-League Pocket's PSG.** Its sequencer also writes the wave and noise channels itself. Its PSG voice
+structs (0x6C bytes in IWRAM) begin with the channel's SOUNDCNT mask and the two register addresses they
+write, so they are found by that pattern:
+- `+0x33` is the note: pulse sounds at note + 36, wave at note + 24, through its table at `0x080626BC`.
+- `+0x2A` is the volume.
+
+Logging them per frame gives the wave-channel bass and the noise drums, which the mixer never sees.
+
+**Sample tuning from the audio (`tune.py`).** Some samples defeat any pitch estimate from their PCM: pads
+and chords are aperiodic, and some samples have a dominant harmonic. For each pitched sample, `tune.py`
+scores its notes' pitch classes against the original render's chroma under each of the 12 shifts, summed
+over every song that uses it. A clear winner is kept, except ±5: a part's notes also correlate with the
+key a fourth or fifth away, so that shift is ambiguous. In J-League Pocket this fixes a pad (0x838ED70)
+that sounded a tritone away from its transcription.
 
 **Loops.** A loop is the shortest exact repeat of the onset sequence (sample and pitch, ±2 frames of
 sequencer jitter). It is found on transcripts as long as JoshW's two-loop lengths, or 2.5× that for long
