@@ -243,28 +243,66 @@ def bl_sites(rom, target):
     return out
 
 
-def game_fx_v2(rom, new_addr):
-    """GAX 2.x: the FX/shared sample set the game passes at params+0x2C, read from the game's own
-    code after its call to gax2_new: a ROM pointer loaded from the literal pool and stored at
-    [rY,#X] where the song is stored right after it at [rY,#X+4]. X is 0x2C, or 0x2C plus the
-    offset of the parameter block when the game embeds it in a bigger structure (Time Force)."""
+def game_params_v2(rom, new_addr):
+    """GAX 2.x: what the game itself passes to the engine, read from its own code around its call
+    to gax2_new. A small symbolic tracker follows the Thumb code from the calling function's start:
+    registers are 'base register + offset' or literal-pool constants (movs/adds/ldr =lit), so the
+    parameter block is found even when the game embeds it in a bigger structure and stores through
+    computed registers (Power Rangers: Time Force at +0x2C, Frogger Advance at +0x58).
+    Returns {'fx': shared FX/sample set at +0x2C, 'voices': FX voice count at +0x0E,
+    'work': work area address at +0x00, 'work_size': its size at +0x04} (0 = unknown)."""
+    out = {'fx': 0, 'voices': 0, 'work': 0, 'work_size': 0}
     for o in bl_sites(rom, new_addr):
-        regs, stores = {}, {}
-        for q in range(o + 4, o + 0x50, 2):
+        start = o
+        while start > max(0, o - 0x200) and (u16(rom, start) & 0xFF00) != 0xB500: start -= 2
+        regs = {r: ('r', r, 0) for r in range(8)}
+        P = None; stores = {}
+        q = start
+        while q < o + 0x80:
             h = u16(rom, q)
-            if (h & 0xF800) == 0x4800:                                  # ldr rX,[pc,#imm]
+            if q == o:                                           # bl gax2_new: r0 is the parameter block
+                P = regs[0]; q += 4
+                for r in range(4): regs[r] = ('?', q, r)
+                continue
+            if (h & 0xF800) == 0xF000: q += 4; [regs.__setitem__(r, ('?', q, r)) for r in range(4)]; continue
+            if (h & 0xF800) == 0x4800:                           # ldr rd,[pc,#imm]
                 a = ((ROM + q + 4) & ~3) + (h & 0xFF) * 4
-                if 0 <= a - ROM < len(rom) - 4: regs[(h >> 8) & 7] = u32(rom, a - ROM)
-            elif (h & 0xF800) == 0x6000:                                # str rX,[rY,#imm5*4]
-                stores.setdefault(((h >> 3) & 7, ((h >> 6) & 0x1F) * 4), regs.get(h & 7))
-            elif (h & 0xFF00) == 0x4600 or (h & 0xF800) == 0x6800:     # mov/ldr: register changes
-                regs.pop(h & 7, None)
-        for (base, x), v in stores.items():          # the parameter block itself: +0x2C
-            if x == 0x2C and v and is_rom(v): return v
-        for (base, x), v in stores.items():          # embedded block: FX at X, song at X+4
-            if v and is_rom(v) and x > 0x2C and (x - 0x2C) % 4 == 0 and (base, x + 4) in stores:
-                return v
-    return 0
+                regs[(h >> 8) & 7] = ('lit', u32(rom, a - ROM)) if 0 <= a - ROM < len(rom) - 4 else ('?', q, 0)
+            elif (h & 0xF800) == 0x2000:                         # movs rd,#imm
+                regs[(h >> 8) & 7] = ('lit', h & 0xFF)
+            elif (h & 0xF800) == 0x3000:                         # adds rd,#imm8
+                d = (h >> 8) & 7; v = regs[d]
+                regs[d] = (v[0], v[1], v[2] + (h & 0xFF)) if v[0] == 'r' else ('lit', v[1] + (h & 0xFF)) if v[0] == 'lit' else ('?', q, d)
+            elif (h & 0xFE00) == 0x1C00:                         # adds rd,rn,#imm3
+                n, d, imm = (h >> 3) & 7, h & 7, (h >> 6) & 7; v = regs[n]
+                regs[d] = (v[0], v[1], v[2] + imm) if v[0] == 'r' else ('lit', v[1] + imm) if v[0] == 'lit' else ('?', q, d)
+            elif (h & 0xF800) == 0x0000 and ((h >> 6) & 0x1F):   # lsls rd,rn,#imm
+                n, d, sh = (h >> 3) & 7, h & 7, (h >> 6) & 0x1F; v = regs[n]
+                regs[d] = ('lit', (v[1] << sh) & 0xFFFFFFFF) if v[0] == 'lit' else ('?', q, d)
+            elif (h & 0xF800) in (0x6000, 0x8000):               # str / strh rs,[rn,#imm]
+                n, sv = (h >> 3) & 7, regs[h & 7]; imm = ((h >> 6) & 0x1F) * (4 if h & 0xF800 == 0x6000 else 2)
+                b = regs[n]
+                if b[0] == 'r': stores[('r', b[1], b[2] + imm)] = sv
+                elif b[0] == 'lit': stores[('abs', 0, b[1] + imm)] = sv
+            elif (h & 0xFE00) == 0x5000:                         # str rs,[rn,rm]
+                pass
+            elif (h & 0xF800) in (0x6800, 0x8800, 0x7800) or (h & 0xFF00) in (0x4600, 0x1800):
+                d = h & 7 if (h & 0xFF00) != 0x4600 else (h & 7) | ((h >> 4) & 8)
+                if d < 8: regs[d] = ('?', q, d)
+            q += 2
+        if not P or P[0] not in ('r', 'lit'): continue
+        get = (lambda off: stores.get(('r', P[1], P[2] + off))) if P[0] == 'r' else (lambda off: stores.get(('abs', 0, P[1] + off)))
+        fx, vo, wk, ws = get(0x2C), get(0x0E), get(0x00), get(0x04)
+        if fx and fx[0] == 'lit' and is_rom(fx[1]): out['fx'] = fx[1]
+        if vo and vo[0] == 'lit' and 0 < vo[1] <= 16: out['voices'] = vo[1]
+        if wk and wk[0] == 'lit' and is_ram(wk[1]): out['work'] = wk[1]
+        if ws and ws[0] == 'lit' and 0x400 <= ws[1] <= 0x10000: out['work_size'] = ws[1]
+        if out['fx'] or out['voices'] or out['work']: return out
+    return out
+
+
+def game_fx_v2(rom, new_addr):
+    return game_params_v2(rom, new_addr)['fx']
 
 
 def driver_blocks(gaxtapper_src):
@@ -342,6 +380,18 @@ def prelude(sections, driver_addr, addr):
 
 
 def build(rom, p, blocks, outdir, name, sections=()):
+    gp = game_params_v2(bytes(rom), p['new']) if p['major'] == 2 else {'fx': 0, 'voices': 0, 'work': 0, 'work_size': 0}
+    work_size = V2_WORK
+    if gp['work']:
+        # at least V2_WORK (some games size it for their common case only: FILA Decathlon 0xC80), but an
+        # IWRAM work area must stay below the stacks at 0x03007000
+        work_size = max(gp['work_size'], V2_WORK)
+        if 0x03000000 <= gp['work'] < 0x03008000: work_size = max(gp['work_size'], min(work_size, 0x03007000 - gp['work']))
+    if gp['work'] and sections:
+        # RAM the game hands to the engine as its work area holds engine state copied in at run
+        # time, not start-up data: never restore it (in Mortal Kombat Advance that corrupts the
+        # engine, which then stays silent)
+        sections = [x for x in sections if not (x[0] < gp['work'] + work_size and gp['work'] < x[0] + x[2])]
     rom = bytearray(rom)
     v3 = p['major'] == 3
     L = V3 if v3 else V2
@@ -366,19 +416,20 @@ def build(rom, p, blocks, outdir, name, sections=()):
     entry = ROM + o
     work = 0x03000000
     if p['wram'] and (p['wram'] & ~0xFFFFFF) == work and p['wram'] < 0x03004000: work = p['wram'] + 4
+    if gp['work']: work = gp['work']             # GAX 2.x: the same work area the game gives the engine
     if sections:
         # the game's RAM image is restored by the prelude, so the driver must not wipe RAM
         # (SWI 1 with r0 = 0xFF at +0x28) and its work area must stay clear of the image
         assert blk[0x28:0x2C] == b'\x00\x00\x01\xef'
         blk[0x28:0x2C] = struct.pack('<I', 0xE1A00000)
         used = [(d, d + n) for d, s, n in sections]
-        if any(a < work + 0x4000 and work < b for a, b in used): work = WORK_EWRAM
+        if not gp['work'] and any(a < work + 0x4000 and work < b for a, b in used): work = WORK_EWRAM
     rom[o:o + L['size']] = blk
     def w32(k, v): struct.pack_into('<I', rom, o + L[k], v)
     for k in ('new', 'init', 'irq', 'play') + (('estimate',) if v3 else ()): w32(k, p[k] | 1)
     w32('wram', work)
     if v3: rom[o + L['fximm']] = 0x30 if p['minor'] >= 5 else 0x2C
-    else: w32('wram_size', V2_WORK)
+    else: w32('wram_size', work_size)
     if p['vnum'] < 2.2:
         # GAX 2.1x has no flags field in its init parameters: the game sets +0x08 = mixing rate,
         # +0x0E = number of FX voices (4). Gaxtapper's v2 driver writes the 2.2/2.3 layout
@@ -386,7 +437,8 @@ def build(rom, p, blocks, outdir, name, sections=()):
         # invalid rate (DirectSound timer at ~88 kHz, output ~38 dB too quiet). Patch the Thumb
         # code: +0x0E = 4, leave +0x10/+0x12 at gax2_new's defaults; the rate comes from the song.
         assert bytes(rom[o + 0x6A:o + 0x7A]) == bytes.fromhex('6889e081a8892081e889608204202082')
-        struct.pack_into('<H', rom, o + 0x6A, 0x2004)                          # movs r0,#4 (strh r0,[r4,#0xE] follows)
+        voices = gp['voices'] or 4                                             # the game's own FX voice count
+        struct.pack_into('<H', rom, o + 0x6A, 0x2000 | voices)                 # movs r0,#voices (strh r0,[r4,#0xE] follows)
         struct.pack_into('<4H', rom, o + 0x72, 0x46C0, 0x46C0, 0x46C0, 0x46C0)  # drop the +0x12 / +0x10 stores
     start = entry
     if sections:
@@ -400,8 +452,7 @@ def build(rom, p, blocks, outdir, name, sections=()):
     psf(os.path.join(outdir, lib), ROM, rom)
     fx = next((s for s in p['songs'] if s['channels'] == 0), None)
     if fx is None and p['major'] == 2:
-        g = game_fx_v2(bytes(rom), p['new'])
-        if g: fx = dict(addr=g)
+        if gp['fx']: fx = dict(addr=gp['fx'])
     songs = [s for s in p['songs'] if s['channels']]
     names = [safe(s['name']) if s['name'] else f'{name}-{s["addr"]:08x}' for s in songs]
     dup = {n for n in names if names.count(n) > 1}
