@@ -170,4 +170,4 @@ Family A (A1–A4) shares one vector layout: reset `DI; LD SP,00C0h; JP`, RST he
 
 ## GAX Sound Engine (Shin'en)
 
-120 of the 139 GAX games in the GBA driver catalog are rendered on the mGBA core: 72 ripped from ROMs with `gax/gaxrip.py`, a Gaxtapper port that also handles the cases where Gaxtapper-style rips crash or play silent or quiet; 47 from JoshW's GSF sets; and Tony Hawk's Pro Skater 3, whose JoshW set was broken (GAX 2.11 parameter layout) and is re-ripped from its own library. Details, coverage lists and the render script: [`gax/`](gax/README.md).
+130 of the 139 GAX games in the GBA driver catalog are rendered on the mGBA core: 78 ripped from ROMs with `gax/gaxrip.py`, 4 GAX 1.99 games with `gax/gaxrip_v1.py`, a Gaxtapper port that also handles the cases where Gaxtapper-style rips crash or play silent or quiet; 47 from JoshW's GSF sets; and Tony Hawk's Pro Skater 3, whose JoshW set was broken (GAX 2.11 parameter layout) and is re-ripped from its own library. Details, coverage lists and the render script: [`gax/`](gax/README.md).

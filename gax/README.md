@@ -1,13 +1,14 @@
 # GAX Sound Engine (Shin'en)
 
-The driver catalog lists 139 GBA games on GAX. 120 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
+The driver catalog lists 139 GBA games on GAX. 130 of them are now rendered on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
 
 | Source | Games |
 |---|---|
-| ripped from the ROMs here (`gaxrip.py`) | 72 |
+| ripped from the ROMs here (`gaxrip.py`) | 78 |
+| GAX 1.99 games ripped with `gaxrip_v1.py` | 4 |
 | JoshW GSF sets only | 47 |
 | Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` (`gaxrip.py AGB-AT3E-USA.gsflib out --gaxtapper ...`) | 1 |
-| not covered | 19 |
+| not covered | 9 |
 
 Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`tools/gsf2wav`) at 48 kHz and saved as FLAC. Three catalog rows are matched by both: That's So Raven is the same game ripped twice. The other two rows hold codes of two different games each, so the ROM rip and the JoshW set are different games. The Kim Possible row has AEYE (Revenge of Monkey Fist, on JoshW) and BKME (Kim Possible 2: Drakken's Demise, ripped here). The Cat in the Hat row has AQTE (on JoshW) and BCTE (ripped here; different song list).
 
@@ -179,28 +180,28 @@ GAX 2.0x entry points:
 | X2 - Wolverine's Revenge | X-Men 2 - Wolverine's Revenge (2003-04-15)(Vicarious Visions)(Activision)[GBA][tagged] | 20 | 28.0 |
 | F1 2002 | F1 2002 (2003-01)(Magic Pockets SAS)(Electronic Arts)[GBA] | 1 (rendered earlier) | |
 
+## GAX 1.99: `gaxrip_v1.py`
+
+GAX 1.99d (Fortress, European Super League, Tony Hawk's Pro Skater 2) and 1.99f (F-14 Tomcat) predate the engine API that Gaxtapper's driver calls, and no existing ripper drives them. GaXM (byvar) reads every GAX version but converts to XM, which is not a hardware render. `gaxrip_v1.py` rips the way JoshW's Iridion 3D and Earthworm Jim sets do: the game itself runs and is made to play the chosen song.
+
+* **Songs** are GAX 2.x-style music entries. The 1.99d song header has no volume field, so its pointers start at `+0x08`; the layout comes from GaXM's BinarySerializer.Audio.GBA. 1.99f already has the 2.x layout.
+* **Redirection.** Every word in the ROM that holds a song entry's address (song tables, literal pools) is pointed at one proxy slot in the padding. Each minigsf writes its own song's entry into that slot, so whatever song the game starts first is that song. An entry is only absolute handler pointers, so a copy works anywhere.
+* **Music start.** The game boots with no input. The first sample where the renders of two different songs differ is the music start, written as `skip`. It is 0.39 s for F-14, 5.88 s for THPS2 and 8.86 s for Fortress; for European Super League (one song) it is the first sound.
+* **Lengths.** Fortress, F-14 and European Super League are measured as for the other games. THPS2's tracks never loop within 15 minutes; the only repeat is the game's 326.8 s attract cycle, which starts 33.75 s after the music. So THPS2 tracks get a fixed 3:00 from the music start plus a 10 s fade. Game sound effects from the attract demo could be mixed in after the first 34 s; this was not ruled out.
+
 ## Not covered
 
-* **GAX 1.99d** (Fortress, European Super League): the ROMs were provided, but this engine generation has a different song header (no volume field, so the pointers shift) and different engine code. Not supported.
 * **No ROM or GSF set available:**
 
-  * Barbie - The Princess and the Pauper (BAUE; BAUP)
-  * Corvette (AVCE)
+  * Barbie - The Princess and the Pauper (BAUE; BAUP): the uploaded archive was truncated
   * Crash Bandicoot Advance (ACUJ)
   * Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (BKDJ)
-  * F-14 Tomcat (AFTE)
   * Frogger Advance - The Great Quest (AFQE; AFQP)
   * Golden Nugget Casino (BGGE)
-  * Home on the Range (BHME; BHMP)
   * Mortal Kombat Advance (AM5E; AM5P)
   * Spyro Advance - Wakuwaku Tomodachi Daisakusen! (BS8J)
-  * SSX 3 (BSXE)
-  * Suite Life of Zack & Cody, The - Tipton Caper (BZCE)
   * Super Hornet FA 18F (BF8E)
   * Tony Hawk's Downhill Jam (BXSE; BXSP)
-  * Tony Hawk's Pro Skater 2 (ATHD; ATHE; ATHF; ATHJ)
-  * Tony Hawk's Pro Skater 4 (AT6E)
-  * Unfabulous (BU4E)
 
 Crash Bandicoot Advance (ACUJ) is the Japanese release of The Huge Adventure, so its music is covered by that set.
 
