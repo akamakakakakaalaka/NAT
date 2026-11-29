@@ -1,0 +1,98 @@
+[
+ {
+  "gbs": 1,
+  "name": "Main Menu",
+  "length": 40,
+  "fade": 10
+ },
+ {
+  "gbs": 2,
+  "name": "Cutscenes",
+  "length": 34,
+  "fade": 10
+ },
+ {
+  "gbs": 3,
+  "name": "Subscreens",
+  "length": 45,
+  "fade": 10
+ },
+ {
+  "gbs": 4,
+  "name": "Action 1",
+  "length": 56,
+  "fade": 10
+ },
+ {
+  "gbs": 5,
+  "name": "Creepy 1",
+  "length": 67,
+  "fade": 10
+ },
+ {
+  "gbs": 6,
+  "name": "Safe 1",
+  "length": 75,
+  "fade": 10
+ },
+ {
+  "gbs": 7,
+  "name": "Safe 2",
+  "length": 111,
+  "fade": 10
+ },
+ {
+  "gbs": 8,
+  "name": "Safe 3",
+  "length": 50,
+  "fade": 10
+ },
+ {
+  "gbs": 9,
+  "name": "Creepy 2",
+  "length": 106,
+  "fade": 10
+ },
+ {
+  "gbs": 10,
+  "name": "Action 2",
+  "length": 112,
+  "fade": 10
+ },
+ {
+  "gbs": 11,
+  "name": "Safe 4",
+  "length": 90,
+  "fade": 10
+ },
+ {
+  "gbs": 12,
+  "name": "Action 3",
+  "length": 90,
+  "fade": 10
+ },
+ {
+  "gbs": 13,
+  "name": "Action 4",
+  "length": 90,
+  "fade": 10
+ },
+ {
+  "gbs": 14,
+  "name": "Action 5",
+  "length": 90,
+  "fade": 10
+ },
+ {
+  "gbs": 15,
+  "name": "Boss 1",
+  "length": 58,
+  "fade": 10
+ },
+ {
+  "gbs": 16,
+  "name": "Boss 2",
+  "length": 112,
+  "fade": 10
+ }
+]

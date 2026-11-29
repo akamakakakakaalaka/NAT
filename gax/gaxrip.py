@@ -99,7 +99,7 @@ def find_first(rom, pats, start=0, regexes=()):
 
 def version(rom):
     i = rom.find(b'GAX Sound Engine ')
-    if i < 0: return '', (0, 0)
+    if i < 0: return '', (0, 0, 0.0)
     t = rom[i:i + 128].split(b'\0')[0]
     t = t.split(b'\xa9')[0].rstrip().decode('latin-1')
     m = re.search(r"GAX Sound Engine [vV]?(\d+)\.(\d+)", t)

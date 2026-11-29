@@ -1,0 +1,172 @@
+{
+ "_kit": {
+  "kick": 2,
+  "snare": 3,
+  "hat": 11,
+  "tom_lo": 63,
+  "tom_mid": 65,
+  "tom_hi": 66
+ },
+ "1": {
+  "model": "park",
+  "bass": 6,
+  "lead": 144,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "2": {
+  "model": "shady",
+  "bass": 123,
+  "lead": 122,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "3": {
+  "model": "sandy",
+  "bass": 123,
+  "lead": 96,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 96,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "4": {
+  "model": "bosslevels",
+  "bass": 139,
+  "lead": 122,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "5": {
+  "model": "dutchman",
+  "bass": 88,
+  "lead": 126,
+  "harmony_instr": 124,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 125,
+  "harmony": true,
+  "harmony_min_rows": 2
+ },
+ "6": {
+  "model": "downtown",
+  "bass": 106,
+  "lead": 96,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 102,
+  "harmony": false
+ },
+ "7": {
+  "model": "night2",
+  "bass": 146,
+  "lead": 145,
+  "harmony_instr": 96,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 24,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "8": {
+  "model": "park",
+  "bass": 6,
+  "lead": 24,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 97,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "9": {
+  "model": "mermalair",
+  "bass": 88,
+  "lead": 122,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 130,
+  "harmony": true,
+  "harmony_min_rows": 1,
+  "harmony_instr": 122
+ },
+ "10": {
+  "model": "sbblock",
+  "bass": 143,
+  "lead": 122,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 130,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "11": {
+  "model": "park",
+  "bass": 6,
+  "lead": 144,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "12": {
+  "model": "chum",
+  "bass": 123,
+  "lead": 133,
+  "harmony_instr": 133,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 136,
+  "harmony": false
+ },
+ "13": {
+  "model": "goo",
+  "bass": 6,
+  "lead": 68,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 8,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "14": {
+  "model": "opening",
+  "bass": 6,
+  "lead": 8,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "15": {
+  "model": "bosslevels",
+  "bass": 139,
+  "lead": 140,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ },
+ "16": {
+  "model": "bosslevels",
+  "bass": 139,
+  "lead": 140,
+  "chord_stab": 138,
+  "chord_sustain": 27,
+  "chord_voice": 122,
+  "harmony": true,
+  "harmony_min_rows": 1
+ }
+}

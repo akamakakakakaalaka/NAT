@@ -1,0 +1,60 @@
+{
+ "bosslevels": {
+  "drums": -18.7,
+  "bass": -20.7,
+  "tonal": -25.2
+ },
+ "chum": {
+  "tonal": -28.1,
+  "bass": -22.9,
+  "drums": -22.1
+ },
+ "downtown": {
+  "tonal": -25.7,
+  "bass": -18.4,
+  "drums": -21.1
+ },
+ "dutchman": {
+  "tonal": -29.1,
+  "bass": -17.3
+ },
+ "goo": {
+  "tonal": -26.5,
+  "drums": -27.9,
+  "bass": -13.9
+ },
+ "mermalair": {
+  "drums": -20.1,
+  "bass": -18.9,
+  "tonal": -34.7
+ },
+ "night2": {
+  "tonal": -25.3,
+  "bass": -21.5
+ },
+ "opening": {
+  "drums": -20.5,
+  "bass": -15.5,
+  "tonal": -24.1
+ },
+ "park": {
+  "drums": -22.3,
+  "tonal": -26.0,
+  "bass": -14.4
+ },
+ "sandy": {
+  "drums": -20.9,
+  "bass": -15.4,
+  "tonal": -27.2
+ },
+ "sbblock": {
+  "bass": -16.6,
+  "drums": -25.7,
+  "tonal": -36.7
+ },
+ "shady": {
+  "bass": -16.1,
+  "tonal": -28.9,
+  "drums": -28.5
+ }
+}

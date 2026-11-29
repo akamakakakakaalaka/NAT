@@ -2,18 +2,24 @@
  * gbs2wav - render one song of a GBS file to a 16-bit stereo WAV with mGBA's Game Boy core.
  *
  * The GBS image is placed in a cartridge (MBC5) exactly where it loads, and a small boot stub
- * calls the GBS init routine with the song number, then calls the play routine from the VBlank
+ * clears work RAM and HRAM, then calls the GBS init routine with the song number, then calls the play routine from the VBlank
  * interrupt (or from the timer interrupt when the GBS header asks for it), as a GBS player does.
  * The emulated APU output goes through mGBA's band-limited resampler; nothing is enhanced.
  *
  * usage: gbs2wav in.gbs out.wav song(1-based) [seconds 150] [fade 10] [rate 48000] [--dmg]
  *        gbs2wav --probe in.gbs out.bin song frames addr count   (count bytes at addr, each frame)
+ *        gbs2wav --regs in.gbs out.bin song frames
+ *            logs every CPU write to the sound registers 0xFF10-0xFF3F (the frequency registers are
+ *            write-only, so reading them back cannot recover pitch): records of
+ *            u32 frame, u32 cycle within the run (low 32 bits), u8 register (low byte), u8 value
  */
 #include <mgba/core/core.h>
 #include <mgba/core/config.h>
 #include <mgba/core/log.h>
 #include <mgba/core/blip_buf.h>
 #include <mgba/gb/core.h>
+#include <mgba/internal/gb/gb.h>
+#include <mgba/internal/sm83/sm83.h>
 #include <mgba-util/vfs.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -50,8 +56,15 @@ static void build(const char *path, int song) {
 	memcpy(rom + 0x134, "GBS2WAV", 7);
 	rom[0x143] = 0x80; rom[0x147] = 0x19;                  /* CGB-compatible, MBC5 */
 	{ int c = 0; while ((0x8000u << c) < romSize) c++; rom[0x148] = c; }
-	uint8_t s[64]; int k = 0;
+	uint8_t s[96]; int k = 0;
 	s[k++] = 0xF3;                                        /* di */
+	/* clear WRAM C000-DFFF and HRAM FF80-FFFE as GBS players do: drivers read uninitialised
+	   variables (GHX turns the APU off from a fade counter at 0xDEED holding garbage) */
+	{ static const uint8_t clr[] = { 0x21, 0x00, 0xC0, 0x01, 0x00, 0x20,      /* ld hl,C000; ld bc,2000 */
+	                                 0xAF, 0x22, 0x0B, 0x78, 0xB1, 0x20, 0xF9, /* 1: xor a; ld (hl+),a; dec bc; ld a,b; or c; jr nz 1b */
+	                                 0x21, 0x80, 0xFF, 0x06, 0x7F, 0xAF,       /* ld hl,FF80; ld b,7F; xor a */
+	                                 0x22, 0x05, 0x20, 0xFC };                 /* 2: ld (hl+),a; dec b; jr nz 2b */
+	  memcpy(s + k, clr, sizeof clr); k += sizeof clr; }
 	s[k++] = 0x31; s[k++] = sp & 0xFF; s[k++] = sp >> 8;  /* ld sp, sp */
 	if (tac & 0x80) {                                     /* CGB double speed */
 		s[k++] = 0x3E; s[k++] = 0x01; s[k++] = 0xE0; s[k++] = 0x4D; s[k++] = 0x10; s[k++] = 0x00;
@@ -94,6 +107,19 @@ static struct mCore *boot(int dmg) {
 	return core;
 }
 
+static FILE *regLog; static uint32_t regFrame; static struct mCore *regCore;
+static void (*origStore8)(struct SM83Core*, uint16_t, int8_t);
+static void loggingStore8(struct SM83Core *cpu, uint16_t address, int8_t value) {
+	if (address >= 0xFF10 && address <= 0xFF3F && regLog) {
+		struct GB *gb = (struct GB*) regCore->board;
+		uint32_t cyc = (uint32_t) (gb->timing.globalCycles + cpu->cycles);
+		uint8_t rec[10] = { regFrame, regFrame >> 8, regFrame >> 16, regFrame >> 24,
+		                    cyc, cyc >> 8, cyc >> 16, cyc >> 24, address & 0xFF, (uint8_t) value };
+		fwrite(rec, 1, 10, regLog);
+	}
+	origStore8(cpu, address, value);
+}
+
 static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
 static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
 
@@ -112,6 +138,17 @@ int main(int argc, char **argv) {
 			fwrite(row, 1, cnt, o);
 		}
 		fclose(o); return 0;
+	}
+	if (argc > 1 && !strcmp(argv[1], "--regs")) {
+		if (argc < 6) { fprintf(stderr, "usage: --regs in.gbs out.bin song frames\n"); return 1; }
+		build(argv[2], atoi(argv[4]));
+		struct mCore *core = boot(dmg);
+		struct SM83Core *cpu = core->cpu;
+		regCore = core; regLog = fopen(argv[3], "wb");
+		origStore8 = cpu->memory.store8; cpu->memory.store8 = loggingStore8;
+		long frames = atol(argv[5]);
+		for (regFrame = 0; regFrame < (uint32_t) frames; regFrame++) core->runFrame(core);
+		fclose(regLog); return 0;
 	}
 	if (argc < 4) { fprintf(stderr, "usage: %s in.gbs out.wav song [seconds] [fade] [rate] [--dmg]\n", argv[0]); return 1; }
 	int song = atoi(argv[3]);

@@ -171,3 +171,16 @@ Family A (A1–A4) shares one vector layout: reset `DI; LD SP,00C0h; JP`, RST he
 ## GAX Sound Engine (Shin'en)
 
 130 of the 139 GAX games in the GBA driver catalog are rendered on the mGBA core: 82 ripped from ROMs with `gax/gaxrip.py`, 4 GAX 1.99 games with `gax/gaxrip_v1.py`, a Gaxtapper port that also handles the cases where Gaxtapper-style rips crash or play silent or quiet; 47 from JoshW's GSF sets; and Tony Hawk's Pro Skater 3, whose JoshW set was broken (GAX 2.11 parameter layout) and is re-ripped from its own library. Details, coverage lists and the render script: [`gax/`](gax/README.md).
+
+## Lost Spatula (GHX) arranged for GAX
+
+The 16 songs of *SpongeBob SquarePants: Legend of the Lost Spatula* (GBC, Shin'en's GHX driver) arranged in the
+style of the SpongeBob GBA games and played by *Battle for Bikini Bottom*'s own GAX 3 engine and instruments:
+- arpeggio chords become the games' chord samples;
+- melodies are doubled the way each BfBB model song doubles them;
+- each song is mixed to its model's balance;
+- loops are exact.
+
+Tools and findings (GHX transcription, the GAX 3 song writer, mix calibration):
+[`port/ghx_gax/`](port/ghx_gax/README.md). `tools/gbs2wav` now clears work RAM before the GBS init, as GBS
+players do: GHX otherwise switches the APU off from an uninitialised fade counter, and two songs lose their echo.
