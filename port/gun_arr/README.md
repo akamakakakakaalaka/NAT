@@ -143,5 +143,77 @@ loops.
 
 ## Results
 
-See the table below (chroma similarity over the first 60 s against the original render, mean-centred
-pitch-class profiles, with a shuffled baseline that only measures key agreement).
+Chroma similarity is measured over the first 60 s against the original render, using mean-centred
+pitch-class profiles. The shuffled baseline only measures key agreement.
+
+The two J-League tracks that score near zero are another kind of material:
+- Track 16 is a single long sample, apparently a voice or effect clip, and has no musical parts.
+- Track 44 likewise plays samples outside the music bank (`0x0855xxxx`).
+
+No host instrument can stand in for these.
+
+### Battle B-Daman on Groove Adventure Rave
+
+| song | loop (s) | similarity | baseline | level vs original (dB) |
+| --- | --- | --- | --- | --- |
+| BGM #01 | 10.012 | 0.66 | 0.25 | -0.4 |
+| BGM #02 | 57.628 | 0.57 | 0.20 | -3.9 |
+| BGM #03 | 42.61 | 0.63 | 0.16 | -1.6 |
+| BGM #04 | 49.96 | 0.48 | 0.18 | +0.2 |
+| BGM #05 | – | 0.65 | 0.21 | +0.1 |
+| BGM #06 | 42.627 | 0.78 | 0.12 | +0.2 |
+| BGM #07 | 62.082 | 0.78 | 0.10 | +0.4 |
+| BGM #08 | 55.753 | 0.69 | 0.09 | -1.8 |
+| BGM #09 | 58.415 | 0.72 | 0.22 | -2.3 |
+| BGM #10 | 52.572 | 0.67 | 0.09 | -2.6 |
+| BGM #11 | 46.21 | 0.69 | 0.10 | +3.0 |
+| BGM #12 | 56.473 | 0.76 | 0.09 | -2.5 |
+| BGM #13 | 60.24 | 0.57 | 0.02 | -2.6 |
+| BGM #14 | 77.469 | 0.71 | 0.21 | -1.3 |
+| BGM #15 | 34.423 | 0.83 | 0.25 | +0.8 |
+| Jingle #01 | – | 0.43 | 0.06 | -1.0 |
+| Jingle #02 | – | 0.61 | 0.20 | +4.5 |
+| Jingle #03 | – | 0.60 | 0.35 | +0.2 |
+| Jingle #04 | – | 0.39 | 0.15 | -0.5 |
+| Jingle #05 | – | 0.45 | 0.23 | -0.1 |
+| Jingle #06 | – | 0.12 | 0.00 | +0.0 |
+| Jingle #07 | – | 0.68 | 0.55 | -1.7 |
+| Jingle #08 | – | 0.48 | 0.32 | +0.1 |
+| Jingle #09 | – | 0.65 | 0.22 | +0.2 |
+| Jingle #10 | – | 0.75 | 0.17 | +1.7 |
+| **mean** | | **0.613** | 0.181 | |
+
+### J-League Pocket on Captain Tsubasa
+
+| song | loop (s) | similarity | baseline | level vs original (dB) |
+| --- | --- | --- | --- | --- |
+| Track 16 | 43.598 | 0.01 | 0.01 | -22.4 |
+| Track 17 | 70.838 | 0.58 | 0.23 | -0.9 |
+| Track 18 | 50.345 | 0.39 | 0.05 | -2.5 |
+| Track 19 | 104.893 | 0.42 | 0.11 | -2.3 |
+| Track 20 | 73.417 | 0.56 | 0.09 | -4.6 |
+| Track 21 | 57.411 | 0.55 | 0.28 | +0.8 |
+| Track 22 | 64.61 | 0.32 | 0.18 | -2.9 |
+| Track 23 | 30.405 | 0.35 | 0.22 | +0.3 |
+| Track 24 | 17.379 | 0.42 | 0.14 | +0.1 |
+| Track 25 | 33.318 | 0.49 | 0.18 | -1.1 |
+| Track 26 | 33.318 | 0.49 | 0.20 | -1.0 |
+| Track 27 | 6.379 | 0.21 | 0.14 | -5.5 |
+| Track 28 | 51.4 | 0.58 | 0.22 | -1.9 |
+| Track 29 | – | 0.43 | 0.13 | -2.6 |
+| Track 30 | 46.595 | 0.52 | 0.12 | -0.5 |
+| Track 31 | 22.117 | 0.56 | 0.11 | -5.1 |
+| Track 32 | 18.517 | 0.68 | -0.05 | -0.8 |
+| Track 33 | 62.936 | 0.55 | 0.14 | -7.4 |
+| Track 34 | 39.329 | 0.63 | 0.26 | -2.7 |
+| Track 35 | 22.469 | 0.29 | 0.15 | -6.0 |
+| Track 36 | 66.753 | 0.48 | 0.16 | -5.6 |
+| Track 37 | 50.329 | 0.26 | 0.10 | -4.4 |
+| Track 38 | 69.918 | 0.78 | 0.35 | -2.3 |
+| Track 39 | 41.79 | 0.39 | 0.03 | -7.3 |
+| Track 40 | 14.968 | 0.48 | 0.07 | -8.1 |
+| Track 41 | – | 0.68 | 0.39 | +0.2 |
+| Track 42 | 49.726 | 0.64 | 0.15 | -7.7 |
+| Track 43 | 50.329 | 0.40 | 0.23 | -5.6 |
+| Track 44 | – | 0.15 | 0.07 | -14.4 |
+| **mean** | | **0.459** | 0.155 | |
