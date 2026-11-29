@@ -196,3 +196,9 @@ palette.
 - One bank per few songs, with exact loops.
 
 Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/README.md).
+
+## Konami KCEJ "GUN" driver
+
+*Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki* (the one GUN-driver game missing from JoshW's
+archive), ripped from the ROM by patching the game's startup to call its play-song and driver-update
+routines. The 37 songs have loop points found from the audio. Addresses and method: [`gun/`](gun/README.md).
