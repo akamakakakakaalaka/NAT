@@ -6,7 +6,7 @@ The driver catalog lists 139 GBA games on GAX. 116 of them are now rendered on t
 |---|---|
 | ripped from the ROMs here (`gaxrip.py`) | 68 |
 | JoshW GSF sets only | 47 |
-| Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` | 1 |
+| Tony Hawk's Pro Skater 3: JoshW's library, re-ripped with `gaxrip.py` (`gaxrip.py AGB-AT3E-USA.gsflib out --gaxtapper ...`) | 1 |
 | not covered | 23 |
 
 Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`tools/gsf2wav`) at 48 kHz and saved as FLAC. Three catalog rows are matched by both: That's So Raven is the same game ripped twice. The other two rows hold codes of two different games each, so the ROM rip and the JoshW set are different games. The Kim Possible row has AEYE (Revenge of Monkey Fist, on JoshW) and BKME (Kim Possible 2: Drakken's Demise, ripped here). The Cat in the Hat row has AQTE (on JoshW) and BCTE (ripped here; different song list).
@@ -18,9 +18,10 @@ Nothing is resampled, filtered or remixed: each song is run on the mGBA core (`t
 * **Driver placement.** Gaxtapper writes its driver over the game's entry point. Some games keep library routines there that the engine calls (Vicarious Visions' divide veneer at 0x0800024C), so those rips crash. The driver goes into padding at the end of the ROM instead.
 * **The game's RAM image.** Most of these games copy code (the divide routine, GAX's IWRAM mixer) and data into IWRAM/EWRAM at start-up. A GSF driver never runs that code, so the engine jumps into empty RAM. `gaxrip.py` boots the real ROM on the mGBA core (`tools/gbarun`), dumps RAM after frames 0, 10 and 60, finds each block in the ROM, and adds a short ARM prelude that copies those blocks back before the driver starts.
 * **GAX 2.1x.** Its init parameters have no flags field: the game sets `+0x08` = mixing rate and `+0x0E` = 4 FX voices. Gaxtapper's v2 driver writes the 2.2/2.3 layout, which leaves no FX voices and an invalid rate, so output is about 38 dB too quiet. This is why JoshW's THPS3 set was broken. The driver's Thumb code is patched for 2.1x and the song's own rate is passed. Checked against the real game: the DirectSound timer reload is now 0xFCE1 (21.0 kHz) instead of 0xFF41 (87.8 kHz).
-* **GAX 2.0x** (2.01a–2.02C), which Gaxtapper does not identify. The entry points were found by matching code shape against the 2.11 functions (table below); for Downforce they agree with the calls the game itself makes. These engines use the 2.1x parameter layout.
+* **GAX 2.0x** (2.01a–2.02C), which Gaxtapper does not identify. The entry points were first found by matching code shape against the 2.11 functions (table below); for Downforce they agree with the calls the game itself makes. `gaxrip.py` now finds them by itself: byte signatures derived from these twelve games, with wildcards over the literal-pool offsets. It finds all twelve at the same addresses, and every re-ripped song renders sample-identical. These engines use the 2.1x parameter layout.
 * **GAX 2.x work area.** 0x3000 bytes instead of 0x2000. Songs with many channels at 21 kHz need about 0x2800, and with less the engine's init fails silently.
-* **GAX 2.x shared FX/sample set.** Read from the game's own code (the value it stores at `+0x2C` after calling `gax2_new`). Without it, some songs have no instruments.
+* **GAX 2.x shared FX/sample set.** Read from the game's own code: the value it stores at `+0x2C` after calling `gax2_new`. Some games embed the parameter block in a bigger structure; Power Rangers: Time Force stores it at `+0x58` with the song at `+0x5C`, which the ripper also recognises. Without it, some songs lose instruments or play about 2 dB thinner.
+* **Gaxtapper-made `.gsflib` as input.** The installed driver is recognised and removed, and the header branch is restored, so a broken set can be re-ripped straight from its library. That is how Tony Hawk's Pro Skater 3 is done; the result matches the earlier hand repair sample for sample.
 * **Full 32 MB ROMs** (Happy Feet, My Animal Centre in Africa) get the driver inside their own padding.
 
 Checked against JoshW's That's So Raven set, a custom rip that runs the game's own code: waveform correlation 0.99 at zero offset. The ROM rips play about 2 dB louder because they use each song's authored volume, while that game applies its own music-volume setting on top.

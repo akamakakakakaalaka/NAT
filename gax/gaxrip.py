@@ -8,7 +8,7 @@ driver blocks (the small ARM/Thumb program that calls gax2_estimate/new/init, ga
 gax_play) are not copied here: they are read from a Gaxtapper source checkout
 (src/gaxtapper/gax_driver.hpp) given with --gaxtapper.
 
-    python3 gax/gaxrip.py ROM OUTDIR --gaxtapper PATH [--inspect] [--name NAME]
+    python3 gax/gaxrip.py ROM|GSFLIB OUTDIR --gaxtapper PATH [--inspect] [--name NAME]
                           [--entry new=0x.. --entry init=0x.. --entry irq=0x.. --entry play=0x..]
 
 What it does as Gaxtapper does:
@@ -68,6 +68,15 @@ PLAY = [bytes.fromhex(h) for h in (
     '70b54c4e3168086b002800d18ee0',
 )]
 
+# GAX 2.0x (2.01a-2.02C), which Gaxtapper does not identify. Derived from the engine functions of
+# twelve 2.0x games (found by matching code shape against 2.11; for Downforce they agree with the
+# game's own calls). Regexes: '.' covers literal-pool offsets that differ between builds. 2.01C/2.02
+# gax2_new and 2.02 gax_play are already matched by the 2.2 and 2.1 patterns above.
+NEW_RE = [rb'\x10\xb5\x04\x1c\x00\x2c\x09\xd0\x38\x21\xff\xf7']
+INIT_RE = [rb'\xf0\xb5\x57\x46\x4e\x46\x45\x46\xe0\xb4\x83\xb0\x07\x1c\x00\x20']
+IRQ_RE = [rb'\x10\xb5.\x4c\x23\x68\x19\x68.\x48\x81\x42.\xd1\x18\x6b\x00\x28.\xd0\x18\x6b\x01\x28\x10\xd1']
+PLAY_RE = [rb'\x70\xb5.\x4e\x31\x68\x08\x6b\x00\x28(?:..|....)\x49\x68\x08\x8a\xff\x28']
+
 V2 = dict(size=0x1FC, wram=0xC4, wram_size=0xC8, param=0xCC, new=0x1E0, init=0x1E8, irq=0x1F0, play=0x1F8)
 V3 = dict(size=0x208, wram=0xCC, param=0xD0, estimate=0x1E4, new=0x1EC, init=0x1F4, irq=0x1FC, play=0x204, fximm=0x7C)
 
@@ -78,10 +87,13 @@ def is_rom(p): return 0x08000000 <= p < 0x0A000000
 def is_ram(p): return 0x02000000 <= p < 0x02040000 or 0x03000000 <= p < 0x03008000
 
 
-def find_first(rom, pats, start=0):
+def find_first(rom, pats, start=0, regexes=()):
     for p in pats:
         i = rom.find(p, start)
         if i >= 0: return ROM + i
+    for r in regexes:
+        for m in re.finditer(r, rom[start:], re.S):
+            if (start + m.start()) % 2 == 0: return ROM + start + m.start()
     return 0
 
 
@@ -205,8 +217,8 @@ def inspect(rom):
     est = find_first(rom, ESTIMATE)
     start = est - ROM if est else 0
     p = dict(version_text=vt, major=major, minor=minor, vnum=vnum, estimate=est,
-             new=find_first(rom, NEW, start), init=find_first(rom, INIT, start),
-             irq=find_first(rom, IRQ, start), play=find_first(rom, PLAY, start))
+             new=find_first(rom, NEW, start, NEW_RE), init=find_first(rom, INIT, start, INIT_RE),
+             irq=find_first(rom, IRQ, start, IRQ_RE), play=find_first(rom, PLAY, start, PLAY_RE))
     wram = 0
     if p['play']:
         po = p['play'] - ROM
@@ -233,17 +245,25 @@ def bl_sites(rom, target):
 
 def game_fx_v2(rom, new_addr):
     """GAX 2.x: the FX/shared sample set the game passes at params+0x2C, read from the game's own
-    code after its call to gax2_new (ldr rX,=fx ... str rX,[rY,#0x2C])."""
+    code after its call to gax2_new: a ROM pointer loaded from the literal pool and stored at
+    [rY,#X] where the song is stored right after it at [rY,#X+4]. X is 0x2C, or 0x2C plus the
+    offset of the parameter block when the game embeds it in a bigger structure (Time Force)."""
     for o in bl_sites(rom, new_addr):
-        regs = {}
-        for q in range(o + 4, o + 0x30, 2):
+        regs, stores = {}, {}
+        for q in range(o + 4, o + 0x50, 2):
             h = u16(rom, q)
             if (h & 0xF800) == 0x4800:                                  # ldr rX,[pc,#imm]
                 a = ((ROM + q + 4) & ~3) + (h & 0xFF) * 4
                 if 0 <= a - ROM < len(rom) - 4: regs[(h >> 8) & 7] = u32(rom, a - ROM)
-            elif (h & 0xF800) == 0x6000 and ((h >> 6) & 0x1F) == 0x2C // 4:   # str rX,[rY,#0x2C]
-                v = regs.get(h & 7)
-                if v and is_rom(v): return v
+            elif (h & 0xF800) == 0x6000:                                # str rX,[rY,#imm5*4]
+                stores.setdefault(((h >> 3) & 7, ((h >> 6) & 0x1F) * 4), regs.get(h & 7))
+            elif (h & 0xFF00) == 0x4600 or (h & 0xF800) == 0x6800:     # mov/ldr: register changes
+                regs.pop(h & 7, None)
+        for (base, x), v in stores.items():          # the parameter block itself: +0x2C
+            if x == 0x2C and v and is_rom(v): return v
+        for (base, x), v in stores.items():          # embedded block: FX at X, song at X+4
+            if v and is_rom(v) and x > 0x2C and (x - 0x2C) % 4 == 0 and (base, x + 4) in stores:
+                return v
     return 0
 
 
@@ -398,6 +418,28 @@ def build(rom, p, blocks, outdir, name, sections=()):
     return entry, files
 
 
+def unpack_gsflib(path, blocks):
+    """a (Gaxtapper-made) .gsflib as a plain ROM image: the program section unpacked, an installed
+    GSF driver (recognised by its first 0x28 bytes) erased and the ROM header branch pointed back
+    at the usual entry point 0x080000C0. Used to re-rip sets whose own driver is wrong, such as
+    JoshW's Tony Hawk's Pro Skater 3 (GAX 2.11 with the 2.2/2.3 parameter layout)."""
+    b = open(path, 'rb').read()
+    rl, pl = struct.unpack('<II', b[4:12])
+    d = zlib.decompress(b[16 + rl:16 + rl + pl])
+    off, n = u32(d, 4) & 0x01FFFFFF, u32(d, 8)
+    rom = bytearray(off + n); rom[off:] = d[12:12 + n]
+    br = u32(rom, 0)
+    if br >> 24 == 0xEA:
+        t = 8 + ((((br & 0xFFFFFF) ^ 0x800000) - 0x800000) * 4)
+        for blk in blocks.values():
+            if t != 0xC0 and bytes(rom[t:t + 0x28]) == blk[:0x28]:
+                rom[t:t + len(blk)] = b'\xff' * min(len(blk), len(rom) - t)
+                struct.pack_into('<I', rom, 0, 0xEA00002E)
+                print(f'  removed an installed GSF driver at {ROM + t:#x}; header branch restored to 0x080000C0')
+                break
+    return bytes(rom)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('rom'); ap.add_argument('outdir', nargs='?')
@@ -407,7 +449,14 @@ def main():
                     help='engine entry point found by other means (new, init, irq, play, estimate), for engines '
                          'older than the byte patterns cover (GAX 2.0x)')
     a = ap.parse_args()
-    rom = open(a.rom, 'rb').read()
+    rom_path = a.rom
+    if open(a.rom, 'rb').read(4) == b'PSF\x22':
+        rom = unpack_gsflib(a.rom, driver_blocks(a.gaxtapper))
+        if a.outdir:
+            os.makedirs(a.outdir, exist_ok=True)
+            rom_path = os.path.join(a.outdir, '_unpacked.gba'); open(rom_path, 'wb').write(rom)
+    else:
+        rom = open(a.rom, 'rb').read()
     p = inspect(rom)
     for e in a.entry:
         k, v = e.split('=')
@@ -428,7 +477,8 @@ def main():
     if not p['ok']: sys.exit('GAX identification incomplete')
     name = a.name or os.path.splitext(os.path.basename(a.rom))[0]
     os.makedirs(a.outdir, exist_ok=True)
-    secs = [] if a.no_boot_image else boot_sections(a.rom, a.outdir)
+    secs = [] if a.no_boot_image else boot_sections(rom_path, a.outdir)
+    if rom_path != a.rom: os.remove(rom_path)
     for d, s_, n in secs: print(f'  boot image: {n:#x} bytes ROM {s_:#x} -> RAM {d:#x}')
     entry, files = build(rom, p, driver_blocks(a.gaxtapper), a.outdir, name, secs)
     print(f'driver at {entry:#x}, {len(files)} minigsf written to {a.outdir}')
