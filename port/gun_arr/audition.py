@@ -110,9 +110,47 @@ def main(code, lib_dir, work):
     for i, v in use.items():
         res['usage'][i] = dict(n=len(v), tracks=sorted(set(x[0] for x in v)), tr_min=min(x[1] for x in v),
                                tr_max=max(x[1] for x in v), vol=int(np.median([x[2] for x in v])))
+    pitch_check(code, lib_dir, out, res, mel)
     os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
     json.dump(res, open(os.path.join(HERE, 'data', f'{code}_inst.json'), 'w'), indent=1)
     return res
+
+
+def pitch_check(code, lib_dir, out, res, mel, trs=(-7, 0, 5, 12)):
+    """pitch class of each melodic sample from chroma at several transposes: consistent -> 'pc', else
+    unreliable; a strong second pitch class at every transpose -> 'chord' (a chord sample)"""
+    T6 = gun.Track(); t = 10; plan = []
+    for i in mel:
+        for tr in trs:
+            T6.note(t, 15, i, tr); T6.off(t + 40); plan.append((i, tr, t)); t += 45
+    names = gun.build_set(code, lib_dir, out, [([None] * 6 + [T6] + [None] * 3, t, {6: 0xFF})], 'pc', lambda i: {'title': 'pc'})
+    wav = os.path.join(out, 'pc.wav')
+    subprocess.run([G2W, os.path.join(out, names[0]), wav, str(SR), f'{t / 59.7275 + 1:.2f}', '0'], check=True)
+    w = wave.open(wav); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).mean(1)
+    env = np.abs(a); start = int(np.argmax(env > env.max() * 0.05)) - int(10 * FR)
+    prof = collections.defaultdict(list)
+    for i, tr, t0 in plan:
+        s0 = start + int(t0 * FR); seg = a[s0 + int(2 * FR): s0 + int(38 * FR)]
+        n = 8192; seg = seg[:n] if len(seg) >= n else np.pad(seg, (0, n - len(seg)))
+        S = np.abs(np.fft.rfft(seg * np.hanning(n))) ** 2; f = np.fft.rfftfreq(n, 1 / SR); ok = (f > 40) & (f < 4000)
+        pc = np.zeros(12); np.add.at(pc, np.round(12 * np.log2(f[ok] / 440) + 69).astype(int) % 12, S[ok])
+        prof[i].append(np.roll(pc / (pc.sum() + 1e-9), -tr))      # aligned to transpose 0
+    for i in mel:
+        P = np.array(prof[i]); m = P.mean(0)
+        votes = [int(p.argmax()) for p in P]
+        top = int(m.argmax()); srt = np.sort(m)[::-1]
+        r = res['mel'][i]
+        r['pc'] = top; r['pc_consistent'] = votes.count(top) >= 3
+        third = max(m[(top + k) % 12] for k in (3, 4, 8, 9))       # a chord sample has a strong third
+        r['chord'] = bool(third > 0.45 * m[top] and r.get('aperiodic', 1) > 0.07)
+        if r.get('midi') and r.get('aperiodic', 1) < 0.06:
+            yp = int(round(r['midi'])) % 12            # periodic: YIN's period is the fundamental
+            if m[yp] > 0.3 * m[top]:
+                top = yp; r['pc'] = yp; r['pc_consistent'] = True
+        if r.get('midi'):
+            b = r['midi']; cand = [x for x in range(int(b) - 8, int(b) + 9) if x % 12 == top]
+            r['base'] = min(cand, key=lambda x: abs(x - b))
+        print('pitch', i, 'pc', top, 'votes', votes, 'chord', r['chord'], 'base', r.get('base'))
 
 
 if __name__ == '__main__':

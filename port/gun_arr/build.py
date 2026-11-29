@@ -22,7 +22,21 @@ def playlist(d):
 def transcribe_set(src, work):
     os.makedirs(work, exist_ok=True)
     cache = os.path.join(work, 'transcripts.pkl')
-    if os.path.exists(cache): return pickle.load(open(cache, 'rb'))
+    if os.path.exists(cache):
+        T = pickle.load(open(cache, 'rb'))
+        if all(t.get('retried') for t in T): return T
+        lib = [f for f in os.listdir(src) if f.endswith('.gsflib')][0]
+        rom = load(os.path.join(src, lib))[2]
+        for t in T:                      # earlier caches: retry long songs without a loop
+            t['retried'] = True
+            L = secs(t['tags'].get('length', '3:00'))
+            if t['loop'] is None and L > 20:
+                frames = int(L * 2.5 * FPS)
+                si, pcm, cgb = capture.capture(os.path.join(src, t['file']), frames, os.path.join(work, '_probe.bin'))
+                t['notes'] = capture.transcribe(si, pcm, cgb, rom); t['frames'] = frames
+                t['loop'] = capture.find_loop(t['notes'], frames); print('retry', t['file'], t['loop'], flush=True)
+        pickle.dump(T, open(cache, 'wb'))
+        return T
     lib = [f for f in os.listdir(src) if f.endswith('.gsflib')][0]
     rom = load(os.path.join(src, lib))[2]
     out = []
@@ -33,7 +47,12 @@ def transcribe_set(src, work):
         si, pcm, cgb = capture.capture(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin'))
         notes = capture.transcribe(si, pcm, cgb, rom)
         loop = capture.find_loop(notes, frames) if notes else None
-        out.append(dict(file=mg, tags=tg, frames=frames, notes=notes, loop=loop))
+        if loop is None and L > 20:      # a long loop: capture long enough to hold two of them
+            frames = int(L * 2.5 * FPS)
+            si, pcm, cgb = capture.capture(os.path.join(src, mg), frames, os.path.join(work, '_probe.bin'))
+            notes = capture.transcribe(si, pcm, cgb, rom)
+            loop = capture.find_loop(notes, frames)
+        out.append(dict(file=mg, tags=tg, frames=frames, notes=notes, loop=loop, retried=True))
         print(mg, len(notes), loop, flush=True)
     pickle.dump(out, open(cache, 'wb'))
     return out
@@ -57,7 +76,7 @@ def main():
         if not N: continue
         t0 = max(0, min(n['f0'] for n in N) - 2)
         loop = s['loop']
-        if loop and loop[2] < 0.06:
+        if loop and loop[2] <= 0.08:
             S, L = loop[0], loop[1]; end = S + L; jingle = False
         else:
             S = None; L = 0; end = max(n['f1'] for n in N) + 2; jingle = True

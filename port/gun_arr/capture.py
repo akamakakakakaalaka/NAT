@@ -44,6 +44,33 @@ def wave_info(rom, w):
     return dict(type=typ, loop=bool(st & 0x4000) or bool(typ & 0x4000), freq=freq, loopstart=loop, size=size)
 
 
+_OFFS = {}
+
+
+def sample_offset(rom, w):
+    """semitones between the sample's own pitch when played at its header rate and C (pitch class only,
+    -6..+6): samples are not always tuned to C at that rate (J-League Pocket's sequencer sets frequencies
+    directly from its own note numbers, and each sample sounds at its recorded pitch)"""
+    if w in _OFFS: return _OFFS[w]
+    import numpy as np
+    from audition import yin
+    o = w - 0x08000000; off = 0.0
+    try:
+        typ, st, freq, loop, size = struct.unpack_from('<HHIII', rom, o)
+        d = np.frombuffer(rom[o + 16:o + 16 + min(size, 16384)], np.int8).astype(float)
+        if (st & 0x4000) and loop < len(d) - 32:
+            body = d[loop:]; d = np.concatenate([d] + [body] * (8192 // max(1, len(body)) + 1))
+        if freq and len(d) > 2048:
+            f0, ap = yin(d[:6000], freq / 1024.0, fmin=30, fmax=3000)
+            if f0 and ap < 0.2:
+                m = 69 + 12 * math.log2(f0 / 440.0) - 60
+                off = ((m + 6) % 12) - 6
+    except Exception:
+        pass
+    _OFFS[w] = off
+    return off
+
+
 CGB_KEY0 = 36    # CGB frequency register -> MIDI: f = 131072 / (2048 - x) Hz (pulse), 65536/(2048-x) (wave)
 
 
@@ -96,7 +123,7 @@ def transcribe(si, pcm, cgb, rom):
         n['freq'] = fq
         if n['kind'] == 'pcm':
             wi = wave_info(rom, n['wave'])
-            n['midi'] = 60 + 12 * math.log2(fq * 1024.0 / wi['freq']) if wi and wi['freq'] and fq else None
+            n['midi'] = 60 + 12 * math.log2(fq * 1024.0 / wi['freq']) + sample_offset(rom, n['wave']) if wi and wi['freq'] and fq else None
             n['wloop'] = bool(wi and wi['loop'])
         elif n['kind'] in ('sq1', 'sq2', 'wave'):
             x = fq & 0x7FF

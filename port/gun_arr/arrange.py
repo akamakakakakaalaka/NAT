@@ -72,11 +72,12 @@ class Arranger:
         U = host_inst['usage']
         self.mel = {int(i): v for i, v in host_inst['mel'].items() if v.get('midi') and v.get('hp')}
         # reliable pitched samples: periodic, used with transposes by the host
-        self.mel = {i: v for i, v in self.mel.items() if v['aperiodic'] < 0.35 and (U[str(i)]['tr_max'] - U[str(i)]['tr_min'] >= 2)}
+        self.mel = {i: v for i, v in self.mel.items() if v.get('pc_consistent') and not v.get('chord')
+                    and (U[str(i)]['tr_max'] - U[str(i)]['tr_min'] >= 2)}
         self.drum = {int(i): v for i, v in host_inst['drum'].items()}
         self.usage = {int(i): v for i, v in U.items()}
         for i, v in self.mel.items():                 # register the host plays each sample in
-            b = round(v['midi']); u = self.usage[i]
+            b = v['base']; u = self.usage[i]
             v['lo'], v['hi'] = b + u['tr_min'], b + u['tr_max']
 
     # ------------------------------------------------------------ sample mapping
@@ -116,49 +117,68 @@ class Arranger:
                 out = max(0, h['lo'] - 3 - s['lo']) + max(0, s['hi'] - (h['hi'] + 3))
                 d += 0.02 * out
                 # transposes the driver must reach
-                b = round(h['midi'])
+                b = h['base']
                 if s['lo'] - b < self.opts['tr_lo'] - 12 or s['hi'] - b > self.opts['tr_hi'] + 12: d += 5
                 if s['feat']['looped'] and h['decay'] < 0.15: d += 0.3       # sustained part on a dying sample
                 cands.append((d, i))
             cands.sort()
             i = cands[0][1]
-            m[k] = dict(inst=i, base=round(self.mel[i]['midi']), alts=[c[1] for c in cands[1:4]])
+            m[k] = dict(inst=i, base=self.mel[i]['base'], alts=[c[1] for c in cands[1:4]])
         return m
 
     # ------------------------------------------------------------ levels
-    def levels(self, notes, info, mapping):
-        """GUN volume nibble per note: source loudness (channel level x sample rms) matched by the
-        host sample's loudness at full volume; PSG relative within the PSG"""
-        out = {}
-        amp = {}
-        for idx, n in enumerate(notes):
-            k = n['wave'] if n['kind'] == 'pcm' else n['kind']
-            if k not in info: continue
-            s = info[k]
-            if s['kind'] == 'psg' or k == 'noise':
-                amp[idx] = ('psg' if s['kind'] == 'psg' else 'ds', n['level'] * (n['peak_env'] or 255) / 255.0, None)
-                continue
-            src = n['level'] * (s['feat']['rms'] or 1)
-            h = mapping[k]['inst']
-            hr = (self.mel.get(h) or self.drum.get(h) or {}).get('rms') or 500.0
-            amp[idx] = ('ds', src, hr)
-        ds = [a[1] / a[2] for a in amp.values() if a[0] == 'ds' and a[2]]
-        ref = np.percentile(ds, 97) if ds else 1.0
-        ps = [a[1] for a in amp.values() if a[0] == 'psg']
-        pref = max(ps) if ps else 1.0
-        for idx, (kind, a, hr) in amp.items():
-            if kind == 'psg':
-                out[idx] = max(1, min(15, int(round(self.opts['psg_max_vol'] * a / pref))))
+    def host_pcm_rms(self, inst):
+        import struct
+        if not hasattr(self, '_hrms'): self._hrms = {}
+        if inst not in self._hrms:
+            t = gun.locate(self.hrom)['insts'] - 0x08000000
+            p = struct.unpack_from('<I', self.hrom, t + 4 * inst)[0] - 0x08000000
+            n = struct.unpack_from('<I', self.hrom, p + 4)[0]
+            d = np.frombuffer(self.hrom[p + 12:p + 12 + min(n, 4096)], np.int8).astype(float)
+            self._hrms[inst] = float(np.sqrt((d ** 2).mean())) if len(d) else 30.0
+        return self._hrms[inst]
+
+    def src_pcm_rms(self, wave):
+        import struct
+        if not hasattr(self, '_srms'): self._srms = {}
+        if wave not in self._srms:
+            o = wave - 0x08000000
+            n = struct.unpack_from('<I', self.srom, o + 12)[0]
+            d = np.frombuffer(self.srom[o + 16:o + 16 + min(n, 4096)], np.int8).astype(float)
+            self._srms[wave] = float(np.sqrt((d ** 2).mean())) if len(d) else 30.0
+        return self._srms[wave]
+
+    def raw_level(self, n, k, mapping):
+        h = mapping[k]['inst']
+        return self.opts.get('ds_gain', 1.0) * 15.0 * n['level'] / 255.0 * self.src_pcm_rms(k) / max(4.0, self.host_pcm_rms(h))
+
+    def vol_curve(self, n, k, info, mapping):
+        """[(frame offset, nibble)] for a note: PSG follows the source's CGB envelope value (both drivers
+        write the Game Boy envelope volume, 0-15); PCM follows level x envelope x sample loudness, matched
+        by the host sample's loudness (both 8-bit PCM, linear volume)"""
+        env = n['env'] or [255]
+        sc = getattr(self, 'scale', 1.0)
+        q = lambda x: max(1, min(15, int(round(x * sc))))
+        if n['kind'] in ('sq1', 'sq2', 'wave'):
+            vals = [q(e) for e in env]
+        else:
+            if k == 'noise':
+                vals = [q(e * 0.8) for e in env]
             else:
-                r = a / hr if hr else a / ref
-                out[idx] = max(1, min(15, int(round(15 * r / ref))))
+                vals = [q(self.raw_level(n, k, mapping) * e / 255.0) for e in env]
+        out = [(0, vals[1] if len(vals) > 1 else vals[0])]
+        for t, v in enumerate(vals[2:], 2):
+            if v != out[-1][1]: out.append((t, v))
         return out
 
     # ------------------------------------------------------------ allocation and writing
     def arrange(self, notes, t0, loop, end, jingle=False):
         info = self.classify_sources(notes)
         mapping = self.choose(info)
-        vol = self.levels(notes, info, mapping)
+        raw = [self.raw_level(n, n['wave'], mapping) * (max(n['env']) if n['env'] else 255) / 255.0
+               for n in notes if n['kind'] == 'pcm' and n['wave'] in mapping]
+        p = float(np.percentile(raw, 97)) if raw else 15.0
+        self.scale = min(1.0, 15.0 / max(p, 1e-6))
         T = [gun.Track() for _ in range(10)]
         busy = [-1] * 10              # frame until which a track is taken
         last_src = {}                 # source key -> track it used last (keeps lines on one track)
@@ -176,14 +196,14 @@ class Arranger:
             k = n['wave'] if n['kind'] == 'pcm' else n['kind']
             if k not in info: stats['unmapped'] += 1; continue
             s = info[k]
-            v = vol.get(idx, 8)
+            curve = self.vol_curve(n, k, info, mapping); v = curve[0][1]
             if s['kind'] == 'psg':
                 tr = {'sq1': 0, 'sq2': 1, 'wave': 2}[k]
                 if n['midi'] is None: continue
                 pn = int(round(n['midi'])) - 36
                 while pn < 0: pn += 12
                 while pn > 63: pn -= 12
-                placed.append((tr, f0, f1, ('psg', v, pn))); busy[tr] = max(busy[tr], f1); stats['psg'] += 1
+                placed.append((tr, f0, f1, ('psg', v, pn), curve)); busy[tr] = max(busy[tr], f1); stats['psg'] += 1
                 continue
             mp = mapping[k]
             if s['kind'] == 'drum':
@@ -207,7 +227,7 @@ class Arranger:
                     pn = int(round(n['midi'])) - 36
                     while pn < 0: pn += 12
                     while pn > 63: pn -= 12
-                    placed.append((tr, f0, f1, ('psg', max(1, min(15, v * 3 // 4)), pn))); busy[tr] = f1; stats['to_pulse'] += 1
+                    placed.append((tr, f0, f1, ('psg', max(1, min(15, v // 3)), pn), [(0, max(1, v // 3))])); busy[tr] = f1; stats['to_pulse'] += 1
                     continue
             if tr is None:
                 # steal: the track whose note is a drum (if this is melodic) or ends soonest
@@ -216,18 +236,21 @@ class Arranger:
                 if tr is None: stats['dropped'] += 1; continue
                 stats['stolen'] += 1
             last_src[k] = tr
-            placed.append((tr, f0, dur, ('ds', v, inst, tr_))); busy[tr] = dur; stats['ds'] += 1
+            placed.append((tr, f0, dur, ('ds', v, inst, tr_), curve)); busy[tr] = dur; stats['ds'] += 1
         # write: per track, notes in time order; key off when the next note starts later than the end
         bytr = collections.defaultdict(list)
-        for tr, a, b, ev in placed: bytr[tr].append((a, b, ev))
+        for tr, a, b, ev, cv in placed: bytr[tr].append((a, b, ev, cv))
         for tr, lst in bytr.items():
             lst.sort(key=lambda x: x[0])
             first = True
-            for j, (a, b, ev) in enumerate(lst):
+            for j, (a, b, ev, cv) in enumerate(lst):
                 nxt = lst[j + 1][0] if j + 1 < len(lst) else None
                 if nxt is not None and nxt < b: b = nxt                   # cut by the next note on this track
                 if ev[0] == 'psg': T[tr].psg(rel(a), ev[1], ev[2])
                 else: T[tr].note(rel(a), ev[1], ev[2], ev[3])
+                for dt, vv in cv[1:]:                                    # envelope -> volume changes
+                    if a + dt >= b: break
+                    T[tr].vol(rel(a + dt), vv)
                 if nxt is None or nxt > b:
                     T[tr].off(rel(b))
         endr = rel(end)

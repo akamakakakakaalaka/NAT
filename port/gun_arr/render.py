@@ -21,9 +21,10 @@ def chroma(y, sr=SR, n=8192, hop=2048):
     frames = []
     for i in range(0, max(1, len(y) - n), hop):
         S = np.abs(np.fft.rfft(y[i:i + n] * win))[ok]
-        frames.append(M @ np.log1p(S))
-    C = np.array(frames).T
-    C = C - C.min(0, keepdims=True)
+        frames.append(M @ (S ** 2))
+    C = np.sqrt(np.array(frames).T)
+    C = C / (C.sum(0, keepdims=True) + 1e-9)
+    C = C - C.mean(0, keepdims=True)              # centred: cosine measures the pitch-class shape only
     return C / (np.linalg.norm(C, axis=0, keepdims=True) + 1e-9)
 
 

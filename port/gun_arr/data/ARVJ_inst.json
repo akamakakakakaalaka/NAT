@@ -17,7 +17,11 @@
    ],
    "centroid_ratio": 18.60646638879452,
    "decay": 0.0,
-   "harmonicity": 0.0228674720926755
+   "harmonicity": 0.0228674720926755,
+   "pc": 11,
+   "pc_consistent": true,
+   "chord": true,
+   "base": 35
   },
   "10": {
    "f0": 131.072,
@@ -36,7 +40,11 @@
    ],
    "centroid_ratio": 4.499169488342695,
    "decay": 0.0,
-   "harmonicity": 0.1776310629745149
+   "harmonicity": 0.1776310629745149,
+   "pc": 6,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 54
   },
   "11": {
    "f0": 190.51162790697674,
@@ -55,7 +63,11 @@
    ],
    "centroid_ratio": 4.006911317923039,
    "decay": 0.0,
-   "harmonicity": 0.653879512544952
+   "harmonicity": 0.653879512544952,
+   "pc": 6,
+   "pc_consistent": true,
+   "chord": true,
+   "base": 54
   },
   "12": {
    "f0": 367.8216780607017,
@@ -74,7 +86,11 @@
    ],
    "centroid_ratio": 1.060199802164191,
    "decay": 0.0,
-   "harmonicity": 0.9709266010648304
+   "harmonicity": 0.9709266010648304,
+   "pc": 6,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 66
   },
   "13": {
    "f0": 223.24565709665083,
@@ -93,7 +109,11 @@
    ],
    "centroid_ratio": 1.0589503099093935,
    "decay": 0.0,
-   "harmonicity": 0.917941794279707
+   "harmonicity": 0.917941794279707,
+   "pc": 9,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 57
   },
   "16": {
    "f0": 208.34156118336352,
@@ -112,7 +132,11 @@
    ],
    "centroid_ratio": 8.714090948807712,
    "decay": 0.0,
-   "harmonicity": 0.7409325952039626
+   "harmonicity": 0.7409325952039626,
+   "pc": 8,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 56
   },
   "17": {
    "f0": 104.69009584664536,
@@ -131,7 +155,11 @@
    ],
    "centroid_ratio": 4.447575708924569,
    "decay": 3.9480251554844012,
-   "harmonicity": 0.5260102328866924
+   "harmonicity": 0.5260102328866924,
+   "pc": 0,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 48
   },
   "29": {
    "f0": 141.27077475340246,
@@ -150,7 +178,11 @@
    ],
    "centroid_ratio": 1.1461077639707589,
    "decay": 0.0,
-   "harmonicity": 0.2251675406608842
+   "harmonicity": 0.2251675406608842,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 48
   },
   "32": {
    "f0": 40.05867970660147,
@@ -169,7 +201,11 @@
    ],
    "centroid_ratio": 1.9136534953433437,
    "decay": 0.8445994481511957,
-   "harmonicity": 0.056800182030202324
+   "harmonicity": 0.056800182030202324,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 24
   },
   "33": {
    "f0": 728.1777777777778,
@@ -188,7 +224,11 @@
    ],
    "centroid_ratio": 1.0957279752125872,
    "decay": 0.0,
-   "harmonicity": 0.10171335554315136
+   "harmonicity": 0.10171335554315136,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 72
   },
   "34": {
    "f0": 185.12994350282486,
@@ -207,7 +247,11 @@
    ],
    "centroid_ratio": 4.901902466957822,
    "decay": 0.0,
-   "harmonicity": 0.2004006961149214
+   "harmonicity": 0.2004006961149214,
+   "pc": 11,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 59
   },
   "35": {
    "f0": 74.13574660633485,
@@ -226,7 +270,11 @@
    ],
    "centroid_ratio": 9.84774536244351,
    "decay": 0.0,
-   "harmonicity": 0.2991448339821574
+   "harmonicity": 0.2991448339821574,
+   "pc": 6,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 42
   },
   "36": {
    "f0": 518.5863057502528,
@@ -245,7 +293,11 @@
    ],
    "centroid_ratio": 1.4297610546426298,
    "decay": 0.0,
-   "harmonicity": 0.2445869572832654
+   "harmonicity": 0.2445869572832654,
+   "pc": 5,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 77
   },
   "37": {
    "f0": 70.04329185124713,
@@ -264,7 +316,11 @@
    ],
    "centroid_ratio": 12.152747630363177,
    "decay": 0.0,
-   "harmonicity": 0.22940894517344304
+   "harmonicity": 0.22940894517344304,
+   "pc": 11,
+   "pc_consistent": false,
+   "chord": false,
+   "base": 35
   },
   "38": {
    "f0": 502.9319158295989,
@@ -283,7 +339,11 @@
    ],
    "centroid_ratio": 1.8784344856996835,
    "decay": 0.0,
-   "harmonicity": 0.24836197505938637
+   "harmonicity": 0.24836197505938637,
+   "pc": 11,
+   "pc_consistent": false,
+   "chord": false,
+   "base": 71
   },
   "39": {
    "f0": 74.13574660633485,
@@ -302,7 +362,11 @@
    ],
    "centroid_ratio": 10.330016779731544,
    "decay": 0.0,
-   "harmonicity": 0.39304187208934466
+   "harmonicity": 0.39304187208934466,
+   "pc": 6,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 42
   },
   "40": {
    "f0": 40.05867970660147,
@@ -321,7 +385,11 @@
    ],
    "centroid_ratio": 3.86333310924181,
    "decay": 0.9656930748963425,
-   "harmonicity": 0.07999502237366708
+   "harmonicity": 0.07999502237366708,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 24
   },
   "41": {
    "f0": 40.05867970660147,
@@ -340,7 +408,11 @@
    ],
    "centroid_ratio": 4.608789316072146,
    "decay": 0.7077664928497774,
-   "harmonicity": 0.1852656739343754
+   "harmonicity": 0.1852656739343754,
+   "pc": 2,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 26
   },
   "42": {
    "f0": 261.5553047278481,
@@ -359,7 +431,11 @@
    ],
    "centroid_ratio": 1.3676557034476355,
    "decay": 0.9353065521300232,
-   "harmonicity": 0.9825717659034605
+   "harmonicity": 0.9825717659034605,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 60
   },
   "43": {
    "f0": 523.16897492128,
@@ -378,7 +454,11 @@
    ],
    "centroid_ratio": 1.5531630504106004,
    "decay": 1.1621436685483704,
-   "harmonicity": 0.9803650465426876
+   "harmonicity": 0.9803650465426876,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 72
   },
   "44": {
    "f0": 65.66733466933867,
@@ -397,7 +477,11 @@
    ],
    "centroid_ratio": 15.457427044766119,
    "decay": 0.0,
-   "harmonicity": 0.19189196389431135
+   "harmonicity": 0.19189196389431135,
+   "pc": 4,
+   "pc_consistent": true,
+   "chord": true,
+   "base": 40
   },
   "45": {
    "f0": 524.800224975168,
@@ -416,7 +500,11 @@
    ],
    "centroid_ratio": 1.4383361248154356,
    "decay": 0.8977527682098912,
-   "harmonicity": 0.9908621816756272
+   "harmonicity": 0.9908621816756272,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 72
   },
   "46": {
    "f0": 391.7294433333272,
@@ -435,7 +523,11 @@
    ],
    "centroid_ratio": 2.0221817173288144,
    "decay": 0.965301586308006,
-   "harmonicity": 0.9908627728290772
+   "harmonicity": 0.9908627728290772,
+   "pc": 7,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 67
   },
   "47": {
    "f0": 525.5112009897409,
@@ -454,7 +546,11 @@
    ],
    "centroid_ratio": 1.684227196432572,
    "decay": 1.0070611043829332,
-   "harmonicity": 0.9915017996548475
+   "harmonicity": 0.9915017996548475,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 72
   },
   "48": {
    "f0": 131.72824444091916,
@@ -473,7 +569,11 @@
    ],
    "centroid_ratio": 7.663145883497806,
    "decay": 1.011030169398948,
-   "harmonicity": 0.7185251997045018
+   "harmonicity": 0.7185251997045018,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 48
   },
   "49": {
    "f0": 104.25969530772713,
@@ -492,7 +592,11 @@
    ],
    "centroid_ratio": 9.320069234398586,
    "decay": 1.012635868042259,
-   "harmonicity": 0.4534189739962546
+   "harmonicity": 0.4534189739962546,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 48
   },
   "50": {
    "f0": 131.7337920416433,
@@ -511,7 +615,11 @@
    ],
    "centroid_ratio": 6.826784892736635,
    "decay": 1.0151973632913653,
-   "harmonicity": 0.6303756514089169
+   "harmonicity": 0.6303756514089169,
+   "pc": 4,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 52
   },
   "51": {
    "f0": 82.75534913039196,
@@ -530,7 +638,11 @@
    ],
    "centroid_ratio": 11.154305782966595,
    "decay": 1.0154865459342006,
-   "harmonicity": 0.5462636834191458
+   "harmonicity": 0.5462636834191458,
+   "pc": 4,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 40
   },
   "52": {
    "f0": 393.5018209116761,
@@ -549,7 +661,11 @@
    ],
    "centroid_ratio": 1.9872381776430832,
    "decay": 1.0057991802652144,
-   "harmonicity": 0.9895555153303116
+   "harmonicity": 0.9895555153303116,
+   "pc": 7,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 67
   },
   "53": {
    "f0": 524.0893013105373,
@@ -568,7 +684,11 @@
    ],
    "centroid_ratio": 2.556029008191969,
    "decay": 0.998522542667371,
-   "harmonicity": 0.9764331153303938
+   "harmonicity": 0.9764331153303938,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 72
   },
   "54": {
    "f0": 131.1452120882411,
@@ -587,7 +707,11 @@
    ],
    "centroid_ratio": 11.861841681755125,
    "decay": 0.989598956203916,
-   "harmonicity": 0.42661771682041594
+   "harmonicity": 0.42661771682041594,
+   "pc": 0,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 48
   },
   "55": {
    "f0": 104.02539682539683,
@@ -606,7 +730,11 @@
    ],
    "centroid_ratio": 14.40200345165702,
    "decay": 0.9666028569702063,
-   "harmonicity": 0.14044103645773034
+   "harmonicity": 0.14044103645773034,
+   "pc": 0,
+   "pc_consistent": true,
+   "chord": true,
+   "base": 48
   },
   "56": {
    "f0": 130.52770778592233,
@@ -625,7 +753,11 @@
    ],
    "centroid_ratio": 12.023490530395875,
    "decay": 0.9957596062806802,
-   "harmonicity": 0.2575206648354796
+   "harmonicity": 0.2575206648354796,
+   "pc": 7,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 43
   },
   "57": {
    "f0": 82.53904282115869,
@@ -644,7 +776,11 @@
    ],
    "centroid_ratio": 19.562598352177833,
    "decay": 0.9981180664037294,
-   "harmonicity": 0.11551447787889527
+   "harmonicity": 0.11551447787889527,
+   "pc": 8,
+   "pc_consistent": false,
+   "chord": true,
+   "base": 44
   },
   "58": {
    "f0": 387.77485832161665,
@@ -663,7 +799,11 @@
    ],
    "centroid_ratio": 4.783233898334016,
    "decay": 0.948344006918898,
-   "harmonicity": 0.9347844145722185
+   "harmonicity": 0.9347844145722185,
+   "pc": 7,
+   "pc_consistent": true,
+   "chord": false,
+   "base": 67
   }
  },
  "drum": {
