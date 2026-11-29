@@ -184,3 +184,15 @@ style of the SpongeBob GBA games and played by *Battle for Bikini Bottom*'s own 
 Tools and findings (GHX transcription, the GAX 3 song writer, mix calibration):
 [`port/ghx_gax/`](port/ghx_gax/README.md). `tools/gbs2wav` now clears work RAM before the GBS init, as GBS
 players do: GHX otherwise switches the APU off from an uninitialised fade counter, and two songs lose their echo.
+
+## Iridion 3D (GAX) arranged for GHX
+
+All 22 songs of *Iridion 3D* (GBA, GAX) arranged for GHX, Shin'en's Game Boy Color engine, and played by
+the GHX driver and instruments of *Spider-Man 2: The Sinister Six*. That game was chosen out of the 26 GHX
+GBS sets for its driver version (Ver.01206t, the one current when Iridion 3D shipped) and its instrument
+palette.
+- Chords become the host's fixed-arpeggio chord instruments.
+- The bass plays on the wavetable synth and the drums on the noise kit, used as the host uses them.
+- One bank per few songs, with exact loops.
+
+Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/README.md).

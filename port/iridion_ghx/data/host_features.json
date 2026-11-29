@@ -1,0 +1,932 @@
+{
+ "1": {
+  "ch": 0,
+  "note": 9,
+  "pitch0": 44.01,
+  "offsets": [
+   0
+  ],
+  "vib": 0.0,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   0,
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -26.1,
+  "decay_ms": 140,
+  "sustain_db": -244.2
+ },
+ "2": {
+  "ch": 0,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   -15,
+   -13,
+   -12,
+   -10,
+   -8,
+   -7,
+   -5,
+   -3,
+   -1,
+   0
+  ],
+  "vib": 1.86,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -19.3,
+  "decay_ms": 170,
+  "sustain_db": -251.0
+ },
+ "3": {
+  "ch": 0,
+  "note": 16,
+  "pitch0": 50.99,
+  "offsets": [
+   0
+  ],
+  "vib": 0.0,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -25.6,
+  "decay_ms": 70,
+  "sustain_db": -244.7
+ },
+ "4": {
+  "ch": 1,
+  "note": 19,
+  "pitch0": 53.99,
+  "offsets": [
+   0
+  ],
+  "vib": 0.0,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -29.1,
+  "decay_ms": 70,
+  "sustain_db": -241.2
+ },
+ "5": {
+  "ch": 0,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   0,
+   3,
+   7
+  ],
+  "vib": 2.89,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -27.9,
+  "decay_ms": 140,
+  "sustain_db": -242.4
+ },
+ "6": {
+  "ch": 3,
+  "note": 13,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   80,
+   96,
+   112
+  ],
+  "peak_db": -24.0,
+  "decay_ms": 40,
+  "sustain_db": -246.3
+ },
+ "7": {
+  "ch": 3,
+  "note": 13,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   21,
+   96,
+   112
+  ],
+  "peak_db": -25.7,
+  "decay_ms": 140,
+  "sustain_db": -244.6
+ },
+ "8": {
+  "ch": 3,
+  "note": 13,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 10,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   96,
+   112
+  ],
+  "peak_db": -25.7,
+  "decay_ms": 30,
+  "sustain_db": -244.6
+ },
+ "9": {
+  "ch": 3,
+  "note": 13,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 10,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   80,
+   96
+  ],
+  "peak_db": -26.0,
+  "decay_ms": 20,
+  "sustain_db": -244.3
+ },
+ "10": {
+  "ch": 1,
+  "note": 27,
+  "pitch0": 74.01,
+  "offsets": [
+   -12,
+   0
+  ],
+  "vib": 1.54,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   0,
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -26.9,
+  "decay_ms": 70,
+  "sustain_db": -243.4
+ },
+ "12": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 63.01,
+  "offsets": [
+   0,
+   7,
+   9
+  ],
+  "vib": 3.86,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -26.7,
+  "decay_ms": 180,
+  "sustain_db": -243.7
+ },
+ "13": {
+  "ch": 1,
+  "note": 27,
+  "pitch0": 62.01,
+  "offsets": [
+   0
+  ],
+  "vib": 0.1,
+  "vol0": 6,
+  "vol_end": 6,
+  "retrig": 0,
+  "duty": [
+   0,
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -20.2,
+  "decay_ms": 3340,
+  "sustain_db": -10.3
+ },
+ "14": {
+  "ch": 0,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  "vib": 0.66,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -20.2,
+  "decay_ms": 3340,
+  "sustain_db": -10.2
+ },
+ "15": {
+  "ch": 1,
+  "note": 30,
+  "pitch0": 65.01,
+  "offsets": [
+   0
+  ],
+  "vib": 0.12,
+  "vol0": 6,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   0,
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -26.7,
+  "decay_ms": 110,
+  "sustain_db": -243.6
+ },
+ "16": {
+  "ch": 1,
+  "note": 34,
+  "pitch0": 68.99,
+  "offsets": [
+   0
+  ],
+  "vib": 0.08,
+  "vol0": 5,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -27.4,
+  "decay_ms": 550,
+  "sustain_db": -13.9
+ },
+ "17": {
+  "ch": 3,
+  "note": 13,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 10,
+  "vol_end": 0,
+  "retrig": 2,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   21,
+   23,
+   55
+  ],
+  "peak_db": -25.3,
+  "decay_ms": 40,
+  "sustain_db": -245.0
+ },
+ "18": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 63.01,
+  "offsets": [
+   0,
+   4,
+   9
+  ],
+  "vib": 3.69,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -23.1,
+  "decay_ms": 170,
+  "sustain_db": -247.2
+ },
+ "19": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 63.01,
+  "offsets": [
+   0,
+   5,
+   9
+  ],
+  "vib": 3.69,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.4,
+  "decay_ms": 160,
+  "sustain_db": -247.9
+ },
+ "23": {
+  "ch": 0,
+  "note": 19,
+  "pitch0": 66.01,
+  "offsets": [
+   -12,
+   0
+  ],
+  "vib": 4.8,
+  "vol0": 8,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0,
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -28.5,
+  "decay_ms": 340,
+  "sustain_db": -241.8
+ },
+ "26": {
+  "ch": 1,
+  "note": 7,
+  "pitch0": 56.99,
+  "offsets": [
+   0,
+   4,
+   9
+  ],
+  "vib": 3.69,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -27.9,
+  "decay_ms": 150,
+  "sustain_db": -242.4
+ },
+ "27": {
+  "ch": 1,
+  "note": 10,
+  "pitch0": 68.99,
+  "offsets": [
+   -17,
+   -12,
+   -5,
+   0
+  ],
+  "vib": 5.96,
+  "vol0": 8,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -29.7,
+  "decay_ms": 490,
+  "sustain_db": -18.1
+ },
+ "28": {
+  "ch": 0,
+  "note": 23,
+  "pitch0": 81.95,
+  "offsets": [
+   -12,
+   -5,
+   0
+  ],
+  "vib": 4.89,
+  "vol0": 0,
+  "vol_end": 15,
+  "retrig": 0,
+  "duty": [
+   0,
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -13.8,
+  "decay_ms": 3340,
+  "sustain_db": -20.3
+ },
+ "29": {
+  "ch": 0,
+  "note": 23,
+  "pitch0": 81.95,
+  "offsets": [
+   -12,
+   -5,
+   0
+  ],
+  "vib": 4.89,
+  "vol0": 10,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0,
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -18.5,
+  "decay_ms": 860,
+  "sustain_db": -10.4
+ },
+ "30": {
+  "ch": 1,
+  "note": 32,
+  "pitch0": 79.02,
+  "offsets": [
+   -12,
+   0
+  ],
+  "vib": 4.79,
+  "vol0": 8,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0,
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -30.3,
+  "decay_ms": 120,
+  "sustain_db": -240.0
+ },
+ "32": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 67.02,
+  "offsets": [
+   0,
+   5,
+   8
+  ],
+  "vib": 3.28,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.2,
+  "decay_ms": 170,
+  "sustain_db": -248.1
+ },
+ "35": {
+  "ch": 0,
+  "note": 33,
+  "pitch0": 67.98,
+  "offsets": [
+   0
+  ],
+  "vib": 0.12,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 1,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -27.2,
+  "decay_ms": 600,
+  "sustain_db": -12.7
+ },
+ "37": {
+  "ch": 3,
+  "note": 25,
+  "pitch0": null,
+  "offsets": [],
+  "vib": 0,
+  "vol0": 10,
+  "vol_end": 0,
+  "retrig": 2,
+  "duty": [],
+  "waves": 0,
+  "noise": [
+   21,
+   67,
+   112
+  ],
+  "peak_db": -26.6,
+  "decay_ms": 170,
+  "sustain_db": -243.8
+ },
+ "38": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 67.02,
+  "offsets": [
+   0,
+   5,
+   7
+  ],
+  "vib": 2.94,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.4,
+  "decay_ms": 150,
+  "sustain_db": -247.9
+ },
+ "39": {
+  "ch": 1,
+  "note": 14,
+  "pitch0": 67.98,
+  "offsets": [
+   0,
+   4,
+   7
+  ],
+  "vib": 2.87,
+  "vol0": 12,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -24.9,
+  "decay_ms": 170,
+  "sustain_db": -245.4
+ },
+ "41": {
+  "ch": 1,
+  "note": 18,
+  "pitch0": 65.01,
+  "offsets": [
+   0,
+   2,
+   7
+  ],
+  "vib": 2.95,
+  "vol0": 5,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0,
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -28.9,
+  "decay_ms": 390,
+  "sustain_db": -153.5
+ },
+ "42": {
+  "ch": 1,
+  "note": 20,
+  "pitch0": 67.02,
+  "offsets": [
+   -12,
+   0
+  ],
+  "vib": 2.16,
+  "vol0": 9,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0,
+   1,
+   2
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -28.8,
+  "decay_ms": 140,
+  "sustain_db": -241.5
+ },
+ "47": {
+  "ch": 2,
+  "note": 13,
+  "pitch0": 36.0,
+  "offsets": [
+   0
+  ],
+  "vib": 0.0,
+  "vol0": 15,
+  "vol_end": 15,
+  "retrig": 0,
+  "duty": [],
+  "waves": 13,
+  "noise": [],
+  "peak_db": -23.3,
+  "decay_ms": 1740,
+  "sustain_db": -5.3
+ },
+ "50": {
+  "ch": 2,
+  "note": 47,
+  "pitch0": 36.0,
+  "offsets": [
+   0,
+   34
+  ],
+  "vib": 11.53,
+  "vol0": 15,
+  "vol_end": 15,
+  "retrig": 0,
+  "duty": [],
+  "waves": 15,
+  "noise": [],
+  "peak_db": -17.7,
+  "decay_ms": 3340,
+  "sustain_db": -12.0
+ },
+ "51": {
+  "ch": 2,
+  "note": 34,
+  "pitch0": 69.95,
+  "offsets": [
+   -13,
+   -1,
+   0
+  ],
+  "vib": 6.0,
+  "vol0": 15,
+  "vol_end": 8,
+  "retrig": 0,
+  "duty": [],
+  "waves": 22,
+  "noise": [],
+  "peak_db": -21.4,
+  "decay_ms": 600,
+  "sustain_db": -4.2
+ },
+ "52": {
+  "ch": 1,
+  "note": 10,
+  "pitch0": 56.99,
+  "offsets": [
+   0,
+   5,
+   9
+  ],
+  "vib": 3.69,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -18.9,
+  "decay_ms": 3340,
+  "sustain_db": -13.7
+ },
+ "53": {
+  "ch": 0,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   0,
+   4,
+   7
+  ],
+  "vib": 2.89,
+  "vol0": 11,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -24.3,
+  "decay_ms": 3340,
+  "sustain_db": -8.9
+ },
+ "54": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   0,
+   3,
+   7
+  ],
+  "vib": 2.89,
+  "vol0": 8,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.4,
+  "decay_ms": 3340,
+  "sustain_db": -10.7
+ },
+ "55": {
+  "ch": 1,
+  "note": 13,
+  "pitch0": 59.97,
+  "offsets": [
+   0,
+   3,
+   8
+  ],
+  "vib": 3.3,
+  "vol0": 8,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.1,
+  "decay_ms": 3340,
+  "sustain_db": -10.2
+ },
+ "58": {
+  "ch": 0,
+  "note": 20,
+  "pitch0": 67.02,
+  "offsets": [
+   0,
+   4,
+   12,
+   16
+  ],
+  "vib": 6.3,
+  "vol0": 6,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -23.5,
+  "decay_ms": 3340,
+  "sustain_db": -9.0
+ },
+ "59": {
+  "ch": 0,
+  "note": 22,
+  "pitch0": 68.99,
+  "offsets": [
+   0,
+   3,
+   12,
+   15
+  ],
+  "vib": 6.19,
+  "vol0": 6,
+  "vol_end": 0,
+  "retrig": 0,
+  "duty": [
+   0
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -22.3,
+  "decay_ms": 3340,
+  "sustain_db": -10.9
+ },
+ "60": {
+  "ch": 2,
+  "note": 36,
+  "pitch0": 56.99,
+  "offsets": [
+   0,
+   2,
+   12
+  ],
+  "vib": 2.55,
+  "vol0": 8,
+  "vol_end": 8,
+  "retrig": 0,
+  "duty": [],
+  "waves": 16,
+  "noise": [],
+  "peak_db": -20.3,
+  "decay_ms": 3340,
+  "sustain_db": -13.1
+ },
+ "61": {
+  "ch": 2,
+  "note": 41,
+  "pitch0": 58.96,
+  "offsets": [
+   0,
+   5
+  ],
+  "vib": 2.14,
+  "vol0": 8,
+  "vol_end": 15,
+  "retrig": 0,
+  "duty": [],
+  "waves": 15,
+  "noise": [],
+  "peak_db": -17.3,
+  "decay_ms": 3340,
+  "sustain_db": -14.7
+ },
+ "62": {
+  "ch": 1,
+  "note": 16,
+  "pitch0": 63.01,
+  "offsets": [
+   0,
+   4,
+   7
+  ],
+  "vib": 2.89,
+  "vol0": 5,
+  "vol_end": 5,
+  "retrig": 0,
+  "duty": [
+   1
+  ],
+  "waves": 0,
+  "noise": [],
+  "peak_db": -15.9,
+  "decay_ms": 3340,
+  "sustain_db": -9.1
+ }
+}
