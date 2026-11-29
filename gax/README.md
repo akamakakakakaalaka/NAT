@@ -1,6 +1,6 @@
 # GAX Sound Engine (Shin'en)
 
-The driver catalog lists 139 GBA games on GAX. 134 of them are now rendered, and the other 5 share their music with games that are on the mGBA core (plus Looney Tunes Double Pack, which the catalog does not list as GAX):
+The driver catalog lists 139 GBA games on GAX. 134 of them are rendered on the mGBA core, and the other 5 share their music with rendered games. Looney Tunes Double Pack, which the catalog does not list as GAX, is rendered too:
 
 | Source | Games |
 |---|---|
