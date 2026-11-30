@@ -101,6 +101,15 @@ measured release.
 - the measured gates;
 - dry, on the 59.73 Hz frame grid.
 
+**Results.** 249 of the 250 Roland files and 439 of the 440 Yamaha files were arranged and rendered. One Roland file
+fails in the arranger, as in version 1, and one Yamaha file is not a MIDI file. Every sixth file is also rendered
+as the original through ColomboGMGS2 and compared with its arrangement (chroma similarity):
+
+| collection | v2 | v1 | unrelated baseline |
+| --- | --- | --- | --- |
+| Roland | 0.54 | 0.36 | 0.13 |
+| Yamaha | 0.53 | 0.38 | 0.15 |
+
 ### Pipeline (v2, after the v1 steps up to `tune_all.py` and `adsr_pass.py`)
 
 ```sh
