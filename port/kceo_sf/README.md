@@ -184,3 +184,17 @@ hardware envelope stand in for the engine's per-frame volume rewrites and stereo
 
 `batch_arrange.py` does whole collections, renders them with FluidSynth, and scores every sixth file against
 the original MIDI rendered through ColomboGMGS2.
+
+### Results on the Roland and Yamaha collections
+
+| collection | files | arranged and rendered | vs. original through ColomboGMGS2 (every 6th file) |
+| --- | --- | --- | --- |
+| Roland (SC-55 / 88 / 88Pro / 8820 / 8850, GS songs, phrases) | 250 | 249 (one file does not parse) | similarity 0.36, baseline 0.09 |
+| Yamaha (PSR / XG demos, by composer and category) | 440 | 439 (one file is not a MIDI file) | similarity 0.38, baseline 0.11 |
+
+That is 22.4 hours, FluidSynth at 32 kHz. None of the renders is silent or cut short; 6 reach 0 dBFS.
+
+The similarity is moderate, as intended:
+- the arrangements give up voices to the games' budget (on a dense SC-88Pro file, about 10 % of the notes,
+  with another 14 % moved to the PSG);
+- they play the games' sounds rather than Roland's or Yamaha's.
