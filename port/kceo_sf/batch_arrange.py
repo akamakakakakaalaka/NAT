@@ -8,7 +8,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'gun_arr'))
 import arrange_midi
-import render as R
+import importlib.util
+_spec = importlib.util.spec_from_file_location('gun_render', os.path.join(HERE, '..', 'gun_arr', 'render.py'))
+R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
 RATE = 32000
 
 
