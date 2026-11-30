@@ -100,7 +100,7 @@ def main(cdir, usagep, out, skip):
         mids = [x['midi_med'] for x in es if x['midi_med'] is not None]
         med = float(np.median(mids)) if mids else 60.0
         pcm8 = np.load(os.path.join(cdir, 'pcm', e['file']))
-        root = 60 + e['tuning_offset'] + shifts.get(k0, 0)
+        root = e.get('root', 60 + e['tuning_offset'] + shifts.get(k0, 0))
         target = med if e['pitched'] else root
         y = play(pcm8, e['rate'], e['loop_start'], e['looped'], 2 ** ((target - root) / 12), 1.5)
         a = analyse(y, 440 * 2 ** ((target - 69) / 12))

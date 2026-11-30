@@ -24,7 +24,7 @@ def main(cdir, out):
     for key, e in cat['pcm'].items():
         game, addr = key.split(':'); gd = os.path.join(out, game.replace('&', 'and'), 'pcm'); os.makedirs(gd, exist_ok=True)
         pcm8 = np.load(os.path.join(cdir, 'pcm', e['file']))
-        root = 60 + e['tuning_offset'] + shifts.get(key, 0)
+        root = e.get('root', 60 + e['tuning_offset'] + shifts.get(key, 0))
         loop = (e['loop_start'], len(pcm8)) if e['looped'] and e['loop_start'] < len(pcm8) - 4 else None
         fn = f"{addr}{'_drum' if not e['pitched'] else ''}.wav"
         write_wav(os.path.join(gd, fn), pcm8.astype(np.int16) * 256, round(e['rate']), loop, int(round(root)))

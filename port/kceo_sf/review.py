@@ -64,7 +64,7 @@ def main(cdir, out, skip):
         for j, (key, e) in enumerate(items[page:page + per]):
             sid = f'S{page + j + 1:03d}'
             pcm8 = np.load(os.path.join(cdir, 'pcm', e['file']))
-            true_root = 60 + e['tuning_offset'] + shifts.get(key, 0)
+            true_root = e.get('root', 60 + e['tuning_offset'] + shifts.get(key, 0))
             target = e['midi_med'] if e['pitched'] and e['midi_med'] is not None else true_root
             ratio = 2 ** ((target - true_root) / 12)
             y = play(pcm8, e['rate'], e['loop_start'], e['looped'], ratio)

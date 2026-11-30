@@ -28,7 +28,7 @@ def env_gens(curve, looped, dur_med):
 
 
 def pcm_instrument(name, e, pcm8, gens=None):
-    true_root = 60 + e['tuning_offset'] + e.get('shift', 0)
+    true_root = e.get('root', 60 + e['tuning_offset'] + e.get('shift', 0))
     R = int(round(true_root)); corr = int(round(-(true_root - R) * 100))
     pcm = pcm8.astype(np.int16) * 256
     loop = (e['loop_start'], len(pcm)) if e['looped'] and e['loop_start'] < len(pcm) - 4 else None
