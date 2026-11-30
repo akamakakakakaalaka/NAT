@@ -31,6 +31,17 @@ GAMES_ORDER = ['J-League Pocket', 'J-League Pocket 2', 'International Superstar 
                'Power Pro Kun Pocket 3', 'Power Pro Kun Pocket 4', 'Power Pro Kun Pocket 5', 'Power Pro Kun Pocket 6',
                'Power Pro Kun Pocket 7', 'Power Pro Kun Pocket 1&2', 'Pawa Poke Dash']
 GAME_BANK0 = 101
+# each game's MP2000 mixer: output rate (SoundInfo freq index) and PCM voices (maxChans), read from the games
+MIXER = {'International Superstar Soccer Advance': (18157, 8), 'International Superstar Soccer': (42048, 6),
+         'J-League Pocket': (15768, 6), 'J-League Pocket 2': (21024, 6), 'Pawa Poke Dash': (21024, 7),
+         'Power Pro Kun Pocket 1&2': (21024, 7), 'Power Pro Kun Pocket 3': (26758, 6), 'Power Pro Kun Pocket 4': (26758, 6),
+         'Power Pro Kun Pocket 5': (26758, 7), 'Power Pro Kun Pocket 6': (21024, 7), 'Power Pro Kun Pocket 7': (21024, 7)}
+
+
+def lowpass_cents(game):
+    """the mixer resamples every PCM voice to its output rate: nothing above ~0.45 x rate survives"""
+    hz = 0.45 * MIXER.get(game, (21024, 7))[0]
+    return int(min(13500, round(1200 * math.log2(hz / 8.176))))
 
 
 # ---------------------------------------------------------------- catalogue -> instruments
@@ -48,7 +59,7 @@ def load_instruments(cdir):
         e['stream'] = (not e['looped'] and length_s > 3.0 and not e['pitched'] and e['notes'] <= 2 * e['songs'])
         e['kind'] = 'pcm'; e['key'] = key
         name = f"{''.join(w[0] for w in game.split())}{addr[-5:]}"
-        inst, smp = instruments.pcm_instrument(name, e, pcm8)
+        inst, smp = instruments.pcm_instrument(name, e, pcm8, {'initialFilterFc': lowpass_cents(game)})
         items.append(dict(e=e, inst=inst, sample=smp))
     for kind in ('pulse', 'wave', 'noise'):
         for key, e in cat[kind].items():
@@ -150,7 +161,9 @@ def main(cdir, refc, refb, out):
     mel_items = [i for i, it in enumerate(items) if it['e']['pitched'] and not it['e']['stream'] and F.get((i, 60))]
     hit_items = [i for i, it in enumerate(items) if (not it['e']['pitched'] or it['e']['kind'] == 'noise') and not it['e']['stream']
                  and F.get((i, it['sample'].root))]
-    mapping = {}; refname = {}
+    mapping = {}; refname = {}; uses = collections.Counter()
+    # bank 0 first (the GM capital tones), then the variations: reuse costs a little so close alternatives spread out
+    slots = sorted(slots, key=lambda s: (s[0] != 0, s[0], s[1]))
     for bank, prog in slots:
         refs = [(r, r['features'].get(f'mel:{bank}:{prog}:60')) for r in REF]
         refs = [(r, f) for r, f in refs if f]
@@ -166,8 +179,10 @@ def main(cdir, refc, refb, out):
                 fr = [r['features'].get(f'mel:{bank}:{prog}:{nt}') for r, _ in refs]
                 fr = [x for x in fr if x]
                 if fr and F.get((i, nt)): d += 0.25 * np.mean([tdist(x, F[(i, nt)]) for x in fr])
+            d += 0.08 * math.log1p(uses[i])
             if best is None or d < best[0]: best = (d, i)
-        if best: mapping[(bank, prog)] = (best[1], round(float(best[0]), 3), np.mean([f['rms_db'] for r, f in refs]))
+        if best:
+            mapping[(bank, prog)] = (best[1], round(float(best[0]), 3), np.mean([f['rms_db'] for r, f in refs])); uses[best[1]] += 1
     # ---- drum kits
     kits = sorted({p for r in REF for p in r['drums']})
     kitmap = {}

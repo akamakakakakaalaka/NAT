@@ -144,8 +144,11 @@ def write(path, presets, name='KCEO GM', info=None):
     pmod = b'\0' * 10; imod = b'\0' * 10
     def ck(cid, data): return cid + struct.pack('<I', len(data)) + data + (b'\0' if len(data) & 1 else b'')
     def lst(kind, body): return ck(b'LIST', kind + body)
-    inf = ck(b'ifil', struct.pack('<HH', 2, 1)) + ck(b'isng', b'EMU8000\0') + ck(b'INAM', name.encode() + b'\0')
-    for k, v in (info or {}).items(): inf += ck(k.encode(), v.encode('latin-1', 'replace') + b'\0')
+    def zstr(v):                                 # INFO strings: zero-terminated, padded to an even size
+        b = v.encode('latin-1', 'replace') + b'\0'
+        return b + (b'\0' if len(b) & 1 else b'')
+    inf = ck(b'ifil', struct.pack('<HH', 2, 1)) + ck(b'isng', zstr('EMU8000')) + ck(b'INAM', zstr(name))
+    for k, v in (info or {}).items(): inf += ck(k.encode(), zstr(v))
     pdta = (ck(b'phdr', ph) + ck(b'pbag', pbag) + ck(b'pmod', pmod) + ck(b'pgen', pgen) + ck(b'inst', inst_b) +
             ck(b'ibag', ibag) + ck(b'imod', imod) + ck(b'igen', igen) + ck(b'shdr', sh))
     body = b'sfbk' + lst(b'INFO', inf) + lst(b'sdta', ck(b'smpl', bytes(smpl))) + lst(b'pdta', pdta)

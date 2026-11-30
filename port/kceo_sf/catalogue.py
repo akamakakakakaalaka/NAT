@@ -35,7 +35,7 @@ def psg_regs(song, set_dir, lib, tmpdir):
     """annotate the song's PSG notes with their register settings"""
     ps = [n for n in song['notes'] if n['kind'] in ('sq1', 'sq2', 'wave', 'noise')]
     if not ps: return
-    mg = song['minigsf']
+    mg = song['minigsf'] and os.path.join(set_dir, os.path.basename(song['minigsf']))
     if mg is None:
         link = os.path.join(tmpdir, lib)
         if not os.path.exists(link): os.symlink(os.path.realpath(os.path.join(set_dir, lib)), link)
@@ -55,6 +55,11 @@ def psg_regs(song, set_dir, lib, tmpdir):
 def main(tdir, out):
     os.makedirs(os.path.join(out, 'pcm'), exist_ok=True)
     cat = dict(pcm={}, pulse={}, wave={}, noise={}, games={})
+    pooled = {}                      # the wave table is shared engine data: fill zeroed entries from the other games
+    for pk in sorted(glob.glob(os.path.join(tdir, '*.pkl'))):
+        G = pickle.load(open(pk, 'rb'))
+        for k, v in wave_table(load(os.path.join(G['set_dir'], G['lib']))[2]).items(): pooled.setdefault(k, v)
+    cat['pooled_wave_table'] = pooled
     for pk in sorted(glob.glob(os.path.join(tdir, '*.pkl'))):
         G = pickle.load(open(pk, 'rb')); game = G['game']
         rom = load(os.path.join(G['set_dir'], G['lib']))[2]
@@ -62,7 +67,7 @@ def main(tdir, out):
         if not G.get('psg_annotated'):
             for s in G['songs']: psg_regs(s, G['set_dir'], G['lib'], tmpdir)
             G['psg_annotated'] = True; pickle.dump(G, open(pk, 'wb'))
-        wt = wave_table(rom)
+        wt = dict(pooled); wt.update(wave_table(rom))
         cat['games'][game] = dict(songs=len(G['songs']), wave_table=wt)
         use = collections.defaultdict(list)
         for si, s in enumerate(G['songs']):
