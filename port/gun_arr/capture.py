@@ -93,10 +93,10 @@ def transcribe(si, pcm, cgb, rom):
                 cur['f1'] = f; notes.append(cur); open_.pop(c)
                 cur = None
             if start:
-                open_[c] = cur = dict(f0=f, ch=c, kind='pcm', wave=wav, freqs=[freq], level=lvl, env=[env],
+                open_[c] = cur = dict(f0=f, ch=c, kind='pcm', wave=wav, freqs=[freq], level=lvl, env=[env], lr=(b[3], b[2]),
                                       key=b[8], mk=b[0x11], vel=b[0x12], track=struct.unpack_from('<I', b, 0x2C)[0])
             elif cur is not None:
-                if len(cur['freqs']) < 12: cur['freqs'].append(freq)
+                cur['freqs'].append(freq)
                 cur['env'].append(env); cur['level'] = max(cur['level'], lvl)
     for c, cur in open_.items(): cur['f1'] = len(pcm); notes.append(cur)
     # CGB
@@ -119,7 +119,8 @@ def transcribe(si, pcm, cgb, rom):
     for c, cur in open_.items(): cur['f1'] = len(cgb); notes.append(cur)
     # pitch
     for n in notes:
-        fq = sorted(n['freqs'][1:] or n['freqs'])[len(n['freqs'][1:] or n['freqs']) // 2]
+        head = n['freqs'][1:12] or n['freqs']
+        fq = sorted(head)[len(head) // 2]
         n['freq'] = fq
         if n['kind'] == 'pcm':
             wi = wave_info(rom, n['wave'])
@@ -215,9 +216,11 @@ def kceo_psg(minigsf, frames, tmp):
             if start:
                 midi = None if kind == 'noise' else float(n + (24 if kind == 'wave' else 36))
                 cur = dict(f0=f, ch=kind, kind=kind, wave=0, freqs=[n], level=v, env=[v * KCEO_GAIN[kind]], key=n, mk=0, vel=0,
-                           track=0, midi=midi, freq=n, peak_env=v * KCEO_GAIN[kind])
+                           track=0, midi=midi, freq=n, peak_env=v * KCEO_GAIN[kind], timbre=r[o + 0x1F],
+                           pitch=[r[o + 0x32] | r[o + 0x33] << 8])
             elif cur is not None:
                 cur['env'].append(v * KCEO_GAIN[kind]); cur['peak_env'] = max(cur['peak_env'], v * KCEO_GAIN[kind])
+                cur['pitch'].append(r[o + 0x32] | r[o + 0x33] << 8)
             pv, pn = v, n
         if cur is not None: cur['f1'] = len(rows); notes.append(cur)
     return notes
