@@ -26,6 +26,14 @@ def wave_table(rom):
     return {i: rom[p + 16 * i:p + 16 * i + 16].hex() for i in range(16) if any(rom[p + 16 * i:p + 16 * i + 16])}
 
 
+def psg_key(n):
+    """pulse: duty + hardware envelope ('2d7' = 50 %, decreasing every 7/64 s; '2s' = held); noise: NR43 + envelope"""
+    e = n.get('nrenv', 0) or 0; step = e & 7; up = (e >> 3) & 1
+    env = 's' if step == 0 else ('u' if up else 'd') + str(step)
+    if n['kind'] == 'noise': return f"{n.get('nr43', 0) or 0:02x}{env}"
+    return f"{n.get('duty', 2)}{env}"
+
+
 def io_trace(mg, frames, tmp):
     rows = capture.probe(mg, frames, 0x04000060, 8, tmp)
     return [struct.unpack('<8I', r) for r in rows]
@@ -73,9 +81,9 @@ def main(tdir, out):
         for si, s in enumerate(G['songs']):
             for n in s['notes']:
                 if n['kind'] == 'pcm': use[('pcm', n['wave'])].append((si, n))
-                elif n['kind'] in ('sq1', 'sq2'): use[('pulse', n.get('duty', 2))].append((si, n))
+                elif n['kind'] in ('sq1', 'sq2'): use[('pulse', psg_key(n))].append((si, n))
                 elif n['kind'] == 'wave': use[('wave', n.get('timbre', 0))].append((si, n))
-                else: use[('noise', n.get('nr43', 0))].append((si, n))
+                else: use[('noise', psg_key(n))].append((si, n))
         for (kind, key), lst in use.items():
             ns = [n for _, n in lst]
             mids = [n['midi'] for n in ns if n.get('midi') is not None]
@@ -106,9 +114,11 @@ def main(tdir, out):
                 st.update(pattern=wt.get(key), wavevol=collections.Counter(n.get('wavevol') for n in ns).most_common(1)[0][0])
                 cat['wave'][f'{game}:{key}'] = st
             elif kind == 'pulse':
+                st['vol_med'] = float(np.median([n['env'][0] for n in ns if n['env']]))
                 cat['pulse'][f'{game}:{key}'] = st
             else:
-                cat['noise'][f'{game}:{key:02x}'] = st
+                st['vol_med'] = float(np.median([n['env'][0] for n in ns if n['env']]))
+                cat['noise'][f'{game}:{key}'] = st
         print(game, {k: sum(1 for x in cat[k].values() if x['game'] == game) for k in ('pcm', 'pulse', 'wave', 'noise')}, flush=True)
     json.dump(cat, open(os.path.join(out, 'catalogue.json'), 'w'), indent=1)
 

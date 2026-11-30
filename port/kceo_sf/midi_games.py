@@ -10,6 +10,8 @@
 usage: midi_games.py <trans dir> <KCEO_GM.json> <out dir>"""
 import sys, os, glob, json, pickle, math, collections, re
 import numpy as np, mido
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalogue import psg_key
 FPS = 59.7275
 FRAME_US = 1e6 / FPS
 BEND_RANGE = 12
@@ -35,9 +37,8 @@ def write_song(song, game, meta, out):
     for n in N:
         if n['f0'] >= end: continue
         if n['kind'] == 'pcm': key = f"{game}:{n['wave']:08x}"
-        elif n['kind'] in ('sq1', 'sq2'): key = f"{game}:{n.get('duty', 2)}"
+        elif n['kind'] in ('sq1', 'sq2', 'noise'): key = f"{game}:{psg_key(n)}"
         elif n['kind'] == 'wave': key = f"{game}:{n.get('timbre', 0)}"
-        else: key = f"{game}:{n.get('nr43', 0):02x}"
         i = by_key.get((game, key))
         if i is None: continue
         parts[i].append(n)
