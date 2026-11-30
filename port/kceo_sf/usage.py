@@ -62,7 +62,7 @@ def main(tdir, catp, outp, skip):
         if game in skip: continue
         cg = {k.split(':', 1)[1]: v for k, v in cat['pcm'].items() if v['game'] == game}
         U = collections.defaultdict(lambda: dict(roles=collections.Counter(), chord=0, solo=0, notes=0, traces=[], durs=[], rel=[], vib=[],
-                                                 lead_with=collections.Counter()))
+                                                 lead_with=collections.Counter(), tails=[]))
         for s in G['songs']:
             N = s['notes']
             if len(N) < 5: continue
@@ -86,6 +86,8 @@ def main(tdir, catp, outp, skip):
                         u['traces'].append(n['vtrace']); u['durs'].append(d); u['rel'].append(n['vtrace'][d:d + 12])
                     elif kind != 'pcm':
                         u['traces'].append(psg_effective(n)); u['durs'].append(d)
+                if kind == 'pcm' and n.get('vtrace') and len(u['tails']) < 2000:
+                    u['tails'].append(max(0, len(n['vtrace']) - d))     # frames the channel still sounds after key-off
                 # vibrato: pitch modulation inside the note (PCM frequency trace / PSG pitch)
                 tr = None
                 if kind == 'pcm' and n.get('freqs') and n.get('freq') and d >= 16:
@@ -100,7 +102,8 @@ def main(tdir, catp, outp, skip):
             out[key] = dict(kind=kind, game=game, notes=u['notes'], roles={r: round(c / tot, 3) for r, c in u['roles'].items()},
                             chord_share=round(u['chord'] / max(1, u['notes']), 3),
                             doubled=[f'{k[0]}@{k[1]}:{c}' for k, c in u['lead_with'].most_common(3)],
-                            vibrato_cents=round(100 * float(np.median(u['vib'])), 1) if u['vib'] else 0.0, envelope=env)
+                            vibrato_cents=round(100 * float(np.median(u['vib'])), 1) if u['vib'] else 0.0, envelope=env,
+                            tail_frames=float(np.median(u['tails'])) if u['tails'] else None)
         print(game, len([k for k in out if k.startswith(game + ':')]), 'instruments', flush=True)
     json.dump(out, open(outp, 'w'), indent=1)
 
