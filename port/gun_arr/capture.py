@@ -224,3 +224,95 @@ def kceo_psg(minigsf, frames, tmp):
             pv, pn = v, n
         if cur is not None: cur['f1'] = len(rows); notes.append(cur)
     return notes
+
+
+def kceo_layout(minigsf, tmp, frames=1800):
+    """field offsets of the KCE Osaka PSG voice struct (four layouts exist: 0x6C, 0x74, 0x7C, 0x84 bytes), found from
+    behaviour on the melodic voices: the note byte is mirrored two bytes earlier and changes at note starts; the
+    volume byte (0-15) rises at those starts and decays in between."""
+    S = kceo_structs(minigsf, tmp)
+    mel = [S[k] for k in ('sq1', 'sq2', 'wave') if k in S]
+    if not mel: return None
+    size = (S['sq2'] - S['sq1']) if 'sq1' in S and 'sq2' in S else 0x6C
+    lo = min(S.values()); hi = max(S.values()) + size
+    rows = probe(minigsf, frames, lo, (hi - lo) // 4, tmp)
+    A = [np.array([[r[b - lo + o] for o in range(size)] for r in rows], int) for b in mel]
+    best_note = None
+    for o in range(0x20, size):
+        sc = 0
+        for X in A:
+            v = X[:, o]; pair = (X[:, o] == X[:, o - 2]).mean()
+            ch = int((np.diff(v) != 0).sum())
+            if pair > 0.9 and 8 <= np.median(v) <= 90 and ch >= 4: sc += ch
+        if sc and (best_note is None or sc > best_note[0]): best_note = (sc, o)
+    if not best_note: return None
+    no = best_note[1]; best_vol = None
+    for o in range(0x10, size):
+        sc = 0
+        for X in A:
+            v = X[:, o]
+            if v.max() > 15 or v.max() == 0: sc -= 50; continue
+            nc = np.where(np.diff(X[:, no]) != 0)[0] + 1
+            rises = np.where(np.diff(v) > 0)[0] + 1; falls = int((np.diff(v) < 0).sum())
+            at = sum(1 for r in rises if np.any(np.abs(nc - r) <= 1))
+            sc += 2 * at - (len(rises) - at) + 0.2 * falls
+        if best_vol is None or sc > best_vol[0]: best_vol = (sc, o)
+    return dict(size=size, note=no, pitch=no - 1, vol=best_vol[1])
+
+
+import numpy as np
+
+
+# ---------------------------------------------------------------- PSG from the registers (any layout)
+TIMBRE_OFF = {0x6C: 0x1F, 0x74: 0x1F, 0x7C: 0x1F, 0x84: 0x23}     # wave-pattern number in the voice struct, per layout
+WAVE_LEVEL = {0: 0, 1: 15, 2: 7.5, 3: 3.75, 4: 11.25, 5: 11.25, 6: 11.25, 7: 11.25}
+
+
+def psg_from_registers(minigsf, frames, tmp):
+    """PSG notes from the sound registers, read every frame (mGBA reads back the frequency registers too):
+    pulse 1/2 (SOUND1CNT_H/X, SOUND2CNT_L/H), wave (SOUND3CNT_L/H/X), noise (SOUND4CNT_L/H), on bits in SOUNDCNT_X.
+    A note starts when a channel turns on, its pitch moves by half a semitone or more, or its volume rises."""
+    rows = [struct.unpack('<10I', r) for r in probe(minigsf, frames, 0x04000060, 10, tmp)]
+    S = kceo_structs(minigsf, tmp)
+    timbre = [0] * len(rows)
+    if 'wave' in S and 'sq1' in S and 'sq2' in S:
+        off = TIMBRE_OFF.get(S['sq2'] - S['sq1'])
+        if off is not None:
+            a = S['wave'] + off; al = a & ~3
+            timbre = [r[a - al] for r in probe(minigsf, frames, al, 1, tmp)]
+    h = lambda r, a: (r[(a - 0x60) // 4] >> (16 * (((a - 0x60) % 4) // 2))) & 0xFFFF
+    notes = []
+    chans = (('sq1', 0x62, 0x64, 0), ('sq2', 0x68, 0x6C, 1), ('wave', 0x72, 0x74, 2), ('noise', 0x78, 0x7C, 3))
+    for kind, ra, rf, bit in chans:
+        cur = None; pv = 0; pm = None; pn = None
+        for f, r in enumerate(rows):
+            on = (h(r, 0x84) >> bit) & 1
+            if kind == 'wave':
+                on = on and (h(r, 0x70) & 0x80); code = (h(r, 0x72) >> 13) & 7; v = WAVE_LEVEL[code]
+            else:
+                v = h(r, ra) >> 12
+            x = h(r, rf) & 0x7FF
+            if kind == 'noise':
+                m = None; key = h(r, 0x7C) & 0xFF
+            else:
+                hz = (131072 if kind != 'wave' else 65536) / max(1, 2048 - x); m = 69 + 12 * math.log2(hz / 440.0); key = None
+            active = bool(on) and v > 0
+            start = active and (cur is None or v > pv or (m is not None and pm is not None and abs(m - pm) >= 0.5 and abs(m - cur['midi']) >= 0.5)
+                                or (kind == 'noise' and key != pn))
+            if cur is not None and (start or not active):
+                cur['f1'] = f; notes.append(cur); cur = None
+            if start:
+                cur = dict(f0=f, ch=kind, kind=kind, wave=0, level=v, env=[v], key=key, mk=0, vel=0, track=0,
+                           midi=round(m * 4) / 4 if m is not None else None, freq=x, peak_env=v,
+                           pitch=[int(round((m or 0) * 256))], freqs=[x])
+                if kind in ('sq1', 'sq2'): cur['duty'] = (h(r, ra) >> 6) & 3; cur['nrenv'] = h(r, ra) >> 8
+                elif kind == 'wave': cur['timbre'] = timbre[f] if timbre[f] < 16 else 0; cur['wavevol'] = code
+                else: cur['nr43'] = key; cur['nrenv'] = h(r, ra) >> 8
+            elif cur is not None:
+                cur['env'].append(v); cur['peak_env'] = max(cur['peak_env'], v); cur['pitch'].append(int(round((m or 0) * 256)))
+            pv, pm, pn = (v if active else 0), m, key
+        if cur is not None: cur['f1'] = len(rows); notes.append(cur)
+    for n in notes:                         # a note's pitch: its median over the first frames (vibrato averages out)
+        if n['midi'] is not None:
+            p = sorted(n['pitch'][:12]); n['midi'] = round(p[len(p) // 2] / 256.0 * 4) / 4
+    return notes
