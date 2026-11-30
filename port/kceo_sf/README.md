@@ -1,5 +1,144 @@
 # KCEO GM: a General MIDI soundfont from the KCE Osaka MP2000-variant games
 
+## Version 2 (current)
+
+Version 1 mapped every GM / GS / XG slot to the KCE Osaka instrument whose *rendered sound* was nearest to the
+reference soundfonts' preset. It sounded wrong, for two reasons this version fixes:
+- **the samples' octaves were wrong.** The catalogue put every sample at C4 (plus its pitch class) at its header
+  rate, the MP2000 convention. These games do not follow it: their sequencer writes frequencies directly, and each
+  sample sounds at its recorded pitch. Most pitched samples were one to four octaves off, so the GM presets played
+  in the wrong octave;
+- **audio-nearest is not what-it-is.** A preset should be played by the sound its name describes.
+
+ISS 1 (nine pre-recorded streams, one per song) is left out.
+
+### What changed
+
+**True pitch** (`octave.py`, `pitchfix.py`). Each sample's octave comes from its own spectrum: the lowest clear peak
+of its pitch class, the octave above when the odd harmonics of that peak are weak (a loop spanning two cycles, a
+16' foundation), and the untiled recording, not the loop. The playback ratio itself (channel frequency / header rate)
+was checked against the original audio, per game and per sample: synthesising the part from the transcript at
+-24, -12, 0, +12, +24 semitones, 0 matches the game best every time. Of the 383 pitched samples, 277 moved: 36 by
+-2 octaves, 39 by -1, 158 by +1, 27 by +2 and 17 by +3 or +4. The transcripts' PCM notes move with them.
+The game MIDIs rendered with the new soundfont match the original audio far better than version 1's: chroma
+correlation 0.79 against 0.49, log-spectrogram correlation 0.57 against 0.47 (30 songs, 3 per game).
+
+The composers wrote notes as if every sample were C4 at its header rate. So layers that are unison or octave
+doublings in their note numbers are, as heard, often two or three octaves apart: a low C2-recorded string layer under
+a C5-recorded one. The game MIDIs keep what is heard.
+
+**What each sound is** (`descriptors.py`, `labels2.py`, `sheets.py`, `data/labels_review.json`). The 374 distinct
+sounds were labelled from physical descriptors at the pitch they are heard at:
+- attack, the sample's own decay, loop steadiness (tremolo / chorus depth and rate);
+- harmonic amplitudes, spectral slope, odd/even balance, inharmonicity, noise share;
+- broadband shape for hits.
+
+How the games use each sound (role, register, chords, note length, vibrato) also counts. 82 of the most used
+sounds were reviewed by hand on spectrogram / waveform sheets.
+
+| family | sounds |
+| --- | --- |
+| drums | 133 |
+| voices, crowd, effects | 87 |
+| strings | 28 |
+| bass | 26 |
+| choir / voice | 21 |
+| brass | 17 |
+| mallets | 15 |
+| organ | 13 |
+| keys | 11 |
+| synth leads / pads | 7 |
+| pipes | 6 |
+| plucked | 5 |
+| reeds | 5 |
+
+**Description-based mapping** (`presets.py`, `match.py`). Every preset and drum key is described in words: what the
+instrument is and how it must sound whatever a sample's bit depth, length or effects. Each description comes with an
+ordered list of the sound labels that fit it. A slot takes the best-fitting sound on these grounds:
+- label;
+- articulation (held / decaying / short; a held preset needs a looped sample);
+- brightness;
+- the register the games play the sound in;
+- how far the sample must be transposed;
+- its noisiness.
+
+Where the games have the same kind of sound recorded at different pitches, the slot is split into low / mid / high
+key ranges (388 of the 908 melodic slots). Variations add layers (detuned copy, octave, "A+B" second voice). Drum
+keys take hits the same way. Pitched families on a kit (toms, congas, bongos, timbales, agogos, wood blocks,
+cuicas, triangles, whistles, guiros) share one sound tuned per key. The PSG (pulse duties, wave patterns, noise) is
+part of the pool for the synth and chip slots. `map_v2.md` lists every slot's description and choice.
+
+**The games' envelopes** (`adsr_pass.py`, `usage.py`, `build_v2.py`). The ADSR bytes of the mixer channels are
+almost always 255. The real envelope is the per-frame volume the sequencer writes, read for every PCM note (and the
+PSG's hardware envelope, simulated). It is fitted per instrument as:
+- instant attack, hold;
+- a dB-linear decay to a sustain level;
+- the release after key-off.
+
+It maps exactly onto SoundFont's envelope, with FluidSynth's 96 dB decay / release span. KCE Osaka cuts most notes
+within a couple of frames of key-off (median 2 frames), so releases are short. Notes that really ring on get their
+measured release.
+
+**Closer arrangement patterns** (`patterns.py`, `patterns.md`), pooled over the ten games:
+
+| part | pattern |
+| --- | --- |
+| drums | 87 % of drum notes are on the noise channel; the PCM plays kick, taiko and a few snares |
+| bass | 82 % PCM (mostly synth basses), 15 % the wave channel |
+| lead | PCM 52 %, pulse 39 % (the 50 % duty most of all), wave 9 % |
+| harmony | PCM 40 %, pulse 37 %, wave 23 % |
+| layering | PCM layers sit 1–3 octaves apart at true pitch; the PSG doubles at the octave (50 % pulse over the wave, an octave up, is the most common pair) |
+| echo | PCM brass / strings echoed on a pulse channel 7–16 frames later (median 10) |
+| arpeggios | on the 50 % pulse (and the wave channel), 1–2 frame steps |
+| gates | lead and harmony legato; bass at ~0.85 of the time to its next note |
+| vibrato | the PSG's is light (~10 cents, ~3 Hz, after ~8 frames) |
+
+**Arranger v2** (`arrange_v2.py`, `batch_v2.py`) puts these rules into practice:
+- bass and lead first on the 6 PCM voices;
+- the lead doubled by the 50 % pulse an octave up, with the PSG vibrato;
+- the lead echoed on pulse 1 when it is free;
+- harmony overflowing to pulse 1, the wave channel and pulse 2, then into the fast pulse arpeggio;
+- the measured gates;
+- dry, on the 59.73 Hz frame grid.
+
+### Pipeline (v2, after the v1 steps up to `tune_all.py` and `adsr_pass.py`)
+
+```sh
+python3 port/kceo_sf/octave.py cat cat/sample_octave.json "International Superstar Soccer"
+python3 port/kceo_sf/pitchfix.py trans cat "International Superstar Soccer"     # true pitch in catalogue + transcripts
+python3 port/kceo_sf/usage.py trans cat/catalogue.json usage.json "International Superstar Soccer"
+python3 port/kceo_sf/labels.py cat usage.json . "International Superstar Soccer"  # usage table + first guess
+python3 port/kceo_sf/descriptors.py cat labels_auto.json descriptors.json
+python3 port/kceo_sf/sheets.py cat labels_auto.json sheets labels.json descriptors.json   # review sheets
+python3 port/kceo_sf/labels2.py labels_auto.json descriptors.json labels_review.json .   # -> labels.json
+python3 port/kceo_sf/match.py . map_v2.json map_v2.md                            # slot_names.json from the references' layout
+python3 port/kceo_sf/build_v2.py . map_v2.json v2                                # -> v2/KCEO_GM_v2.sf2 + KCEO_GM_v2.json
+python3 port/kceo_sf/midi_games.py trans v2/KCEO_GM_v2.json v2/midi
+python3 port/kceo_sf/patterns.py . patterns.json patterns.md
+python3 port/kceo_sf/batch_v2.py <collection> <out> patterns.json v2/KCEO_GM_v2.sf2 . ColomboGMGS2.sf2 <label>
+python3 port/kceo_sf/export_samples.py cat v2/samples .
+```
+
+| file | purpose |
+| --- | --- |
+| `octave.py` | each sample's octave from its spectrum |
+| `pitchfix.py` | true root per sample; PCM notes moved to the pitch heard |
+| `adsr_pass.py` | per-note mixer envelope bytes and volume traces |
+| `usage.py` | per instrument: roles, chords, doubling, vibrato, fitted envelope, key-off tail |
+| `labels.py`, `descriptors.py`, `labels2.py`, `sheets.py`, `review.py` | what each sound is |
+| `presets.py` | the description of every GM / GS / XG preset, variation and drum key |
+| `match.py` | description-based mapping with key splits and layers; `map_v2.md` |
+| `build_v2.py` | the v2 soundfont: GM / GS / XG slots, kits, per-game banks and kits |
+| `patterns.py` | the closer arrangement analysis |
+| `arrange_v2.py`, `batch_v2.py` | the v2 arranger, rendering and zips |
+
+The soundfont keeps version 1's layout for the game MIDIs:
+- banks 101 and up hold each game's exact instruments (with the games' own envelopes and balance) at their GM
+  program;
+- bank 128, programs 101 and up, holds each game's kit, its hits on the GM keys their labels suit.
+
+## Version 1
+
 This takes the music of the 11 games that run KCE Osaka's MP2000 variant (`port/kceo_rip`) and turns it into:
 - a GM soundfont built from those games' own instruments: every PCM sample their music uses, plus the Game
   Boy PSG as the hardware makes it;

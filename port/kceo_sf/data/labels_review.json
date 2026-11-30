@@ -1,0 +1,647 @@
+{
+ "5f781d9545": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger",
+   "bass_pick"
+  ],
+  "note": "PP3-5's main bass line (A#1 median): looped, instant, beating 7 Hz"
+ },
+ "083e8f7e60": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger",
+   "bass_pick"
+  ],
+  "note": "PP1&2/6/7/Dash main bass (C2 median), looped, voice-like waveform"
+ },
+ "823d8f1bf8": {
+  "label": "trumpet",
+  "alt": [
+   "brass_section",
+   "synth_brass"
+  ],
+  "note": "PP3-5 main brass lead: bright, all harmonics, 5.5 Hz vibrato in the sample"
+ },
+ "cc7cd9810c": {
+  "label": "strings",
+  "alt": [
+   "choir",
+   "synth_strings"
+  ],
+  "note": "250 ms swell, vibrato, chords"
+ },
+ "aaeb9d77b8": {
+  "label": "strings",
+  "alt": [
+   "synth_strings",
+   "choir"
+  ],
+  "note": "350 ms swell, saw-bright, vibrato, chords"
+ },
+ "8b381b6495": {
+  "label": "brass_section",
+  "alt": [
+   "trumpet",
+   "strings"
+  ],
+  "note": "fast attack, bright, 6 Hz vibrato, lead + chords"
+ },
+ "392c18698d": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger"
+  ],
+  "note": "bass line F#2 median, looped"
+ },
+ "ab0a688987": {
+  "label": "strings",
+  "alt": [
+   "choir",
+   "synth_strings"
+  ],
+  "note": "90 ms attack, rich, high register chords / lead"
+ },
+ "a7226979f8": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger"
+  ],
+  "note": "bass line C#2 median"
+ },
+ "3274a6f7cf": {
+  "label": "kick",
+  "alt": [
+   "taiko",
+   "tom_low"
+  ],
+  "note": "PP1&2/6/7/Dash main kick (92% below 150 Hz, 70 ms)"
+ },
+ "8fc4da93f1": {
+  "label": "choir",
+  "alt": [
+   "voice_ooh",
+   "horn",
+   "strings"
+  ],
+  "note": "117 ms attack, dark, hollow, vibrato; used over five octaves"
+ },
+ "84fab9bde9": {
+  "label": "kick",
+  "alt": [
+   "tom_low"
+  ],
+  "note": "short low thump"
+ },
+ "55eeda9c0f": {
+  "label": "synth_strings",
+  "alt": [
+   "strings",
+   "pad"
+  ],
+  "note": "120 ms attack, steady (no vibrato), chords"
+ },
+ "e7d33999f4": {
+  "label": "strings",
+  "alt": [
+   "synth_strings"
+  ],
+  "note": "200 ms attack, bright, chords"
+ },
+ "21d3364175": {
+  "label": "tom",
+  "alt": [
+   "snare",
+   "tom_low"
+  ],
+  "note": "short noisy drum body at 150-400 Hz, played at many pitches"
+ },
+ "f590adb842": {
+  "label": "taiko",
+  "alt": [
+   "tom_low",
+   "timpani",
+   "kick"
+  ],
+  "note": "cheering big drum: 0.5 s boom"
+ },
+ "7a63517cae": {
+  "label": "strings",
+  "alt": [
+   "brass_section",
+   "synth_strings"
+  ],
+  "note": "fast attack, bright, vibrato, mostly chords"
+ },
+ "242cc71bfc": {
+  "label": "kick",
+  "alt": [
+   "taiko"
+  ],
+  "note": "sub-bass thump"
+ },
+ "6742c3c24e": {
+  "label": "bass_pick",
+  "alt": [
+   "guitar_muted",
+   "bass_slap",
+   "bass_synth"
+  ],
+  "note": "punchy, noisy, staccato low line"
+ },
+ "e02bc33499": {
+  "label": "snare",
+  "alt": [
+   "snare_e",
+   "clap"
+  ],
+  "note": "broadband crack with a 300 Hz body and 0.5 s ring, played at many pitches"
+ },
+ "a5c4d1d5d5": {
+  "label": "snare",
+  "alt": [
+   "clap",
+   "snare_e"
+  ],
+  "note": "broadband 0.3 s crack"
+ },
+ "0205a9b9ba": {
+  "label": "bass_pick",
+  "alt": [
+   "bass_slap",
+   "bass_synth"
+  ],
+  "note": "bright, noisy low line"
+ },
+ "f361cbf945": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger"
+  ],
+  "note": "bass line C2 median"
+ },
+ "2e9a8ff9c4": {
+  "label": "snare",
+  "alt": [
+   "clap",
+   "rim"
+  ],
+  "note": "short broadband crack"
+ },
+ "af233374da": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_finger"
+  ],
+  "note": "J-League bass line C2 median"
+ },
+ "910c1451e7": {
+  "label": "bass_synth",
+  "alt": [
+   "square_lead"
+  ],
+  "note": "square-wave bass line"
+ },
+ "bb80413455": {
+  "label": "tom",
+  "alt": [
+   "snare",
+   "tom_high"
+  ],
+  "note": "noisy drum played at many pitches"
+ },
+ "21b0caf0a8": {
+  "label": "piccolo",
+  "alt": [
+   "whistle_tone",
+   "flute",
+   "sine_lead"
+  ],
+  "note": "octave-stacked pure lead at E6, 12 Hz flutter"
+ },
+ "9a3899796c": {
+  "label": "brass_section",
+  "alt": [
+   "synth_brass",
+   "strings"
+  ],
+  "note": "bright saw, instant, steady, chords"
+ },
+ "9197a25c0d": {
+  "label": "organ",
+  "alt": [
+   "strings",
+   "accordion"
+  ],
+  "note": "harmonic loop with an attack"
+ },
+ "4e629770e6": {
+  "label": "bass_synth",
+  "alt": [
+   "organ"
+  ],
+  "note": "organ-like waveform playing bass at G#1"
+ },
+ "1677ddbe0e": {
+  "label": "strings",
+  "alt": [
+   "pad",
+   "choir"
+  ],
+  "note": "clean tone with a slow 2 Hz swell, chords"
+ },
+ "83c5ce5d45": {
+  "label": "accordion",
+  "alt": [
+   "organ_reed",
+   "harmonica",
+   "clarinet"
+  ],
+  "note": "reedy, odd-harmonic, musette-like 8 Hz tremolo, chords"
+ },
+ "6cd166bfb8": {
+  "label": "snare",
+  "alt": [
+   "clap",
+   "woodblock"
+  ],
+  "note": "short mid-band crack"
+ },
+ "eb491734cc": {
+  "label": "bass_synth",
+  "alt": [
+   "sine_lead",
+   "bass_acoustic"
+  ],
+  "note": "pure (sine) low notes, short"
+ },
+ "67a468f45c": {
+  "label": "kick",
+  "alt": [
+   "tom_low"
+  ],
+  "note": "low thump"
+ },
+ "bcc8d4d955": {
+  "label": "organ",
+  "alt": [
+   "ocarina",
+   "flute",
+   "sine_lead"
+  ],
+  "note": "octave-stacked pure tone, instant, steady, chords"
+ },
+ "ca7c567d03": {
+  "label": "kick",
+  "alt": [
+   "tom_low"
+  ],
+  "note": "J-League kick"
+ },
+ "3651ddb86f": {
+  "label": "strings",
+  "alt": [
+   "brass_section",
+   "synth_strings"
+  ],
+  "note": "J-League held chords / lead"
+ },
+ "8498e0d8e9": {
+  "label": "organ",
+  "alt": [
+   "clarinet",
+   "square_lead"
+  ],
+  "note": "instant, dead steady, slightly hollow"
+ },
+ "6f6183ce55": {
+  "label": "choir",
+  "alt": [
+   "voice_ooh",
+   "horn"
+  ],
+  "note": "slow, dark, hollow, vibrato"
+ },
+ "068dbd9c5d": {
+  "label": "voice_ooh",
+  "alt": [
+   "choir",
+   "flute"
+  ],
+  "note": "near-sine with deep vibrato, chords"
+ },
+ "fa916e54b6": {
+  "label": "brass_section",
+  "alt": [
+   "strings",
+   "trumpet"
+  ],
+  "note": "bright, vibrato, all roles"
+ },
+ "a8a6470033": {
+  "label": "voice_ooh",
+  "alt": [
+   "flute",
+   "pad"
+  ],
+  "note": "near-sine, held harmony"
+ },
+ "19a3dc133d": {
+  "label": "organ",
+  "alt": [
+   "accordion"
+  ],
+  "note": "click then harmonic sustain"
+ },
+ "0ce4c62618": {
+  "label": "bass_finger",
+  "alt": [
+   "bass_pick",
+   "bass_synth"
+  ],
+  "note": "plucked, decaying bass, F2 median"
+ },
+ "5cd5cde0cd": {
+  "label": "sine_lead",
+  "alt": [
+   "ocarina",
+   "flute",
+   "whistle_tone"
+  ],
+  "note": "pure, instant J-League lead"
+ },
+ "a8e718aa06": {
+  "label": "voice_ooh",
+  "alt": [
+   "choir"
+  ],
+  "note": "slow pure, vibrato, chords"
+ },
+ "c70e1a2da8": {
+  "label": "celesta",
+  "alt": [
+   "musicbox",
+   "glockenspiel",
+   "vibraphone"
+  ],
+  "note": "hollow pure decaying high"
+ },
+ "24d22516e8": {
+  "label": "whistle_ref",
+  "alt": [
+   "whistle_tone",
+   "piccolo"
+  ],
+  "note": "2.4 kHz whistle (cheering)"
+ },
+ "9391eb8e80": {
+  "label": "whistle_ref",
+  "alt": [
+   "whistle_tone",
+   "piccolo"
+  ],
+  "note": "2.4 kHz whistle"
+ },
+ "cfd708a955": {
+  "label": "strings",
+  "alt": [
+   "strings_trem",
+   "pad"
+  ],
+  "note": "slow, pure-ish, 14 Hz tremolo"
+ },
+ "3a29cbd88c": {
+  "label": "trumpet",
+  "alt": [
+   "sax",
+   "brass_section"
+  ],
+  "note": "bright, raspy J-League lead"
+ },
+ "f78601bd39": {
+  "label": "synth_strings",
+  "alt": [
+   "organ",
+   "pad"
+  ],
+  "note": "fast, steady"
+ },
+ "7ef6d4bf96": {
+  "label": "brass_section",
+  "alt": [
+   "synth_brass",
+   "accordion"
+  ],
+  "note": "very bright, instant, vibrato"
+ },
+ "cfe3b135ae": {
+  "label": "bass_pick",
+  "alt": [
+   "bass_finger"
+  ],
+  "note": "bright plucked bass"
+ },
+ "12a01113d8": {
+  "label": "bass_finger",
+  "alt": [
+   "bass_pick"
+  ],
+  "note": "decaying low line (period 49 Hz: two octaves below the catalogue)"
+ },
+ "5d4a1b4b9b": {
+  "label": "organ",
+  "alt": [
+   "synth_strings",
+   "pad"
+  ],
+  "note": "instant steady dark"
+ },
+ "6b317defff": {
+  "label": "bass_slap",
+  "alt": [
+   "bass_pick"
+  ],
+  "note": "low noisy pluck"
+ },
+ "b8e4582351": {
+  "label": "flute",
+  "alt": [
+   "piccolo",
+   "panflute",
+   "recorder"
+  ],
+  "note": "breathy, octave partials, high lead"
+ },
+ "3668142dd1": {
+  "label": "organ",
+  "alt": [
+   "sine_lead",
+   "flute",
+   "ocarina"
+  ],
+  "note": "pure, instant, steady chords"
+ },
+ "935bc36f9f": {
+  "label": "brass_section",
+  "alt": [
+   "strings",
+   "trumpet"
+  ],
+  "note": "100 ms bloom, bright, chords"
+ },
+ "090e8f4593": {
+  "label": "marimba",
+  "alt": [
+   "kalimba",
+   "vibraphone"
+  ],
+  "note": "pure tone that dies in 0.4 s"
+ },
+ "8d29e2f7e9": {
+  "label": "organ",
+  "alt": [
+   "synth_strings"
+  ],
+  "note": "chords 75%, instant, steady"
+ },
+ "46f65a40e3": {
+  "label": "organ",
+  "alt": [
+   "pad"
+  ],
+  "note": "instant, slow wobble"
+ },
+ "4a44d32724": {
+  "label": "sfx_pitched",
+  "alt": [
+   "orch_hit",
+   "synth_perc"
+  ],
+  "note": "a rhythmically gated chord loop"
+ },
+ "2d6afae813": {
+  "label": "bell",
+  "alt": [
+   "chime",
+   "triangle"
+  ],
+  "note": "high noisy decaying ring"
+ },
+ "09bd56ebdc": {
+  "label": "hat_closed",
+  "alt": [
+   "shaker",
+   "hat_pedal"
+  ],
+  "note": "short bright noise"
+ },
+ "cf3685cb11": {
+  "label": "ocarina",
+  "alt": [
+   "flute",
+   "sine_lead"
+  ],
+  "note": "pure steady lead"
+ },
+ "2d0fcb9762": {
+  "label": "bass_synth",
+  "alt": [
+   "bass_acoustic"
+  ],
+  "note": "pure low line"
+ },
+ "f79a1911e3": {
+  "label": "synth_strings",
+  "alt": [
+   "organ"
+  ],
+  "note": "steady medium"
+ },
+ "b9c6d671a6": {
+  "label": "clarinet",
+  "alt": [
+   "square_lead",
+   "ocarina"
+  ],
+  "note": "only odd harmonics, high lead"
+ },
+ "eef98a9d4c": {
+  "label": "ocarina",
+  "alt": [
+   "flute"
+  ],
+  "note": "pure, hollow, breathy"
+ },
+ "88221aa0d2": {
+  "label": "sine_lead",
+  "alt": [
+   "organ",
+   "whistle_tone",
+   "piccolo"
+  ],
+  "note": "PP5 high lead: a click, then a steady octave-stacked tone"
+ },
+ "e10d2459fb": {
+  "label": "epiano",
+  "alt": [
+   "vibraphone",
+   "bell",
+   "pad"
+  ],
+  "note": "soft swell to a round two-partial tone that decays to a low hum"
+ },
+ "b00fdddf2f": {
+  "label": "trumpet",
+  "alt": [
+   "sax",
+   "brass_section"
+  ],
+  "note": "PP3 lead: rich, 90 ms attack, held"
+ },
+ "6620cc27c2": {
+  "label": "guitar_dist",
+  "alt": [
+   "guitar_over",
+   "saw_lead"
+  ],
+  "note": "grungy, noisy, rich low chords (power chords)"
+ },
+ "7e66be7c05": {
+  "label": "cowbell",
+  "alt": [
+   "agogo",
+   "woodblock"
+  ],
+  "note": "bright metallic hit around 2.5 kHz, also used as drums"
+ },
+ "2687b2d810": {
+  "label": "square_lead",
+  "alt": [
+   "clarinet",
+   "organ"
+  ],
+  "note": "rounded square wave, soft attack, held"
+ },
+ "f11be2a9a7": {
+  "label": "sfx_misc",
+  "alt": [
+   "noise_psg"
+  ],
+  "note": "noise played very high: an effect"
+ },
+ "543633d830": {
+  "label": "sfx_pitched",
+  "alt": [
+   "sfx_misc"
+  ],
+  "note": "noisy loop"
+ },
+ "9d77707cc8": {
+  "label": "saw_lead",
+  "alt": [
+   "harmonica",
+   "synth_brass"
+  ],
+  "note": "very bright, buzzy, held"
+ }
+}

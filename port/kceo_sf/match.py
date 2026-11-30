@@ -287,9 +287,11 @@ def write_doc(mel, kits, pool, path):
             f.write('\n')
         f.write('## Drum kits\n\n')
         for k, v in kits.items():
-            f.write(f"### {k} {v['name']}\n\n")
+            f.write(f"### {k} {v['name']}\n\n{presets.kit_style(v['name'])[0][0].upper() + presets.kit_style(v['name'])[0][1:]}.\n\n")
             for n, x in sorted(v['keys'].items()):
-                f.write(f"- {n} {nn(n)} **{x['name']}**: {x['desc'].split(' - ', 1)[-1]} -> {lab(x['sound'])}" + (f", tuned {x['tune']:+d}" if x['tune'] else '') + '\n')
+                ds = x['desc'].split(' - ', 1)[-1]
+                while ds.startswith(x['name'] + ': '): ds = ds[len(x['name']) + 2:]
+                f.write(f"- {n} {nn(n)} **{x['name']}**: {ds} -> {lab(x['sound'])}" + (f", tuned {x['tune']:+d}" if x['tune'] else '') + '\n')
             f.write('\n')
 
 

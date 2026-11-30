@@ -1,4 +1,4 @@
-"""MIDI files of every KCE Osaka-variant song, written for KCEO_GM.sf2.
+"""MIDI files of every KCE Osaka-variant song, written for KCEO_GM_v2.sf2.
   - timing: 1 tick = 1 GBA frame (the engines tick once per frame); the tempo meta comes from the beat period
     found in the onsets, so the bars line up in an editor;
   - instruments: every part plays its exact game instrument through the per-game bank (CC0 = bank, program =
@@ -7,7 +7,8 @@
   - velocity from the game's channel level and envelope peak (FluidSynth: amplitude ~ (velocity/127)^2), pan from
     the left/right levels, pitch bend (range +-12) from the frequency traces: vibrato and slides;
   - loop: markers 'loopStart' / 'loopEnd' and CC111 at the loop point; the file plays intro + one loop.
-usage: midi_games.py <trans dir> <KCEO_GM.json> <out dir>"""
+PCM notes are at the pitch they are heard at (pitchfix.py). ISS 1 (nine streamed songs, no instruments) is left out.
+usage: midi_games.py <trans dir> <KCEO_GM_v2.json> <out dir>"""
 import sys, os, glob, json, pickle, math, collections, re
 import numpy as np, mido
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,8 +27,8 @@ def beat_frames(onsets):
 
 
 def write_song(song, game, meta, out):
-    inst = meta['instruments']; by_key = {(x['game'], x['key']): i for i, x in enumerate(inst)}
-    kit = meta['game_kits'].get(game)
+    """v2 meta (build_v2.py): meta['game'][instrument key] = {bank, program[, drum_key]}"""
+    G = meta['game']
     N = song['notes']
     if not N: return None
     t0 = max(0, min(n['f0'] for n in N) - 1)
@@ -39,11 +40,12 @@ def write_song(song, game, meta, out):
         if n['kind'] == 'pcm': key = f"{game}:{n['wave']:08x}"
         elif n['kind'] in ('sq1', 'sq2', 'noise'): key = f"{game}:{psg_key(n)}"
         elif n['kind'] == 'wave': key = f"{game}:{n.get('timbre', 0)}"
-        i = by_key.get((game, key))
-        if i is None: continue
-        parts[i].append(n)
+        else: continue
+        if key in G: parts[key].append(n)
+    inst = {k: dict(G[k], key=k) for k in parts}
+    kit = next(({'program': G[k]['program']} for k in parts if 'drum_key' in G[k]), None)
     # channels: drums -> 9; melodic parts by note count, shared when they never overlap (program change between)
-    drum_parts = [i for i in parts if not inst[i]['slot'] or not inst[i]['pitched']]
+    drum_parts = [i for i in parts if 'drum_key' in G[i]]
     mel = sorted([i for i in parts if i not in drum_parts], key=lambda i: -len(parts[i]))
     chans = [c for c in range(16) if c != 9]
     occ = {c: [] for c in chans}; chan_of = {}
@@ -80,8 +82,7 @@ def write_song(song, game, meta, out):
         x = inst[i]
         drum = i in drum_parts
         if drum:
-            if not kit or str(i) not in kit['notes']: continue
-            c = 9; note_fixed = kit['notes'][str(i)]
+            c = 9; note_fixed = x['drum_key']
         else:
             c = chan_of[i]
         for n in ns:
@@ -97,7 +98,7 @@ def write_song(song, game, meta, out):
                 ev.append((max(b, a + 2), 2, 9, mido.Message('note_off', channel=9, note=note_fixed, velocity=0)))
                 continue
             if cur_prog.get(c) != i:
-                bank, prog = x['slot']
+                bank, prog = x['bank'], x['program']
                 ev.append((a, 1, c, mido.Message('control_change', channel=c, control=0, value=bank)))
                 ev.append((a, 1, c, mido.Message('program_change', channel=c, program=prog)))
                 cur_prog[c] = i
@@ -136,7 +137,7 @@ def write_song(song, game, meta, out):
     names = {9: 'Drums'}
     for c in sorted(set(e[2] for e in ev)):
         trk = mido.MidiTrack(); mf.tracks.append(trk)
-        nm = names.get(c) or ' / '.join(inst[i]['key'].split(':')[1] for i in occ.get(c, []))[:60]
+        nm = names.get(c) or ' / '.join(f"{inst[i]['label']} {inst[i]['key'].split(':')[1]}" for i in occ.get(c, []))[:60]
         trk.append(mido.MetaMessage('track_name', name=nm))
         cev = sorted([e for e in ev if e[2] == c], key=lambda e: (e[0], e[1]))
         if loop0 is not None:
@@ -152,10 +153,11 @@ def write_song(song, game, meta, out):
                 frames=end - t0, loop=song['loop'])
 
 
-def main(tdir, metap, out):
+def main(tdir, metap, out, skip=('International Superstar Soccer',)):
     meta = json.load(open(metap)); index = {}
     for pk in sorted(glob.glob(os.path.join(tdir, '*.pkl'))):
         G = pickle.load(open(pk, 'rb')); game = G['game']; gd = os.path.join(out, game)
+        if game in skip: continue
         index[game] = []
         for k, s in enumerate(G['songs'], 1):
             lab = re.sub(r'[\\/:*?"<>|]', '-', s['label'])
