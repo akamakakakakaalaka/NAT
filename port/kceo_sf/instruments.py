@@ -76,9 +76,8 @@ def noise_sample(nr43, name, rate=32768, secs=1.0):
     return sf2.Sample(name, pcm, rate, 60, 0, (0, len(pcm)))
 
 
-def hw_env(key, vol):
-    """the Game Boy hardware envelope: volume steps by one every step/64 s, so a fall from V lasts V*step/64 s"""
-    tail = key[-2:] if key[-2:-1] in 'ud' else key[-1:]
+def hw_env(tail, vol):
+    """the Game Boy hardware envelope ('s' held, 'd7' down every 7/64 s, 'u3' up): a fall from V lasts V*step/64 s"""
     if tail == 's': return {}
     d, step = tail[0], int(tail[1])
     T = max(1.0, vol) * step / 64.0
@@ -92,5 +91,5 @@ def psg_instrument(kind, key, e, name, wave_table=None):
     elif kind == 'wave': smp = wave_sample(e['pattern'] or '0123456789abcdeffedcba9876543210', name)
     else: smp = noise_sample(int(key[:2], 16), name)
     g = env_gens(e.get('env_curve'), True, e.get('dur_med', 10))
-    if kind in ('pulse', 'noise'): g.update(hw_env(key, e.get('vol_med', 15)))
+    if kind in ('pulse', 'noise'): g.update(hw_env(key[1:] if kind == 'pulse' else key[2:], e.get('vol_med', 15)))
     return sf2.Instrument(name, [sf2.Zone(smp, 0, 127, g)]), smp
