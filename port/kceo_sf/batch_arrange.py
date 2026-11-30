@@ -74,6 +74,7 @@ def main(coll, out, ap, sf, mp, ref, label):
     for i, p in enumerate(parts, 1):
         with zipfile.ZipFile(os.path.join(out, f'{label} - KCEO arrangements (FLAC) part {i}.zip'), 'w', zipfile.ZIP_STORED) as z:
             for f in p: z.write(f, os.path.relpath(f, os.path.join(out, 'flac')))
+        for f in p: os.remove(f)
     sc = [r['score'] for r in res.values() if isinstance(r, dict) and 'score' in r]
     err = collections.Counter(r.get('error') for r in res.values() if isinstance(r, dict) and r.get('error'))
     print(label, len(files), 'files,', len(fl), 'rendered,', len(parts), 'FLAC zips; errors', dict(err),
