@@ -30,7 +30,7 @@ def style(analysis, meta):
     best = {}
     for (k, i), c in psg.most_common():
         best.setdefault(k, meta['instruments'][i]['slot'])
-    return dict(share=share, pcm_voices=int(round(max(4, min(6, np.median(pcm_v) + 1)))) if pcm_v else 6,
+    return dict(share=share, pcm_voices=6,
                 pan_scale=float(min(1.0, (np.mean(pan) if pan else 0.3) / 0.35)), psg_slot=best)
 
 
@@ -133,35 +133,35 @@ def arrange(inp, outp, analysis, meta, report=False):
     if not notes: return None
     R = roles(notes)
     share = st['share']
-    psg_role = {}
-    for r in ('bass', 'lead', 'harmony'):
-        d = share.get(r, {})
-        c = max(((k, v) for k, v in d.items() if k in ('wave', 'pulse')), key=lambda x: x[1], default=(None, 0))
-        if c[0] and c[1] >= 0.25: psg_role[r] = c[0]
+    # PSG plan from the games: the lead is a pulse part when the games mostly give leads to the pulse channels;
+    # harmony overflows to pulse 2, then the wave channel; bass overflows to the wave channel
+    lead_pulse = share.get('lead', {}).get('pulse', 0) >= 0.4
     q = lambda t: round(t * FPS) / FPS
     for k in notes:
         k['start'] = q(k['start']); k['end'] = max(q(k['end']), k['start'] + 1 / FPS)
         k['role'] = R.get(k['ch'], 'harmony')
     prio = {'drums': 0, 'bass': 1, 'lead': 2, 'harmony': 3}
-    # voices: PSG roles get their PSG channel (mono, newest note wins), the rest share the PCM voices
     pcm_free = [0.0] * st['pcm_voices']; psg_free = collections.defaultdict(float)
     kept = []; dropped = collections.Counter()
+    overflow = {'harmony': ['pulse2', 'wave'], 'bass': ['wave'], 'lead': ['pulse2']}
     for k in sorted(notes, key=lambda k: (k['start'], prio[k['role']], -k['vel'])):
-        pr = psg_role.get(k['role']) if not k['drum'] else None
-        if pr:
-            k['psg'] = pr; kept.append(k); continue          # the PSG channel is mono: overlaps are cut below
+        if not k['drum'] and k['role'] == 'lead' and lead_pulse:
+            k['psg'] = 'pulse1'; kept.append(k); continue      # mono: overlaps are cut below
         j = min(range(len(pcm_free)), key=lambda j: pcm_free[j])
         if pcm_free[j] <= k['start'] + 1e-6:
-            pcm_free[j] = k['end']; kept.append(k)
+            pcm_free[j] = k['end']; kept.append(k); continue
+        placed = False
+        for ch in ([] if k['drum'] else overflow.get(k['role'], [])):
+            if psg_free[ch] <= k['start'] + 1e-6:
+                psg_free[ch] = k['end']; k['psg'] = ch; kept.append(k); placed = True; dropped['to_' + ch] += 1; break
+        if placed: continue
+        victims = [x for x in kept if not x.get('psg') and x['end'] > k['start'] and prio[x['role']] > prio[k['role']]]
+        if victims:
+            v = max(victims, key=lambda x: (prio[x['role']], x['start'])); v['end'] = k['start']
+            kept.append(k); dropped['stolen'] += 1
         else:
-            # steal from a lower-priority voice that is still sounding
-            victims = [x for x in kept if not x.get('psg') and x['end'] > k['start'] and prio[x['role']] > prio[k['role']]]
-            if victims:
-                v = max(victims, key=lambda x: (prio[x['role']], x['start'])); v['end'] = k['start']
-                kept.append(k); dropped['stolen'] += 1
-            else:
-                dropped[k['role']] += 1
-    # mono PSG: each PSG role's notes end where the next starts
+            dropped[k['role']] += 1
+    psg_role = {'lead': 'pulse1'} if lead_pulse else {}
     for pr in set(k.get('psg') for k in kept if k.get('psg')):
         ks = sorted([k for k in kept if k.get('psg') == pr], key=lambda k: k['start'])
         for a, b in zip(ks, ks[1:]):
@@ -186,7 +186,7 @@ def arrange(inp, outp, analysis, meta, report=False):
         else: key = ('ch', k['ch'])
         c = chan(key)
         if c == 9: bank, prog = 128, 0
-        elif k.get('psg'): bank, prog = st['psg_slot'].get(k['psg'], (0, 80))
+        elif k.get('psg'): bank, prog = st['psg_slot'].get('wave' if k['psg'] == 'wave' else 'pulse', (0, 80))
         else: bank, prog = slot_for(k, meta_slots)
         v = int(np.clip(round(127 * min(1.0, k['vel'] * k['gain'] / top) ** 0.8), 24, 127))
         pan = int(np.clip(round(64 + (k['pan'] - 64) * st['pan_scale']), 0, 127))
