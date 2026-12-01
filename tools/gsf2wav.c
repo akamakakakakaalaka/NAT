@@ -16,6 +16,8 @@
  *        add  --io FILE  anywhere to also log, after every frame, 10 u16 sound/timer/DMA
  *        registers: SOUNDCNT_L, SOUNDCNT_H, SOUNDCNT_X, SOUNDBIAS, TM0CNT_L/H, TM1CNT_L/H,
  *        DMA1CNT_H, DMA2CNT_H (used for driver statistics: mixing rate, PSG usage, ...)
+ *        add  --only pcm|psg  to render only the DirectSound FIFOs or only the four PSG channels
+ *        (mGBA's per-channel force-disable; the mix, clamp and output stage are unchanged)
  *        add  --timers FILE  to single-step 30000 instructions after frames 120, 600, 1200,
  *        1800 and 2400 and write, for each, u16 min/max of TM0CNT_L and TM1CNT_L seen while
  *        the timer was enabled (the min is the reload value) plus the sample counts
@@ -31,6 +33,7 @@
 #include <mgba/core/log.h>
 #include <stdarg.h>
 #include <mgba/gba/core.h>
+#include <mgba/internal/gba/gba.h>
 #include <mgba-util/vfs.h>
 #include <zlib.h>
 #include <stdio.h>
@@ -173,6 +176,13 @@ static int probe(int argc, char **argv);
 int main(int argc, char **argv) {
 	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
 	FILE *iof = NULL, *tmf = NULL;
+	int only = 0;                                          /* 1 = PCM only, 2 = PSG only */
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--only")) {
+		only = !strcmp(argv[i + 1], "pcm") ? 1 : !strcmp(argv[i + 1], "psg") ? 2 : 0;
+		if (!only) { fprintf(stderr, "--only pcm|psg\n"); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--timers")) {
 		tmf = fopen(argv[i + 1], "wb"); if (!tmf) { perror(argv[i + 1]); return 1; }
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
@@ -201,6 +211,11 @@ int main(int argc, char **argv) {
 	blip_set_rates(L, core->frequency(core), rate);
 	blip_set_rates(R, core->frequency(core), rate);
 	core->reset(core);
+	if (only) {
+		struct GBA *gba = core->board;
+		for (int c = 0; c < 4; c++) gba->audio.psg.forceDisableCh[c] = only == 1;
+		gba->audio.forceDisableChA = gba->audio.forceDisableChB = only == 2;
+	}
 
 	if (skip > len) skip = len;
 	uint64_t skipN = (uint64_t)(skip * rate + 0.5);
