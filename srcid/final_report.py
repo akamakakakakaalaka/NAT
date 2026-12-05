@@ -104,6 +104,7 @@ def main():
         sf = SRC['found'].get(str(t))
         if sf:
             out.append(f"- **Source product: {sf['product']} - {sf['path']}**")
+            if sf.get('confidence'): out.append(f"  - Confidence: {sf['confidence']}")
             for ev in sf['evidence']: out.append('  - ' + ev)
             out.append('  - ' + sf['epe'])
             ref = [o for o in rs if sf['ref']['path_contains'] in o['path'] and dr.vr(o) >= 2]

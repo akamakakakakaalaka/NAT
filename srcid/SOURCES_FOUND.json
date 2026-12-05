@@ -7,7 +7,8 @@
    "evidence": [
     "The VGM Sound Sources sheet credits Super Mario World (1990-11-21, sample sn_g_steeldr), Heisei Inu Monogatari Bow: Pop'n Smash!! (1994) and J.League Super Soccer '95 (1995) with Roland L-CD1 \"Latin Percussion #3 / P1 Steel Drum 1\" (\"part of the SNES SDK\").",
     "All three games hold SBM's steel drum recording (SMW verified sample by sample: same recording, attack 0.98 / tail 0.97 agreement).",
-    "Mario Artist: Paint Studio (N64), credited with Roland JV-1080 \"PR-A 099 Steel Drums\", also holds the same recording (verified: same recording, attack 0.90 / tail 0.91), so Roland carried this recording into its later ROM products."
+    "Mario Artist: Paint Studio (N64), credited with Roland JV-1080 \"PR-A 099 Steel Drums\", also holds the same recording (verified: same recording, attack 0.90 / tail 0.91), so Roland carried this recording into its later ROM products.",
+    "Super Mario RPG (SNES, 1996-03-09) and Resident Evil (1996) are credited with Roland SOUND Canvas SC-88 \"SC-55 Map | 115 000 Steel Drums\" (the SC-55's own steel drum, 1991); both hold this same recording (0.94 / 0.92). So the L-CD1 steel drum went into the SC-55 (1991), the SC-88's SC-55 map (1994) and the JV-1080 (1994): one recording across Roland's whole line."
    ],
    "epe": "Every Path Ever does not list the L-CD1 yet (its own to-do note: \"add l-cd1\"). The same recording appears in EPE as Roland JV-1080 (1994) \"Patch -> PR-A | 099 Steel Drums\"; no EPE entry of this recording predates Super Mario World.",
    "ref": {
@@ -21,9 +22,10 @@
    "product_date": "1994",
    "evidence": [
     "Ganbaru Watashi no Kakei Diary (NDS, 2007) - whose Main Menu wave archive (WAVE_BGM_INPUT) the sheet credits to the Roland SOUND Canvas SC-8850 \"SC-88 Map\" instruments and drum sets - holds this kick as sample #3 as a clean 16-bit copy: identical to SBM's (fine detail 0.948, attack 0.96 / tail 0.95).",
-    "The same kick is in the SC-88-based banks of Altron's SpongeBob's Atlantis SquarePantis, Drawn to Life SpongeBob Edition and SpongeBob's Truth or Square (DS; the sheet credits Truth or Square to the SOUND Canvas SC-8820)."
+    "The same kick is in the SC-88-based banks of Altron's SpongeBob's Atlantis SquarePantis, Drawn to Life SpongeBob Edition and SpongeBob's Truth or Square (DS; the sheet credits Truth or Square to the SOUND Canvas SC-8820).",
+    "Tokimeki Memorial: Forever With You (PS1, 1995-10-13) holds this kick: same recording, fine detail 0.976, attack 0.98 / tail 0.96 - the earliest firm copy found (before Kuro no Juusan, 1996). The 28 other kick-like hits before 1996 (scan 0.85-0.90: SNES, Genesis, Neo Geo, arcade) are all different recordings (fine detail at most 0.33)."
    ],
-   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\" (the same map also has \"051 KICK&SNARE\"). Released before the earliest game copy (Kuro no Juusan, 1996-09-27).",
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\" (the same map also has \"051 KICK&SNARE\"). Released before the earliest game copy (Tokimeki Memorial: Forever With You, 1995-10-13).",
    "ref": {
     "path_contains": "Ganbaru",
     "src": "ganbaru"
@@ -31,13 +33,17 @@
   },
   "17": {
    "product": "Roland SOUND Canvas SC-88 (1994)",
-   "path": "SC-88 Map -> Drum Set -> 001 STANDARD 1",
+   "path": "SC-88 Map -> Drum Set -> 001 STANDARD 1 (snare, note 38)",
    "product_date": "1994",
+   "confidence": "probable: one open question (a copy in an Amiga mod listed as 1992, see below)",
    "evidence": [
-    "Ganbaru Watashi no Kakei Diary (NDS, 2007), WAVE_BGM_INPUT sample #22, a 16-bit copy: same recording as SBM's snare (fine detail 0.964, attack 0.98 / tail 0.96); the sheet credits that archive's drums to the SC-88 Map drum sets of the SOUND Canvas.",
-    "Same snare in the Altron DS SpongeBob titles (SC-88-family banks)."
+    "Ganbaru Watashi no Kakei Diary (NDS, 2007), WAVE_BGM_INPUT sample #22, a 16-bit copy: same recording as SBM's snare (fine detail 0.964, attack 0.98 / tail 0.96); the sheet credits that wave archive's drums to the SC-88-map drum sets of the SOUND Canvas SC-8850. Its kick (#3) is SBM's kick: the two drums travel together.",
+    "The pair also turns up together in Tokimeki Memorial: Forever With You (PS1, 1995-10-13; kick firm 0.976, snare 0.83/0.94), Tower Dream 2, Shinseiki Evangelion Typing E-Keikaku, SuperLite 2500, Lupin the Third (1997) and Altron's SC-88-based SpongeBob DS banks.",
+    "Hi-fi cross-check (xcheck.py): Ganbaru = Thousand Arms 0.87-0.90, = Zoku Mikagura Shoujo Tanteidan 0.85-0.91, = Tokimeki Memorial PS1 0.85-0.87, Tokimeki = Zoku 0.83-0.86 - all one recording, none ear-to-ear (each game resampled it differently). Different-recording drums never pass 0.51 in this study, so these agreements are far outside chance.",
+    "Ruled out - the SC-55 (1991) POWER kit snare: Tokimeki Memorial (PC Engine, 1994) is credited with SC-55 \"017 POWER\" Snare for one track, but the POWER snare is a gated snare (Clock Tower's credit calls it \"Gated SD\"; Wario Land 4 names its copy w_d_SD_Gate_01), every hi-fi copy of SBM's snare decays naturally with no gate, and the games credited with the POWER snare (Metal Max 2, ABC Monday Night Football, Mario Kart: Super Circuit, Wario Land 4) do not hold SBM's snare (scan 0.70-0.74). The SC-55 STANDARD snare is also ruled out (28 credited games, best 0.77).",
+    "Open question: snake-music-2.mod ('music by hein'), listed by World of Game MODs as Snakes (Amiga, 1992), holds this snare as sample #6 (8-bit): same recording as SBM's (0.80 / 0.85) and 'probably same recording' against the hi-fi copies (0.72-0.81). Its flute is a different flute take from SBM's (breath noise 0.46), so the mod is not simply built from SC-88 tones. If the 1992 date is right, the SC-88 reused an older recording whose first product is not identified here; the date could not be confirmed online."
    ],
-   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\". Released before the earliest game copy (Turf Hero, 1995-03-21).",
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\" (the same map also has \"051 KICK&SNARE\"). Released before the earliest dated game copy (Turf Hero, 1995-03-21), the Amiga mod aside.",
    "ref": {
     "path_contains": "Ganbaru",
     "src": "ganbaru"
@@ -56,25 +62,83 @@
     "path_contains": "Summon Night X",
     "src": "results"
    }
+  },
+  "8": {
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "path": "SC-88 Map -> 022 000 Accordion Fr (SBM's SoundFont calls it \"Tango Accordion\", the GM name of program 24; the recording is the SC-88's French accordion, program 22)",
+   "product_date": "1994",
+   "evidence": [
+    "The VGM Sound Sources sheet credits nintendogs (NDS, 2005-04-21; from Waffles' nintendogs samples sheet) with Roland SOUND Canvas SC-88 \"SC-88 Map | 022 000 Accordion Fr\" (Shopping theme, Finals Class, Walking The Dog). Its accordion (swar@3b19dc #0, 16-bit) is the same recording as SBM's (fine detail 0.86-0.99 depending on direction; it is a shorter loop, so it covers 76% of SBM's sample).",
+    "Hi-fi cross-check (xcheck.py), each copy against each other at its own fidelity: nintendogs = Thousand Arms (PS1, 1998-12-17) 'identical' (0.986-0.988); nintendogs = Glory of Heracles (NDS, 2008) 'identical' (0.986); First Kiss Monogatari (PS1, 1998) = Thousand Arms / Glory of Heracles 'identical' (0.98); The King of Fighters Kyo (PS1, 1998-08-27; band-limited to half its Nyquist) = the others 0.98 when compared as the candidate. All are one recording, and SBM's sample is that recording (0.90-0.97 against each).",
+    "The SC-88 Pro accordion in Ganbaru Watashi no Kakei Diary is a different recording, so (as with the flute) the source is the SC-88 map tone specifically, not the SC-88 Pro's own accordion."
+   ],
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map | 022 000 Accordion Fr\" (also reproduced on the SC-88 Pro / SC-8820 / SC-8850 / SOUND Canvas VA under \"SC-88 Map\"). Released before the earliest game copy found (The King of Fighters Kyo, 1998-08-27). The SC-55 (1991) has a tone of the same name; whether its sample is this recording is not verified here.",
+   "ref": {
+    "path_contains": "Thousand Arms",
+    "src": "results"
+   }
   }
  },
  "leads": {
   "7": [
-   "SBM's preset name matches the Roland JD-990 (1993) patch \"PR-A A-32 Choir Organ\" - the only pre-SBM product preset of that name in Every Path Ever. Its organ-voice waveform \"044 Org Vox\" is credited in Wave Race 64; every Wave Race 64 sample was checked against this sample and none is the same recording (best fine detail 0.44), so the name match is not confirmed by audio."
+   "SBM's preset name matches the Roland JD-990 (1993) patch \"PR-A A-32 Choir Organ\" - the only pre-SBM product preset of that name in Every Path Ever. Its organ-voice waveform \"044 Org Vox\" is credited in Wave Race 64; every Wave Race 64 sample was checked against this sample and none is the same recording (best fine detail 0.44), so the name match is not confirmed by audio.",
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "3": [
-   "Same JD-990 \"Choir Organ\" / \"Org Vox\" lead as #7: no Wave Race 64 sample is the same recording (best fine detail 0.28)."
+   "Same JD-990 \"Choir Organ\" / \"Org Vox\" lead as #7: no Wave Race 64 sample is the same recording (best fine detail 0.28).",
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "22": [
-   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"PLK:WesternBanjo -> PLK:Banjo 1S*\"; that version is not in the rip corpora, so it could not be compared."
+   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"PLK:WesternBanjo -> PLK:Banjo 1S*\"; that version is not in the rip corpora, so it could not be compared.",
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "8": [
-   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"ETH:Accordion -> ACC:Accord.OutM*\" (not in the corpora, not compared). The SC-88 Pro \"Accordion Fr\" (Ganbaru) is not this recording."
+   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"ETH:Accordion -> ACC:Accord.OutM*\" for its own accordion (not in the corpora, not compared); that is a different game version and does not affect the SC-88 attribution of this GBA sample."
   ],
   "14": [
    "The sample is named \"Vibraphone\" in the copies inside Mario vs. Donkey Kong (GBA, 2004, 00 BGM_1A.xm) and A Bug's Drive (2008, Breeze.it): the recording is a vibraphone-type mallet sound rather than a glockenspiel.",
    "Professor Layton and the Curious Village (copy: probably the same recording) is credited with Roland XV-5080 \"GM 012 Vibraphone\" (whose waveform line goes back to the Roland JV-80 (1991) \"Waveform 055 Vibes\" / JV-1080 (1994) \"INT-B 004 Vibes\"); Ace Attorney Investigations (the ear-to-ear copy) is credited with IK Multimedia SampleTank 2 XL (2003-10) \"Percussion | Vibes 2\" for two tracks.",
-   "Not confirmed as the origin: every copy found - including the 1994 SNES one in Newman Haas IndyCar - has the same ~1.34 kHz band limit, which points to one shared low-sample-rate ancestor file rather than fresh samplings of the XV-5080 or SampleTank (SampleTank 2 XL is from 2003, after the 1994 copy, so it cannot be the origin). If the Layton credit is exact, the earliest Every Path Ever entry consistent with it is the Roland JV-80 (1991) \"Waveform 055 Vibes\"."
+   "Not confirmed as the origin: every copy found - including the 1994 SNES one in Newman Haas IndyCar - has the same ~1.34 kHz band limit, which points to one shared low-sample-rate ancestor file rather than fresh samplings of the XV-5080 or SampleTank (SampleTank 2 XL is from 2003, after the 1994 copy, so it cannot be the origin). If the Layton credit is exact, the earliest Every Path Ever entry consistent with it is the Roland JV-80 (1991) \"Waveform 055 Vibes\".",
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "0": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "1": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "2": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "4": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "5": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "6": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "9": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "10": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "11": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "12": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "13": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "20": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+  ],
+  "23": [
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ]
  }
 }
