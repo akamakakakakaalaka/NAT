@@ -76,4 +76,23 @@ A codebook pointer is found next to the other sample fields; which field sits wh
 
 ## 5. Coverage across the 250 sets
 
-COVERAGE_TABLE
+250 sets, 33165 samples of 256+ frames scored. 243 sets use at least one exact family, 3 rely only on the approximate fallback, 4 give no samples (Automobili Lamborghini, Bass Masters 2000, Shadow Man, Superman - The New Superman Adventures). A set can use several families (e.g. a libmus music bank plus a libultra sound-effect bank), so the "Sets" column sums to more than the total.
+
+| Family | Sets using it | Samples | Example sets |
+|---|---|---|---|
+| `libultra` | 166 | 14895 | 64 Oozumou 2, 64 Oozumou, 64 Trump Collection - Alice no Wakuwaku Trump World, 64 de Hakken! Tamagotchi Minna de Tamagotchi World, A Bug's Life |
+| `ead64` | 16 | 1801 | 1080° Snowboarding, Doubutsu no Mori, F-Zero X, Legend of Zelda, The - Majora's Mask, Legend of Zelda, The - Ocarina of Time |
+| `sm64` | 6 | 466 | Mario Kart 64, Super Mario 64, Wave Race 64 |
+| `pmario` | 1 | 28 | Paper Mario |
+| `libmus` | 60 | 5922 | Airboarder 64, All Star Tennis 99, Army Men - Air Combat, Army Men - Sarge's Heroes 2, Army Men - Sarge's Heroes |
+| `wbk` | 12 | 1776 | Bakuretsu Muteki Bangai-O, Cruis'n Exotica, Doshin the Giant, Doubutsu Banchou, Duke Nukem - Zero Hour |
+| `inline` | 63 | 629 | 64 de Hakken! Tamagotchi Minna de Tamagotchi World, AeroGauge, All Star Tennis 99, All-Star Baseball 2001, All-Star Baseball 99 |
+| `musyx40` | 7 | 705 | 007 - The World is not Enough, Resident Evil 2, Star Wars - Episode 1 Battle for Naboo, Star Wars - Rogue Squadron, Gauntlet Legends |
+| `pcm16` | 7 | 74 | Aidyn Chronicles - The First Mage, Excitebike 64, Namco Museum 64, New Tetris, The, South Park Rally |
+| `ea-bnk` | 1 | 152 | FIFA Soccer 64 |
+| `ubi-bnm` | 1 | 641 | Rayman 2 - The Great Escape |
+| `sf2` | 1 | 176 | Rayman 2 - The Great Escape |
+| `approx` | 12 | 5926 | All-Star Baseball 2001, Asteroids Hyper 64, Bass Hunter 64, Battlezone - Rise of the Black Dogs, Carmageddon 64 |
+
+Top Gear Overdrive's single `pcm16` sample is an RDRAM mix buffer, not an instrument. The `approx` samples come from codebook-run segmentation and may split or merge real samples.
+
