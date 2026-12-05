@@ -5,7 +5,7 @@ the sample's instrument type. Output: deep/src_trace.json"""
 import json, re, os, sys, collections
 sys.path.insert(0, '.')
 from src_credit import KW, KIT, DRUMS, sheet_sections, toks, INFO
-POOLS = ['deep/results.jsonl', 'deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl']
+POOLS = ['deep/results.jsonl', 'deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl', 'deep/results_modland.jsonl'] + ['deep/results_cred%d.jsonl' % i for i in range(4)]
 def copies():
     C = collections.defaultdict(dict)
     for f in POOLS:

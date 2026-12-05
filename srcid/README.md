@@ -50,5 +50,12 @@ noised): recall at 0.875 rose from 0.72 to 0.79 (10 gained, 1 lost).
   gate (0.5; unrelated cymbals reach 0.48, white noise 0.36), over the games the sound-sources sheet credits
   with a kit or the instrument. It found SBM's hi-hat in 12 games and its clap in 5 that the regular scan had missed
   (`PERC_PRODUCT` limits it to the credits of given products; `deep_hits.py` takes extra hit files via `SRCID_HITS`).
+* `cred_deep.py` - deep-checks every scan hit in a game the sound-sources sheet credits with the sample's kind of
+  instrument, at any release date (a copy made after SBM still names a product through its credits), grouped by
+  archive and split over workers. Used for the 11 samples with no source: 2927 checks, no new copy.
+* `modland_scan.py` + `ml_deep.py` - scan and deep-check scene modules (FT2/MOD/IT/S3M) from Modland artist
+  folders, read through its public `allmods.txt` index (`MODLAND_INDEX`); `modsmp2.c` is `modsmp.c` that falls back
+  to instrument names, so a MOD's sample names (often sample-disk prefixes) are kept. Only hit scores are stored.
+  Found the Moog Bass in DRAX's (Maniacs of Noise) 1997 module "ZARATHUSTRA", its earliest copy.
 * Results: `DEEP_ANALYSIS.md` (per-sample report), `SOURCES_FOUND.json` (source products and evidence),
   `PRESET_DESCRIPTIONS.json`, `CROSSCHECKS.json` (pairwise matrices and the control runs; numbers only).

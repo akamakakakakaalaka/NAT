@@ -16,7 +16,7 @@ class Frame:
         x = np.asarray(x, float); s.x = x - x.mean(); s.n = len(x); s.rate = rate; s.p = p; s.i = i; s.name = name
 def pool_stretch(t):
     ST = {}
-    for f in ('deep/results.jsonl', 'deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl'):
+    for f in ('deep/results.jsonl', 'deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl', 'deep/results_modland.jsonl') + tuple('deep/results_cred%d.jsonl' % i for i in range(4)):
         if os.path.exists(f):
             for l in open(f):
                 r = json.loads(l)

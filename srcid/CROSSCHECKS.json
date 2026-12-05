@@ -6282,6 +6282,1570 @@
     }
    ],
    "note": "control: Gunparade March and Metal Slader Glory (2000) are different recordings of each other yet both reach 0.71-0.78 against SBM's near-sinusoidal Acoustic Bass (report control floor 0.80)"
+  },
+  "14_mvc": {
+   "target": 14,
+   "K": 4,
+   "copies": {
+    "sbm|14|x": {
+     "s": 1.0,
+     "off": 0,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9998,
+      "ap": 0.9964,
+      "cover": 1.0
+     },
+     "n": 4432,
+     "bits": 8.0,
+     "band_native": 0.756,
+     "band_in_sbm_frame": 0.756
+    },
+    "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06": {
+     "s": 0.5019549493416134,
+     "off": 33,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.9289,
+      "ap": 0.6653,
+      "cover": 1.0
+     },
+     "n": 9744,
+     "bits": 15.0,
+     "band_native": 0.383,
+     "band_in_sbm_frame": 0.763
+    },
+    "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590": {
+     "s": 1.0,
+     "off": 35,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.8912,
+      "ap": 0.7751,
+      "cover": 1.0
+     },
+     "n": 9772,
+     "bits": 15.6,
+     "band_native": 0.756,
+     "band_in_sbm_frame": 0.756
+    },
+    "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160": {
+     "s": 0.5943939630487648,
+     "off": -1,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.8846,
+      "ap": 0.8436,
+      "cover": 1.0
+     },
+     "n": 12784,
+     "bits": 16.0,
+     "band_native": 0.451,
+     "band_in_sbm_frame": 0.759
+    },
+    "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1": {
+     "s": 0.4442060232431031,
+     "off": -1,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.8937,
+      "ap": 0.6772,
+      "cover": 1.0
+     },
+     "n": 16848,
+     "bits": 15.9,
+     "band_native": 0.338,
+     "band_in_sbm_frame": 0.761
+    },
+    "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz": {
+     "s": 0.9220721327769905,
+     "off": -5,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.7809,
+      "ap": 0.5429,
+      "cover": 0.999
+     },
+     "n": 17739,
+     "bits": 8.0,
+     "band_native": 0.691,
+     "band_in_sbm_frame": 0.75
+    },
+    "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12": {
+     "s": 0.6888689244197783,
+     "off": -1,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.704,
+      "ap": 0.5065,
+      "cover": 0.933
+     },
+     "n": 6000,
+     "bits": 14.8,
+     "band_native": 0.992,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20": {
+     "s": 0.5,
+     "off": -2,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.7852,
+      "ap": 0.7908,
+      "cover": 1.0
+     },
+     "n": 19516,
+     "bits": 16.0,
+     "band_native": 0.732,
+     "band_in_sbm_frame": 1.0
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.7711,
+     "ap": 0.6527,
+     "common": 0.9544,
+     "cover": 1.0,
+     "common_band_hz": 1340,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.34,
+       "where": "only in SBM sample",
+       "centroid_hz": 692,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1194.5,
+       "share": 0.28,
+       "where": "differs in both",
+       "centroid_hz": 946,
+       "ms_end": 1194.5
+      },
+      {
+       "ms": 1206.5,
+       "share": 0.32,
+       "where": "differs in both",
+       "centroid_hz": 915,
+       "ms_end": 1206.5
+      }
+     ],
+     "fir_cv": 1.9
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "same recording, with differences",
+     "hp": 0.7911,
+     "ap": 0.8203,
+     "common": 0.9395,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.2,
+       "where": "only in SBM sample",
+       "centroid_hz": 1116,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1230.4,
+       "share": 0.4,
+       "where": "only in SBM sample",
+       "centroid_hz": 1090,
+       "ms_end": 1230.4
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.55,
+       "where": "only in SBM sample",
+       "centroid_hz": 1200,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.0
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "same recording, with differences",
+     "hp": 0.7165,
+     "ap": 0.8108,
+     "common": 0.9192,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.27,
+       "where": "only in SBM sample",
+       "centroid_hz": 1167,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1218.4,
+       "share": 0.42,
+       "where": "differs in both",
+       "centroid_hz": 929,
+       "ms_end": 1218.4
+      },
+      {
+       "ms": 1230.4,
+       "share": 0.43,
+       "where": "only in SBM sample",
+       "centroid_hz": 1011,
+       "ms_end": 1230.4
+      }
+     ],
+     "fir_cv": -4.2
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "different recording",
+     "hp": -0.2756,
+     "ap": 0.6211,
+     "common": 0.915,
+     "cover": 1.0,
+     "common_band_hz": 1337,
+     "events": [
+      {
+       "ms": 1230.4,
+       "share": 0.6,
+       "where": "differs in both",
+       "centroid_hz": 958,
+       "ms_end": 1230.4
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.59,
+       "where": "differs in both",
+       "centroid_hz": 1013,
+       "ms_end": 1242.3
+      },
+      {
+       "ms": 1254.3,
+       "share": 0.61,
+       "where": "only in SBM sample",
+       "centroid_hz": 785,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 6.7
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": -0.4138,
+     "ap": 0.542,
+     "common": 0.9067,
+     "cover": 0.999,
+     "common_band_hz": 1318,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.55,
+       "where": "only in SBM sample",
+       "centroid_hz": 674,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 925.8,
+       "share": 0.26,
+       "where": "differs in both",
+       "centroid_hz": 1247,
+       "ms_end": 931.7
+      },
+      {
+       "ms": 943.7,
+       "share": 0.25,
+       "where": "differs in both",
+       "centroid_hz": 1276,
+       "ms_end": 955.6
+      }
+     ],
+     "fir_cv": 5.3
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.3892,
+     "ap": 0.3766,
+     "common": 0.7875,
+     "cover": 0.933,
+     "common_band_hz": 1359,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.76,
+       "where": "only in SBM sample",
+       "centroid_hz": 850,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 4.3
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "same recording, with differences",
+     "hp": 0.9332,
+     "ap": 0.8644,
+     "common": 0.8267,
+     "cover": 1.0,
+     "common_band_hz": 1359,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.19,
+       "where": "only in SBM sample",
+       "centroid_hz": 905,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 943.7,
+       "share": 0.25,
+       "where": "differs in both",
+       "centroid_hz": 992,
+       "ms_end": 943.7
+      },
+      {
+       "ms": 955.6,
+       "share": 0.25,
+       "where": "differs in both",
+       "centroid_hz": 1011,
+       "ms_end": 955.6
+      }
+     ],
+     "fir_cv": 5.0
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "sbm|14|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.7729,
+     "ap": 0.6553,
+     "common": 0.9544,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 1188.6,
+       "share": 0.47,
+       "where": "differs in both",
+       "centroid_hz": 683,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 8.7
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8375,
+     "ap": 0.7477,
+     "common": 0.963,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.33,
+       "where": "only in candidate",
+       "centroid_hz": 1256,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1248.3,
+       "share": 0.29,
+       "where": "only in SBM sample",
+       "centroid_hz": 1175,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.7
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "probably same recording, altered",
+     "hp": 0.9447,
+     "ap": 0.7555,
+     "common": 0.9581,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.31,
+       "where": "differs in both",
+       "centroid_hz": 1581,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1236.3,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1026,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": -3.3
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "different recording",
+     "hp": -0.2262,
+     "ap": 0.8759,
+     "common": 0.9624,
+     "cover": 1.0,
+     "common_band_hz": 1336,
+     "events": [],
+     "fir_cv": 6.5
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": -0.4845,
+     "ap": 0.8077,
+     "common": 0.906,
+     "cover": 0.999,
+     "common_band_hz": 1317,
+     "events": [
+      {
+       "ms": 1164.7,
+       "share": 0.89,
+       "where": "only in SBM sample",
+       "centroid_hz": 783,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.1
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.0512,
+     "ap": -0.0,
+     "common": 0.8291,
+     "cover": 0.933,
+     "common_band_hz": 2531,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 585,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1194.5,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1104,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.4
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "probably same recording, altered",
+     "hp": 0.6155,
+     "ap": 0.7729,
+     "common": 0.8423,
+     "cover": 1.0,
+     "common_band_hz": 2573,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 0.2,
+       "where": "only in SBM sample",
+       "centroid_hz": 691,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.18,
+       "where": "only in SBM sample",
+       "centroid_hz": 648,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 29.9,
+       "share": 0.19,
+       "where": "differs in both",
+       "centroid_hz": 1196,
+       "ms_end": 29.9
+      }
+     ],
+     "fir_cv": 5.4
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "sbm|14|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.7682,
+     "ap": 0.8195,
+     "common": 0.9395,
+     "cover": 0.999,
+     "common_band_hz": 1329,
+     "events": [],
+     "fir_cv": 9.1
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8352,
+     "ap": 0.6986,
+     "common": 0.9629,
+     "cover": 1.0,
+     "common_band_hz": 1341,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.27,
+       "where": "only in SBM sample",
+       "centroid_hz": 568,
+       "ms_end": 23.9
+      }
+     ],
+     "fir_cv": 8.6
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "same recording, with differences",
+     "hp": 0.8762,
+     "ap": 0.9403,
+     "common": 0.9826,
+     "cover": 0.999,
+     "common_band_hz": 1335,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.13,
+       "where": "differs in both",
+       "centroid_hz": 813,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.08,
+       "where": "differs in both",
+       "centroid_hz": 849,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 7.9
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "probably same recording, altered",
+     "hp": 0.4544,
+     "ap": 0.6738,
+     "common": 0.9808,
+     "cover": 1.0,
+     "common_band_hz": 1337,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.36,
+       "where": "only in SBM sample",
+       "centroid_hz": 614,
+       "ms_end": 11.9
+      },
+      {
+       "ms": 23.9,
+       "share": 0.18,
+       "where": "differs in both",
+       "centroid_hz": 958,
+       "ms_end": 29.9
+      }
+     ],
+     "fir_cv": 13.8
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": -0.0438,
+     "ap": 0.6816,
+     "common": 0.8987,
+     "cover": 0.999,
+     "common_band_hz": 1319,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.37,
+       "where": "only in SBM sample",
+       "centroid_hz": 467,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 6.1
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": -0.1091,
+     "ap": 0.0807,
+     "common": 0.8259,
+     "cover": 0.932,
+     "common_band_hz": 1359,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 438,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": 5.2
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "same recording, with differences",
+     "hp": 0.9405,
+     "ap": 0.9332,
+     "common": 0.8662,
+     "cover": 1.0,
+     "common_band_hz": 1359,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.12,
+       "where": "only in SBM sample",
+       "centroid_hz": 706,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 6.0
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "sbm|14|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.7173,
+     "ap": 0.8143,
+     "common": 0.9192,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.29,
+       "where": "only in SBM sample",
+       "centroid_hz": 1225,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1194.5,
+       "share": 0.39,
+       "where": "differs in both",
+       "centroid_hz": 779,
+       "ms_end": 1206.5
+      },
+      {
+       "ms": 1218.4,
+       "share": 0.52,
+       "where": "differs in both",
+       "centroid_hz": 649,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.2
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.9458,
+     "ap": 0.716,
+     "common": 0.9581,
+     "cover": 1.0,
+     "common_band_hz": 1340,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.32,
+       "where": "only in SBM sample",
+       "centroid_hz": 570,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 23.9,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1062,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1045,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.8
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "same recording, with differences",
+     "hp": 0.8909,
+     "ap": 0.9408,
+     "common": 0.9828,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.02,
+       "where": "differs in both",
+       "centroid_hz": 2129,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 878.0,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 896,
+       "ms_end": 878.0
+      },
+      {
+       "ms": 889.9,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 855,
+       "ms_end": 889.9
+      }
+     ],
+     "fir_cv": 12.8
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "different recording",
+     "hp": 0.2472,
+     "ap": 0.6869,
+     "common": 0.9817,
+     "cover": 1.0,
+     "common_band_hz": 1336,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.36,
+       "where": "only in SBM sample",
+       "centroid_hz": 668,
+       "ms_end": 11.9
+      },
+      {
+       "ms": 23.9,
+       "share": 0.17,
+       "where": "differs in both",
+       "centroid_hz": 1038,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1230.4,
+       "share": 0.19,
+       "where": "differs in both",
+       "centroid_hz": 1094,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 1.7
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": -0.0396,
+     "ap": 0.6791,
+     "common": 0.8836,
+     "cover": 0.999,
+     "common_band_hz": 1318,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.33,
+       "where": "only in SBM sample",
+       "centroid_hz": 671,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1087.0,
+       "share": 0.54,
+       "where": "only in SBM sample",
+       "centroid_hz": 588,
+       "ms_end": 1087.0
+      },
+      {
+       "ms": 1099.0,
+       "share": 0.88,
+       "where": "only in SBM sample",
+       "centroid_hz": 645,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.9
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.3601,
+     "ap": 0.3628,
+     "common": 0.8109,
+     "cover": 0.933,
+     "common_band_hz": 2530,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.84,
+       "where": "only in SBM sample",
+       "centroid_hz": 718,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1116.9,
+       "share": 0.66,
+       "where": "only in SBM sample",
+       "centroid_hz": 826,
+       "ms_end": 1116.9
+      },
+      {
+       "ms": 1128.8,
+       "share": 1.06,
+       "where": "only in SBM sample",
+       "centroid_hz": 806,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.7
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "same recording, with differences",
+     "hp": 0.8874,
+     "ap": 0.9273,
+     "common": 0.8436,
+     "cover": 1.0,
+     "common_band_hz": 2573,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.19,
+       "where": "only in SBM sample",
+       "centroid_hz": 619,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1128.8,
+       "share": 0.16,
+       "where": "differs in both",
+       "centroid_hz": 958,
+       "ms_end": 1128.8
+      },
+      {
+       "ms": 1152.7,
+       "share": 0.18,
+       "where": "differs in both",
+       "centroid_hz": 1034,
+       "ms_end": 1152.7
+      }
+     ],
+     "fir_cv": 5.5
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "sbm|14|x",
+     "verdict": "different recording",
+     "hp": 0.0544,
+     "ap": 0.6627,
+     "common": 0.9121,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 1248.3,
+       "share": 0.71,
+       "where": "only in SBM sample",
+       "centroid_hz": 661,
+       "ms_end": 1248.3
+      }
+     ],
+     "fir_cv": 1.8
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "different recording",
+     "hp": -0.2213,
+     "ap": 0.8421,
+     "common": 0.9623,
+     "cover": 1.0,
+     "common_band_hz": 1341,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.15,
+       "where": "only in SBM sample",
+       "centroid_hz": 879,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.25,
+       "where": "only in SBM sample",
+       "centroid_hz": 785,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 8.6
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "probably same recording, altered",
+     "hp": 0.4303,
+     "ap": 0.7412,
+     "common": 0.9806,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.28,
+       "where": "only in candidate",
+       "centroid_hz": 1094,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 13.4
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "different recording",
+     "hp": 0.2523,
+     "ap": 0.7444,
+     "common": 0.9817,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 0.38,
+       "where": "only in SBM sample",
+       "centroid_hz": 774,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 878,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.9
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "same recording, with differences",
+     "hp": 0.3589,
+     "ap": 0.9092,
+     "common": 0.8987,
+     "cover": 0.999,
+     "common_band_hz": 1318,
+     "events": [
+      {
+       "ms": 1069.1,
+       "share": 0.65,
+       "where": "only in SBM sample",
+       "centroid_hz": 676,
+       "ms_end": 1069.1
+      },
+      {
+       "ms": 1081.1,
+       "share": 0.7,
+       "where": "only in SBM sample",
+       "centroid_hz": 683,
+       "ms_end": 1081.1
+      },
+      {
+       "ms": 1093.0,
+       "share": 0.73,
+       "where": "only in SBM sample",
+       "centroid_hz": 712,
+       "ms_end": 1093.0
+      }
+     ],
+     "fir_cv": 4.4
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.0642,
+     "ap": 0.0335,
+     "common": 0.8503,
+     "cover": 0.933,
+     "common_band_hz": 1345,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 492,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 53.8,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 920,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 1200.5,
+       "share": 0.81,
+       "where": "only in SBM sample",
+       "centroid_hz": 814,
+       "ms_end": 1200.5
+      }
+     ],
+     "fir_cv": 5.9
+    },
+    {
+     "ref": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "different recording",
+     "hp": -0.166,
+     "ap": 0.7116,
+     "common": 0.8347,
+     "cover": 1.0,
+     "common_band_hz": 1345,
+     "events": [],
+     "fir_cv": 5.0
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "sbm|14|x",
+     "verdict": "different recording",
+     "hp": -0.452,
+     "ap": 0.5655,
+     "common": 0.9061,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.37,
+       "where": "differs in both",
+       "centroid_hz": 1020,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": 7.1
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "different recording",
+     "hp": -0.5274,
+     "ap": 0.7887,
+     "common": 0.9059,
+     "cover": 1.0,
+     "common_band_hz": 1340,
+     "events": [],
+     "fir_cv": 1.7
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "different recording",
+     "hp": -0.0134,
+     "ap": -0.0071,
+     "common": 0.914,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.1,
+       "where": "only in SBM sample",
+       "centroid_hz": 892,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 6.7
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "different recording",
+     "hp": -0.0733,
+     "ap": 0.7521,
+     "common": 0.8835,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [],
+     "fir_cv": 3.3
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "same recording, with differences",
+     "hp": 0.3522,
+     "ap": 0.9101,
+     "common": 0.8987,
+     "cover": 1.0,
+     "common_band_hz": 1336,
+     "events": [],
+     "fir_cv": 1.9
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.1653,
+     "ap": 0.132,
+     "common": 0.9265,
+     "cover": 0.932,
+     "common_band_hz": 1345,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 435,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 9.2
+    },
+    {
+     "ref": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "different recording",
+     "hp": 0.571,
+     "ap": -0.0412,
+     "common": 0.9008,
+     "cover": 0.971,
+     "common_band_hz": 1345,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 435,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 1.3,
+       "where": "only in SBM sample",
+       "centroid_hz": 503,
+       "ms_end": 47.8
+      }
+     ],
+     "fir_cv": 7.1
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "sbm|14|x",
+     "verdict": "different recording",
+     "hp": -0.0458,
+     "ap": -0.0179,
+     "common": 0.8897,
+     "cover": 0.642,
+     "common_band_hz": 1330,
+     "events": [],
+     "fir_cv": 5.2
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "different recording",
+     "hp": -0.046,
+     "ap": -0.0146,
+     "common": 0.9213,
+     "cover": 0.69,
+     "common_band_hz": 1341,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.81,
+       "where": "only in SBM sample",
+       "centroid_hz": 1023,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.54,
+       "where": "only in SBM sample",
+       "centroid_hz": 1016,
+       "ms_end": 59.7
+      },
+      {
+       "ms": 872.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1025,
+       "ms_end": 872.0
+      }
+     ],
+     "fir_cv": 7.0
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "different recording",
+     "hp": 0.0175,
+     "ap": 0.0051,
+     "common": 0.9568,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.73,
+       "where": "only in SBM sample",
+       "centroid_hz": 843,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 77.6,
+       "share": 0.11,
+       "where": "differs in both",
+       "centroid_hz": 1171,
+       "ms_end": 77.6
+      }
+     ],
+     "fir_cv": 10.5
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "different recording",
+     "hp": 0.0284,
+     "ap": 0.004,
+     "common": 0.9256,
+     "cover": 0.652,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.64,
+       "where": "only in SBM sample",
+       "centroid_hz": 1371,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.36,
+       "where": "only in SBM sample",
+       "centroid_hz": 803,
+       "ms_end": 53.8
+      },
+      {
+       "ms": 824.2,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1042,
+       "ms_end": 901.9
+      }
+     ],
+     "fir_cv": 1.7
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "different recording",
+     "hp": 0.044,
+     "ap": 0.0167,
+     "common": 0.9263,
+     "cover": 0.633,
+     "common_band_hz": 1335,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.69,
+       "where": "only in SBM sample",
+       "centroid_hz": 1958,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 800.3,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1053,
+       "ms_end": 824.2
+      },
+      {
+       "ms": 836.2,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1019,
+       "ms_end": 836.2
+      }
+     ],
+     "fir_cv": -9.8
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": 0.0071,
+     "ap": 0.0307,
+     "common": 0.9298,
+     "cover": 1.0,
+     "common_band_hz": 1318,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.66,
+       "where": "only in SBM sample",
+       "centroid_hz": 919,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 2.8
+    },
+    {
+     "ref": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "cand": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "verdict": "different recording",
+     "hp": 0.2769,
+     "ap": -0.2578,
+     "common": 0.9063,
+     "cover": 1.0,
+     "common_band_hz": 2554,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.84,
+       "where": "only in SBM sample",
+       "centroid_hz": 765,
+       "ms_end": 0.0
+      }
+     ],
+     "fir_cv": 7.8
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "sbm|14|x",
+     "verdict": "different recording",
+     "hp": 0.1246,
+     "ap": -0.0548,
+     "common": 0.8718,
+     "cover": 0.575,
+     "common_band_hz": 1331,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.08,
+       "where": "only in SBM sample",
+       "centroid_hz": 521,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.53,
+       "where": "only in SBM sample",
+       "centroid_hz": 992,
+       "ms_end": 17.9
+      }
+     ],
+     "fir_cv": 5.5
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "different recording",
+     "hp": -0.2518,
+     "ap": -0.0375,
+     "common": 0.8576,
+     "cover": 0.738,
+     "common_band_hz": 1341,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.09,
+       "where": "only in SBM sample",
+       "centroid_hz": 546,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.52,
+       "where": "only in SBM sample",
+       "centroid_hz": 990,
+       "ms_end": 23.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.33,
+       "where": "only in SBM sample",
+       "centroid_hz": 1255,
+       "ms_end": 41.8
+      }
+     ],
+     "fir_cv": 5.0
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "different recording",
+     "hp": -0.0106,
+     "ap": 0.0426,
+     "common": 0.9266,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.44,
+       "where": "only in SBM sample",
+       "centroid_hz": 574,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 41.8,
+       "share": 0.37,
+       "where": "differs in both",
+       "centroid_hz": 1345,
+       "ms_end": 53.8
+      }
+     ],
+     "fir_cv": 7.9
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "different recording",
+     "hp": 0.0091,
+     "ap": 0.004,
+     "common": 0.8584,
+     "cover": 0.414,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.06,
+       "where": "only in SBM sample",
+       "centroid_hz": 644,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 525.6,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1298,
+       "ms_end": 531.6
+      }
+     ],
+     "fir_cv": 4.0
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "joshw|2sf/p/Professor Layton and the Curious Village [Layton Kyouju to Fushigi na Machi] (2007-02-15)(Level 5)[NDS].7z|swar@5baa9c#1",
+     "verdict": "different recording",
+     "hp": -0.0543,
+     "ap": -0.03,
+     "common": 0.8653,
+     "cover": 0.443,
+     "common_band_hz": 1336,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.05,
+       "where": "only in SBM sample",
+       "centroid_hz": 1170,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": -3.3
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "vgm|VGM Rips/Arcade/Capcom/Marvel vs Capcom - Clash of Super Heroes (CP System II)|rom8f:12%20Theme%20of%20Spider-Man.vgz",
+     "verdict": "different recording",
+     "hp": 0.1295,
+     "ap": -0.0442,
+     "common": 0.9071,
+     "cover": 1.0,
+     "common_band_hz": 1318,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.11,
+       "where": "only in SBM sample",
+       "centroid_hz": 605,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.4,
+       "where": "only in SBM sample",
+       "centroid_hz": 843,
+       "ms_end": 29.9
+      }
+     ],
+     "fir_cv": 7.1
+    },
+    {
+     "ref": "joshw|psf/g/Gangway Monsters (1998-10-15)(-)(SCE)[PS1].7z|MUSIC.ACB_22.psf@32a20",
+     "cand": "joshw|spc/b/Burai - Hachigyoku no Yuushi Densetsu (1993-01-14)(Pandora Box)(IGS)[SNES].7z|128 Warrior's Rest.spc:src12",
+     "verdict": "different recording",
+     "hp": 0.3981,
+     "ap": 0.3875,
+     "common": 0.9024,
+     "cover": 0.932,
+     "common_band_hz": 2532,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.86,
+       "where": "only in SBM sample",
+       "centroid_hz": 701,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": 7.3
+    }
+   ],
+   "note": "Glockenspiel/vibraphone family split: SBM, Newman Haas IndyCar (1994), Prism Land Story (1998), Gangway Monsters (1998), Ace Attorney Investigations (2009) form one recording; Professor Layton (XV-5080 credit) and Marvel vs. Capcom (JV-1080 'Warm Vibes' credit) form another; Burai (1993) is unrelated."
   }
  },
  "puretone_control": {
