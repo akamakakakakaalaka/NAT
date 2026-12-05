@@ -1,0 +1,75 @@
+{
+ "found": {
+  "21": {
+   "product": "Roland L-CD1 (CD-ROM sample library for the S-550 / S-330 / W-30 samplers; shipped with the CD-5 CD-ROM drive, reviewed May 1989)",
+   "path": "Latin Percussion #3 -> P1 Steel Drum 1",
+   "product_date": "1989 (by May)",
+   "evidence": [
+    "The VGM Sound Sources sheet credits Super Mario World (1990-11-21, sample sn_g_steeldr), Heisei Inu Monogatari Bow: Pop'n Smash!! (1994) and J.League Super Soccer '95 (1995) with Roland L-CD1 \"Latin Percussion #3 / P1 Steel Drum 1\" (\"part of the SNES SDK\").",
+    "All three games hold SBM's steel drum recording (SMW verified sample by sample: same recording, attack 0.98 / tail 0.97 agreement).",
+    "Mario Artist: Paint Studio (N64), credited with Roland JV-1080 \"PR-A 099 Steel Drums\", also holds the same recording (verified: same recording, attack 0.90 / tail 0.91), so Roland carried this recording into its later ROM products."
+   ],
+   "epe": "Every Path Ever does not list the L-CD1 yet (its own to-do note: \"add l-cd1\"). The same recording appears in EPE as Roland JV-1080 (1994) \"Patch -> PR-A | 099 Steel Drums\"; no EPE entry of this recording predates Super Mario World.",
+   "ref": {
+    "path_contains": "Super Mario World [",
+    "src": "results"
+   }
+  },
+  "16": {
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "path": "SC-88 Map -> Drum Set -> 001 STANDARD 1 (the sheet's credit for that game's drum kit: \"SC-88 Map -> Drum Set 001 STANDARD\")",
+   "product_date": "1994",
+   "evidence": [
+    "Ganbaru Watashi no Kakei Diary (NDS, 2007) - whose Main Menu wave archive (WAVE_BGM_INPUT) the sheet credits to the Roland SOUND Canvas SC-8850 \"SC-88 Map\" instruments and drum sets - holds this kick as sample #3 as a clean 16-bit copy: identical to SBM's (fine detail 0.948, attack 0.96 / tail 0.95).",
+    "The same kick is in the SC-88-based banks of Altron's SpongeBob's Atlantis SquarePantis, Drawn to Life SpongeBob Edition and SpongeBob's Truth or Square (DS; the sheet credits Truth or Square to the SOUND Canvas SC-8820)."
+   ],
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\" (the same map also has \"051 KICK&SNARE\"). Released before the earliest game copy (Kuro no Juusan, 1996-09-27).",
+   "ref": {
+    "path_contains": "Ganbaru",
+    "src": "ganbaru"
+   }
+  },
+  "17": {
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "path": "SC-88 Map -> Drum Set -> 001 STANDARD 1",
+   "product_date": "1994",
+   "evidence": [
+    "Ganbaru Watashi no Kakei Diary (NDS, 2007), WAVE_BGM_INPUT sample #22, a 16-bit copy: same recording as SBM's snare (fine detail 0.964, attack 0.98 / tail 0.96); the sheet credits that archive's drums to the SC-88 Map drum sets of the SOUND Canvas.",
+    "Same snare in the Altron DS SpongeBob titles (SC-88-family banks)."
+   ],
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\". Released before the earliest game copy (Turf Hero, 1995-03-21).",
+   "ref": {
+    "path_contains": "Ganbaru",
+    "src": "ganbaru"
+   }
+  },
+  "18": {
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "path": "SC-88 Map -> 074 000 Flute",
+   "product_date": "1994",
+   "evidence": [
+    "Summon Night X: Tears Crown (NDS, 2009) is credited with Roland SOUND Canvas SC-8850 \"SC-88 Map | 000 074 Flute\"; its flute is identical to SBM's (fine detail: high-pass 0.997, breath noise 0.93-0.97).",
+    "The SC-88 Pro \"001 074 Flute 2\" (Ganbaru Watashi no Kakei Diary, WAVE_BGM_INPUT #8) is a different flute take: the waveform shape agrees (0.98) but the breath noise does not (0.35) - so the source is specifically the SC-88 map Flute, not the SC-88 Pro variation."
+   ],
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map | 074 000 Flute\". Released before the earliest game copy (Wizardry Gaiden IV, 1996-09-20).",
+   "ref": {
+    "path_contains": "Summon Night X",
+    "src": "results"
+   }
+  }
+ },
+ "leads": {
+  "7": [
+   "SBM's preset name matches the Roland JD-990 (1993) patch \"PR-A A-32 Choir Organ\" - the only pre-SBM product preset of that name in Every Path Ever. Its organ-voice waveform \"044 Org Vox\" is credited in Wave Race 64; every Wave Race 64 sample was checked against this sample and none is the same recording (best fine detail 0.44), so the name match is not confirmed by audio."
+  ],
+  "3": [
+   "Same JD-990 \"Choir Organ\" / \"Org Vox\" lead as #7: no Wave Race 64 sample is the same recording (best fine detail 0.28)."
+  ],
+  "22": [
+   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"PLK:WesternBanjo -> PLK:Banjo 1S*\"; that version is not in the rip corpora, so it could not be compared."
+  ],
+  "8": [
+   "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"ETH:Accordion -> ACC:Accord.OutM*\" (not in the corpora, not compared). The SC-88 Pro \"Accordion Fr\" (Ganbaru) is not this recording."
+  ]
+ }
+}

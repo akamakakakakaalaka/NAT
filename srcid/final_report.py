@@ -20,6 +20,13 @@ if os.path.exists('deep/perc_verify.jsonl'):
         if o['src'] == 'gax': continue                     # GAX copies are covered byte-for-byte above
         o['verdict'] = deep.verdict(o); o['found_by'] = 'closest-sounding search'; PV[o['target']].append(o)
         if (o['target'], o['path'], o.get('sample')) not in _have: R.append(o)     # verified copies join the candidate pool if os.path.exists('deep/perc_top.json') else {}
+for extra in ('deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl'):      # targeted checks + the polarity-fixed rescan
+    if os.path.exists(extra):
+        _have = {(r['target'], r['path'], r.get('sample')) for r in R}
+        for o in map(json.loads, open(extra)):
+            if 'verdict' not in o or (o['target'], o['path'], o.get('sample')) in _have: continue
+            o['verdict'] = deep.verdict(o); o.setdefault('group', dict(size=1, members=[])); R.append(o)
+SRC = json.load(open('deep/sources_found.json')) if os.path.exists('deep/sources_found.json') else dict(found={}, leads={})
 HI = {}
 for t in (16, 17, 18):
     f = f'deep/hiref_{t}.jsonl'
@@ -89,6 +96,18 @@ def main():
             out.append(f"- Stored at {1 / o['stretch']:.0f}x SBM's rate in {name(o)} ({o['date']}): {o['verdict']}; "
                        + ('it carries real content above SBM\'s band' if (o.get('above_sbm_band_db') or -99) > -20 else 'but holds nothing above SBM\'s band (upsampled copy)'))
         if t in NOTES: out.append('- ' + NOTES[t])
+        sf = SRC['found'].get(str(t))
+        if sf:
+            out.append(f"- **Source product: {sf['product']} - {sf['path']}**")
+            for ev in sf['evidence']: out.append('  - ' + ev)
+            out.append('  - ' + sf['epe'])
+            ref = [o for o in rs if sf['ref']['path_contains'] in o['path'] and dr.vr(o) >= 2]
+            if ref:
+                o = max(ref, key=lambda o: o['detail']); sg = S[id(o)]; rec['source_copy'] = o
+                out.append(f"  - Effects SBM added relative to the source product's own copy ({name(o)}, {int(min(effects.native_hz(o), 20000))} Hz content, {o['cand_bits']:.0f}-bit):")
+                for l in effects.effects(o, sg): out.append('    - ' + l)
+                dr.plot(o, f"deep/plots/{t:02d}_source.png", f"{t} {I['name']} vs source-product copy in {name(o)[:40]} [{o['verdict']}]")
+        for ld in SRC['leads'].get(str(t), []): out.append('- Source lead checked: ' + ld)
         if fs:
             e = min(fs, key=lambda o: o['date']); rec['earliest'] = e
             out.append('- Earliest firm copy outside the GAX games: ' + line(e, S[id(e)]))
