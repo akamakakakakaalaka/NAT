@@ -1,5 +1,5 @@
 """Deep same-recording check of scan hits that have not been deep-compared yet.
-usage: python3 deep_hits.py <targets,comma> <min_score> <max_date> [out=deep/results_fix.jsonl] [per_path=1]
+usage: [SRCID_HITS=extra.jsonl,...] python3 deep_hits.py <targets,comma> <min_score> <max_date> [out=deep/results_fix.jsonl] [per_path=1]
 Takes the best not-yet-checked hit per (archive, target) from every hits file, oldest first."""
 import os, sys, json, numpy as np, warnings
 warnings.filterwarnings('ignore'); sys.path.insert(0, '.')
@@ -19,7 +19,8 @@ def plan(targets, smin, dmax, per=1):
             for l in open(f):
                 r = json.loads(l); done.add((r.get('target'), r['path']))
     best = {}
-    for f, kind in (('hits_joshw.jsonl', 'joshw'), ('hits_vgm.jsonl', 'vgm'), ('hits_mods.jsonl', 'mods'), ('hits_n64.jsonl', 'n64'), ('hits_fix.jsonl', None)):
+    base = () if os.environ.get('SRCID_HITS_ONLY') else (('hits_joshw.jsonl', 'joshw'), ('hits_vgm.jsonl', 'vgm'), ('hits_mods.jsonl', 'mods'), ('hits_n64.jsonl', 'n64'), ('hits_fix.jsonl', None))
+    for f, kind in base + tuple((f, None) for f in os.environ.get('SRCID_HITS', '').split(',') if f):
         if not os.path.exists(f): continue
         for l in open(f):
             r = json.loads(l); k = kind or r.get('kind')

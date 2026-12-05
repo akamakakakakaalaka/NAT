@@ -4,7 +4,7 @@ Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the 
 
 Harmonics guard: for a pitched sample, a copy that keeps fewer than 2.8 harmonics in the band it shares with SBM is reported as "inconclusive" whatever its scores - control runs (deep/puretone_ctrl*.json) showed two different flute recordings, both low-passed to their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common pitch-normalised frame; deep/xcheck2_<n>.json).
 
-Blind spot of the corpus scan for unpitched samples (found with the hi-hat): the scan only tried alignments where a copy starts at or before SBM's sample, ran without its middle window, and scored one sub-sample phase at a stretch rounded to a small fraction. For bright, noise-like drums that is fragile: the 12 copies of the hi-hat all start ~5 ms after SBM's sample, and a half-sample shift alone dropped a true copy from 0.91 to 0.61-0.68. Targeted re-scans with those three things fixed (hatscan.py: front zero-padding, middle window, best of 4 phases) were run over every game the VGM Sound Sources sheet credits with a fitting drum kit or instrument - for the hi-hat / ride (880 archives + every Tecmo game: 12 games found) and for the clap, snare #11, tom and snare #17 (108 archives scanned; the copies it surfaced were deep-checked and are listed under each sample). Copies outside those games that start late or sit at an unlucky phase can still have been missed by the first scan.
+Blind spot of the corpus scan for unpitched samples (found with the hi-hat): the scan only tried alignments where a copy starts at or before SBM's sample, ran without its middle window, and scored one sub-sample phase at a stretch rounded to a small fraction. For bright, noise-like drums that is fragile: the 12 copies of the hi-hat all start ~5 ms after SBM's sample, and a half-sample shift alone dropped a true copy from 0.91 to 0.61-0.68. Targeted re-scans with those three things fixed (hatscan.py: front zero-padding, middle window, best of 4 phases) were run over every game the VGM Sound Sources sheet credits with a fitting drum kit or instrument - for the hi-hat / ride (880 archives + every Tecmo game: 12 games found) and for the clap, snare #11, tom and snare #17 (833 archives scanned; the copies it surfaced were deep-checked and are listed under each sample). The same padded scan was then run for the 12 pitched samples that still had no copy (moog / boing bass, pizzicato, both choir organs, the synth basses, acoustic bass, synth moog, glockenspiel, marimba, banjo, synth pad) over every game the sheet credits with a candidate preset for them (284 archives, gate 0.75; hits deep-checked). Pitched copies are less exposed to the blind spot: a sustained tone still lines up one period later, which is how the steel-drum and glockenspiel copies that start late were found by the first scan anyway. Copies outside those games that start late or sit at an unlucky phase can still have been missed by the first scan.
 
 Coverage gap: JoshW rip sets above a per-format size cap were not downloaded or scanned - psf 934 of 1790 sets (133 GB, over 40 MB each); psf2 1012 of 1264 sets (236 GB, over 40 MB each); 2sf 41 of 3319 sets (3 GB, over 40 MB each); 3sf 537 of 1158 sets (82 GB, over 40 MB each); hes 376 of 755 sets (60 GB, over 40 MB each); gcn 270 of 305 sets (46 GB, over 40 MB each); 3do 68 of 116 sets (8 GB, over 40 MB each). These are mostly sets that carry long streamed / CD audio next to the sequenced music; a copy of an SBM sample inside one of them would not have been found.
 
@@ -336,39 +336,78 @@ Corpus candidates checked: 24 (different recording 11, probably same recording, 
 
 ## 10 Clap
 SBM: 8-bit, 3516 Hz, 774 ms, unpitched.
-- **Preset (Every Path Ever style): Drums -> Claps -> Hand Clap | Hand Clap (GM key 39)**
+- **Preset (Every Path Ever style): Drums -> Claps -> Hand Clap | Hand Clap (GM key 39); source: Roland SOUND Canvas SC-88 "SC-88 Map -> Drum Set -> 001 STANDARD 1", note 39 Hand Clap (possibly already in the SC-55 STANDARD kit)**
   - Hand clap, 774 ms, noise-like (flatness 0.31) but dark for a clap (centroid 268 Hz, 85% of the energy below 550 Hz) - it has been low-passed. Peak at 35 ms, fast -38 dB/s decay; a ~10 Hz ripple in the level points to the several hits that make up a clap. Mapped to D#2.
-Corpus candidates checked: 15 (different recording 15); GAX-engine games checked: 1.
+Corpus candidates checked: 62 (different recording 57, same recording, with differences 5); GAX-engine games checked: 1.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
-- Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
-- **No copy of the same recording found** in any corpus.
-- Closest waveform among the candidates: **Ganbaru Watashi no Kakei Diary** (NDS, 2007-07-12) - `swar@123d7c#0` - different recording; fine detail 0.034 (high-pass 0.034), fit 1.5 dB, attack 0.02, tail 0.03
-- The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
-- Closest-sounding recording, full breakdown: **Thousand Arms** (PS1, 1998-12-17) - `41 Dark Theme - Blank Night.psf@3a380` - different recording; fine detail 0.081 (high-pass 0.081), fit 1.4 dB, attack 0.11, tail 0.07; sounds-alike distance 5.33
-    - resampled: SBM stores the sound with 0.998x the samples of this copy (same sample count)
+- **Source product: Roland SOUND Canvas SC-88 (1994) - the Hand Clap (note 39, D#2) of the drum set "001 STANDARD 1" in the SC-88 Map (the same kit SBM's kick and snare come from); the clap may be unchanged from the SC-55 (1991) STANDARD kit - SC-88 Map -> Drum Set -> 001 STANDARD 1, note 39 Hand Clap**
+  - Confidence: firm on the recording (5 games, 16-bit copies, all pairwise the same recording); product from the sheet credits of those games: two credit exactly this kit, two others a Roland STANDARD kit
+  - The regular scan missed every copy of this clap (true copies score only 0.55-0.61 there: SBM's clap is a dark, re-filtered version and the score is dominated by those changes). The targeted scans (hatscan.py) over every game the VGM Sound Sources sheet credits with a drum kit, followed by the deep same-recording check, found it in 5 games: Robot Alchemic Drive [Gigantic Drive] (PS2, 2002-08-29, Sandlot/Enix; 16-bit, fine detail 0.930, attack 0.92 / tail 0.95), Fire Emblem [Rekka no Ken] (GBA, 2003-04-25, 0.954, 0.95 / 0.96), Fire Emblem: The Sacred Stones (GBA, 2004-10-07, the same bytes as Rekka no Ken), Mario & Sonic at the Olympic Games (DS, 2008-01-17, Tose; 16-bit, 0.857 - its copy starts ~12 ms into the clap, attack 0.75 / tail 0.93) and Drawn to Life: The Next Chapter (DS, 2009-10-16, 5TH Cell; 16-bit with content to ~5.1 kHz in SBM's pitch frame, 0.919, 0.91 / 0.93). Earliest: Gigantic Drive, before SBM (2004-10-27).
+  - Pairwise 16-bit cross-check (xcheck2, deep/xcheck2_10_clap.json): the copies agree with each other at 0.77-0.96 (Fire Emblem x2 0.999, Fire Emblem = Drawn to Life 0.93-0.94, Gigantic Drive = Fire Emblem 0.92-0.96, Gigantic Drive = Drawn to Life 0.86-0.88); SBM agrees with them at 0.73-0.83 - one recording, with SBM's version the most altered (its own filtering and 8-bit quantisation). Different-recording drums never pass 0.51 in this study.
+  - Contributor credits (the sheet's technique: a game credited with a product that holds the recording points to that product): Gigantic Drive is credited with "SOUND Canvas SC-88 Pro - SC-88 Map -> Drum Set - 001 STANDARD 1" (tracks 18, 47-51; also its DANCE, TR-808/909 and ORCHESTRA kits); Mario & Sonic at the Olympic Games with the same "SC-88 Map -> Drum Set - 001 STANDARD 1"; The Sacred Stones with "SOUND Canvas SC-88Pro - Native Map -> Drum Set - 001 STANDARD"; Rekka no Ken with "SOUND Canvas SC-55 - Drum Set - 001 STANDARD". Drawn to Life: The Next Chapter has no Roland kit credit (its credits are KORG TRITON kits and the SGM-180 GM soundfont, which reuses Sound Canvas drums). Every credited game names a Roland Sound Canvas STANDARD kit; the hand clap of a GS STANDARD kit is note 39.
+  - Consistency with SBM's other drums: SBM's kick (#16) and snare (#17) were traced to the same "SC-88 Map -> Drum Set 001 STANDARD 1" kit; the clap from that kit completes the set. On the SC-88 Pro the "SC-88 Map" reproduces the 1994 SC-88, so the SC-88 is the first product with this path.
+  - Open point - SC-55 vs SC-88: Rekka no Ken's credit names the SC-55 STANDARD kit and The Sacred Stones (same bytes) the SC-88Pro native STANDARD kit, so the clap is probably shared by the SC-55, SC-88 and SC-88 Pro STANDARD kits (Roland renewed the kick and snare between models, not every sound). A copy of the clap in a game from before 1994 would settle it for the SC-55; a low-gate re-scan (0.42) of the 313 games credited with a Sound Canvas kit, with every hit older than Gigantic Drive deep-checked, tests exactly that (clapscan: in progress at this commit). The SC-88-based DS banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis, which hold SBM's kick and snare, do not hold this clap - those banks are cut down to what their songs play, so they may not include the kit's clap at all.
+  - Every Path Ever: Roland SOUND Canvas SC-88 (released 1994), "SC-88 Map -> Drum Set | 001 STANDARD 1" (also on the SC-88 Pro, 1996, as "SC-88 Map -> Drum Set | 001 'STANDARD 1"). Released before the earliest game copy, Robot Alchemic Drive [Gigantic Drive] (PS2, 2002-08-29). If the clap is the one already in the SC-55 STANDARD kit (Fire Emblem's credit), the first product to carry it is the SOUND Canvas SC-55 (1991), "Drum Set | 001 STANDARD".
+  - Effects SBM added relative to the source product's own copy (Drawn to Life - The Next Chapter, 5089 Hz content, 16-bit):
+    - resampled: SBM stores the sound with 0.345x the samples of this copy (downsampled, 2.9x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~5089 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
     - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~35 dB below the signal)
-    - EQ (SBM relative to this copy, per octave band): 55 Hz +8 dB, 110 Hz +8 dB, 220 Hz -2 dB, 440 Hz -4 dB, 880 Hz +0 dB
-    - volume: first ~60 ms of SBM is +16 dB louder than the rest relative to this copy (attack boosted / compressed tail)
-    - volume: SBM fades out by -9 dB towards the end (fade-out added or faster decay)
-    - decay: SBM -39 dB/s vs this copy -116 dB/s
-    - length: SBM is cut at 774 ms; this copy runs 946 ms (SBM truncated)
-    - event at 0-54 ms: only in SBM sample (leftover 120% of the sound there, centred ~625 Hz)
-- Closest-sounding recordings (spectral shape + volume envelope, any playback rate):
-    - SpongeBob SquarePants - Lights, Camera, Pants! `45a0557849b3` (earliest 2005-10) - spectrum off by 0.0 dB, envelope off by 0.0 dB, at x1.00 of its stored rate
-    - t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z `41 Dark Theme - Blank Night.psf@3a380` (earliest 1998-12-17) - spectrum off by 4.51 dB, envelope off by 1.64 dB, at x1.03 of its stored rate
-    - b/BB Ball (2004-06-24)(-)(Micott & Basara)[GBA].7z `mp@ae810` (earliest 2004-06-24) - spectrum off by 6.68 dB, envelope off by 2.5 dB, at x0.77 of its stored rate
-    - p/PAL - Shinken Densetsu (1997-04-25)(Fill-in-Cafe)(Tohoku Shinsha)[PS `Pal_ShinkenDensetsu_07.PSF@432e0` (earliest 1997-04-25) - spectrum off by 6.83 dB, envelope off by 2.24 dB, at x0.92 of its stored rate
-    - t/Tales of Innocence (2007-12-06)(Alfa System)(Bandai Namco)[NDS].7z `swar@407ffc#5` (earliest 2007-12-06) - spectrum off by 6.7 dB, envelope off by 2.7 dB, at x0.59 of its stored rate
+    - EQ (SBM relative to this copy, per octave band): 55 Hz +8 dB, 110 Hz +3 dB, 220 Hz +0 dB, 440 Hz -4 dB, 880 Hz -5 dB
+    - volume: SBM fades out by -14 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 774 ms; this copy runs 1396 ms (SBM truncated)
+    - event at 0-125 ms: differs in both (leftover 114% of the sound there, centred ~696 Hz)
+    - event at 137-143 ms: differs in both (leftover 36% of the sound there, centred ~392 Hz)
+    - event at 173-173 ms: differs in both (leftover 43% of the sound there, centred ~524 Hz)
+    - leftover is tonal around 61 Hz: harmonic balance / interpolation differences
+    - small blip at 81 ms, only in this copy: +9 dB jump in 100-200 Hz, 50-100 Hz, 16 dB below the main sound (click / splice / thump)
+    - small blip at 464 ms, only in this copy: +8 dB jump in 50-100 Hz, 16 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.91, tail 0.93, weakest 0.81 at 279 ms
+- Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy. Before the clap's copies were found this was read as 'not one of those SC-88 tones'; with the copies and credits below it more likely means those two banks do not carry the kit's clap.
+- Source lead checked: The two DS games with the clap were looked up for an instrument name in their SDAT symbol tables (Mario & Sonic: wave archive WAVE_E_BGM43; Drawn to Life: WAV_MUS_TITLE) - the banks are named per song, not per instrument.
+- Earliest firm copy outside the GAX games: **Robot Alchemic Drive [Gigantic Drive]** (PS2, 2002-08-29) - `SLUS_204.45.psf2lib@2f2e0` - same recording, with differences; fine detail 0.930 (high-pass 0.930), fit 2.1 dB, attack 0.92, tail 0.95
+- Ear-to-ear closest copy: **Fire Emblem [Fire Emblem - Rekka no Ken]** (GBA, 2003-04-25) - `mp@a8e554` - same recording, with differences; fine detail 0.954 (high-pass 0.954), fit 2.2 dB, attack 0.95, tail 0.96
+- Highest-fidelity copy (closest to the unaltered original): **Drawn to Life - The Next Chapter** (NDS, 2009-10-16) - `swar@1c18dc#12` - same recording, with differences; fine detail 0.919 (high-pass 0.919), fit 2.2 dB, attack 0.91, tail 0.93; content to ~5089 Hz
+  - What SBM's version has that this copy does not (the effects / edits):
+    - resampled: SBM stores the sound with 0.345x the samples of this copy (downsampled, 2.9x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~5089 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
+    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~35 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz +8 dB, 110 Hz +3 dB, 220 Hz +0 dB, 440 Hz -4 dB, 880 Hz -5 dB
+    - volume: SBM fades out by -14 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 774 ms; this copy runs 1396 ms (SBM truncated)
+    - event at 0-125 ms: differs in both (leftover 114% of the sound there, centred ~696 Hz)
+    - event at 137-143 ms: differs in both (leftover 36% of the sound there, centred ~392 Hz)
+    - event at 173-173 ms: differs in both (leftover 43% of the sound there, centred ~524 Hz)
+    - leftover is tonal around 61 Hz: harmonic balance / interpolation differences
+    - small blip at 81 ms, only in this copy: +9 dB jump in 100-200 Hz, 50-100 Hz, 16 dB below the main sound (click / splice / thump)
+    - small blip at 464 ms, only in this copy: +8 dB jump in 50-100 Hz, 16 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.91, tail 0.93, weakest 0.81 at 279 ms
 
 ## 11 Snare 2
 SBM: 8-bit, 3516 Hz, 1264 ms, pitched (f0 32.0 Hz).
 - **Preset (Every Path Ever style): Drums -> Snares -> Deep / Room snare | Electric Snare (GM key 40)**
   - Deep, boomy snare/thud, 1.26 s. Unpitched (99.5% noise) with most energy at very low frequencies (centroid 46 Hz) and a late peak at 212 ms - a swelling body / room-reverb bloom rather than a dry crack - then -12 dB/s down to -25 dB. Mapped to E2 (GM Electric Snare).
-Corpus candidates checked: 36 (different recording 36); GAX-engine games checked: 1.
+Corpus candidates checked: 113 (different recording 112, same recording, with differences 1); GAX-engine games checked: 1.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
-- **No copy of the same recording found** in any corpus.
-- Closest waveform among the candidates: **Princess Maker 4 Special Edition** (NDS, 2008-09-25) - `swar@45e39c#12` - different recording; fine detail 0.100 (high-pass 0.014, noise/breath part 0.100), fit 6.6 dB, attack 0.04, tail -0.0
+- Only partial agreement found (no copy agrees through the whole sound): **Heisei Inu Monogatari Bow - Pop'n Smash!!** (SNES, 1994-04-28) - `02 Sayaka's Theme.spc:src15` - same recording, with differences (candidate covers 66% of the sample); fine detail 0.802 (high-pass 0.599, noise/breath part 0.802), fit 4.4 dB, attack 0.74, tail 0.33
+    - resampled: SBM stores the sound with 1.245x the samples of this copy (upsampled), polarity inverted
+    - this copy is duller than SBM (content only to ~832 Hz vs SBM ~1758 Hz) - it is a more degraded copy, not the source of SBM's version
+    - bit depth: this copy has ~15-bit resolution; SBM is 8-bit (quantisation noise ~41 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz +0 dB, 220 Hz +0 dB, 440 Hz -4 dB
+    - volume: first ~60 ms of SBM is -8 dB quieter (softened attack / fade-in)
+    - volume: SBM fades out by -23 dB towards the end (fade-out added or faster decay)
+    - attack time: SBM 60 ms vs this copy 20 ms
+    - decay: SBM -12 dB/s vs this copy -120 dB/s
+    - length: this copy is shorter - it covers only 67% of SBM's 1264 ms
+    - event at 6-18 ms: only in SBM sample (leftover 202% of the sound there, centred ~336 Hz)
+    - event at 36-48 ms: only in SBM sample (leftover 109% of the sound there, centred ~335 Hz)
+    - event at 66-66 ms: only in SBM sample (leftover 66% of the sound there, centred ~337 Hz)
+    - event at 84-90 ms: only in SBM sample (leftover 62% of the sound there, centred ~372 Hz)
+    - leftover is tonal around 20 Hz: harmonic balance / interpolation differences
+    - harmonics (SBM minus copy, dB): -14 +1 -7 +1 +0 -2 +2 -2
+    - small blip at 837 ms, only in this copy: +59 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 4 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.74, tail 0.33, weakest -0.09 at 239 ms
+- Closest waveform among the candidates: **Heisei Inu Monogatari Bow - Pop'n Smash!!** (SNES, 1994-04-28) - `02 Sayaka's Theme.spc:src15` - same recording, with differences (candidate covers 66% of the sample); fine detail 0.802 (high-pass 0.599, noise/breath part 0.802), fit 4.4 dB, attack 0.74, tail 0.33
 - The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
 - Closest-sounding recording, full breakdown: **Pro Yakyuu Team o Tsukurou! 2** (NDS, 2009-05-21) - `swar@797e14#60` - different recording; fine detail 0.150 (high-pass -0.004, noise/breath part 0.150), fit 4.0 dB, attack 0.02, tail -0.1; sounds-alike distance 7.3
     - resampled: SBM stores the sound with 1.146x the samples of this copy (upsampled)

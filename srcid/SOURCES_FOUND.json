@@ -117,6 +117,24 @@
     "Not its own recording: SBM's Ride Cymbal is its Hi-Hat sample (#9) played from sample 710 (~202 ms) on - the decay of the KORG TRINITY open hi-hat (see #9). Every copy that holds the hat's decay matches it there: Gallop Racer 0.93, Click Medic 0.89, Puzzle Bobble DS 0.89, Kirby & The Amazing Mirror 0.83, DS Yamamura Misa Suspense 0.82, Final Fantasy X-2 0.81 (high-pass detail).",
     "Gallop Racer (September 1996) is the earliest copy; the product evidence and the ruled-out older Korg kits are the same as for #9."
    ]
+  },
+  "10": {
+   "product": "Roland SOUND Canvas SC-88 (1994) - the Hand Clap (note 39, D#2) of the drum set \"001 STANDARD 1\" in the SC-88 Map (the same kit SBM's kick and snare come from); the clap may be unchanged from the SC-55 (1991) STANDARD kit",
+   "path": "SC-88 Map -> Drum Set -> 001 STANDARD 1, note 39 Hand Clap",
+   "product_date": "1994",
+   "confidence": "firm on the recording (5 games, 16-bit copies, all pairwise the same recording); product from the sheet credits of those games: two credit exactly this kit, two others a Roland STANDARD kit",
+   "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (released 1994), \"SC-88 Map -> Drum Set | 001 STANDARD 1\" (also on the SC-88 Pro, 1996, as \"SC-88 Map -> Drum Set | 001 'STANDARD 1\"). Released before the earliest game copy, Robot Alchemic Drive [Gigantic Drive] (PS2, 2002-08-29). If the clap is the one already in the SC-55 STANDARD kit (Fire Emblem's credit), the first product to carry it is the SOUND Canvas SC-55 (1991), \"Drum Set | 001 STANDARD\".",
+   "ref": {
+    "path_contains": "Drawn to Life - The Next Chapter",
+    "src": "results_fix"
+   },
+   "evidence": [
+    "The regular scan missed every copy of this clap (true copies score only 0.55-0.61 there: SBM's clap is a dark, re-filtered version and the score is dominated by those changes). The targeted scans (hatscan.py) over every game the VGM Sound Sources sheet credits with a drum kit, followed by the deep same-recording check, found it in 5 games: Robot Alchemic Drive [Gigantic Drive] (PS2, 2002-08-29, Sandlot/Enix; 16-bit, fine detail 0.930, attack 0.92 / tail 0.95), Fire Emblem [Rekka no Ken] (GBA, 2003-04-25, 0.954, 0.95 / 0.96), Fire Emblem: The Sacred Stones (GBA, 2004-10-07, the same bytes as Rekka no Ken), Mario & Sonic at the Olympic Games (DS, 2008-01-17, Tose; 16-bit, 0.857 - its copy starts ~12 ms into the clap, attack 0.75 / tail 0.93) and Drawn to Life: The Next Chapter (DS, 2009-10-16, 5TH Cell; 16-bit with content to ~5.1 kHz in SBM's pitch frame, 0.919, 0.91 / 0.93). Earliest: Gigantic Drive, before SBM (2004-10-27).",
+    "Pairwise 16-bit cross-check (xcheck2, deep/xcheck2_10_clap.json): the copies agree with each other at 0.77-0.96 (Fire Emblem x2 0.999, Fire Emblem = Drawn to Life 0.93-0.94, Gigantic Drive = Fire Emblem 0.92-0.96, Gigantic Drive = Drawn to Life 0.86-0.88); SBM agrees with them at 0.73-0.83 - one recording, with SBM's version the most altered (its own filtering and 8-bit quantisation). Different-recording drums never pass 0.51 in this study.",
+    "Contributor credits (the sheet's technique: a game credited with a product that holds the recording points to that product): Gigantic Drive is credited with \"SOUND Canvas SC-88 Pro - SC-88 Map -> Drum Set - 001 STANDARD 1\" (tracks 18, 47-51; also its DANCE, TR-808/909 and ORCHESTRA kits); Mario & Sonic at the Olympic Games with the same \"SC-88 Map -> Drum Set - 001 STANDARD 1\"; The Sacred Stones with \"SOUND Canvas SC-88Pro - Native Map -> Drum Set - 001 STANDARD\"; Rekka no Ken with \"SOUND Canvas SC-55 - Drum Set - 001 STANDARD\". Drawn to Life: The Next Chapter has no Roland kit credit (its credits are KORG TRITON kits and the SGM-180 GM soundfont, which reuses Sound Canvas drums). Every credited game names a Roland Sound Canvas STANDARD kit; the hand clap of a GS STANDARD kit is note 39.",
+    "Consistency with SBM's other drums: SBM's kick (#16) and snare (#17) were traced to the same \"SC-88 Map -> Drum Set 001 STANDARD 1\" kit; the clap from that kit completes the set. On the SC-88 Pro the \"SC-88 Map\" reproduces the 1994 SC-88, so the SC-88 is the first product with this path.",
+    "Open point - SC-55 vs SC-88: Rekka no Ken's credit names the SC-55 STANDARD kit and The Sacred Stones (same bytes) the SC-88Pro native STANDARD kit, so the clap is probably shared by the SC-55, SC-88 and SC-88 Pro STANDARD kits (Roland renewed the kick and snare between models, not every sound). A copy of the clap in a game from before 1994 would settle it for the SC-55; a low-gate re-scan (0.42) of the 313 games credited with a Sound Canvas kit, with every hit older than Gigantic Drive deep-checked, tests exactly that (clapscan: in progress at this commit). The SC-88-based DS banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis, which hold SBM's kick and snare, do not hold this clap - those banks are cut down to what their songs play, so they may not include the kit's clap at all."
+   ]
   }
  },
  "leads": {
@@ -168,7 +186,8 @@
    "The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game."
   ],
   "10": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy. Before the clap's copies were found this was read as 'not one of those SC-88 tones'; with the copies and credits below it more likely means those two banks do not carry the kit's clap.",
+   "The two DS games with the clap were looked up for an instrument name in their SDAT symbol tables (Mario & Sonic: wave archive WAVE_E_BGM43; Drawn to Life: WAV_MUS_TITLE) - the banks are named per song, not per instrument."
   ],
   "11": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."

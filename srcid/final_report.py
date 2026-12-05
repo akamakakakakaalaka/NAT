@@ -15,11 +15,20 @@ R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'v
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
 for r in R + GX: r['verdict'] = rv(r)
 EXACT = json.load(open('deep/gax_exact.json'))
+def _scansum(fn):
+    if not os.path.exists(fn): return None
+    return sum(1 for _ in open(fn))
 def _perc2():
-    if not os.path.exists('hits_perc2.jsonl'): return 'not run'
-    n = sum(1 for _ in open('hits_perc2.jsonl'))
-    return f'{n} archives scanned; the copies it surfaced were deep-checked and are listed under each sample'
+    n = _scansum('hits_perc2.jsonl')
+    return 'not run' if n is None else f'{n} archives scanned; the copies it surfaced were deep-checked and are listed under each sample'
 PERC2 = _perc2()
+_np = _scansum('hits_pitch.jsonl')
+PITCH = ('. The same padded scan was then run for the 12 pitched samples that still had no copy (moog / boing bass, pizzicato, both '
+         'choir organs, the synth basses, acoustic bass, synth moog, glockenspiel, marimba, banjo, synth pad) over every game the sheet credits '
+         f'with a candidate preset for them ({_np} archives, gate 0.75; hits deep-checked). Pitched copies are less exposed to the blind spot: a sustained '
+         'tone still lines up one period later, which is how the steel-drum and glockenspiel copies that start late were found by the first scan anyway'
+         ) if _np else ''
+
 NOTES = {2: "Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.",
          9: "The Ride Cymbal (#2) is this same sample played from ~202 ms. No copy reaches the 'firm' attack line only because of SBM's own ~5.5 ms lead-in (a Nyquist-rate ring before the hit that none of the 12 copies has; see the source section): every copy's attack score sits at 0.86-0.87 for that reason, and past it they agree through the whole sound (tail 0.92-0.93).",
          23: "SBM's instrument starts 256 samples (~73 ms) into the stored sample."}
@@ -88,7 +97,7 @@ def main():
            'drums that is fragile: the 12 copies of the hi-hat all start ~5 ms after SBM\'s sample, and a half-sample shift alone dropped a true copy from '
            '0.91 to 0.61-0.68. Targeted re-scans with those three things fixed (hatscan.py: front zero-padding, middle window, best of 4 phases) were run over '
            'every game the VGM Sound Sources sheet credits with a fitting drum kit or instrument - for the hi-hat / ride (880 archives + every Tecmo game: '
-           '12 games found) and for the clap, snare #11, tom and snare #17 (' + PERC2 + '). Copies outside those games that start late or sit at an unlucky '
+           '12 games found) and for the clap, snare #11, tom and snare #17 (' + PERC2 + ')' + PITCH + '. Copies outside those games that start late or sit at an unlucky '
            'phase can still have been missed by the first scan.', '']
     # coverage gap: JoshW sets above the per-format download cap were not scanned
     try:

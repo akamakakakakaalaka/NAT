@@ -43,7 +43,7 @@
   "description": "An acoustic open hi-hat, not a closed one: the 16-bit copies hold it at 1.4-1.6 s and Tecmo's Gallop Racer kit plays it on GM key 46 (Open Hi-Hat). SBM keeps 808 ms of it: a stick attack, a level peak at ~90 ms, then a smooth noise decay of about -21 dB/s to -36 dB, cut with a short fade. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to SBM's 1758 Hz limit; the 16-bit copies show the full cymbal wash up to their own band (to ~7 kHz in SBM's pitch frame), with the energy above ~250 Hz and a cluster of metallic peaks at 500 Hz-1.3 kHz in SBM's frame. SBM maps it to F#2 (GM Closed Hi-Hat), so in SBM's kit it plays a long open hat where a closed one is usual; its tail is re-used as the Ride Cymbal (#2). Source: the open hi-hat of the KORG TRINITY (1995) !{Mega-Mix}! Kit - see the source section."
  },
  "10": {
-  "epe_path": "Drums -> Claps -> Hand Clap | Hand Clap (GM key 39)",
+  "epe_path": "Drums -> Claps -> Hand Clap | Hand Clap (GM key 39); source: Roland SOUND Canvas SC-88 \"SC-88 Map -> Drum Set -> 001 STANDARD 1\", note 39 Hand Clap (possibly already in the SC-55 STANDARD kit)",
   "description": "Hand clap, 774 ms, noise-like (flatness 0.31) but dark for a clap (centroid 268 Hz, 85% of the energy below 550 Hz) - it has been low-passed. Peak at 35 ms, fast -38 dB/s decay; a ~10 Hz ripple in the level points to the several hits that make up a clap. Mapped to D#2."
  },
  "11": {

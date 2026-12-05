@@ -6,7 +6,7 @@ Fixes: zero-pad every candidate in front (copies may start up to PAD native samp
 Archives: every game the VGM Sound Sources sheet credits with a drum kit, hi-hat or cymbal (deep/credit_hits.json),
 plus every Tecmo game and every game by Gallop Racer's composers in the corpora.
 usage: python3 hatscan.py <workers> [list]   Output: hits_hat.jsonl
-Other unpitched targets: SBM_ONLY=10,11,13,17 PERC_GATE=0.55 PERC_OUT=hits_perc2.jsonl PERC_CRED=<regex> PERC_OWN=<regex>"""
+Other unpitched targets: SBM_ONLY=10,11,13,17 PERC_GATE=0.55 PERC_OUT=hits_perc2.jsonl PERC_CRED=<regex> PERC_OWN=<regex> PERC_PRODUCT=<regex>"""
 import os, sys, json, re
 S = os.environ.get('SRCID_DIR', '.'); sys.path.insert(0, S)
 os.environ.setdefault('SBM_ONLY', '2,9'); os.environ['SRCID_GATE'] = os.environ.get('PERC_GATE', '0.5'); os.environ['SRCID_MID'] = '1'
@@ -39,13 +39,14 @@ match_fast.score = score_padded
 scanlib.score_samples.__defaults__ = (float(os.environ['SRCID_GATE']),)
 import scan_fix
 CRED = re.compile(os.environ.get('PERC_CRED', r'hat|hh\b|cymbal|ride|crash|kit|drum ?set|standard|rhythm|percussion|\bset\b'), re.I)
+PROD = re.compile(os.environ.get('PERC_PRODUCT', ''), re.I)   # optional: only credits of these products
 OWN = re.compile(os.environ.get('PERC_OWN', r'tecmo|gallop|hanaoka|okuda'), re.I)
 def items():
     c = json.load(open(S + '/deep/credit_hits.json'))
     want = set()
     for t in TGTS:
         for r in c['rows'].get(t, []):
-            if CRED.search(' '.join([r['path'], r['program'], r['notes']])): want.add(r['archive'])
+            if CRED.search(' '.join([r['path'], r['program'], r['notes']])) and PROD.search(r.get('product', '')): want.add(r['archive'])
     key = lambda a: ('usf/' + a[2]['path']) if a[1] == 'n64' else a[2]['path']
     out = []
     for a in scan_fix.item_list('9999'):
