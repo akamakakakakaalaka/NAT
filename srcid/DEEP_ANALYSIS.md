@@ -4,6 +4,8 @@ Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the 
 
 ## 0 Moog Bass
 SBM: 8-bit, 3516 Hz, 478 ms, pitched (f0 41.7 Hz).
+- **Preset (Every Path Ever style): Bass -> Synth Bass -> Analog (resonant low-pass) | Moog Bass** - the SoundFont maps the same sample twice: 'Moog Bass' (prog 36) and 'Boing Bass' (#19, prog 34)
+  - Low analog-style synth bass, stored at E1 +22 cents (41.7 Hz), 478 ms, 3516 Hz, 8-bit. It swells in rather than strikes: the level peaks only at 127 ms and then barely falls (-3.5 dB/s), so the sample is cut while still sounding (-8 dB at the end). The harmonic profile is the signature of a resonant low-pass filter: the fundamental sits 19 dB below the strongest partial, harmonics 2-4 are at -9 to -12 dB, the 5th harmonic (~210 Hz) is the peak (0 dB) and everything above falls to -20...-27 dB - a filter-resonance bump around 210 Hz on a saw/pulse-like source. Exactly harmonic (partials within 9 cents), no noise (0.8%), a slow 3 Hz level wobble of ~9 dB (filter/envelope movement).
 Corpus candidates checked: 50 (different recording 49, identical 1); GAX-engine games checked: 18.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: Sims 2, The - Pets (2006-10)
@@ -19,6 +21,8 @@ Corpus candidates checked: 50 (different recording 49, identical 1); GAX-engine 
 
 ## 1 Pizzicatto
 SBM: 8-bit, 3516 Hz, 765 ms, pitched (f0 42.0 Hz).
+- **Preset (Every Path Ever style): Strings -> Pizzicato -> Low Section (double bass / cello) | Pizzicato Strings**
+  - Low pizzicato, stored at E1 +32 cents (42 Hz), 765 ms. Soft-edged pluck (peak at 79 ms at this sample rate), decaying -20 dB/s. Very dark: the fundamental and 2nd harmonic dominate (0 / -8 dB), the 3rd is down at -33 dB and the spectrum stops near 900 Hz, far below the 1758 Hz the sample rate allows - it was low-passed before or during the downsampling. 17% of the energy is between the harmonics (string buzz / finger noise), with a slight 5 Hz pitch movement of ~30 cents.
 Corpus candidates checked: 56 (different recording 56); GAX-engine games checked: 11.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -43,6 +47,8 @@ Corpus candidates checked: 56 (different recording 56); GAX-engine games checked
 
 ## 2 Ride Cymbal
 SBM: 8-bit, 3516 Hz, 606 ms, unpitched.
+- **Preset (Every Path Ever style): Drums -> Cymbals -> Ride (decay portion of a cymbal) | Ride Cymbal (GM key 51)**
+  - Not a separate recording: it is the Hi-Hat sample (#9) played from byte 710 (~202 ms) on, i.e. the tail of that cymbal. Noise-like (spectral flatness 0.29), centroid 1.2 kHz, filling the whole band to the 1758 Hz Nyquist limit; decays -25.5 dB/s to -36 dB over 606 ms. Mapped to D#3 (GM Ride Cymbal 1) in the 'Standard' drum kit.
 Corpus candidates checked: 8 (different recording 8); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10) [SBM sample = their bytes from 710]
 - Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.
@@ -67,6 +73,8 @@ Corpus candidates checked: 8 (different recording 8); GAX-engine games checked: 
 
 ## 3 Choir Organ 2
 SBM: 8-bit, 3516 Hz, 1591 ms, pitched (f0 167.9 Hz).
+- **Preset (Every Path Ever style): Organ -> Voice / Choir Organ -> Pad-like | Choir Organ 2**
+  - Sustained organ-voice tone, stored at E3 +32 cents (168 Hz), 1.59 s. Slow fade-in: the level keeps rising until 571 ms, then hardly decays (-1.8 dB/s) and is cut while sounding (-10 dB at the end). Fundamental and octave are equally strong (0 / -1 dB), the 3rd harmonic is a deep notch (-23 dB), the 4th comes back (-10 dB): an octave-heavy, hollow, flute-and-voice organ colour. Light 6.6 Hz vibrato (+-10 cents), little noise (3.5%).
 Corpus candidates checked: 16 (different recording 16); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -92,6 +100,8 @@ Corpus candidates checked: 16 (different recording 16); GAX-engine games checked
 
 ## 4 Synth Bass
 SBM: 8-bit, 3516 Hz, 687 ms, pitched (f0 226.8 Hz).
+- **Preset (Every Path Ever style): Bass -> Synth Bass -> FX / pitch-drop | Synth Bass**
+  - A synth bass with a strong downward pitch glide: the measured pitch falls by ~8.4 semitones from the first to the last quarter of its 687 ms, so it reads as a 'drop'/zap bass rather than a steady note (the stored root, A#3 -48 cents by median, is not meaningful for such a sweep). Fast 37 ms attack, near-constant level (-1.5 dB/s), centroid 124 Hz, and a strong 9.7 Hz amplitude modulation (~12 dB) on top - a pulsing, sweeping electronic bass.
 Corpus candidates checked: 32 (different recording 32); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -116,6 +126,8 @@ Corpus candidates checked: 32 (different recording 32); GAX-engine games checked
 
 ## 5 Synth Bass 2
 SBM: 8-bit, 3516 Hz, 1522 ms, pitched (f0 41.7 Hz).
+- **Preset (Every Path Ever style): Bass -> Synth Bass -> Analog (saw, slightly filtered) | Synth Bass 2**
+  - Low saw-type synth bass, stored at E1 +22 cents (41.7 Hz), 1.52 s. Quick 20 ms attack, slow decay (-4.5 dB/s). Harmonics fall steadily (0, -8, -14, -18, -17, -24 dB ...), the classic sawtooth slope with a gentle low-pass, slightly odd-heavy (+4.8 dB). A deep 7.5 Hz pulsing of ~19 dB runs through the sustain - the beating of detuned oscillators or a fast LFO on the amplifier.
 Corpus candidates checked: 58 (different recording 58); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -140,6 +152,8 @@ Corpus candidates checked: 58 (different recording 58); GAX-engine games checked
 
 ## 6 Acoustic Bass
 SBM: 8-bit, 3516 Hz, 1650 ms, pitched (f0 83.5 Hz).
+- **Preset (Every Path Ever style): Bass -> Acoustic Bass -> Upright, finger | Acoustic Bass**
+  - Upright/acoustic bass pluck, stored at E2 +22 cents (83.5 Hz), 1.65 s. Finger pluck peaking at 66 ms, ringing down at -9.3 dB/s. Round and fundamental-heavy: 2nd harmonic at -3 dB, 3rd at -14, 4th at -42 dB (odd harmonics +16 dB over even), perfectly harmonic (partials within 3 cents), no measurable noise; a faint 5.6 Hz pitch movement (+-10 cents).
 Corpus candidates checked: 50 (different recording 49, same recording, with differences 1); GAX-engine games checked: 5.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -159,6 +173,8 @@ Corpus candidates checked: 50 (different recording 49, same recording, with diff
 
 ## 7 Choir Organ
 SBM: 8-bit, 3516 Hz, 1012 ms, pitched (f0 167.0 Hz).
+- **Preset (Every Path Ever style): Organ -> Choir Organ / Voice Organ | Choir Organ**
+  - Organ-plus-voice tone, stored at E3 +22 cents (167 Hz), 1.01 s. 143 ms swell, then -5.9 dB/s. Harmonics 1-4 are all within 5 dB of each other (even ones strongest) and the 5th drops to -42 dB, a full but band-limited 'aah'-like body. The lower partials are spread +20...+31 cents sharp of exact harmonics and there is a 4.4 Hz, +-30 cent vibrato - an ensemble/chorused voice layer, not a single pipe. Low noise (4.4%).
 Corpus candidates checked: 12 (different recording 6, same recording, with differences 4, identical 1, probably same recording, altered 1); GAX-engine games checked: 5.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: Scooby-Doo! - Unmasked (2005-09); Chicken Little (2005-10); SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf (Germany) (2006); Over the Hedge (2006-05); Over the Hedge - Hammy Goes Nuts! (2006-10); Unfabulous (?); Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land (Germany) (?)
@@ -178,6 +194,8 @@ Corpus candidates checked: 12 (different recording 6, same recording, with diffe
 
 ## 8 Tango Accordion
 SBM: 8-bit, 15769 Hz, 317 ms, pitched (f0 749.6 Hz).
+- **Preset (Every Path Ever style): Keyboards -> Accordion -> Musette / Tango (bellows reed) | Tango Accordion** - 'Accordion' (#15) is the same sample mapped an octave higher (root 78 instead of 66)
+  - Reed accordion, the only high-rate sample in the set: 15,769 Hz, 317 ms, stored at F#5 +22 cents (750 Hz), content up to ~7.5 kHz. Bellows swell of ~100 ms, then a flat sustain (-0.2 dB/s) that is cut while still at full level (-3.8 dB). Bright reed spectrum with harmonics falling slowly and odd ones stronger (+9.6 dB) - the buzzy free-reed sound - and the partials alternate +9 / -16 cents around exact harmonic positions, the trace of two slightly detuned reeds (musette/tango beating). No measurable noise.
 Corpus candidates checked: 24 (different recording 14, probably same recording, altered 7, same recording, with differences 3); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Bibi und Tina - Ferien auf dem Martinshof (Germany) (2005-11); Bibi Blocksberg - Der Magische Hexenkreis (Germany) (2006-09); Sims 2, The - Pets (2006-10); Foster's Home for Imaginary Friends (?)
@@ -199,6 +217,8 @@ Corpus candidates checked: 24 (different recording 14, probably same recording, 
 
 ## 9 Hi-Hat
 SBM: 8-bit, 3516 Hz, 808 ms, unpitched.
+- **Preset (Every Path Ever style): Drums -> Hi-Hats -> Open / loose hi-hat | Closed Hi-Hat (GM key 42)**
+  - Cymbal noise, 808 ms - long for a closed hat: its level peaks at 91 ms and decays -21 dB/s to -36 dB, an open/loose hat or small cymbal. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to the 1758 Hz limit. Mapped to F#2 (GM Closed Hi-Hat); its tail is re-used as the Ride Cymbal (#2).
 Corpus candidates checked: 7 (different recording 7); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - The Ride Cymbal (#2) is this same sample played from ~202 ms.
@@ -223,6 +243,8 @@ Corpus candidates checked: 7 (different recording 7); GAX-engine games checked: 
 
 ## 10 Clap
 SBM: 8-bit, 3516 Hz, 774 ms, unpitched.
+- **Preset (Every Path Ever style): Drums -> Claps -> Hand Clap | Hand Clap (GM key 39)**
+  - Hand clap, 774 ms, noise-like (flatness 0.31) but dark for a clap (centroid 268 Hz, 85% of the energy below 550 Hz) - it has been low-passed. Peak at 35 ms, fast -38 dB/s decay; a ~10 Hz ripple in the level points to the several hits that make up a clap. Mapped to D#2.
 Corpus candidates checked: 11 (different recording 11); GAX-engine games checked: 1.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - **No copy of the same recording found** in any corpus.
@@ -246,6 +268,8 @@ Corpus candidates checked: 11 (different recording 11); GAX-engine games checked
 
 ## 11 Snare 2
 SBM: 8-bit, 3516 Hz, 1264 ms, pitched (f0 32.0 Hz).
+- **Preset (Every Path Ever style): Drums -> Snares -> Deep / Room snare | Electric Snare (GM key 40)**
+  - Deep, boomy snare/thud, 1.26 s. Unpitched (99.5% noise) with most energy at very low frequencies (centroid 46 Hz) and a late peak at 212 ms - a swelling body / room-reverb bloom rather than a dry crack - then -12 dB/s down to -25 dB. Mapped to E2 (GM Electric Snare).
 Corpus candidates checked: 32 (different recording 32); GAX-engine games checked: 1.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - **No copy of the same recording found** in any corpus.
@@ -269,6 +293,8 @@ Corpus candidates checked: 32 (different recording 32); GAX-engine games checked
 
 ## 12 Synth Moog
 SBM: 8-bit, 3516 Hz, 1208 ms, pitched (f0 41.7 Hz).
+- **Preset (Every Path Ever style): Synth Lead -> Analog (filtered) | Synth Moog**
+  - Dark filtered analog tone, stored at E1 +22 cents (41.7 Hz), 1.21 s. 54 ms attack and a flat sustain (-0.4 dB/s). The band stops at ~630 Hz: fundamental and octave equal, 3rd -17 dB, 4th -53 dB, then a resonance bump at the 6th harmonic (-10 dB) - a heavily low-passed oscillator with filter resonance. Odd-heavy (+10.6 dB), 4.9 Hz vibrato of +-37 cents. Mapped to GM 82 (Lead 2, sawtooth).
 Corpus candidates checked: 47 (different recording 47); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - **No copy of the same recording found** in any corpus.
@@ -292,6 +318,8 @@ Corpus candidates checked: 47 (different recording 47); GAX-engine games checked
 
 ## 13 Tom
 SBM: 8-bit, 3516 Hz, 786 ms, pitched (f0 62.4 Hz).
+- **Preset (Every Path Ever style): Drums -> Toms -> Low / Floor tom | High Tom (GM key 50)**
+  - Low, boomy tom, 786 ms. Dark (centroid 63 Hz) with a tonal body near 62 Hz under mostly noise-like energy, peak at 108 ms, decaying -30 dB/s to -30 dB; the body pitch is unstable over the decay (a few semitones), as a struck membrane is. Mapped to D3 (GM High Tom).
 Corpus candidates checked: 32 (different recording 32); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -316,9 +344,14 @@ Corpus candidates checked: 32 (different recording 32); GAX-engine games checked
 
 ## 14 Glockpensiel
 SBM: 8-bit, 3516 Hz, 1261 ms, pitched (f0 83.5 Hz).
+- **Preset (Every Path Ever style): Mallets -> Vibraphone (motor off / slow) | Glockenspiel (named 'Vibraphone' in other games' copies)**
+  - Struck metal bar, stored at E2 +22 cents (83.5 Hz), 1.26 s. Instant 6 ms attack and a very long ring (-0.6 dB/s), cut while still ringing (-4 dB). The overtone structure identifies the bar tuning: fundamental 0 dB, 2nd harmonic absent (-42 dB), 3rd -24 dB and a strong partial at exactly 4x the fundamental (-9 dB) - the 1:4 tuning of vibraphone bars (a glockenspiel's bars ring at 2.76x and 5.4x). A gentle 9.8 Hz, 2 dB level shimmer. The copies of this recording in Mario vs. Donkey Kong (GBA) and A Bug's Drive are named 'Vibraphone'.
 Corpus candidates checked: 38 (different recording 21, probably same recording, altered 14, same recording, with differences 3); GAX-engine games checked: 2.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Over the Hedge (2006-05); Ant Bully, The (2006-07); Sims 2, The - Pets (2006-10); Over the Hedge - Hammy Goes Nuts! (2006-10); X-Men - The Official Game (?); Tony Hawk's American Sk8land (?); Teen Titans (?) and 2 more
+- Source lead checked: The sample is named "Vibraphone" in the copies inside Mario vs. Donkey Kong (GBA, 2004, 00 BGM_1A.xm) and A Bug's Drive (2008, Breeze.it): the recording is a vibraphone-type mallet sound rather than a glockenspiel.
+- Source lead checked: Professor Layton and the Curious Village (copy: probably the same recording) is credited with Roland XV-5080 "GM 012 Vibraphone" (whose waveform line goes back to the Roland JV-80 (1991) "Waveform 055 Vibes" / JV-1080 (1994) "INT-B 004 Vibes"); Ace Attorney Investigations (the ear-to-ear copy) is credited with IK Multimedia SampleTank 2 XL (2003-10) "Percussion | Vibes 2" for two tracks.
+- Source lead checked: Not confirmed as the origin: every copy found - including the 1994 SNES one in Newman Haas IndyCar - has the same ~1.34 kHz band limit, which points to one shared low-sample-rate ancestor file rather than fresh samplings of the XV-5080 or SampleTank (SampleTank 2 XL is from 2003, after the 1994 copy, so it cannot be the origin). If the Layton credit is exact, the earliest Every Path Ever entry consistent with it is the Roland JV-80 (1991) "Waveform 055 Vibes".
 - Earliest firm copy outside the GAX games: **Newman Haas IndyCar featuring Nigel Mansell** (SNES, 1994-11) - `02 Racing.spc:src06` - probably same recording, altered; fine detail 0.665 (high-pass 0.929, noise/breath part 0.665), fit 11.2 dB, attack 0.93, tail 0.94, same file in 2 rips
 - Ear-to-ear closest copy: **Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji]** (NDS, 2009-05-28) - `swar@1fe85c#160` - same recording, with differences; fine detail 0.844 (high-pass 0.885, noise/breath part 0.844), fit 9.9 dB, attack 0.94, tail 0.88
 - Highest-fidelity copy (closest to the unaltered original): **Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji]** (NDS, 2009-05-28) - `swar@1fe85c#160` - same recording, with differences; fine detail 0.844 (high-pass 0.885, noise/breath part 0.844), fit 9.9 dB, attack 0.94, tail 0.88; content to ~1333 Hz
@@ -335,6 +368,8 @@ Corpus candidates checked: 38 (different recording 21, probably same recording, 
 
 ## 16 Kick
 SBM: 8-bit, 3516 Hz, 540 ms, pitched (f0 32.0 Hz).
+- **Preset (Every Path Ever style): Drums -> Kicks -> Acoustic (GM standard kit) | Bass Drum 1 / Acoustic Bass Drum (GM keys 35-36)**
+  - Acoustic kick, 540 ms: a low thump (centroid 48 Hz) with a 30 ms peak and a fast -60 dB/s decay to -42 dB. Source traced: Roland SOUND Canvas SC-88 'SC-88 Map' STANDARD drum set (see Source product). Mapped to B1 and C2.
 Corpus candidates checked: 51 (different recording 24, identical 22, same recording, with differences 4, uncertain 1); GAX-engine games checked: 4.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -365,6 +400,8 @@ Corpus candidates checked: 51 (different recording 24, identical 22, same record
 
 ## 17 Snare
 SBM: 8-bit, 3516 Hz, 592 ms, pitched (f0 42.3 Hz).
+- **Preset (Every Path Ever style): Drums -> Snares -> Acoustic (GM standard kit) | Acoustic Snare (GM key 38)**
+  - Acoustic snare, 592 ms: 15 ms peak, -45 dB/s decay to -35 dB, centroid 208 Hz, a body tone plus wire noise (flatness 0.22). Source traced: Roland SOUND Canvas SC-88 'SC-88 Map' STANDARD drum set. Mapped to D2.
 Corpus candidates checked: 42 (same recording, with differences 34, identical 7, probably same recording, altered 1); GAX-engine games checked: 3.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
@@ -396,6 +433,8 @@ Corpus candidates checked: 42 (same recording, with differences 34, identical 7,
 
 ## 18 Flute
 SBM: 8-bit, 3516 Hz, 739 ms, pitched (f0 333.9 Hz).
+- **Preset (Every Path Ever style): Woodwinds -> Flute -> Solo, vibrato | Flute**
+  - Solo flute, stored at E4 +22 cents (334 Hz), 739 ms. Breathy 172 ms onset, then a level sustain cut mid-note (-0.7 dB at the end). Nearly pure tone: 2nd harmonic -20 dB, 3rd -41 dB (higher ones removed by the 1758 Hz band limit). 8 Hz vibrato of +-36 cents with a slight downward drift (-24 cents). Source traced: Roland SOUND Canvas SC-88 'SC-88 Map 074 Flute'.
 Corpus candidates checked: 53 (different recording 35, uncertain 8, identical 7, same recording, with differences 3); GAX-engine games checked: 36.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Sims 2, The - Pets (2006-10)
@@ -433,6 +472,8 @@ Corpus candidates checked: 53 (different recording 35, uncertain 8, identical 7,
 
 ## 20 Marimba
 SBM: 8-bit, 3516 Hz, 616 ms, pitched (f0 166.0 Hz).
+- **Preset (Every Path Ever style): Mallets -> Xylophone (hard mallet) | Marimba (the SoundFont maps it to GM 14, Xylophone)**
+  - Hard-mallet wooden bar, stored at E3 +12 cents, 616 ms. 49 ms peak and a very fast decay (-92 dB/s, fully gone at -76 dB). The strongest components are at 332 Hz and 996 Hz, exactly 3:1 - the twelfth-tuned bars of a xylophone (a marimba's bars are tuned 1:4) - plus a weaker component an octave below. Mapped by the SoundFont to program 14, which in its 1-based numbering is GM Xylophone.
 Corpus candidates checked: 33 (different recording 33); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 5933]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 48953]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4829]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4166]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4240]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4285]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4255] and 31 more
@@ -457,6 +498,8 @@ Corpus candidates checked: 33 (different recording 33); GAX-engine games checked
 
 ## 21 Steel Drums
 SBM: 8-bit, 3516 Hz, 292 ms, pitched (f0 167.0 Hz).
+- **Preset (Every Path Ever style): Ethnic / Percussion -> Steel Drum (single pan note) | Steel Drums**
+  - Steel pan note, stored at E3 +22 cents, 292 ms - the shortest tone in the set, cut while still sounding (-7 dB at the end). The note's partials at 334 Hz and 668 Hz are equally strong (octave-tuned pan note) with the sub-octave at -8 dB; decay -28 dB/s. Source traced: Roland L-CD1 'Latin Percussion #3 / P1 Steel Drum 1'.
 Corpus candidates checked: 43 (same recording, with differences 20, identical 13, probably same recording, altered 5, different recording 4, uncertain 1); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Codename - Kids Next Door - Operation S.O.D.A. (?)
@@ -490,6 +533,8 @@ Corpus candidates checked: 43 (same recording, with differences 20, identical 13
 
 ## 22 Banjo
 SBM: 8-bit, 3516 Hz, 865 ms, pitched (f0 84.0 Hz).
+- **Preset (Every Path Ever style): Plucked -> Banjo -> 5-string, picked | Banjo**
+  - Picked banjo, stored at E2 +32 cents (84 Hz), 865 ms. 44 ms pluck peak, -8.3 dB/s decay. The brightest tonal sample in the set (centroid 620 Hz): the first ten harmonics all sit within 12 dB of each other - the twangy, head-resonated banjo spectrum - with a high noise floor between them (flatness 0.42: pick and head noise). 7.7 Hz flutter of ~10 cents.
 Corpus candidates checked: 5 (different recording 5); GAX-engine games checked: 2.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Camp Lazlo - Leaky Lake Games (2006-10); American Dragon - Jake Long - Rise of the Huntsclan (2006-10)
@@ -515,6 +560,8 @@ Corpus candidates checked: 5 (different recording 5); GAX-engine games checked: 
 
 ## 23 Synth Pad
 SBM: 8-bit, 3516 Hz, 1370 ms, pitched (f0 84.0 Hz).
+- **Preset (Every Path Ever style): Synth Pad -> Analog / Saw pad, chorused | Synth Pad (New Age)**
+  - Sustained saw-type pad, stored at E2 +32 cents (84 Hz), 1.37 s; SBM's instrument starts 256 samples (~73 ms) into the stored sample. 36 ms attack, flat sustain (-0.6 dB/s). Broad harmonic series (0, -5, -14, -9, -30, -16, -18 ...) with a notch at the 5th harmonic, a slow 4 Hz pitch movement of +-50 cents and a 7 Hz, 2.6 dB level shimmer - detuned / chorused oscillators.
 Corpus candidates checked: 8 (different recording 8); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10) [SBM sample = their bytes from 256]
 - SBM's instrument starts 256 samples (~73 ms) into the stored sample.

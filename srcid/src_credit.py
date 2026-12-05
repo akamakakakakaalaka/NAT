@@ -11,7 +11,7 @@ INFO = json.load(open('sbm/info.json'))
 SBM = '2004-10-27'
 KW = {0: r'moog|mini ?moog|synth ?bass|bass', 1: r'pizz', 2: r'ride|cymbal', 3: r'choir|organ|voice|vox|aah|ooh', 4: r'synth ?bass|bass', 5: r'synth ?bass|bass',
       6: r'bass', 7: r'choir|organ|voice|vox|aah|ooh', 8: r'accord|musette|bandone', 9: r'hat|hh\b|cymbal', 10: r'clap',
-      11: r'snare|\bsd\b|snr', 12: r'moog|lead|synth|saw', 13: r'\btom', 14: r'glock|bell|celest|mallet', 16: r'kick|bass ?drum|\bbd\b|kik',
+      11: r'snare|\bsd\b|snr', 12: r'moog|lead|synth|saw', 13: r'\btom', 14: r'glock|bell|celest|mallet|vib', 16: r'kick|bass ?drum|\bbd\b|kik',
       17: r'snare|\bsd\b|snr', 18: r'flute|fl\.|recorder|pan ?pipe|piccolo', 20: r'marimba|mallet', 21: r'steel', 22: r'banjo', 23: r'pad|string|choir|synth'}
 KIT = r'kit|drum ?set|drums|rhythm set|percussion|\bset\b'
 DRUMS = {2, 9, 10, 11, 13, 16, 17}

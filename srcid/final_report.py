@@ -26,6 +26,7 @@ for extra in ('deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl'
         for o in map(json.loads, open(extra)):
             if 'verdict' not in o or (o['target'], o['path'], o.get('sample')) in _have: continue
             o['verdict'] = deep.verdict(o); o.setdefault('group', dict(size=1, members=[])); R.append(o)
+DESC = json.load(open('deep/preset_descriptions.json')) if os.path.exists('deep/preset_descriptions.json') else {}
 SRC = json.load(open('deep/sources_found.json')) if os.path.exists('deep/sources_found.json') else dict(found={}, leads={})
 HI = {}
 for t in (16, 17, 18):
@@ -72,6 +73,10 @@ def main():
         I = INFO[t]; rs = by.get(t, []); gs = gby.get(t, [])
         out.append(f"## {t} {I['name']}")
         out.append(f"SBM: 8-bit, {I['rate']} Hz, {I['dur'] * 1000:.0f} ms, {'pitched (f0 %.1f Hz)' % I['f0'] if I['voiced'] > 0.5 else 'unpitched'}.")
+        pd = DESC.get(str(t))
+        if pd:
+            out.append(f"- **Preset (Every Path Ever style): {pd['epe_path']}**" + (f" - {pd['aliases']}" if pd.get('aliases') else ''))
+            out.append('  - ' + pd['description'])
         S = {id(o): segcorr.summary(o) for o in rs + gs}
         vc = collections.Counter(re.split(r' \(| \[', o['verdict'])[0] for o in rs)
         out.append(f"Corpus candidates checked: {len(rs)} ({', '.join(f'{k} {v}' for k, v in vc.most_common())}); GAX-engine games checked: {len(gs)}.")
