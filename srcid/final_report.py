@@ -78,6 +78,19 @@ def main():
            'their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). '
            'Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common '
            'pitch-normalised frame; deep/xcheck2_<n>.json).', '']
+    # coverage gap: JoshW sets above the per-format download cap were not scanned
+    try:
+        import scan_joshw as _sj
+        _gap = []
+        for _p, _cap in _sj.CAP.items():
+            _c = [x for x in json.load(open(f'cat/{_p}.json')) if x['path'].lower().endswith('.7z') and (_p in _sj.NODATE or _sj.date(x['path']) <= '2004-11')]
+            _b = [x for x in _c if _sj.sz(x['size']) > _cap]
+            if _b: _gap.append(f"{_p} {len(_b)} of {len(_c)} sets ({sum(_sj.sz(x['size']) for x in _b) / 1e9:.0f} GB, over {_cap / 1e6:.0f} MB each)")
+        if _gap:
+            out += ['Coverage gap: JoshW rip sets above a per-format size cap were not downloaded or scanned - ' + '; '.join(_gap) +
+                    '. These are mostly sets that carry long streamed / CD audio next to the sequenced music; a copy of an SBM sample inside one of them would not have been found.', '']
+    except Exception as _e:
+        out += [f'Coverage gap: could not be computed ({_e!r})', '']
     summ = {}
     for t in sorted(set(list(by) + list(gby) + [int(k) for k in PERC])):
         if t in (15, 19): continue

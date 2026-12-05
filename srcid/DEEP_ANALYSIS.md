@@ -4,6 +4,8 @@ Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the 
 
 Harmonics guard: for a pitched sample, a copy that keeps fewer than 2.8 harmonics in the band it shares with SBM is reported as "inconclusive" whatever its scores - control runs (deep/puretone_ctrl*.json) showed two different flute recordings, both low-passed to their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common pitch-normalised frame; deep/xcheck2_<n>.json).
 
+Coverage gap: JoshW rip sets above a per-format size cap were not downloaded or scanned - psf 934 of 1790 sets (133 GB, over 40 MB each); psf2 1012 of 1264 sets (236 GB, over 40 MB each); 2sf 41 of 3319 sets (3 GB, over 40 MB each); 3sf 537 of 1158 sets (82 GB, over 40 MB each); hes 376 of 755 sets (60 GB, over 40 MB each); gcn 270 of 305 sets (46 GB, over 40 MB each); 3do 68 of 116 sets (8 GB, over 40 MB each). These are mostly sets that carry long streamed / CD audio next to the sequenced music; a copy of an SBM sample inside one of them would not have been found.
+
 ## 0 Moog Bass
 SBM: 8-bit, 3516 Hz, 478 ms, pitched (f0 41.7 Hz).
 - **Preset (Every Path Ever style): Bass -> Synth Bass -> Analog (resonant low-pass) | Moog Bass** - the SoundFont maps the same sample twice: 'Moog Bass' (prog 36) and 'Boing Bass' (#19, prog 34)
@@ -162,7 +164,7 @@ Corpus candidates checked: 62 (different recording 62); GAX-engine games checked
 SBM: 8-bit, 3516 Hz, 1650 ms, pitched (f0 83.5 Hz).
 - **Preset (Every Path Ever style): Bass -> Acoustic Bass -> Upright, finger | Acoustic Bass**
   - Upright/acoustic bass pluck, stored at E2 +22 cents (83.5 Hz), 1.65 s. Finger pluck peaking at 66 ms, ringing down at -9.3 dB/s. Round and fundamental-heavy: 2nd harmonic at -3 dB, 3rd at -14, 4th at -42 dB (odd harmonics +16 dB over even), perfectly harmonic (partials within 3 cents), no measurable noise; a faint 5.6 Hz pitch movement (+-10 cents).
-Corpus candidates checked: 104 (different recording 103, same recording, with differences 1); GAX-engine games checked: 5.
+Corpus candidates checked: 106 (different recording 105, same recording, with differences 1); GAX-engine games checked: 5.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
@@ -405,7 +407,7 @@ Corpus candidates checked: 44 (different recording 26, probably same recording, 
 SBM: 8-bit, 3516 Hz, 540 ms, pitched (f0 32.0 Hz).
 - **Preset (Every Path Ever style): Drums -> Kicks -> Acoustic (GM standard kit) | Bass Drum 1 / Acoustic Bass Drum (GM keys 35-36)**
   - Acoustic kick, 540 ms: a low thump (centroid 48 Hz) with a 30 ms peak and a fast -60 dB/s decay to -42 dB. Source traced: Roland SOUND Canvas SC-88 'SC-88 Map' STANDARD drum set (see Source product). Mapped to B1 and C2.
-Corpus candidates checked: 85 (different recording 56, identical 22, same recording, with differences 5, uncertain 1, probably same recording, altered 1); GAX-engine games checked: 4.
+Corpus candidates checked: 86 (different recording 57, identical 22, same recording, with differences 5, uncertain 1, probably same recording, altered 1); GAX-engine games checked: 4.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Stored at 2x SBM's rate in GAX/Cat in the Hat, The (2003-11): identical; but holds nothing above SBM's band (upsampled copy)
@@ -474,7 +476,7 @@ Corpus candidates checked: 42 (same recording, with differences 34, identical 7,
 SBM: 8-bit, 3516 Hz, 739 ms, pitched (f0 333.9 Hz).
 - **Preset (Every Path Ever style): Woodwinds -> Flute -> Solo, vibrato | Flute**
   - Solo flute, stored at E4 +22 cents (334 Hz), 739 ms. Breathy 172 ms onset, then a level sustain cut mid-note (-0.7 dB at the end). Nearly pure tone: 2nd harmonic -20 dB, 3rd -41 dB (higher ones removed by the 1758 Hz band limit). 8 Hz vibrato of +-36 cents with a slight downward drift (-24 cents). Source traced: Roland SOUND Canvas SC-88 'SC-88 Map 074 Flute'.
-Corpus candidates checked: 387 (different recording 334, uncertain 32, inconclusive 10, identical 7, same recording, with differences 4); GAX-engine games checked: 36.
+Corpus candidates checked: 417 (different recording 359, uncertain 37, inconclusive 10, identical 7, same recording, with differences 4); GAX-engine games checked: 36.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Sims 2, The - Pets (2006-10)
 - Stored at 2x SBM's rate in GAX/Bibi Blocksberg - Der Magische Hexenkreis (Germany) (2006-09): identical; but holds nothing above SBM's band (upsampled copy)
