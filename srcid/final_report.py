@@ -37,9 +37,9 @@ def _perc2():
     return 'not run' if n is None else f'{n} archives scanned; the copies it surfaced were deep-checked and are listed under each sample'
 PERC2 = _perc2()
 _np = _scansum('hits_pitch.jsonl')
-PITCH = ('. The same padded scan was then run for the 12 pitched samples that still had no copy (moog / boing bass, pizzicato, both '
+PITCH = ('. The same padded scan was then run for the 12 pitched samples whose source was not yet traced (moog / boing bass, pizzicato, both '
          'choir organs, the synth basses, acoustic bass, synth moog, glockenspiel, marimba, banjo, synth pad) over every game the sheet credits '
-         f'with a candidate preset for them ({_np} archives, gate 0.75; hits deep-checked). Pitched copies are less exposed to the blind spot: a sustained '
+         f'with a candidate preset for them ({_np} archives, gate 0.75; the 114 best hits up to SBM\'s release, about the top 10% per sample, deep-checked: all different recordings). Pitched copies are less exposed to the blind spot: a sustained '
          'tone still lines up one period later, which is how the steel-drum and glockenspiel copies that start late were found by the first scan anyway'
          ) if _np else ''
 
