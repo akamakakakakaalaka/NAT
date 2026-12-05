@@ -151,7 +151,8 @@
   ],
   "22": [
    "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"PLK:WesternBanjo -> PLK:Banjo 1S*\"; that version is not in the rip corpora, so it could not be compared.",
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "8": [
    "The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 \"ETH:Accordion -> ACC:Accord.OutM*\" for its own accordion (not in the corpora, not compared); that is a different game version and does not affect the SC-88 attribution of this GBA sample."
@@ -171,21 +172,25 @@
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "1": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "2": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
    "The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game."
   ],
   "4": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "5": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "6": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
-   "The finished corpus re-scan surfaced two older candidates, Koukidou Gensou GPM - Gunparade March (PS1, 2000-09-28; noise part 0.78, high-pass 0.77, attack 0.92 / tail 0.86) and Metal Slader Glory: Director's Cut (SNES, 2000-11-29; scan 0.983, high-pass 0.90, noise part 0.71). Not counted as copies: the 16-bit cross-check (deep/xcheck2_6_bass.json) finds them different recordings of each other (-0.09 / -0.08) and of the Yellow Avenger copy, so at least one reaches 0.78 on a different recording. SBM's Acoustic Bass is nearly a pure tone (2nd harmonic -3 dB, 3rd -14 dB, 4th -42 dB), so different plucked basses line up with it; the only reading consistent with all pairs leaves Yellow Avenger (0.83) as the one candidate above this control floor (0.80), and even it agrees with SBM only weakly (high-pass 0.72). No copy of this bass from before SBM's release is established."
+   "The finished corpus re-scan surfaced two older candidates, Koukidou Gensou GPM - Gunparade March (PS1, 2000-09-28; noise part 0.78, high-pass 0.77, attack 0.92 / tail 0.86) and Metal Slader Glory: Director's Cut (SNES, 2000-11-29; scan 0.983, high-pass 0.90, noise part 0.71). Not counted as copies: the 16-bit cross-check (deep/xcheck2_6_bass.json) finds them different recordings of each other (-0.09 / -0.08) and of the Yellow Avenger copy, so at least one reaches 0.78 on a different recording. SBM's Acoustic Bass is nearly a pure tone (2nd harmonic -3 dB, 3rd -14 dB, 4th -42 dB), so different plucked basses line up with it; the only reading consistent with all pairs leaves Yellow Avenger (0.83) as the one candidate above this control floor (0.80), and even it agrees with SBM only weakly (high-pass 0.72). No copy of this bass from before SBM's release is established.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "9": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
@@ -200,16 +205,20 @@
    "Targeted re-scan of the 833 games credited with a fitting drum kit (hatscan, gate 0.55; 198 games above this sample's 0.65 noise floor, every hit up to SBM's release deep-checked): two outliers, Heisei Inu Monogatari Bow - Pop'n Smash!! (SNES, 1994-04-28) and Chameleon Twist (N64, 1998-12-06; credited with the SOUND Canvas SC-55 STANDARD kit), reach fine detail 0.60 / 0.63 (the other 161 checked 0.15 or less). They are not counted as copies: SBM's Snare 2 has almost no energy above ~250 Hz (centroid 46 Hz), where recordings are told apart, both share only ~830 Hz of band with it, their FIR fits do not cross-validate (3 dB), and they are different recordings of each other (0.05 / 0.47) - so 0.6 is what unrelated low booms reach against this sample after the stretch search tunes their frequency to it. This became the sample's control floor (0.66) in the report. The sample is also reported 'voiced' only because the pitch tracker returned its 32 Hz floor; its candidates are now judged on the waveform detail, as unpitched drums are."
   ],
   "12": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "13": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "20": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ],
   "23": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit."
   ]
  }
 }

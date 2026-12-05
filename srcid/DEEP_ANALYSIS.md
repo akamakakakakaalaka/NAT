@@ -32,10 +32,11 @@ Corpus candidates checked: 426 (different recording 424, identical 2); GAX-engin
 SBM: 8-bit, 3516 Hz, 765 ms, pitched (f0 42.0 Hz).
 - **Preset (Every Path Ever style): Strings -> Pizzicato -> Low Section (double bass / cello) | Pizzicato Strings**
   - Low pizzicato, stored at E1 +32 cents (42 Hz), 765 ms. Soft-edged pluck (peak at 79 ms at this sample rate), decaying -20 dB/s. Very dark: the fundamental and 2nd harmonic dominate (0 / -8 dB), the 3rd is down at -33 dB and the spectrum stops near 900 Hz, far below the 1758 Hz the sample rate allows - it was low-passed before or during the downsampling. 17% of the energy is between the harmonics (string buzz / finger noise), with a slight 5 Hz pitch movement of ~30 cents.
-Corpus candidates checked: 445 (different recording 445); GAX-engine games checked: 11.
+Corpus candidates checked: 470 (different recording 470); GAX-engine games checked: 11.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Ganbaru Watashi no Kakei Diary** (NDS, 2007-07-12) - `swar@1c0a3c#3` - different recording; fine detail 0.388 (high-pass 0.438, noise/breath part 0.388), fit 10.9 dB, attack 0.49, tail 0.42
 - The top 7 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -134,10 +135,11 @@ Corpus candidates checked: 263 (different recording 263); GAX-engine games check
 SBM: 8-bit, 3516 Hz, 687 ms, pitched (f0 226.8 Hz).
 - **Preset (Every Path Ever style): Bass -> Synth Bass -> FX / pitch-drop | Synth Bass**
   - A synth bass with a strong downward pitch glide: the measured pitch falls by ~8.4 semitones from the first to the last quarter of its 687 ms, so it reads as a 'drop'/zap bass rather than a steady note (the stored root, A#3 -48 cents by median, is not meaningful for such a sweep). Fast 37 ms attack, near-constant level (-1.5 dB/s), centroid 124 Hz, and a strong 9.7 Hz amplitude modulation (~12 dB) on top - a pulsing, sweeping electronic bass.
-Corpus candidates checked: 624 (different recording 624); GAX-engine games checked: 1.
+Corpus candidates checked: 649 (different recording 649); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Legend of Zelda, The - Phantom Hourglass [Zelda no Densetsu - Mugen no Sunadokei]** (NDS, 2007-06-23) - `swar@154ef0#369` - different recording; fine detail 0.103 (high-pass 0.288, noise/breath part 0.103), fit 6.7 dB, attack 0.44, tail 0.36
 - The top 7 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -161,10 +163,11 @@ Corpus candidates checked: 624 (different recording 624); GAX-engine games check
 SBM: 8-bit, 3516 Hz, 1522 ms, pitched (f0 41.7 Hz).
 - **Preset (Every Path Ever style): Bass -> Synth Bass -> Analog (saw, slightly filtered) | Synth Bass 2**
   - Low saw-type synth bass, stored at E1 +22 cents (41.7 Hz), 1.52 s. Quick 20 ms attack, slow decay (-4.5 dB/s). Harmonics fall steadily (0, -8, -14, -18, -17, -24 dB ...), the classic sawtooth slope with a gentle low-pass, slightly odd-heavy (+4.8 dB). A deep 7.5 Hz pulsing of ~19 dB runs through the sustain - the beating of detuned oscillators or a fast LFO on the amplifier.
-Corpus candidates checked: 637 (different recording 637); GAX-engine games checked: 0.
+Corpus candidates checked: 662 (different recording 662); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **BB Ball** (GBA, 2004-06-24) - `mp@78cbc` - different recording; fine detail 0.179 (high-pass 0.781, noise/breath part 0.179), fit 6.2 dB, attack 0.64, tail 0.81
 - The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -188,11 +191,12 @@ Corpus candidates checked: 637 (different recording 637); GAX-engine games check
 SBM: 8-bit, 3516 Hz, 1650 ms, pitched (f0 83.5 Hz).
 - **Preset (Every Path Ever style): Bass -> Acoustic Bass -> Upright, finger | Acoustic Bass**
   - Upright/acoustic bass pluck, stored at E2 +22 cents (83.5 Hz), 1.65 s. Finger pluck peaking at 66 ms, ringing down at -9.3 dB/s. Round and fundamental-heavy: 2nd harmonic at -3 dB, 3rd at -14, 4th at -42 dB (odd harmonics +16 dB over even), perfectly harmonic (partials within 3 cents), no measurable noise; a faint 5.6 Hz pitch movement (+-10 cents).
-Corpus candidates checked: 759 (different recording 756, inconclusive 2, same recording, with differences 1); GAX-engine games checked: 5.
+Corpus candidates checked: 784 (different recording 781, inconclusive 2, same recording, with differences 1); GAX-engine games checked: 5.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
 - Source lead checked: The finished corpus re-scan surfaced two older candidates, Koukidou Gensou GPM - Gunparade March (PS1, 2000-09-28; noise part 0.78, high-pass 0.77, attack 0.92 / tail 0.86) and Metal Slader Glory: Director's Cut (SNES, 2000-11-29; scan 0.983, high-pass 0.90, noise part 0.71). Not counted as copies: the 16-bit cross-check (deep/xcheck2_6_bass.json) finds them different recordings of each other (-0.09 / -0.08) and of the Yellow Avenger copy, so at least one reaches 0.78 on a different recording. SBM's Acoustic Bass is nearly a pure tone (2nd harmonic -3 dB, 3rd -14 dB, 4th -42 dB), so different plucked basses line up with it; the only reading consistent with all pairs leaves Yellow Avenger (0.83) as the one candidate above this control floor (0.80), and even it agrees with SBM only weakly (high-pass 0.72). No copy of this bass from before SBM's release is established.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - Earliest firm copy outside the GAX games: **SpongeBob SquarePants - The Yellow Avenger** (NDS, 2005-11-07) - `swar@f5a9c#21` - same recording, with differences; fine detail 0.827 (high-pass 0.721, noise/breath part 0.827), fit 13.8 dB, attack 0.93, tail 0.86
 - Ear-to-ear closest copy: **SpongeBob SquarePants - The Yellow Avenger** (NDS, 2005-11-07) - `swar@f5a9c#21` - same recording, with differences; fine detail 0.827 (high-pass 0.721, noise/breath part 0.827), fit 13.8 dB, attack 0.93, tail 0.86
 - Highest-fidelity copy (closest to the unaltered original): **SpongeBob SquarePants - The Yellow Avenger** (NDS, 2005-11-07) - `swar@f5a9c#21` - same recording, with differences; fine detail 0.827 (high-pass 0.721, noise/breath part 0.827), fit 13.8 dB, attack 0.93, tail 0.86; content to ~2552 Hz
@@ -416,9 +420,10 @@ Corpus candidates checked: 408 (different recording 406, inconclusive 2); GAX-en
 SBM: 8-bit, 3516 Hz, 1208 ms, pitched (f0 41.7 Hz).
 - **Preset (Every Path Ever style): Synth Lead -> Analog (filtered) | Synth Moog**
   - Dark filtered analog tone, stored at E1 +22 cents (41.7 Hz), 1.21 s. 54 ms attack and a flat sustain (-0.4 dB/s). The band stops at ~630 Hz: fundamental and octave equal, 3rd -17 dB, 4th -53 dB, then a resonance bump at the 6th harmonic (-10 dB) - a heavily low-passed oscillator with filter resonance. Odd-heavy (+10.6 dB), 4.9 Hz vibrato of +-37 cents. Mapped to GM 82 (Lead 2, sawtooth).
-Corpus candidates checked: 250 (different recording 250); GAX-engine games checked: 0.
+Corpus candidates checked: 275 (different recording 275); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Mobile Pro Yakyuu - Kantoku no Saihai** (GBA, 2001-07-26) - `mp@3597cc` - different recording; fine detail 0.042 (high-pass 0.371, noise/breath part 0.042), fit 6.1 dB, attack 0.62, tail 0.46, same file in 2 rips
 - The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -442,10 +447,11 @@ Corpus candidates checked: 250 (different recording 250); GAX-engine games check
 SBM: 8-bit, 3516 Hz, 786 ms, pitched (f0 62.4 Hz).
 - **Preset (Every Path Ever style): Drums -> Toms -> Low / Floor tom | High Tom (GM key 50)**
   - Low, boomy tom, 786 ms. Dark (centroid 63 Hz) with a tonal body near 62 Hz under mostly noise-like energy, peak at 108 ms, decaying -30 dB/s to -30 dB; the body pitch is unstable over the decay (a few semitones), as a struck membrane is. Mapped to D3 (GM High Tom).
-Corpus candidates checked: 257 (different recording 257); GAX-engine games checked: 0.
+Corpus candidates checked: 282 (different recording 282); GAX-engine games checked: 0.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Sega Genesis/Ninja Burai Densetsu** (Sega Genesis, 1991) - `ym2612:25.vgz` - different recording; fine detail 0.232 (high-pass 0.232), fit 5.5 dB, attack 0.23, tail 0.02
 - The top 7 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -610,10 +616,11 @@ Corpus candidates checked: 518 (different recording 458, uncertain 38, inconclus
 SBM: 8-bit, 3516 Hz, 616 ms, pitched (f0 166.0 Hz).
 - **Preset (Every Path Ever style): Mallets -> Xylophone (hard mallet) | Marimba (the SoundFont maps it to GM 14, Xylophone)**
   - Hard-mallet wooden bar, stored at E3 +12 cents, 616 ms. 49 ms peak and a very fast decay (-92 dB/s, fully gone at -76 dB). The strongest components are at 332 Hz and 996 Hz, exactly 3:1 - the twelfth-tuned bars of a xylophone (a marimba's bars are tuned 1:4) - plus a weaker component an octave below. Mapped by the SoundFont to program 14, which in its 1-based numbering is GM Xylophone.
-Corpus candidates checked: 344 (different recording 342, inconclusive 2); GAX-engine games checked: 1.
+Corpus candidates checked: 369 (different recording 367, inconclusive 2); GAX-engine games checked: 1.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 5933]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 48953]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4829]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4166]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4240]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4285]; Harry Potter and the Goblet of Fire (2005-11) [SBM sample = their bytes from 4255] and 31 more
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Rebel Runner - Operation – Digital Code (PC∕DOS, 1996)/12-DCAREA11.MOD** (PC∕DOS, 1996) - different recording; fine detail 0.064 (high-pass 0.972, noise/breath part 0.064), fit 9.9 dB, attack 0.97, tail 0.99
 - The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -679,6 +686,7 @@ Corpus candidates checked: 93 (different recording 93); GAX-engine games checked
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Camp Lazlo - Leaky Lake Games (2006-10); American Dragon - Jake Long - Rise of the Huntsclan (2006-10)
 - Source lead checked: The home-console Lights, Camera, Pants! is credited with Northstar Productions Global Instruments Vol. 1 "PLK:WesternBanjo -> PLK:Banjo 1S*"; that version is not in the rip corpora, so it could not be compared.
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
 - Closest waveform among the candidates: **Mezase! Shoujo Mangaka! Ciao Manga School** (NDS, 2006-11-09) - `swar@1722fc#20` - different recording; fine detail 0.342 (high-pass 0.648, noise/breath part 0.342), fit 2.2 dB, attack 0.66, tail 0.61
 - The top 5 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
@@ -702,12 +710,13 @@ Corpus candidates checked: 93 (different recording 93); GAX-engine games checked
 SBM: 8-bit, 3516 Hz, 1370 ms, pitched (f0 84.0 Hz).
 - **Preset (Every Path Ever style): Synth Pad -> Analog / Saw pad, chorused | Synth Pad (New Age)**
   - Sustained saw-type pad, stored at E2 +32 cents (84 Hz), 1.37 s; SBM's instrument starts 256 samples (~73 ms) into the stored sample. 36 ms attack, flat sustain (-0.6 dB/s). Broad harmonic series (0, -5, -14, -9, -30, -16, -18 ...) with a notch at the 5th harmonic, a slow 4 Hz pitch movement of +-50 cents and a 7 Hz, 2.6 dB level shimmer - detuned / chorused oscillators.
-Corpus candidates checked: 122 (different recording 122); GAX-engine games checked: 0.
+Corpus candidates checked: 147 (different recording 147); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10) [SBM sample = their bytes from 256]
 - SBM's instrument starts 256 samples (~73 ms) into the stored sample.
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
+- Source lead checked: Low-gate (0.5) padded re-scan of the 917 credited games for targets 1,4,5,6,12,13,20,22,23 (hits_low9): the top 25 unchecked archives per target (200 deep checks) are all different recordings; target 22 had no hit.
 - **No copy of the same recording found** in any corpus.
-- Closest waveform among the candidates: **New Super Mario Bros.** (NDS, 2006-05-15) - `swar@2c32bc#32` - different recording; fine detail 0.036 (high-pass 0.123, noise/breath part 0.036), fit 4.2 dB, attack 0.06, tail 0.15
+- Closest waveform among the candidates: **One Piece Gigant Battle** (NDS, 2010-09-09) - `swar@3938fc#12` - different recording; fine detail 0.045 (high-pass 0.307, noise/breath part 0.045), fit 5.4 dB, attack -0.03, tail 0.32
 - The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
 - Closest-sounding recording, full breakdown: **Medarot DS** (NDS, 2010-05-27) - `swar@ae077c#4` - different recording; fine detail 0.019 (high-pass 0.069, noise/breath part 0.019), fit 1.8 dB, attack 0.17, tail 0.06; sounds-alike distance 6.75
     - resampled: SBM stores the sound with 1.461x the samples of this copy (upsampled), polarity inverted

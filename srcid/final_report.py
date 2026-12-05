@@ -54,7 +54,7 @@ if os.path.exists('deep/perc_verify.jsonl'):
         if o['src'] == 'gax': continue                     # GAX copies are covered byte-for-byte above
         o['verdict'] = rv(o); o['found_by'] = 'closest-sounding search'; PV[o['target']].append(o)
         if (o['target'], o['path'], o.get('sample')) not in _have: R.append(o)     # verified copies join the candidate pool if os.path.exists('deep/perc_top.json') else {}
-for extra in ('deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl', 'deep/results_modland.jsonl') + tuple('deep/results_cred%d.jsonl' % i for i in range(4)):      # targeted checks, polarity-fixed rescan, credited-game sweep, scene modules
+for extra in ('deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl', 'deep/results_modland.jsonl') + tuple('deep/results_cred%d.jsonl' % i for i in range(5)):      # targeted checks, polarity-fixed rescan, credited-game sweep, scene modules
     if os.path.exists(extra):
         _have = {(r['target'], r['path'], r.get('sample')) for r in R}
         for o in map(json.loads, open(extra)):
