@@ -11,7 +11,7 @@ def job(p):
             if r>0.7: res.append(dict(game=d['name'],artists=list(d.get('artists',{})),sample=k,len=len(b),target=ti,score=r,stretch=s,offset=o))
     return res
 if __name__=='__main__':
-    ps=sorted(glob.glob('/tmp/claude-0/-home-user-NAT/7606c49b-838b-53d9-9dd6-3d4a2ccbd4cf/scratchpad/gaxsim/data/*.pkl'))
+    ps=sorted(glob.glob(__import__('os').environ.get('SRCID_SCRATCH', '..')+'/gaxsim/data/*.pkl'))
     out=[]
     with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv)>1 else 8) as ex:
         for r in ex.map(job,ps): out+=r

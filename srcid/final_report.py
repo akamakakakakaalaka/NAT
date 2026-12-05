@@ -8,7 +8,18 @@ SBM_DATE = '2004-10-27'
 R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'verdict' in r]
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
 for r in R + GX: r['verdict'] = deep.verdict(r)
-PERC = json.load(open('deep/perc_top.json')) if os.path.exists('deep/perc_top.json') else {}
+EXACT = json.load(open('deep/gax_exact.json'))
+NOTES = {2: "Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.",
+         9: "The Ride Cymbal (#2) is this same sample played from ~202 ms.",
+         23: "SBM's instrument starts 256 samples (~73 ms) into the stored sample."}
+PERC = json.load(open('deep/perc_top.json'))
+PV = collections.defaultdict(list)
+if os.path.exists('deep/perc_verify.jsonl'):
+    _have = {(r['target'], r['path'], r.get('sample')) for r in R}
+    for o in map(json.loads, open('deep/perc_verify.jsonl')):
+        if o['src'] == 'gax': continue                     # GAX copies are covered byte-for-byte above
+        o['verdict'] = deep.verdict(o); o['found_by'] = 'closest-sounding search'; PV[o['target']].append(o)
+        if (o['target'], o['path'], o.get('sample')) not in _have: R.append(o)     # verified copies join the candidate pool if os.path.exists('deep/perc_top.json') else {}
 HI = {}
 for t in (16, 17, 18):
     f = f'deep/hiref_{t}.jsonl'
@@ -60,11 +71,24 @@ def main():
         same = [o for o in rs if dr.vr(o) >= 2]; fs = [o for o in same if firm(o, S[id(o)])]
         gsame = [o for o in gs if dr.vr(o) >= 3]
         rec = summ.setdefault(t, {})
-        if gsame:
-            pre = sorted([o for o in gsame if o['date'] < SBM_DATE], key=lambda o: o['date'])
-            post = sorted([o for o in gsame if o['date'] >= SBM_DATE or o['date'] == '?'], key=lambda o: o['date'])
-            if pre: out.append('- Same file in earlier GAX games (the composer\'s own sample library): ' + '; '.join(f"{name(o)} ({o['date']}, x{1 / o['stretch']:.2g} rate, {o['verdict']})" for o in pre))
-            if post: out.append('- Re-used later in: ' + '; '.join(f"{name(o)} ({o['date']})" for o in post))
+        ex = EXACT.get(str(t), [])
+        if ex:
+            pre = sorted([h for h in ex if h['date'] < SBM_DATE and h['date'] != '?'], key=lambda h: h['date'])
+            post = sorted([h for h in ex if not (h['date'] < SBM_DATE and h['date'] != '?')], key=lambda h: h['date'])
+            def desc(h):
+                d = f"{h['game']} ({h['date']})"
+                if h['sbm_start'] or h['cand_start']: d += f" [SBM sample = their bytes from {h['cand_start']}]"
+                return d
+            if pre: out.append('- **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team\'s sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): ' + '; '.join(desc(h) for h in pre))
+            if post: out.append('- Same file re-used later in: ' + '; '.join(desc(h) for h in post[:8]) + (f" and {len(post) - 8} more" if len(post) > 8 else ''))
+            rec['gax_first'] = pre[0] if pre else None
+        else:
+            out.append('- Not found byte-for-byte in any of the other 135 GAX-engine games: SBM is the first GBA game with this sample.')
+        hr = [o for o in gs if o['stretch'] < 0.9 and dr.vr(o) >= 3]
+        for o in hr:
+            out.append(f"- Stored at {1 / o['stretch']:.0f}x SBM's rate in {name(o)} ({o['date']}): {o['verdict']}; "
+                       + ('it carries real content above SBM\'s band' if (o.get('above_sbm_band_db') or -99) > -20 else 'but holds nothing above SBM\'s band (upsampled copy)'))
+        if t in NOTES: out.append('- ' + NOTES[t])
         if fs:
             e = min(fs, key=lambda o: o['date']); rec['earliest'] = e
             out.append('- Earliest firm copy outside the GAX games: ' + line(e, S[id(e)]))
@@ -97,6 +121,16 @@ def main():
                 c = max(rs, key=dr.closeness); rec['closest_wave'] = c
                 out.append('- Closest waveform among the candidates: ' + line(c, S[id(c)]))
                 dr.plot(c, f"deep/plots/{t:02d}_closest.png", f"{t} {I['name']} vs {name(c)[:50]} [{c['verdict']}]")
+            pv = PV.get(t, [])
+            if pv:
+                sv = [o for o in pv if dr.vr(o) >= 2]
+                out.append(f"- The top {len(pv)} closest-sounding candidates were also run through the full comparison: "
+                           + (f"{len(sv)} turned out to be the same recording!" if sv else "none is the same recording (fine detail does not line up), so they are different recordings that sound alike."))
+                cs = max(pv, key=lambda o: (dr.vr(o), -o['perc'][0]))
+                rec['closest_sound'] = cs
+                out.append('- Closest-sounding recording, full breakdown: ' + line(cs, segcorr.summary(cs)) + f"; sounds-alike distance {cs['perc'][0]}")
+                for l in effects.effects(cs)[:8]: out.append('    - ' + l)
+                dr.plot(cs, f"deep/plots/{t:02d}_closest_sound.png", f"{t} {I['name']} vs {name(cs)[:50]} [{cs['verdict']}]")
             p = PERC.get(str(t))
             if p:
                 out.append('- Closest-sounding recordings (spectral shape + volume envelope, any playback rate):')
@@ -106,7 +140,7 @@ def main():
                                f"spectrum off by {ds} dB, envelope off by {de} dB, at x{1 / s:.2f} of its stored rate")
         out.append('')
     open('deep/REPORT.md', 'w').write('\n'.join(out))
-    json.dump({t: {k: dict(path=v['path'], sample=v.get('sample'), date=v['date'], verdict=v['verdict']) for k, v in d.items()} for t, d in summ.items()},
+    json.dump({t: {k: (dict(path=v['path'], sample=v.get('sample'), date=v['date'], verdict=v['verdict']) if 'path' in v else v) for k, v in d.items() if v} for t, d in summ.items()},
               open('deep/final_summary.json', 'w'), indent=1)
     print('\n'.join(out))
 if __name__ == '__main__': main()

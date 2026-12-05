@@ -134,4 +134,4 @@ if __name__ == '__main__':
                                 min((dates.get(q, '9999') for q in others), default='?'), len(set(others))))
             res.sort(); top[t] = res[:40]
             print(f'\n## {t} {T.name}', flush=True); [print('  ', r) for r in res[:12]]
-        json.dump(top, open('deep/perc_top.json', 'w'), default=str)
+        json.dump(top, open(os.environ.get('PERC_OUT', 'deep/perc_top.json'), 'w'), default=str)
