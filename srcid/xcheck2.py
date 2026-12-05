@@ -72,4 +72,4 @@ if __name__ == '__main__':
                               common_band_hz=int(r['common_band_hz']), events=r['events'][:3], fir_cv=r['fir_cv_snr_db']))
             print(f"{a.split('|')[1][-34:]:34s} <- {b.split('|')[1][-34:]:34s} {r['verdict'][:34]:34s} hp {r['detail_hp']} ap {r.get('detail_ap')} band {int(r['common_band_hz'])}", flush=True)
     json.dump(dict(target=t, K=K, copies={k: {kk: vv for kk, vv in v.items() if kk != 'x'} for k, v in C.items()}, pairs=pairs),
-              open(f'deep/xcheck2_{t}.json', 'w'), default=float, indent=1)
+              open(f'deep/xcheck2_{t}' + os.environ.get('XCHECK_TAG', '') + '.json', 'w'), default=float, indent=1)

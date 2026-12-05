@@ -15,8 +15,13 @@ R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'v
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
 for r in R + GX: r['verdict'] = rv(r)
 EXACT = json.load(open('deep/gax_exact.json'))
+def _perc2():
+    if not os.path.exists('hits_perc2.jsonl'): return 'not run'
+    n = sum(1 for _ in open('hits_perc2.jsonl'))
+    return f'{n} archives scanned; the copies it surfaced were deep-checked and are listed under each sample'
+PERC2 = _perc2()
 NOTES = {2: "Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.",
-         9: "The Ride Cymbal (#2) is this same sample played from ~202 ms.",
+         9: "The Ride Cymbal (#2) is this same sample played from ~202 ms. No copy reaches the 'firm' attack line only because of SBM's own ~5.5 ms lead-in (a Nyquist-rate ring before the hit that none of the 12 copies has; see the source section): every copy's attack score sits at 0.86-0.87 for that reason, and past it they agree through the whole sound (tail 0.92-0.93).",
          23: "SBM's instrument starts 256 samples (~73 ms) into the stored sample."}
 PERC = json.load(open('deep/perc_top.json'))
 PV = collections.defaultdict(list)
@@ -77,7 +82,14 @@ def main():
            '"inconclusive" whatever its scores - control runs (deep/puretone_ctrl*.json) showed two different flute recordings, both low-passed to '
            'their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). '
            'Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common '
-           'pitch-normalised frame; deep/xcheck2_<n>.json).', '']
+           'pitch-normalised frame; deep/xcheck2_<n>.json).', '',
+           'Blind spot of the corpus scan for unpitched samples (found with the hi-hat): the scan only tried alignments where a copy starts at or before '
+           'SBM\'s sample, ran without its middle window, and scored one sub-sample phase at a stretch rounded to a small fraction. For bright, noise-like '
+           'drums that is fragile: the 12 copies of the hi-hat all start ~5 ms after SBM\'s sample, and a half-sample shift alone dropped a true copy from '
+           '0.91 to 0.61-0.68. Targeted re-scans with those three things fixed (hatscan.py: front zero-padding, middle window, best of 4 phases) were run over '
+           'every game the VGM Sound Sources sheet credits with a fitting drum kit or instrument - for the hi-hat / ride (880 archives + every Tecmo game: '
+           '12 games found) and for the clap, snare #11, tom and snare #17 (' + PERC2 + '). Copies outside those games that start late or sit at an unlucky '
+           'phase can still have been missed by the first scan.', '']
     # coverage gap: JoshW sets above the per-format download cap were not scanned
     try:
         import scan_joshw as _sj

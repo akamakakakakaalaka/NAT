@@ -4,13 +4,15 @@ Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the 
 
 Harmonics guard: for a pitched sample, a copy that keeps fewer than 2.8 harmonics in the band it shares with SBM is reported as "inconclusive" whatever its scores - control runs (deep/puretone_ctrl*.json) showed two different flute recordings, both low-passed to their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common pitch-normalised frame; deep/xcheck2_<n>.json).
 
+Blind spot of the corpus scan for unpitched samples (found with the hi-hat): the scan only tried alignments where a copy starts at or before SBM's sample, ran without its middle window, and scored one sub-sample phase at a stretch rounded to a small fraction. For bright, noise-like drums that is fragile: the 12 copies of the hi-hat all start ~5 ms after SBM's sample, and a half-sample shift alone dropped a true copy from 0.91 to 0.61-0.68. Targeted re-scans with those three things fixed (hatscan.py: front zero-padding, middle window, best of 4 phases) were run over every game the VGM Sound Sources sheet credits with a fitting drum kit or instrument - for the hi-hat / ride (880 archives + every Tecmo game: 12 games found) and for the clap, snare #11, tom and snare #17 (108 archives scanned; the copies it surfaced were deep-checked and are listed under each sample). Copies outside those games that start late or sit at an unlucky phase can still have been missed by the first scan.
+
 Coverage gap: JoshW rip sets above a per-format size cap were not downloaded or scanned - psf 934 of 1790 sets (133 GB, over 40 MB each); psf2 1012 of 1264 sets (236 GB, over 40 MB each); 2sf 41 of 3319 sets (3 GB, over 40 MB each); 3sf 537 of 1158 sets (82 GB, over 40 MB each); hes 376 of 755 sets (60 GB, over 40 MB each); gcn 270 of 305 sets (46 GB, over 40 MB each); 3do 68 of 116 sets (8 GB, over 40 MB each). These are mostly sets that carry long streamed / CD audio next to the sequenced music; a copy of an SBM sample inside one of them would not have been found.
 
 ## 0 Moog Bass
 SBM: 8-bit, 3516 Hz, 478 ms, pitched (f0 41.7 Hz).
 - **Preset (Every Path Ever style): Bass -> Synth Bass -> Analog (resonant low-pass) | Moog Bass** - the SoundFont maps the same sample twice: 'Moog Bass' (prog 36) and 'Boing Bass' (#19, prog 34)
   - Low analog-style synth bass, stored at E1 +22 cents (41.7 Hz), 478 ms, 3516 Hz, 8-bit. It swells in rather than strikes: the level peaks only at 127 ms and then barely falls (-3.5 dB/s), so the sample is cut while still sounding (-8 dB at the end). The harmonic profile is the signature of a resonant low-pass filter: the fundamental sits 19 dB below the strongest partial, harmonics 2-4 are at -9 to -12 dB, the 5th harmonic (~210 Hz) is the peak (0 dB) and everything above falls to -20...-27 dB - a filter-resonance bump around 210 Hz on a saw/pulse-like source. Exactly harmonic (partials within 9 cents), no noise (0.8%), a slow 3 Hz level wobble of ~9 dB (filter/envelope movement).
-Corpus candidates checked: 59 (different recording 58, identical 1); GAX-engine games checked: 18.
+Corpus candidates checked: 61 (different recording 60, identical 1); GAX-engine games checked: 18.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: Sims 2, The - Pets (2006-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
@@ -28,7 +30,7 @@ Corpus candidates checked: 59 (different recording 58, identical 1); GAX-engine 
 SBM: 8-bit, 3516 Hz, 765 ms, pitched (f0 42.0 Hz).
 - **Preset (Every Path Ever style): Strings -> Pizzicato -> Low Section (double bass / cello) | Pizzicato Strings**
   - Low pizzicato, stored at E1 +32 cents (42 Hz), 765 ms. Soft-edged pluck (peak at 79 ms at this sample rate), decaying -20 dB/s. Very dark: the fundamental and 2nd harmonic dominate (0 / -8 dB), the 3rd is down at -33 dB and the spectrum stops near 900 Hz, far below the 1758 Hz the sample rate allows - it was low-passed before or during the downsampling. 17% of the energy is between the harmonics (string buzz / finger noise), with a slight 5 Hz pitch movement of ~30 cents.
-Corpus candidates checked: 64 (different recording 64); GAX-engine games checked: 11.
+Corpus candidates checked: 68 (different recording 68); GAX-engine games checked: 11.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
@@ -53,30 +55,49 @@ Corpus candidates checked: 64 (different recording 64); GAX-engine games checked
 
 ## 2 Ride Cymbal
 SBM: 8-bit, 3516 Hz, 606 ms, unpitched.
-- **Preset (Every Path Ever style): Drums -> Cymbals -> Ride (decay portion of a cymbal) | Ride Cymbal (GM key 51)**
-  - Not a separate recording: it is the Hi-Hat sample (#9) played from byte 710 (~202 ms) on, i.e. the tail of that cymbal. Noise-like (spectral flatness 0.29), centroid 1.2 kHz, filling the whole band to the 1758 Hz Nyquist limit; decays -25.5 dB/s to -36 dB over 606 ms. Mapped to D#3 (GM Ride Cymbal 1) in the 'Standard' drum kit.
-Corpus candidates checked: 12 (different recording 12); GAX-engine games checked: 0.
+- **Preset (Every Path Ever style): Drums -> Cymbals -> Ride (decay portion of an open hi-hat) | Ride Cymbal (GM key 51); source: KORG TRINITY !{Mega-Mix}! Kit open hi-hat, from ~202 ms**
+  - Not a separate recording: it is the Hi-Hat sample (#9) played from byte 710 (~202 ms) on - the decay of the KORG TRINITY open hi-hat, with no attack of its own, so it sounds like a soft, washy ride. Noise-like (spectral flatness 0.29), centroid 1.2 kHz, filling the whole band to the 1758 Hz Nyquist limit; decays -25.5 dB/s to -36 dB over 606 ms. Mapped to D#3 (GM Ride Cymbal 1) in the 'Standard' drum kit.
+Corpus candidates checked: 25 (different recording 12, probably same recording, altered 7, same recording, with differences 6); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10) [SBM sample = their bytes from 710]
 - Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.
+- **Source product: KORG TRINITY (1995) - drum kit "004 !{Mega-Mix}! Kit" (Program A040 !{Mega-Mix}! Kit), its open hi-hat (one of the TRINITY drumsamples "H.Hat 1/2-Open 1/2") - Drum Kits -> 004 !{Mega-Mix}! Kit / Programs -> Bank A -> A040 !{Mega-Mix}! Kit**
+  - Confidence: firm on the recording (12 games, 6 platforms, all the same recording as SBM's and as each other at 16 bits); the product rests on the sheet's credits of three Korg instruments that share the TRINITY drum ROM - which of the kit's open-hat drumsamples it is cannot be told without the instrument itself.
+  - Not its own recording: SBM's Ride Cymbal is its Hi-Hat sample (#9) played from sample 710 (~202 ms) on - the decay of the KORG TRINITY open hi-hat (see #9). Every copy that holds the hat's decay matches it there: Gallop Racer 0.93, Click Medic 0.89, Puzzle Bobble DS 0.89, Kirby & The Amazing Mirror 0.83, DS Yamamura Misa Suspense 0.82, Final Fantasy X-2 0.81 (high-pass detail).
+  - Gallop Racer (September 1996) is the earliest copy; the product evidence and the ruled-out older Korg kits are the same as for #9.
+  - Every Path Ever lists KORG TRINITY (released 1995) "Drum Kits -> 004 !{Mega-Mix}! Kit" and "Programs -> Bank A -> A040 !{Mega-Mix}! Kit" (the same kit also in TR-Rack 1997 and the 2025 KORG Collection TRINITY), with the acoustic open hats in "Drumsamples" (069 H.Hat 1-Open 1, 070 H.Hat 1-Open 2, 075 H.Hat 2-Open 1, 076 H.Hat 2-Open 2). Released before the earliest copy found, Gallop Racer (arcade, September 1996).
+  - Effects SBM added relative to the source product's own copy (Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1], 7212 Hz content, 16-bit):
+    - resampled: SBM stores the sound with 0.244x the samples of this copy (downsampled, 4.1x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~7212 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
+    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~40 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz -16 dB, 110 Hz -13 dB, 220 Hz +0 dB, 440 Hz +2 dB, 880 Hz +1 dB
+    - volume: first ~60 ms of SBM is -3 dB quieter (softened attack / fade-in)
+    - volume: SBM fades out by -5 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 606 ms; this copy runs 1572 ms (SBM truncated)
+    - leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation
+    - small blip at 400 ms, only in SBM: +9 dB jump in 50-100 Hz, 34 dB below the main sound (click / splice / thump)
+    - small blip at 91 ms, only in SBM: +9 dB jump in 50-100 Hz, 30 dB below the main sound (click / splice / thump)
+    - small blip at 291 ms, only in SBM: +8 dB jump in 50-100 Hz, 29 dB below the main sound (click / splice / thump)
+    - small blip at 391 ms, only in this copy: +8 dB jump in 100-200 Hz, 21 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.94, tail 0.94, weakest 0.86 at 518 ms
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
-- **No copy of the same recording found** in any corpus.
-- Closest waveform among the candidates: **SpongeBob's Atlantis SquarePantis [Spongebob to Atlantis, Ikitain Desu]** (NDS, 2007-10-23) - `swar@1bbbd0#16` - different recording; fine detail 0.237 (high-pass 0.237), fit 0.2 dB, attack 0.32, tail 0.12
-- The top 8 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
-- Closest-sounding recording, full breakdown: **Hudson x GReeeeN Live! DeeeeS!** (NDS, 2010-04-01) - `swar@e9d6bc#6` - different recording; fine detail 0.137 (high-pass 0.137), fit -1.3 dB, attack 0.13, tail 0.0; sounds-alike distance 6.24
-    - resampled: SBM stores the sound with 3.536x the samples of this copy (upsampled)
-    - this copy is duller than SBM (content only to ~497 Hz vs SBM ~1758 Hz) - it is a more degraded copy, not the source of SBM's version
-    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~25 dB below the signal)
-    - EQ (SBM relative to this copy, per octave band): 55 Hz -4 dB, 110 Hz +1 dB, 220 Hz +1 dB, 440 Hz -1 dB
-    - volume: first ~60 ms of SBM is +23 dB louder than the rest relative to this copy (attack boosted / compressed tail)
-    - decay: SBM -33 dB/s vs this copy -92 dB/s
-    - length: this copy is shorter - it covers only 17% of SBM's 606 ms
-    - event at 36-48 ms: only in SBM sample (leftover 95% of the sound there, centred ~555 Hz)
-- Closest-sounding recordings (spectral shape + volume envelope, any playback rate):
-    - h/Hudson x GReeeeN Live! DeeeeS! (2010-04-01)(-)(Hudson)[NDS].7z `swar@e9d6bc#6` (earliest 2010-04-01) - spectrum off by 5.33 dB, envelope off by 1.83 dB, at x0.27 of its stored rate
-    - b/Bakuman - Mangaka e no Michi (2011-12-15)(-)(Bandai Namco)[NDS].7z `swar@4c32bc#9` (earliest 2011-12-15) - spectrum off by 5.2 dB, envelope off by 2.25 dB, at x0.26 of its stored rate
-    - s/Sakura Note - Ima ni Tsunagaru Mirai (2009-11-05)(-)(Marvelous)[NDS] `swar@9dd8fc#19` (earliest 2009-11-05) - spectrum off by 5.5 dB, envelope off by 1.7 dB, at x0.22 of its stored rate
-    - f/Fossil Fighters [Bokura wa Kaseki Horider] (2008-04-17)(Artdink)(Nin `swar@1f0d3c#55` (earliest 2007-07-12, in 2 rips) - spectrum off by 5.09 dB, envelope off by 2.6 dB, at x0.26 of its stored rate
-    - d/Dengeki PS Disc 04 (1997)(-)(Media Works)[PS1].7z `PD2bgm6.psf@544c0` (earliest 1997) - spectrum off by 5.1 dB, envelope off by 2.6 dB, at x0.22 of its stored rate
+- Source lead checked: The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game.
+- Earliest firm copy outside the GAX games: **Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1]** (PS1, 1996) - `00_Vab.psflib@6a020` - same recording, with differences; fine detail 0.933 (high-pass 0.933), fit 9.8 dB, attack 0.94, tail 0.94
+- Ear-to-ear closest copy: **Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1]** (PS1, 1996) - `00_Vab.psflib@6a020` - same recording, with differences; fine detail 0.933 (high-pass 0.933), fit 9.8 dB, attack 0.94, tail 0.94
+- Highest-fidelity copy (closest to the unaltered original): **Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1]** (PS1, 1996) - `00_Vab.psflib@6a020` - same recording, with differences; fine detail 0.933 (high-pass 0.933), fit 9.8 dB, attack 0.94, tail 0.94; content to ~7212 Hz
+  - What SBM's version has that this copy does not (the effects / edits):
+    - resampled: SBM stores the sound with 0.244x the samples of this copy (downsampled, 4.1x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~7212 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
+    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~40 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz -16 dB, 110 Hz -13 dB, 220 Hz +0 dB, 440 Hz +2 dB, 880 Hz +1 dB
+    - volume: first ~60 ms of SBM is -3 dB quieter (softened attack / fade-in)
+    - volume: SBM fades out by -5 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 606 ms; this copy runs 1572 ms (SBM truncated)
+    - leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation
+    - small blip at 400 ms, only in SBM: +9 dB jump in 50-100 Hz, 34 dB below the main sound (click / splice / thump)
+    - small blip at 91 ms, only in SBM: +9 dB jump in 50-100 Hz, 30 dB below the main sound (click / splice / thump)
+    - small blip at 291 ms, only in SBM: +8 dB jump in 50-100 Hz, 29 dB below the main sound (click / splice / thump)
+    - small blip at 391 ms, only in this copy: +8 dB jump in 100-200 Hz, 21 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.94, tail 0.94, weakest 0.86 at 518 ms
 
 ## 3 Choir Organ 2
 SBM: 8-bit, 3516 Hz, 1591 ms, pitched (f0 167.9 Hz).
@@ -164,7 +185,7 @@ Corpus candidates checked: 62 (different recording 62); GAX-engine games checked
 SBM: 8-bit, 3516 Hz, 1650 ms, pitched (f0 83.5 Hz).
 - **Preset (Every Path Ever style): Bass -> Acoustic Bass -> Upright, finger | Acoustic Bass**
   - Upright/acoustic bass pluck, stored at E2 +22 cents (83.5 Hz), 1.65 s. Finger pluck peaking at 66 ms, ringing down at -9.3 dB/s. Round and fundamental-heavy: 2nd harmonic at -3 dB, 3rd at -14, 4th at -42 dB (odd harmonics +16 dB over even), perfectly harmonic (partials within 3 cents), no measurable noise; a faint 5.6 Hz pitch movement (+-10 cents).
-Corpus candidates checked: 106 (different recording 105, same recording, with differences 1); GAX-engine games checked: 5.
+Corpus candidates checked: 113 (different recording 112, same recording, with differences 1); GAX-engine games checked: 5.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
@@ -248,14 +269,54 @@ Corpus candidates checked: 24 (different recording 14, probably same recording, 
 
 ## 9 Hi-Hat
 SBM: 8-bit, 3516 Hz, 808 ms, unpitched.
-- **Preset (Every Path Ever style): Drums -> Hi-Hats -> Open / loose hi-hat | Closed Hi-Hat (GM key 42)**
-  - Cymbal noise, 808 ms - long for a closed hat: its level peaks at 91 ms and decays -21 dB/s to -36 dB, an open/loose hat or small cymbal. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to the 1758 Hz limit. Mapped to F#2 (GM Closed Hi-Hat); its tail is re-used as the Ride Cymbal (#2).
-Corpus candidates checked: 11 (different recording 11); GAX-engine games checked: 0.
+- **Preset (Every Path Ever style): Drums -> Hi-Hats -> Open Hi-Hat (acoustic) | mapped as Closed Hi-Hat (GM key 42); source: KORG TRINITY Drum Kits -> 004 !{Mega-Mix}! Kit (Program A040), open hi-hat**
+  - An acoustic open hi-hat, not a closed one: the 16-bit copies hold it at 1.4-1.6 s and Tecmo's Gallop Racer kit plays it on GM key 46 (Open Hi-Hat). SBM keeps 808 ms of it: a stick attack, a level peak at ~90 ms, then a smooth noise decay of about -21 dB/s to -36 dB, cut with a short fade. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to SBM's 1758 Hz limit; the 16-bit copies show the full cymbal wash up to their own band (to ~7 kHz in SBM's pitch frame), with the energy above ~250 Hz and a cluster of metallic peaks at 500 Hz-1.3 kHz in SBM's frame. SBM maps it to F#2 (GM Closed Hi-Hat), so in SBM's kit it plays a long open hat where a closed one is usual; its tail is re-used as the Ride Cymbal (#2). Source: the open hi-hat of the KORG TRINITY (1995) !{Mega-Mix}! Kit - see the source section.
+Corpus candidates checked: 24 (different recording 11, probably same recording, altered 11, same recording, with differences 2); GAX-engine games checked: 0.
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
-- The Ride Cymbal (#2) is this same sample played from ~202 ms.
+- The Ride Cymbal (#2) is this same sample played from ~202 ms. No copy reaches the 'firm' attack line only because of SBM's own ~5.5 ms lead-in (a Nyquist-rate ring before the hit that none of the 12 copies has; see the source section): every copy's attack score sits at 0.86-0.87 for that reason, and past it they agree through the whole sound (tail 0.92-0.93).
+- **Source product: KORG TRINITY (1995) - drum kit "004 !{Mega-Mix}! Kit" (Program A040 !{Mega-Mix}! Kit), its open hi-hat (one of the TRINITY drumsamples "H.Hat 1/2-Open 1/2") - Drum Kits -> 004 !{Mega-Mix}! Kit / Programs -> Bank A -> A040 !{Mega-Mix}! Kit**
+  - Confidence: firm on the recording (12 games, 6 platforms, all the same recording as SBM's and as each other at 16 bits); the product rests on the sheet's credits of three Korg instruments that share the TRINITY drum ROM - which of the kit's open-hat drumsamples it is cannot be told without the instrument itself.
+  - Found by a targeted re-scan (hatscan.py) after the regular scan turned out to be blind to it: Gallop Racer (Tecmo, arcade on Sony's PlayStation-based board, September 1996) holds a 16-bit, 1.57 s copy - same recording as SBM's Hi-Hat (high-pass detail 0.90) and, from ~202 ms on, as SBM's Ride (0.93). Tecmo's drum program maps it to GM key 46, Open Hi-Hat, next to a kick (36), snare (38), closed hat (42) and crash (49) - so SBM's 'Hi-Hat' is an open hi-hat and its 'Ride' is that open hat's decay.
+  - The same recording in 11 more games, all deep-checked: Click Medic (PS1, 1999), Final Fantasy X-2 (PS2, 2003; two samples), Sonic Battle (GBA, 2003) and Sonic Advance 3 (GBA, 2004; byte-identical to Sonic Battle's), Kirby & The Amazing Mirror (GBA, 2004), Puzzle Bobble DS (2005), Bomberman Land Touch! (2006), Contra 4 (2007), Tecmo's DS Yamamura Misa Suspense (2008) and Sonic & Sega All-Stars Racing (DS, 2010). Pairwise at 16 bits in a common frame (deep/xcheck2_9_hat.json) the hi-fi copies agree with each other at 0.67-0.92 on the high-passed waveform over shared bands up to 6.9 kHz.
+  - Contributor technique: the VGM Sound Sources sheet credits Click Medic with KORG TRINITY Pro "A040 !{Mega-Mix}! Kit" (on its sequenced tracks; the other credited kit, B072 Orch/Ethnic, is only on the opening FMV), Sonic Advance 3 with KORG TR-Rack (the TRINITY's rack version) "A072 Percussion Kit", and Final Fantasy X-2 with KORG TRITON "A116 Orchestra&Ethnic" (cymbals) - three Korg instruments that share the TRINITY drum samples. Sonic Advance (2001) is credited with the same Mega-Mix kit; its rip has no copy the scan can detect (it likely does not use the open hat).
+  - Not an older Korg hat: games the sheet credits with earlier Korg kits hold no copy - M1 '88 DRUM KIT' (Super Godzilla), 01/W 'A09 Total Kit' / 'A29 Dance Kit' (Mega Man X, Yoshi's Cookie, Yoshi's Safari, Cosmo Gang the Puzzle, Super Ghouls'n Ghosts, Knuckles' Chaotix, Sonic 3 & Knuckles), 01R/W 'B29 Percussion' (Front Mission, Live A Live, Bahamut Lagoon), T2 'Drum Kit 2' (Mega Man X2), X3 'Total Kit' / 'ProducrKit' / 'GM Kit' (Super Smash Bros.) and X5D kits (Sugoi Hebereke); nor TRINITY 'A008 Standard Kit' (ChuChu Rocket!).
+  - Not taken from any of the games: SBM's sample has ~5.5 ms before the hit that none of the 12 copies has - in every copy the sound starts at 5.6-7.3 ms of SBM's time, so the instruments' sample starts there. That lead-in alternates sign every sample (a ring at SBM's Nyquist frequency): its shape is what a brick-wall low-pass puts in front of a sharp attack (correlation 0.89 with one applied to Gallop Racer's copy), but ~22 dB louder than such a filter alone leaves - consistent with the heavy compression / make-up gain SBM also shows as a softened attack and a slower decay. SBM is also longer than the 8-bit GBA copies (Sonic Battle / Sonic Advance 3 stop at 82%).
+  - Every Path Ever lists KORG TRINITY (released 1995) "Drum Kits -> 004 !{Mega-Mix}! Kit" and "Programs -> Bank A -> A040 !{Mega-Mix}! Kit" (the same kit also in TR-Rack 1997 and the 2025 KORG Collection TRINITY), with the acoustic open hats in "Drumsamples" (069 H.Hat 1-Open 1, 070 H.Hat 1-Open 2, 075 H.Hat 2-Open 1, 076 H.Hat 2-Open 2). Released before the earliest copy found, Gallop Racer (arcade, September 1996).
+  - Effects SBM added relative to the source product's own copy (Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1], 7212 Hz content, 16-bit):
+    - resampled: SBM stores the sound with 0.244x the samples of this copy (downsampled, 4.1x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~7212 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
+    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~39 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz -12 dB, 110 Hz -12 dB, 220 Hz +0 dB, 440 Hz +2 dB, 880 Hz +1 dB
+    - volume: first ~60 ms of SBM is -5 dB quieter (softened attack / fade-in)
+    - volume: SBM fades out by -4 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 808 ms; this copy runs 1572 ms (SBM truncated)
+    - event at 0-0 ms: only in SBM sample (leftover 95% of the sound there, centred ~1275 Hz)
+    - event at 36-36 ms: differs in both (leftover 60% of the sound there, centred ~1147 Hz)
+    - event at 72-72 ms: differs in both (leftover 64% of the sound there, centred ~1110 Hz)
+    - leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation
+    - small blip at 664 ms, only in this copy: +9 dB jump in 50-100 Hz, 26 dB below the main sound (click / splice / thump)
+    - small blip at 127 ms, only in this copy: +8 dB jump in 100-200 Hz, 50-100 Hz, 21 dB below the main sound (click / splice / thump)
+    - small blip at 491 ms, only in SBM: +8 dB jump in 50-100 Hz, 31 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.87, tail 0.93, weakest 0.85 at 0 ms
 - Source lead checked: Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.
-- **No copy of the same recording found** in any corpus.
-- Closest waveform among the candidates: **Blue Dragon - Awakened Shadow [Blue Dragon - Ikai no Kyoujuu]** (NDS, 2009-10-08) - `swar@6b305c#14` - different recording; fine detail 0.372 (high-pass 0.372), fit 0.7 dB, attack 0.37, tail 0.35
+- Source lead checked: The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game.
+- Only partial agreement found (no copy agrees through the whole sound): **Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1]** (PS1, 1996) - `00_Vab.psflib@6a020` - same recording, with differences; fine detail 0.899 (high-pass 0.899), fit 8.6 dB, attack 0.87, tail 0.93
+    - resampled: SBM stores the sound with 0.244x the samples of this copy (downsampled, 4.1x fewer samples), polarity inverted
+    - band limit: SBM keeps only up to ~1758 Hz; this copy has content up to ~7212 Hz (everything above 1758 Hz removed by the downsampling / low-pass)
+    - bit depth: this copy has ~16-bit resolution; SBM is 8-bit (quantisation noise ~39 dB below the signal)
+    - EQ (SBM relative to this copy, per octave band): 55 Hz -12 dB, 110 Hz -12 dB, 220 Hz +0 dB, 440 Hz +2 dB, 880 Hz +1 dB
+    - volume: first ~60 ms of SBM is -5 dB quieter (softened attack / fade-in)
+    - volume: SBM fades out by -4 dB towards the end (fade-out added or faster decay)
+    - length: SBM is cut at 808 ms; this copy runs 1572 ms (SBM truncated)
+    - event at 0-0 ms: only in SBM sample (leftover 95% of the sound there, centred ~1275 Hz)
+    - event at 36-36 ms: differs in both (leftover 60% of the sound there, centred ~1147 Hz)
+    - event at 72-72 ms: differs in both (leftover 64% of the sound there, centred ~1110 Hz)
+    - leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation
+    - small blip at 664 ms, only in this copy: +9 dB jump in 50-100 Hz, 26 dB below the main sound (click / splice / thump)
+    - small blip at 127 ms, only in this copy: +8 dB jump in 100-200 Hz, 50-100 Hz, 21 dB below the main sound (click / splice / thump)
+    - small blip at 491 ms, only in SBM: +8 dB jump in 50-100 Hz, 31 dB below the main sound (click / splice / thump)
+    - time-resolved agreement: attack 0.87, tail 0.93, weakest 0.85 at 0 ms
+- Closest waveform among the candidates: **Gallop Racer (Arcade)(1996)(-)(Tecmo)[PS1]** (PS1, 1996) - `00_Vab.psflib@6a020` - same recording, with differences; fine detail 0.899 (high-pass 0.899), fit 8.6 dB, attack 0.87, tail 0.93
 - The top 7 closest-sounding candidates were also run through the full comparison: none is the same recording (fine detail does not line up), so they are different recordings that sound alike.
 - Closest-sounding recording, full breakdown: **Sonic Advance 3** (GBA, 2004-06-07) - `mp@19321c` - different recording; fine detail 0.204 (high-pass 0.204), fit 0.4 dB, attack 0.41, tail 0.16; sounds-alike distance 6.94
     - resampled: SBM stores the sound with 3.575x the samples of this copy (upsampled)
@@ -407,7 +468,7 @@ Corpus candidates checked: 44 (different recording 26, probably same recording, 
 SBM: 8-bit, 3516 Hz, 540 ms, pitched (f0 32.0 Hz).
 - **Preset (Every Path Ever style): Drums -> Kicks -> Acoustic (GM standard kit) | Bass Drum 1 / Acoustic Bass Drum (GM keys 35-36)**
   - Acoustic kick, 540 ms: a low thump (centroid 48 Hz) with a 30 ms peak and a fast -60 dB/s decay to -42 dB. Source traced: Roland SOUND Canvas SC-88 'SC-88 Map' STANDARD drum set (see Source product). Mapped to B1 and C2.
-Corpus candidates checked: 86 (different recording 57, identical 22, same recording, with differences 5, uncertain 1, probably same recording, altered 1); GAX-engine games checked: 4.
+Corpus candidates checked: 99 (different recording 70, identical 22, same recording, with differences 5, uncertain 1, probably same recording, altered 1); GAX-engine games checked: 4.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10)
 - Stored at 2x SBM's rate in GAX/Cat in the Hat, The (2003-11): identical; but holds nothing above SBM's band (upsampled copy)
@@ -476,7 +537,7 @@ Corpus candidates checked: 42 (same recording, with differences 34, identical 7,
 SBM: 8-bit, 3516 Hz, 739 ms, pitched (f0 333.9 Hz).
 - **Preset (Every Path Ever style): Woodwinds -> Flute -> Solo, vibrato | Flute**
   - Solo flute, stored at E4 +22 cents (334 Hz), 739 ms. Breathy 172 ms onset, then a level sustain cut mid-note (-0.7 dB at the end). Nearly pure tone: 2nd harmonic -20 dB, 3rd -41 dB (higher ones removed by the 1758 Hz band limit). 8 Hz vibrato of +-36 cents with a slight downward drift (-24 cents). Source traced: Roland SOUND Canvas SC-88 'SC-88 Map 074 Flute'.
-Corpus candidates checked: 417 (different recording 359, uncertain 37, inconclusive 10, identical 7, same recording, with differences 4); GAX-engine games checked: 36.
+Corpus candidates checked: 490 (different recording 430, uncertain 38, inconclusive 11, identical 7, same recording, with differences 4); GAX-engine games checked: 36.
 - **Same file, byte for byte, in earlier GBA games** (SBM re-uses this audio team's sample library; the GSF rips zero-fill sample tails the game never plays, so only the surviving bytes can be compared, and every one is equal): SpongeBob SquarePants - Battle for Bikini Bottom (2003-10-31)
 - Same file re-used later in: SpongeBob SquarePants - Lights, Camera, Pants! (2005-10); Sims 2, The - Pets (2006-10)
 - Stored at 2x SBM's rate in GAX/Bibi Blocksberg - Der Magische Hexenkreis (Germany) (2006-09): identical; but holds nothing above SBM's band (upsampled copy)
@@ -488,6 +549,7 @@ Corpus candidates checked: 417 (different recording 359, uncertain 37, inconclus
   - Not the SC-55 flute: games credited with SC-55 "074 Flute" or the SC-88's SC-55 map flute hold a different take (Robotrek 0.33, Brandish 2 0.34, Golden Sun: Dark Dawn 0.40 on the breath noise, with 4 harmonics shared). Not the SC-88 Pro "Flute 2" (Ganbaru Watashi no Kakei Diary, breath 0.35).
   - Not an earlier Roland flute either - every credited one is a different recording: JV-1080 PR-D "074 Flute" (Goemon N64 0.36-0.39, Mario Golf 0.33), JV-1080 PR-B "095 Flute" (Bomberman Land), JV-2080 PR-D "074 Flute" (Chocobo's Dungeon 2), SR-JV80-02 "087 Flute" (Final Fantasy Tactics, Parasite Eve II), SR-JV80-09 "Touch Flute" (Kuru Kuru Kururin 0.18), JV-880 "B44 FlutePiccolo" (Super Mario RPG 0.00), U-110 "P-46 Flute" (Cadillacs and Dinosaurs 0.22-0.44), L-CD1 "Woodwinds #1 Flute 1" (ActRaiser, Romancing SaGa 1/2, An American Tail: Fievel Goes West <= 0.07), L-CD1 / S-550 "Flute & Piccolo" (FF V 0.22, A Link to the Past 0.09, Super Ghouls'n Ghosts 0.14), L-CD1 "20th Century Orchestra FluteCH" (Star Fox 0.10), S-50 "RSB-501 Woodwinds Flute 1" (The Magical Quest 0.19, Breath of Fire 0.08). The ones the 8-bit comparison left 'uncertain' (0.45-0.52: Final Fantasy Tactics, Chocobo's Dungeon 2, Chrono Cross, Bomberman Land, Angelique Special, Idol Promotion) score 0.00-0.08 against the hi-fi copies at 16 bits.
   - The 1994 SNES flutes that first looked like copies (Majin Tensei 1994-01-28, Saturday Night Slam Masters / Muscle Bomber 1994-03-30 and Mega Man 7 1995-03-24 - one Capcom sample -, Live A Live 1994-09-02) are nearly pure sines (harmonic 2 at -51 to -57 dB vs SBM's -20 dB), so they share only ~1.2 harmonics with SBM. A control showed two different flutes cut to that band scoring 'same recording', so these copies prove nothing - and at 16 bits they do not agree with the hi-fi copies (0.07-0.41) or, for Live A Live, with anything (~0).
+  - Not Capcom's CPS2 flute either: Darkstalkers - The Night Warrior (1994) and Night Warriors - Darkstalkers' Revenge (1995) share one 8-bit flute that scored 0.93-0.95 in the scan and 'uncertain' against SBM (high-pass detail 0.96, breath noise 0.53, 4 harmonics shared), but against the hi-fi copies at 16 bits (deep/xcheck2_18_cps2.json) its breath noise agrees at only -0.04 to 0.06, while Summon Night X, Hot Shots Golf 2, Kabuki Klash and Wizardry Gaiden IV agree with each other at 0.79-0.98 - a different take of a similar flute, so it does not move the earliest copy.
   - Every Path Ever: Roland SOUND Canvas SC-88 (1994), "SC-88 Map | 074 000 Flute" (GM program 74, the SC-88's own new flute; also in the SC-88 Pro / SC-8820 / SC-8850 "SC-88 Map"). Released before the earliest firm game copy (Far East of Eden: Kabuki Klash, Neo Geo, 1995-07-28) and long before SBM (2004-10-27).
   - Effects SBM added relative to the source product's own copy (Summon Night X - Tears Crown, 2073 Hz content, 16-bit):
     - resampled: SBM stores the sound with 0.129x the samples of this copy (downsampled, 7.8x fewer samples)

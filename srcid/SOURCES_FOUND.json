@@ -60,7 +60,8 @@
     "Read over time (xtime.py, agreement per tenth of SBM's 739 ms): the breathy onset and early sustain (first ~220 ms) agree at 0.93-0.99 on the breath noise between SBM, Kabuki Klash and Summon Night X in every direction; after that each game keeps a different stretch of the sustain (its own loop), so the copies stop lining up with each other (0.1-0.4) while staying the same tone - the onset breath is what identifies the take.",
     "Not the SC-55 flute: games credited with SC-55 \"074 Flute\" or the SC-88's SC-55 map flute hold a different take (Robotrek 0.33, Brandish 2 0.34, Golden Sun: Dark Dawn 0.40 on the breath noise, with 4 harmonics shared). Not the SC-88 Pro \"Flute 2\" (Ganbaru Watashi no Kakei Diary, breath 0.35).",
     "Not an earlier Roland flute either - every credited one is a different recording: JV-1080 PR-D \"074 Flute\" (Goemon N64 0.36-0.39, Mario Golf 0.33), JV-1080 PR-B \"095 Flute\" (Bomberman Land), JV-2080 PR-D \"074 Flute\" (Chocobo's Dungeon 2), SR-JV80-02 \"087 Flute\" (Final Fantasy Tactics, Parasite Eve II), SR-JV80-09 \"Touch Flute\" (Kuru Kuru Kururin 0.18), JV-880 \"B44 FlutePiccolo\" (Super Mario RPG 0.00), U-110 \"P-46 Flute\" (Cadillacs and Dinosaurs 0.22-0.44), L-CD1 \"Woodwinds #1 Flute 1\" (ActRaiser, Romancing SaGa 1/2, An American Tail: Fievel Goes West <= 0.07), L-CD1 / S-550 \"Flute & Piccolo\" (FF V 0.22, A Link to the Past 0.09, Super Ghouls'n Ghosts 0.14), L-CD1 \"20th Century Orchestra FluteCH\" (Star Fox 0.10), S-50 \"RSB-501 Woodwinds Flute 1\" (The Magical Quest 0.19, Breath of Fire 0.08). The ones the 8-bit comparison left 'uncertain' (0.45-0.52: Final Fantasy Tactics, Chocobo's Dungeon 2, Chrono Cross, Bomberman Land, Angelique Special, Idol Promotion) score 0.00-0.08 against the hi-fi copies at 16 bits.",
-    "The 1994 SNES flutes that first looked like copies (Majin Tensei 1994-01-28, Saturday Night Slam Masters / Muscle Bomber 1994-03-30 and Mega Man 7 1995-03-24 - one Capcom sample -, Live A Live 1994-09-02) are nearly pure sines (harmonic 2 at -51 to -57 dB vs SBM's -20 dB), so they share only ~1.2 harmonics with SBM. A control showed two different flutes cut to that band scoring 'same recording', so these copies prove nothing - and at 16 bits they do not agree with the hi-fi copies (0.07-0.41) or, for Live A Live, with anything (~0)."
+    "The 1994 SNES flutes that first looked like copies (Majin Tensei 1994-01-28, Saturday Night Slam Masters / Muscle Bomber 1994-03-30 and Mega Man 7 1995-03-24 - one Capcom sample -, Live A Live 1994-09-02) are nearly pure sines (harmonic 2 at -51 to -57 dB vs SBM's -20 dB), so they share only ~1.2 harmonics with SBM. A control showed two different flutes cut to that band scoring 'same recording', so these copies prove nothing - and at 16 bits they do not agree with the hi-fi copies (0.07-0.41) or, for Live A Live, with anything (~0).",
+    "Not Capcom's CPS2 flute either: Darkstalkers - The Night Warrior (1994) and Night Warriors - Darkstalkers' Revenge (1995) share one 8-bit flute that scored 0.93-0.95 in the scan and 'uncertain' against SBM (high-pass detail 0.96, breath noise 0.53, 4 harmonics shared), but against the hi-fi copies at 16 bits (deep/xcheck2_18_cps2.json) its breath noise agrees at only -0.04 to 0.06, while Summon Night X, Hot Shots Golf 2, Kabuki Klash and Wizardry Gaiden IV agree with each other at 0.79-0.98 - a different take of a similar flute, so it does not move the earliest copy."
    ],
    "epe": "Every Path Ever: Roland SOUND Canvas SC-88 (1994), \"SC-88 Map | 074 000 Flute\" (GM program 74, the SC-88's own new flute; also in the SC-88 Pro / SC-8820 / SC-8850 \"SC-88 Map\"). Released before the earliest firm game copy (Far East of Eden: Kabuki Klash, Neo Geo, 1995-07-28) and long before SBM (2004-10-27).",
    "ref": {
@@ -83,6 +84,39 @@
     "path_contains": "Thousand Arms",
     "src": "results"
    }
+  },
+  "9": {
+   "product": "KORG TRINITY (1995) - drum kit \"004 !{Mega-Mix}! Kit\" (Program A040 !{Mega-Mix}! Kit), its open hi-hat (one of the TRINITY drumsamples \"H.Hat 1/2-Open 1/2\")",
+   "path": "Drum Kits -> 004 !{Mega-Mix}! Kit / Programs -> Bank A -> A040 !{Mega-Mix}! Kit",
+   "product_date": "1995",
+   "epe": "Every Path Ever lists KORG TRINITY (released 1995) \"Drum Kits -> 004 !{Mega-Mix}! Kit\" and \"Programs -> Bank A -> A040 !{Mega-Mix}! Kit\" (the same kit also in TR-Rack 1997 and the 2025 KORG Collection TRINITY), with the acoustic open hats in \"Drumsamples\" (069 H.Hat 1-Open 1, 070 H.Hat 1-Open 2, 075 H.Hat 2-Open 1, 076 H.Hat 2-Open 2). Released before the earliest copy found, Gallop Racer (arcade, September 1996).",
+   "ref": {
+    "path_contains": "Gallop Racer (Arcade)",
+    "src": "results_fix"
+   },
+   "confidence": "firm on the recording (12 games, 6 platforms, all the same recording as SBM's and as each other at 16 bits); the product rests on the sheet's credits of three Korg instruments that share the TRINITY drum ROM - which of the kit's open-hat drumsamples it is cannot be told without the instrument itself.",
+   "evidence": [
+    "Found by a targeted re-scan (hatscan.py) after the regular scan turned out to be blind to it: Gallop Racer (Tecmo, arcade on Sony's PlayStation-based board, September 1996) holds a 16-bit, 1.57 s copy - same recording as SBM's Hi-Hat (high-pass detail 0.90) and, from ~202 ms on, as SBM's Ride (0.93). Tecmo's drum program maps it to GM key 46, Open Hi-Hat, next to a kick (36), snare (38), closed hat (42) and crash (49) - so SBM's 'Hi-Hat' is an open hi-hat and its 'Ride' is that open hat's decay.",
+    "The same recording in 11 more games, all deep-checked: Click Medic (PS1, 1999), Final Fantasy X-2 (PS2, 2003; two samples), Sonic Battle (GBA, 2003) and Sonic Advance 3 (GBA, 2004; byte-identical to Sonic Battle's), Kirby & The Amazing Mirror (GBA, 2004), Puzzle Bobble DS (2005), Bomberman Land Touch! (2006), Contra 4 (2007), Tecmo's DS Yamamura Misa Suspense (2008) and Sonic & Sega All-Stars Racing (DS, 2010). Pairwise at 16 bits in a common frame (deep/xcheck2_9_hat.json) the hi-fi copies agree with each other at 0.67-0.92 on the high-passed waveform over shared bands up to 6.9 kHz.",
+    "Contributor technique: the VGM Sound Sources sheet credits Click Medic with KORG TRINITY Pro \"A040 !{Mega-Mix}! Kit\" (on its sequenced tracks; the other credited kit, B072 Orch/Ethnic, is only on the opening FMV), Sonic Advance 3 with KORG TR-Rack (the TRINITY's rack version) \"A072 Percussion Kit\", and Final Fantasy X-2 with KORG TRITON \"A116 Orchestra&Ethnic\" (cymbals) - three Korg instruments that share the TRINITY drum samples. Sonic Advance (2001) is credited with the same Mega-Mix kit; its rip has no copy the scan can detect (it likely does not use the open hat).",
+    "Not an older Korg hat: games the sheet credits with earlier Korg kits hold no copy - M1 '88 DRUM KIT' (Super Godzilla), 01/W 'A09 Total Kit' / 'A29 Dance Kit' (Mega Man X, Yoshi's Cookie, Yoshi's Safari, Cosmo Gang the Puzzle, Super Ghouls'n Ghosts, Knuckles' Chaotix, Sonic 3 & Knuckles), 01R/W 'B29 Percussion' (Front Mission, Live A Live, Bahamut Lagoon), T2 'Drum Kit 2' (Mega Man X2), X3 'Total Kit' / 'ProducrKit' / 'GM Kit' (Super Smash Bros.) and X5D kits (Sugoi Hebereke); nor TRINITY 'A008 Standard Kit' (ChuChu Rocket!).",
+    "Not taken from any of the games: SBM's sample has ~5.5 ms before the hit that none of the 12 copies has - in every copy the sound starts at 5.6-7.3 ms of SBM's time, so the instruments' sample starts there. That lead-in alternates sign every sample (a ring at SBM's Nyquist frequency): its shape is what a brick-wall low-pass puts in front of a sharp attack (correlation 0.89 with one applied to Gallop Racer's copy), but ~22 dB louder than such a filter alone leaves - consistent with the heavy compression / make-up gain SBM also shows as a softened attack and a slower decay. SBM is also longer than the 8-bit GBA copies (Sonic Battle / Sonic Advance 3 stop at 82%)."
+   ]
+  },
+  "2": {
+   "product": "KORG TRINITY (1995) - drum kit \"004 !{Mega-Mix}! Kit\" (Program A040 !{Mega-Mix}! Kit), its open hi-hat (one of the TRINITY drumsamples \"H.Hat 1/2-Open 1/2\")",
+   "path": "Drum Kits -> 004 !{Mega-Mix}! Kit / Programs -> Bank A -> A040 !{Mega-Mix}! Kit",
+   "product_date": "1995",
+   "epe": "Every Path Ever lists KORG TRINITY (released 1995) \"Drum Kits -> 004 !{Mega-Mix}! Kit\" and \"Programs -> Bank A -> A040 !{Mega-Mix}! Kit\" (the same kit also in TR-Rack 1997 and the 2025 KORG Collection TRINITY), with the acoustic open hats in \"Drumsamples\" (069 H.Hat 1-Open 1, 070 H.Hat 1-Open 2, 075 H.Hat 2-Open 1, 076 H.Hat 2-Open 2). Released before the earliest copy found, Gallop Racer (arcade, September 1996).",
+   "ref": {
+    "path_contains": "Gallop Racer (Arcade)",
+    "src": "results_fix"
+   },
+   "confidence": "firm on the recording (12 games, 6 platforms, all the same recording as SBM's and as each other at 16 bits); the product rests on the sheet's credits of three Korg instruments that share the TRINITY drum ROM - which of the kit's open-hat drumsamples it is cannot be told without the instrument itself.",
+   "evidence": [
+    "Not its own recording: SBM's Ride Cymbal is its Hi-Hat sample (#9) played from sample 710 (~202 ms) on - the decay of the KORG TRINITY open hi-hat (see #9). Every copy that holds the hat's decay matches it there: Gallop Racer 0.93, Click Medic 0.89, Puzzle Bobble DS 0.89, Kirby & The Amazing Mirror 0.83, DS Yamamura Misa Suspense 0.82, Final Fantasy X-2 0.81 (high-pass detail).",
+    "Gallop Racer (September 1996) is the earliest copy; the product evidence and the ruled-out older Korg kits are the same as for #9."
+   ]
   }
  },
  "leads": {
@@ -117,7 +151,8 @@
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "2": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game."
   ],
   "4": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
@@ -129,7 +164,8 @@
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "9": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "The regular corpus scan could not see this recording: it only searched alignments where a copy starts at or before SBM's sample (every copy starts ~5 ms later), with the middle window off it missed copies shorter than ~0.6 s, and for a cymbal whose energy reaches SBM's Nyquist a half-sample misalignment alone dropped a true copy from 0.91 to 0.61-0.68. hatscan.py fixes all three (front zero-padding, middle window, best of 4 sub-sample phases, gate 0.5 - unrelated cymbals reach 0.48, noise 0.36) and was run over the 880 archives the sheet credits with a kit / hi-hat / cymbal plus every Tecmo game."
   ],
   "10": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."

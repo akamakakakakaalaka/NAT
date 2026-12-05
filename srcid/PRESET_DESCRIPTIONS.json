@@ -10,8 +10,8 @@
   "description": "Low pizzicato, stored at E1 +32 cents (42 Hz), 765 ms. Soft-edged pluck (peak at 79 ms at this sample rate), decaying -20 dB/s. Very dark: the fundamental and 2nd harmonic dominate (0 / -8 dB), the 3rd is down at -33 dB and the spectrum stops near 900 Hz, far below the 1758 Hz the sample rate allows - it was low-passed before or during the downsampling. 17% of the energy is between the harmonics (string buzz / finger noise), with a slight 5 Hz pitch movement of ~30 cents."
  },
  "2": {
-  "epe_path": "Drums -> Cymbals -> Ride (decay portion of a cymbal) | Ride Cymbal (GM key 51)",
-  "description": "Not a separate recording: it is the Hi-Hat sample (#9) played from byte 710 (~202 ms) on, i.e. the tail of that cymbal. Noise-like (spectral flatness 0.29), centroid 1.2 kHz, filling the whole band to the 1758 Hz Nyquist limit; decays -25.5 dB/s to -36 dB over 606 ms. Mapped to D#3 (GM Ride Cymbal 1) in the 'Standard' drum kit."
+  "epe_path": "Drums -> Cymbals -> Ride (decay portion of an open hi-hat) | Ride Cymbal (GM key 51); source: KORG TRINITY !{Mega-Mix}! Kit open hi-hat, from ~202 ms",
+  "description": "Not a separate recording: it is the Hi-Hat sample (#9) played from byte 710 (~202 ms) on - the decay of the KORG TRINITY open hi-hat, with no attack of its own, so it sounds like a soft, washy ride. Noise-like (spectral flatness 0.29), centroid 1.2 kHz, filling the whole band to the 1758 Hz Nyquist limit; decays -25.5 dB/s to -36 dB over 606 ms. Mapped to D#3 (GM Ride Cymbal 1) in the 'Standard' drum kit."
  },
  "3": {
   "epe_path": "Organ -> Voice / Choir Organ -> Pad-like | Choir Organ 2",
@@ -39,8 +39,8 @@
   "description": "Reed accordion, the only high-rate sample in the set: 15,769 Hz, 317 ms, stored at F#5 +22 cents (750 Hz), content up to ~7.5 kHz. Bellows swell of ~100 ms, then a flat sustain (-0.2 dB/s) that is cut while still at full level (-3.8 dB). Bright reed spectrum with harmonics falling slowly and odd ones stronger (+9.6 dB) - the buzzy free-reed sound - and the partials alternate +9 / -16 cents around exact harmonic positions, the trace of two slightly detuned reeds (musette/tango beating). No measurable noise. Source traced: Roland SOUND Canvas SC-88 'SC-88 Map 022 000 Accordion Fr' - a French musette accordion (GM program 22), which is what the detuned-reed beating is; SBM's SoundFont files it under the GM name 'Tango Accordion' (program 24)."
  },
  "9": {
-  "epe_path": "Drums -> Hi-Hats -> Open / loose hi-hat | Closed Hi-Hat (GM key 42)",
-  "description": "Cymbal noise, 808 ms - long for a closed hat: its level peaks at 91 ms and decays -21 dB/s to -36 dB, an open/loose hat or small cymbal. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to the 1758 Hz limit. Mapped to F#2 (GM Closed Hi-Hat); its tail is re-used as the Ride Cymbal (#2)."
+  "epe_path": "Drums -> Hi-Hats -> Open Hi-Hat (acoustic) | mapped as Closed Hi-Hat (GM key 42); source: KORG TRINITY Drum Kits -> 004 !{Mega-Mix}! Kit (Program A040), open hi-hat",
+  "description": "An acoustic open hi-hat, not a closed one: the 16-bit copies hold it at 1.4-1.6 s and Tecmo's Gallop Racer kit plays it on GM key 46 (Open Hi-Hat). SBM keeps 808 ms of it: a stick attack, a level peak at ~90 ms, then a smooth noise decay of about -21 dB/s to -36 dB, cut with a short fade. Noise-like (flatness 0.35), centroid 1.16 kHz, filling the band to SBM's 1758 Hz limit; the 16-bit copies show the full cymbal wash up to their own band (to ~7 kHz in SBM's pitch frame), with the energy above ~250 Hz and a cluster of metallic peaks at 500 Hz-1.3 kHz in SBM's frame. SBM maps it to F#2 (GM Closed Hi-Hat), so in SBM's kit it plays a long open hat where a closed one is usual; its tail is re-used as the Ride Cymbal (#2). Source: the open hi-hat of the KORG TRINITY (1995) !{Mega-Mix}! Kit - see the source section."
  },
  "10": {
   "epe_path": "Drums -> Claps -> Hand Clap | Hand Clap (GM key 39)",

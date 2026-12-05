@@ -43,5 +43,11 @@ noised): recall at 0.875 rose from 0.72 to 0.79 (10 gained, 1 lost).
 * `deep_hits.py` / `deep_early.py` / `probe.py` - deep-check unchecked scan hits, hits older than the
   current earliest copy, or every sample of one archive (games the sound-sources sheet credits with a
   candidate preset). `src_trace.py` lists the sheet credits of the games that hold a copy.
+* `hatscan.py` - targeted re-scan for unpitched samples (hi-hats, cymbals, snares, claps). The corpus scan only
+  searched alignments where the copy starts at or before SBM's sample and scored one sub-sample phase; a bright,
+  noise-like copy that starts a few ms late, or sits half a sample off, can fall from 0.91 to 0.6. This scan
+  zero-pads every candidate in front, keeps the middle window on, scores 4 sub-sample phases and uses a lower
+  gate (0.5; unrelated cymbals reach 0.48, white noise 0.36), over the games the sound-sources sheet credits
+  with a kit or the instrument. It found SBM's hi-hat in 12 games the regular scan had missed.
 * Results: `DEEP_ANALYSIS.md` (per-sample report), `SOURCES_FOUND.json` (source products and evidence),
   `PRESET_DESCRIPTIONS.json`, `CROSSCHECKS.json` (pairwise matrices and the control runs; numbers only).
