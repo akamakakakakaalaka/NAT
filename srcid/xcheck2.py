@@ -25,6 +25,12 @@ def pool_stretch(t):
 def load(spec, T, s0):
     src, path, smp = spec.split('|')
     if src == 'sbm': return TT[int(path)].x
+    if src == 'modland':      # scene module from Modland; smp = '#<index>' (1-based, as ml_deep.py reports it)
+        import urllib.parse, scan_mods
+        scan_mods.B = os.environ.get('MODSMP', scan_mods.B)
+        f = refetch.fetch('https://ftp.modland.com/pub/modules/' + urllib.parse.quote(path.split('/', 1)[1]))
+        out, _ = scan_mods.extract(f, dict(path='x/y'))
+        return out[int(smp.lstrip('#').split()[0]) - 1][1]
     out = refetch.samples_of(src, path, smp if src == 'vgm' else None)
     if smp.startswith('#'): return out[int(smp[1:])][1]
     c = [x for k, x in out if k == smp]

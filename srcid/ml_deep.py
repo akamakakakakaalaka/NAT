@@ -25,7 +25,7 @@ for h in todo:
     if (t, p, h['n']) in done: continue
     href = 'https://ftp.modland.com/pub/modules/' + urllib.parse.quote(p.split('/', 1)[1])
     f = refetch.fetch(href)
-    smp, _ = scan_mods.extract(f, dict(path='x/' + p.split('/', 2)[2]))
+    scan_mods.B = os.environ.get('MODSMP', scan_mods.B); smp, _ = scan_mods.extract(f, dict(path='x/' + p.split('/', 2)[2]))
     cands = [(i, n, x) for i, (n, x) in enumerate(smp) if len(x) == h['n']]
     best = None
     for i, n, x in cands:

@@ -7846,6 +7846,885 @@
     }
    ],
    "note": "Glockenspiel/vibraphone family split: SBM, Newman Haas IndyCar (1994), Prism Land Story (1998), Gangway Monsters (1998), Ace Attorney Investigations (2009) form one recording; Professor Layton (XV-5080 credit) and Marvel vs. Capcom (JV-1080 'Warm Vibes' credit) form another; Burai (1993) is unrelated."
+  },
+  "7_choir": {
+   "target": 7,
+   "K": 4,
+   "copies": {
+    "sbm|7|x": {
+     "s": 1.0,
+     "off": 0,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 1.0,
+      "ap": 0.9992,
+      "cover": 1.0
+     },
+     "n": 3558,
+     "bits": 8.0,
+     "band_native": 0.777,
+     "band_in_sbm_frame": 0.777
+    },
+    "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74": {
+     "s": 0.5014333275722415,
+     "off": 5,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.828,
+      "ap": 0.7894,
+      "cover": 1.0
+     },
+     "n": 17936,
+     "bits": 15.7,
+     "band_native": 1.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70": {
+     "s": 0.5014333275722415,
+     "off": 5,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.8279,
+      "ap": 0.7937,
+      "cover": 1.0
+     },
+     "n": 17936,
+     "bits": 15.7,
+     "band_native": 1.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2": {
+     "s": 0.49913431629869626,
+     "off": 2,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered (candidate covers 89% of the sample)",
+      "hp": 0.6128,
+      "ap": 0.7913,
+      "cover": 0.892
+     },
+     "n": 6360,
+     "bits": 16.0,
+     "band_native": 1.0,
+     "band_in_sbm_frame": 1.0
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|7|x",
+     "cand": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8299,
+     "ap": 0.7929,
+     "common": 0.8303,
+     "cover": 1.0,
+     "common_band_hz": 1400,
+     "events": [],
+     "fir_cv": 4.9
+    },
+    {
+     "ref": "sbm|7|x",
+     "cand": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8305,
+     "ap": 0.796,
+     "common": 0.8301,
+     "cover": 1.0,
+     "common_band_hz": 1400,
+     "events": [],
+     "fir_cv": 5.1
+    },
+    {
+     "ref": "sbm|7|x",
+     "cand": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "verdict": "same recording, with differences (candidate covers 89% of the sample)",
+     "hp": 0.8356,
+     "ap": 0.9034,
+     "common": 0.9244,
+     "cover": 0.892,
+     "common_band_hz": 1400,
+     "events": [
+      {
+       "ms": 937.7,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 1012,
+       "ms_end": 955.6
+      }
+     ],
+     "fir_cv": 9.0
+    },
+    {
+     "ref": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "cand": "sbm|7|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8316,
+     "ap": 0.7965,
+     "common": 0.8304,
+     "cover": 1.0,
+     "common_band_hz": 1366,
+     "events": [],
+     "fir_cv": 5.4
+    },
+    {
+     "ref": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "cand": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "verdict": "identical",
+     "hp": 0.9665,
+     "ap": 0.9459,
+     "common": 0.999,
+     "cover": 1.0,
+     "common_band_hz": 3474,
+     "events": [],
+     "fir_cv": 26.9
+    },
+    {
+     "ref": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "cand": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "verdict": "probably same recording, altered (candidate covers 89% of the sample)",
+     "hp": 0.7109,
+     "ap": 0.7001,
+     "common": 0.81,
+     "cover": 0.892,
+     "common_band_hz": 3474,
+     "events": [],
+     "fir_cv": 4.7
+    },
+    {
+     "ref": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "cand": "sbm|7|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8322,
+     "ap": 0.7994,
+     "common": 0.8302,
+     "cover": 1.0,
+     "common_band_hz": 1366,
+     "events": [],
+     "fir_cv": 5.4
+    },
+    {
+     "ref": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "cand": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "verdict": "identical",
+     "hp": 0.9663,
+     "ap": 0.9458,
+     "common": 0.999,
+     "cover": 1.0,
+     "common_band_hz": 3502,
+     "events": [],
+     "fir_cv": 26.3
+    },
+    {
+     "ref": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "cand": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "verdict": "probably same recording, altered (candidate covers 89% of the sample)",
+     "hp": 0.7125,
+     "ap": 0.7016,
+     "common": 0.81,
+     "cover": 0.892,
+     "common_band_hz": 3502,
+     "events": [],
+     "fir_cv": 4.7
+    },
+    {
+     "ref": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "cand": "sbm|7|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.849,
+     "ap": 0.6718,
+     "common": 0.9249,
+     "cover": 0.999,
+     "common_band_hz": 1367,
+     "events": [],
+     "fir_cv": 8.9
+    },
+    {
+     "ref": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "cand": "joshw|2sf/s/Style Savvy [Wagamama Fashion - Girls Mode] [Style Boutique] (2008-10-23)(syn Sophia)(Nintendo)[NDS].7z|swar@10f9fc#74",
+     "verdict": "different recording",
+     "hp": 0.7104,
+     "ap": 0.3731,
+     "common": 0.8098,
+     "cover": 1.0,
+     "common_band_hz": 3507,
+     "events": [],
+     "fir_cv": -0.3
+    },
+    {
+     "ref": "joshw|2sf/c/Cross Treasures (2009-12-03)(syn Sophia)(Square Enix)[NDS].7z|swar@32fa7c#2",
+     "cand": "joshw|2sf/u/Umihara Kawase Shun - Second Edition Kanzenban (2009-10-29)(TNN)(Suzak)(Marvelous)[NDS].7z|swar@1506fc#70",
+     "verdict": "different recording",
+     "hp": 0.7124,
+     "ap": 0.3742,
+     "common": 0.8099,
+     "cover": 1.0,
+     "common_band_hz": 3507,
+     "events": [],
+     "fir_cv": 0.0
+    }
+   ],
+   "note": "Choir Organ: Style Savvy (2008) and Umihara Kawase Shun Kanzenban (2009) carry one identical file (syn Sophia/Suzak DS bank); Cross Treasures (2009) is the same recording in another edit/zone and the closest to SBM (noise detail 0.90)."
+  },
+  "14_st03": {
+   "target": 14,
+   "K": 4,
+   "copies": {
+    "sbm|14|x": {
+     "s": 1.0,
+     "off": 0,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9998,
+      "ap": 0.9964,
+      "cover": 1.0
+     },
+     "n": 4432,
+     "bits": 8.0,
+     "band_native": 0.756,
+     "band_in_sbm_frame": 0.756
+    },
+    "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06": {
+     "s": 0.5019549493416134,
+     "off": 33,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.9289,
+      "ap": 0.6653,
+      "cover": 1.0
+     },
+     "n": 9744,
+     "bits": 15.0,
+     "band_native": 0.383,
+     "band_in_sbm_frame": 0.763
+    },
+    "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590": {
+     "s": 1.0,
+     "off": 35,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.8912,
+      "ap": 0.7751,
+      "cover": 1.0
+     },
+     "n": 9772,
+     "bits": 15.6,
+     "band_native": 0.756,
+     "band_in_sbm_frame": 0.756
+    },
+    "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160": {
+     "s": 0.5943939630487648,
+     "off": -1,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.8846,
+      "ap": 0.8436,
+      "cover": 1.0
+     },
+     "n": 12784,
+     "bits": 16.0,
+     "band_native": 0.451,
+     "band_in_sbm_frame": 0.759
+    },
+    "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes": {
+     "s": 1.3209147686237694,
+     "off": 3153,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "different recording",
+      "hp": 0.876,
+      "ap": 0.1014,
+      "cover": 1.0
+     },
+     "n": 8192,
+     "bits": 8.0,
+     "band_native": 0.898,
+     "band_in_sbm_frame": 0.68
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.7711,
+     "ap": 0.6527,
+     "common": 0.9544,
+     "cover": 1.0,
+     "common_band_hz": 1340,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.34,
+       "where": "only in SBM sample",
+       "centroid_hz": 692,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1194.5,
+       "share": 0.28,
+       "where": "differs in both",
+       "centroid_hz": 946,
+       "ms_end": 1194.5
+      },
+      {
+       "ms": 1206.5,
+       "share": 0.32,
+       "where": "differs in both",
+       "centroid_hz": 915,
+       "ms_end": 1206.5
+      }
+     ],
+     "fir_cv": 1.9
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "same recording, with differences",
+     "hp": 0.7911,
+     "ap": 0.8203,
+     "common": 0.9395,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.2,
+       "where": "only in SBM sample",
+       "centroid_hz": 1116,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1230.4,
+       "share": 0.4,
+       "where": "only in SBM sample",
+       "centroid_hz": 1090,
+       "ms_end": 1230.4
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.55,
+       "where": "only in SBM sample",
+       "centroid_hz": 1200,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.0
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "same recording, with differences",
+     "hp": 0.7165,
+     "ap": 0.8108,
+     "common": 0.9192,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.27,
+       "where": "only in SBM sample",
+       "centroid_hz": 1167,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1218.4,
+       "share": 0.42,
+       "where": "differs in both",
+       "centroid_hz": 929,
+       "ms_end": 1218.4
+      },
+      {
+       "ms": 1230.4,
+       "share": 0.43,
+       "where": "only in SBM sample",
+       "centroid_hz": 1011,
+       "ms_end": 1230.4
+      }
+     ],
+     "fir_cv": -4.2
+    },
+    {
+     "ref": "sbm|14|x",
+     "cand": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "verdict": "different recording",
+     "hp": -0.0044,
+     "ap": 0.0565,
+     "common": 0.9461,
+     "cover": 1.0,
+     "common_band_hz": 1195,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.08,
+       "where": "only in SBM sample",
+       "centroid_hz": 703,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": 4.0
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "sbm|14|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.7729,
+     "ap": 0.6553,
+     "common": 0.9544,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 1188.6,
+       "share": 0.47,
+       "where": "differs in both",
+       "centroid_hz": 683,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 8.7
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8375,
+     "ap": 0.7477,
+     "common": 0.963,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.33,
+       "where": "only in candidate",
+       "centroid_hz": 1256,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1248.3,
+       "share": 0.29,
+       "where": "only in SBM sample",
+       "centroid_hz": 1175,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.7
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "probably same recording, altered",
+     "hp": 0.9447,
+     "ap": 0.7555,
+     "common": 0.9581,
+     "cover": 1.0,
+     "common_band_hz": 1334,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.31,
+       "where": "differs in both",
+       "centroid_hz": 1581,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1236.3,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1026,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": -3.3
+    },
+    {
+     "ref": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "cand": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "verdict": "different recording",
+     "hp": -0.0044,
+     "ap": 0.016,
+     "common": 0.9545,
+     "cover": 1.0,
+     "common_band_hz": 1195,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 2.31,
+       "where": "differs in both",
+       "centroid_hz": 450,
+       "ms_end": 11.9
+      }
+     ],
+     "fir_cv": 2.3
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "sbm|14|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.7682,
+     "ap": 0.8195,
+     "common": 0.9395,
+     "cover": 0.999,
+     "common_band_hz": 1329,
+     "events": [],
+     "fir_cv": 9.1
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.8352,
+     "ap": 0.6986,
+     "common": 0.9629,
+     "cover": 1.0,
+     "common_band_hz": 1341,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.27,
+       "where": "only in SBM sample",
+       "centroid_hz": 568,
+       "ms_end": 23.9
+      }
+     ],
+     "fir_cv": 8.6
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "same recording, with differences",
+     "hp": 0.8762,
+     "ap": 0.9403,
+     "common": 0.9826,
+     "cover": 0.999,
+     "common_band_hz": 1335,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.13,
+       "where": "differs in both",
+       "centroid_hz": 813,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.08,
+       "where": "differs in both",
+       "centroid_hz": 849,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 7.9
+    },
+    {
+     "ref": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "cand": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "verdict": "different recording",
+     "hp": -0.0102,
+     "ap": -0.0608,
+     "common": 0.9518,
+     "cover": 1.0,
+     "common_band_hz": 1196,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.11,
+       "where": "only in SBM sample",
+       "centroid_hz": 699,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.5,
+       "where": "only in SBM sample",
+       "centroid_hz": 1013,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 95.6,
+       "share": 0.13,
+       "where": "differs in both",
+       "centroid_hz": 1048,
+       "ms_end": 95.6
+      }
+     ],
+     "fir_cv": 3.6
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "sbm|14|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.7173,
+     "ap": 0.8143,
+     "common": 0.9192,
+     "cover": 1.0,
+     "common_band_hz": 1328,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.29,
+       "where": "only in SBM sample",
+       "centroid_hz": 1225,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 1194.5,
+       "share": 0.39,
+       "where": "differs in both",
+       "centroid_hz": 779,
+       "ms_end": 1206.5
+      },
+      {
+       "ms": 1218.4,
+       "share": 0.52,
+       "where": "differs in both",
+       "centroid_hz": 649,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 5.2
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "probably same recording, altered",
+     "hp": 0.9458,
+     "ap": 0.716,
+     "common": 0.9581,
+     "cover": 1.0,
+     "common_band_hz": 1340,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.32,
+       "where": "only in SBM sample",
+       "centroid_hz": 570,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 23.9,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1062,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1242.3,
+       "share": 0.15,
+       "where": "differs in both",
+       "centroid_hz": 1045,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.8
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "same recording, with differences",
+     "hp": 0.8909,
+     "ap": 0.9408,
+     "common": 0.9828,
+     "cover": 1.0,
+     "common_band_hz": 1327,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.02,
+       "where": "differs in both",
+       "centroid_hz": 2129,
+       "ms_end": 0.0
+      },
+      {
+       "ms": 878.0,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 896,
+       "ms_end": 878.0
+      },
+      {
+       "ms": 889.9,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 855,
+       "ms_end": 889.9
+      }
+     ],
+     "fir_cv": 12.8
+    },
+    {
+     "ref": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "cand": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "verdict": "different recording",
+     "hp": 0.0135,
+     "ap": -0.089,
+     "common": 0.9508,
+     "cover": 1.0,
+     "common_band_hz": 1195,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 2.06,
+       "where": "only in SBM sample",
+       "centroid_hz": 483,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 1194.5,
+       "share": 0.17,
+       "where": "differs in both",
+       "centroid_hz": 816,
+       "ms_end": 1194.5
+      },
+      {
+       "ms": 1206.5,
+       "share": 0.18,
+       "where": "differs in both",
+       "centroid_hz": 845,
+       "ms_end": 1206.5
+      }
+     ],
+     "fir_cv": 4.6
+    },
+    {
+     "ref": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "cand": "sbm|14|x",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "hp": 0.7224,
+     "ap": 0.0276,
+     "common": 0.9578,
+     "cover": 0.99,
+     "common_band_hz": 439,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.6,
+       "where": "only in SBM sample",
+       "centroid_hz": 1261,
+       "ms_end": 35.8
+      },
+      {
+       "ms": 1248.3,
+       "share": 1.01,
+       "where": "only in SBM sample",
+       "centroid_hz": 970,
+       "ms_end": 1254.3
+      }
+     ],
+     "fir_cv": 4.9
+    },
+    {
+     "ref": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "cand": "joshw|spc/n/Newman Haas IndyCar featuring Nigel Mansell (1994-11)(Gremlin)(Acclaim)[SNES].7z|02 Racing.spc:src06",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "hp": 0.8857,
+     "ap": -0.0266,
+     "common": 0.9664,
+     "cover": 1.0,
+     "common_band_hz": 439,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.29,
+       "where": "only in SBM sample",
+       "centroid_hz": 1522,
+       "ms_end": 23.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.08,
+       "where": "differs in both",
+       "centroid_hz": 997,
+       "ms_end": 35.8
+      },
+      {
+       "ms": 1122.9,
+       "share": 0.08,
+       "where": "differs in both",
+       "centroid_hz": 1085,
+       "ms_end": 1122.9
+      }
+     ],
+     "fir_cv": -10.4
+    },
+    {
+     "ref": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "cand": "joshw|psf/p/Prism Land Story (1998-03-19)(-)(D-cruise)[PS1].7z|VAB_CD00_0002.psflib@53590",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "hp": 0.9192,
+     "ap": 0.0333,
+     "common": 0.965,
+     "cover": 1.0,
+     "common_band_hz": 439,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.32,
+       "where": "only in SBM sample",
+       "centroid_hz": 1235,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 1128.8,
+       "share": 0.19,
+       "where": "differs in both",
+       "centroid_hz": 993,
+       "ms_end": 1128.8
+      },
+      {
+       "ms": 1140.8,
+       "share": 0.2,
+       "where": "differs in both",
+       "centroid_hz": 1032,
+       "ms_end": 1140.8
+      }
+     ],
+     "fir_cv": -8.4
+    },
+    {
+     "ref": "modland|Modland/Protracker/4-Mat/blade-runner.mod|#10 st-03:vibes",
+     "cand": "joshw|2sf/a/Ace Attorney Investigations - Miles Edgeworth [Gyakuten Kenji] (2009-05-28)(Capcom)[NDS].7z|swar@1fe85c#160",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "hp": 0.9461,
+     "ap": -0.0448,
+     "common": 0.9598,
+     "cover": 1.0,
+     "common_band_hz": 439,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.2,
+       "where": "only in SBM sample",
+       "centroid_hz": 1462,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 1146.8,
+       "share": 0.16,
+       "where": "differs in both",
+       "centroid_hz": 1141,
+       "ms_end": 1146.8
+      },
+      {
+       "ms": 1158.7,
+       "share": 0.17,
+       "where": "differs in both",
+       "centroid_hz": 1123,
+       "ms_end": 1158.7
+      }
+     ],
+     "fir_cv": -7.5
+    }
+   ],
+   "note": "Amiga ST-03 'vibes' vs the glockenspiel family: different recording."
   }
  },
  "puretone_control": {

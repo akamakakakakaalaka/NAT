@@ -25,7 +25,7 @@ def probe(src, path, targets, k=4, date='?'):
             o.update(path=path, src=src, sample=name, date=date, arr=key, scan_score=round(s, 3)); o['verdict'] = deep.verdict(o)
             o['seg'] = segcorr.summary(o); out.append(o)
             print(t, INFO[t]['name'], name[-34:], '| scan', round(s, 3), '|', o['verdict'], '| hp', o['detail_hp'], 'ap', o.get('detail_ap'), '| seg', o['seg']['attack'], o['seg']['tail'], flush=True)
-    with open('deep/probe.jsonl', 'a') as f:
+    with open(os.environ.get('PROBE_OUT', 'deep/probe.jsonl'), 'a') as f:
         for o in out: f.write(json.dumps(o, default=float) + '\n')
     return out
 if __name__ == '__main__':
