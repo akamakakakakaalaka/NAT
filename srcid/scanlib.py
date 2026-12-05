@@ -10,7 +10,7 @@ def fetch(href,dst):
     return False
 SEEN=set()
 def score_samples(samples,meta,keep=0.7):
-    import match
+    import match_fast as match
     hits=[]
     for name,x in samples:
         x=np.asarray(x,np.float32)

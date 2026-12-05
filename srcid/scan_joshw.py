@@ -80,7 +80,7 @@ def job(item):
         plat=item['path'].split('/')[0]
         smp=process(t+'/x',plat)
         smp=[(n,x[:65536]) for n,x in smp if len(x)>=256][:4000]
-        meta=dict(date=item['date'],platform=plat)
+        meta=dict(date=item['date'],platform=plat,matcher='fast')
         hits=scanlib.score_samples(smp,dict(path=item['path'],**meta))
         return dict(_path=item['path'],nsamples=len(smp),meta=meta,hits=hits)
     except Exception as e: return dict(_path=item['path'],error=repr(e)[:200])
