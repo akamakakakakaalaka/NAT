@@ -1,5 +1,5 @@
 import sys,glob,pickle,json,numpy as np
-S='/tmp/claude-0/-home-user-NAT/7606c49b-838b-53d9-9dd6-3d4a2ccbd4cf/scratchpad'
+S=__import__('os').environ.get('SRCID_SCRATCH', '..')
 sys.path.insert(0,S+'/srcid')
 from concurrent.futures import ProcessPoolExecutor
 def job(p):

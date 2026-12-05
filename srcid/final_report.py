@@ -1,0 +1,112 @@
+"""Per-sample deep-analysis report: combines the corpus deep pass, the GAX-sibling pass, the hi-fi re-checks,
+time-resolved agreement and the closest-sounding search into deep/REPORT.md (+ plots for the chosen copies)."""
+import json, re, os, sys, collections, numpy as np
+sys.path.insert(0, '.')
+import deep, effects, segcorr, deep_report as dr
+INFO = json.load(open('sbm/info.json'))
+SBM_DATE = '2004-10-27'
+R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'verdict' in r]
+GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
+for r in R + GX: r['verdict'] = deep.verdict(r)
+PERC = json.load(open('deep/perc_top.json')) if os.path.exists('deep/perc_top.json') else {}
+HI = {}
+for t in (16, 17, 18):
+    f = f'deep/hiref_{t}.jsonl'
+    if os.path.exists(f): HI[t] = {(o['path'], o.get('sample')): o for o in map(json.loads, open(f))}
+def plat(o):
+    p = o['path']
+    m = re.search(r'\[(PS1|PS2|NDS|SNES|N64|GBA|GC|3DS|3DO|Jaguar|HES|N-Gage|Wii)\]', p)
+    if m: return m.group(1)
+    if p.startswith('GAX/'): return 'GBA'
+    if p.startswith('Game Mods/'): m = re.search(r'\(([^,()]+), \d{4}\)', p); return m.group(1) if m else 'PC/Amiga'
+    if p.startswith('VGM Rips/'): return p.split('/')[1]
+    return o['src']
+def name(o):
+    g = dr.game(o); g = re.sub(r'^(spc|psf|psf2|2sf|usf|gsf|gcn|3ds|hes|ngage|3do|jag)/[^/]+/', '', g)
+    g = re.sub(r' \(\d{4}[^)]*\).*$', '', g) if not o['path'].startswith('Game Mods/') else g
+    return g
+def firm(o, sg):
+    return dr.vr(o) >= 2 and sg['attack'] is not None and sg['attack'] >= 0.9 and (sg['tail'] is None or sg['tail'] >= 0.85)
+def line(o, sg=None):
+    v = o['verdict']; sg = sg or {}
+    s = f"**{name(o)}** ({plat(o)}, {o['date']})"
+    smp = (o.get('sample') or '').strip()
+    if smp and not o['path'].startswith('Game Mods/'): s += f" - `{smp}`"
+    s += f" - {v}; fine detail {o['detail']:.3f} (high-pass {o['detail_hp']:.3f}"
+    if 'detail_ap' in o: s += f", noise/breath part {o['detail_ap']:.3f}"
+    s += f"), fit {max(o['fir_cv_snr_db'], o.get('env_fit_cv_snr_db', 0)):.1f} dB"
+    if sg: s += f", attack {sg.get('attack')}, tail {sg.get('tail')}"
+    if o.get('group', {}).get('size', 1) > 1: s += f", same file in {o['group']['size']} rips"
+    return s
+def main():
+    os.makedirs('deep/plots', exist_ok=True)
+    by = collections.defaultdict(list); gby = collections.defaultdict(list)
+    for r in R: by[r['target']].append(r)
+    for r in GX: gby[r['target']].append(r)
+    out = ['# SpongeBob Movie (GBA) samples - deep same-recording analysis', '',
+           'Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the band they share and the candidate re-quantised to SBM\'s 8-bit step, '
+           'then compared on the fine detail two different recordings never share (high-passed waveform for drums; the breath/bow/noise part for tones), '
+           'with time-resolved agreement (attack vs tail), an EQ + volume-curve fit, and a search for leftover events (thumps, clicks) present in only one copy. '
+           '"Firm" = agreement holds through the whole sound (attack >= 0.90 and tail >= 0.85).', '']
+    summ = {}
+    for t in sorted(set(list(by) + list(gby) + [int(k) for k in PERC])):
+        if t in (15, 19): continue
+        I = INFO[t]; rs = by.get(t, []); gs = gby.get(t, [])
+        out.append(f"## {t} {I['name']}")
+        out.append(f"SBM: 8-bit, {I['rate']} Hz, {I['dur'] * 1000:.0f} ms, {'pitched (f0 %.1f Hz)' % I['f0'] if I['voiced'] > 0.5 else 'unpitched'}.")
+        S = {id(o): segcorr.summary(o) for o in rs + gs}
+        vc = collections.Counter(re.split(r' \(| \[', o['verdict'])[0] for o in rs)
+        out.append(f"Corpus candidates checked: {len(rs)} ({', '.join(f'{k} {v}' for k, v in vc.most_common())}); GAX-engine games checked: {len(gs)}.")
+        same = [o for o in rs if dr.vr(o) >= 2]; fs = [o for o in same if firm(o, S[id(o)])]
+        gsame = [o for o in gs if dr.vr(o) >= 3]
+        rec = summ.setdefault(t, {})
+        if gsame:
+            pre = sorted([o for o in gsame if o['date'] < SBM_DATE], key=lambda o: o['date'])
+            post = sorted([o for o in gsame if o['date'] >= SBM_DATE or o['date'] == '?'], key=lambda o: o['date'])
+            if pre: out.append('- Same file in earlier GAX games (the composer\'s own sample library): ' + '; '.join(f"{name(o)} ({o['date']}, x{1 / o['stretch']:.2g} rate, {o['verdict']})" for o in pre))
+            if post: out.append('- Re-used later in: ' + '; '.join(f"{name(o)} ({o['date']})" for o in post))
+        if fs:
+            e = min(fs, key=lambda o: o['date']); rec['earliest'] = e
+            out.append('- Earliest firm copy outside the GAX games: ' + line(e, S[id(e)]))
+            ea = min(same, key=lambda o: o['date'])
+            if ea['date'] < e['date']:
+                out.append('  - Earlier, but only partly agreeing (likely the same recording, degraded or edited): ' + line(ea, S[id(ea)]))
+            def e2e(o):
+                sg = S[id(o)]; big = any(x['share'] > 0.5 for x in o['events'])
+                return (not big, o['cover'] >= 0.9, round(min(sg['tail'] or 1, sg['attack'] or 0), 2), min(max(o['fir_cv_snr_db'], o.get('env_fit_cv_snr_db', 0)), 30))
+            b = max(fs, key=e2e); rec['ear_to_ear'] = b
+            out.append('- Ear-to-ear closest copy: ' + line(b, S[id(b)]))
+            f = max(fs, key=lambda o: (round(effects.native_hz(o) / 250), o['cand_bits'], o['detail'])); rec['fidelity'] = f
+            out.append(f"- Highest-fidelity copy (closest to the unaltered original): " + line(f, S[id(f)]) + f"; content to ~{int(min(effects.native_hz(f), 20000))} Hz")
+            out.append('  - What SBM\'s version has that this copy does not (the effects / edits):')
+            for l in effects.effects(f, S[id(f)]): out.append('    - ' + l)
+            if t in HI:
+                h = HI[t].get((f['path'], f.get('sample')))
+                if h: out.append(f"  - Re-check against the {h['ref']} copy ({h['ref_rate']} Hz, band to {h['common_band_hz']} Hz): {h['verdict']}, high-pass {h['detail_hp']:.3f}")
+            for role, o in (('earliest', e), ('ear_to_ear', b), ('fidelity', f)):
+                dr.plot(o, f"deep/plots/{t:02d}_{role}.png", f"{t} {I['name']} vs {name(o)[:50]} ({o['date']}) [{o['verdict']}]")
+        elif same:
+            e = min(same, key=lambda o: o['date']); rec['earliest'] = e
+            out.append('- Only partial agreement found (no copy agrees through the whole sound): ' + line(e, S[id(e)]))
+            for l in effects.effects(e, S[id(e)]): out.append('    - ' + l)
+            dr.plot(e, f"deep/plots/{t:02d}_earliest.png", f"{t} {I['name']} vs {name(e)[:50]} [{e['verdict']}]")
+        else:
+            out.append('- **No copy of the same recording found** in any corpus.')
+        if not fs:
+            if rs:
+                c = max(rs, key=dr.closeness); rec['closest_wave'] = c
+                out.append('- Closest waveform among the candidates: ' + line(c, S[id(c)]))
+                dr.plot(c, f"deep/plots/{t:02d}_closest.png", f"{t} {I['name']} vs {name(c)[:50]} [{c['verdict']}]")
+            p = PERC.get(str(t))
+            if p:
+                out.append('- Closest-sounding recordings (spectral shape + volume envelope, any playback rate):')
+                for row in p[:5]:
+                    d, ds, de, s, src, path, n, date = row[:8]; cnt = row[8] if len(row) > 8 else 1
+                    out.append(f"    - {re.sub(r'^.*?/', '', path)[:70]} `{str(n).strip()[:40]}` (earliest {date}{', in %d rips' % cnt if cnt > 1 else ''}) - "
+                               f"spectrum off by {ds} dB, envelope off by {de} dB, at x{1 / s:.2f} of its stored rate")
+        out.append('')
+    open('deep/REPORT.md', 'w').write('\n'.join(out))
+    json.dump({t: {k: dict(path=v['path'], sample=v.get('sample'), date=v['date'], verdict=v['verdict']) for k, v in d.items()} for t, d in summ.items()},
+              open('deep/final_summary.json', 'w'), indent=1)
+    print('\n'.join(out))
+if __name__ == '__main__': main()
