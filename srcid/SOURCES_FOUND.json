@@ -179,7 +179,8 @@
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
   ],
   "6": [
-   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones."
+   "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",
+   "The finished corpus re-scan surfaced two older candidates, Koukidou Gensou GPM - Gunparade March (PS1, 2000-09-28; noise part 0.78, high-pass 0.77, attack 0.92 / tail 0.86) and Metal Slader Glory: Director's Cut (SNES, 2000-11-29; scan 0.983, high-pass 0.90, noise part 0.71). Not counted as copies: the 16-bit cross-check (deep/xcheck2_6_bass.json) finds them different recordings of each other (-0.09 / -0.08) and of the Yellow Avenger copy, so at least one reaches 0.78 on a different recording. SBM's Acoustic Bass is nearly a pure tone (2nd harmonic -3 dB, 3rd -14 dB, 4th -42 dB), so different plucked basses line up with it; the only reading consistent with all pairs leaves Yellow Avenger (0.83) as the one candidate above this control floor (0.80), and even it agrees with SBM only weakly (high-pass 0.72). No copy of this bass from before SBM's release is established."
   ],
   "9": [
    "Checked every sample of the SC-88-based banks of Ganbaru Watashi no Kakei Diary and SpongeBob's Atlantis SquarePantis (which hold SBM's kick, snare and flute) against this sample: no copy (all different recordings), so it is not one of those SC-88 tones.",

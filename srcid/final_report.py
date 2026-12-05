@@ -9,7 +9,9 @@ F0_FLOOR = 32.5   # the pitch tracker's lowest f0: a sample reported 'voiced' at
 # Per-sample control floors from pairwise checks: two candidates that are different recordings of each other but both
 # reach this fine detail against SBM's sample show the level unrelated sounds reach for it (deep/xcheck2_<n>_*.json).
 CTRL = {11: (0.66, "Heisei Inu Monogatari Bow (SNES, 1994) and Chameleon Twist (N64, 1998) both reach 0.60-0.63 against SBM's "
-                   "Snare 2 while being different recordings of each other (0.05 / 0.47, deep/xcheck2_11_snare2.json)")}
+                   "Snare 2 while being different recordings of each other (0.05 / 0.47, deep/xcheck2_11_snare2.json)"),
+        6: (0.80, "Gunparade March (PS1, 2000) and Metal Slader Glory: Director's Cut (SNES, 2000) reach 0.78 / 0.71 on the noise part "
+                  "against SBM's near-sinusoidal Acoustic Bass while being different recordings of each other (-0.09 / -0.08, deep/xcheck2_6_bass.json)")}
 def rv(o):
     # harmonics guard (deep.MIN_HARM): a pitched copy whose band shared with SBM holds < MIN_HARM harmonics cannot prove
     # the same recording (control: deep/puretone_ctrl*.json)
@@ -20,8 +22,8 @@ def rv(o):
     elif I0['voiced'] > 0.5 and 'common_band_hz' in o: o['harm_in_band'] = round(o['common_band_hz'] / I0['f0'], 2)
     v = deep.verdict(o)
     c = CTRL.get(o['target'])
-    if c and o['detail_hp'] < c[0] and not v.startswith('different'):
-        v = 'inconclusive: fine detail %.2f is within this sample\'s control floor %.2f' % (o['detail_hp'], c[0])
+    if c and o['detail'] < c[0] and not v.startswith('different'):   # 'detail' = the measure the verdict itself uses
+        v = 'inconclusive: fine detail %.2f is within this sample\'s control floor %.2f' % (o['detail'], c[0])
     return v
 R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'verdict' in r]
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]

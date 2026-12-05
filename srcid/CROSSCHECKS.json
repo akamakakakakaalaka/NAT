@@ -5854,6 +5854,434 @@
     }
    ],
    "note": "control: two candidates that are different recordings of each other both reach ~0.6 against SBM's Snare 2, so 0.6 is chance level for that sample (report control floor 0.66)"
+  },
+  "6_bass": {
+   "target": 6,
+   "K": 4,
+   "copies": {
+    "sbm|6|x": {
+     "s": 1.0,
+     "off": 0,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9993,
+      "ap": 0.9963,
+      "cover": 1.0
+     },
+     "n": 5803,
+     "bits": 8.0,
+     "band_native": 0.668,
+     "band_in_sbm_frame": 0.668
+    },
+    "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21": {
+     "s": 0.25,
+     "off": 1,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.7213,
+      "ap": 0.8271,
+      "cover": 1.0
+     },
+     "n": 31040,
+     "bits": 16.0,
+     "band_native": 0.363,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30": {
+     "s": 0.2508130597526658,
+     "off": 5,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.7665,
+      "ap": 0.7818,
+      "cover": 1.0
+     },
+     "n": 46200,
+     "bits": 16.0,
+     "band_native": 0.328,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f": {
+     "s": 1.1484363343681048,
+     "off": 0,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.8951,
+      "ap": 0.7108,
+      "cover": 1.0
+     },
+     "n": 7200,
+     "bits": 14.8,
+     "band_native": 0.766,
+     "band_in_sbm_frame": 0.667
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|6|x",
+     "cand": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "verdict": "different recording",
+     "hp": 0.2433,
+     "ap": 0.8486,
+     "common": 0.9126,
+     "cover": 1.0,
+     "common_band_hz": 1277,
+     "events": [
+      {
+       "ms": 35.8,
+       "share": 0.06,
+       "where": "differs in both",
+       "centroid_hz": 960,
+       "ms_end": 35.8
+      },
+      {
+       "ms": 47.8,
+       "share": 0.05,
+       "where": "differs in both",
+       "centroid_hz": 1120,
+       "ms_end": 47.8
+      }
+     ],
+     "fir_cv": 8.3
+    },
+    {
+     "ref": "sbm|6|x",
+     "cand": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "verdict": "probably same recording, altered",
+     "hp": 0.6002,
+     "ap": 0.7861,
+     "common": 0.9064,
+     "cover": 1.0,
+     "common_band_hz": 1277,
+     "events": [
+      {
+       "ms": 17.9,
+       "share": 0.06,
+       "where": "differs in both",
+       "centroid_hz": 1675,
+       "ms_end": 47.8
+      },
+      {
+       "ms": 59.7,
+       "share": 0.01,
+       "where": "differs in both",
+       "centroid_hz": 1318,
+       "ms_end": 59.7
+      },
+      {
+       "ms": 71.7,
+       "share": 0.01,
+       "where": "differs in both",
+       "centroid_hz": 1209,
+       "ms_end": 71.7
+      }
+     ],
+     "fir_cv": 6.5
+    },
+    {
+     "ref": "sbm|6|x",
+     "cand": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "verdict": "probably same recording, altered",
+     "hp": 0.7149,
+     "ap": 0.7417,
+     "common": 0.9844,
+     "cover": 1.0,
+     "common_band_hz": 1172,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.3,
+       "where": "only in SBM sample",
+       "centroid_hz": 1347,
+       "ms_end": 11.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.05,
+       "where": "differs in both",
+       "centroid_hz": 799,
+       "ms_end": 35.8
+      }
+     ],
+     "fir_cv": 16.0
+    },
+    {
+     "ref": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "cand": "sbm|6|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.6486,
+     "ap": 0.8764,
+     "common": 0.9293,
+     "cover": 0.999,
+     "common_band_hz": 1174,
+     "events": [
+      {
+       "ms": 1618.6,
+       "share": 0.42,
+       "where": "only in SBM sample",
+       "centroid_hz": 570,
+       "ms_end": 1618.6
+      },
+      {
+       "ms": 1630.5,
+       "share": 0.47,
+       "where": "only in SBM sample",
+       "centroid_hz": 658,
+       "ms_end": 1630.5
+      },
+      {
+       "ms": 1642.5,
+       "share": 0.49,
+       "where": "only in SBM sample",
+       "centroid_hz": 797,
+       "ms_end": 1642.5
+      }
+     ],
+     "fir_cv": 8.8
+    },
+    {
+     "ref": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "cand": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "verdict": "uncertain",
+     "hp": 0.5397,
+     "ap": 0.5081,
+     "common": 0.9407,
+     "cover": 1.0,
+     "common_band_hz": 2301,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 1.05,
+       "where": "only in candidate",
+       "centroid_hz": 2628,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 29.9,
+       "share": 0.16,
+       "where": "differs in both",
+       "centroid_hz": 1137,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 1487.2,
+       "share": 0.19,
+       "where": "differs in both",
+       "centroid_hz": 917,
+       "ms_end": 1487.2
+      }
+     ],
+     "fir_cv": -5.0
+    },
+    {
+     "ref": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "cand": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "verdict": "probably same recording, altered",
+     "hp": 0.5822,
+     "ap": 0.7338,
+     "common": 0.903,
+     "cover": 1.0,
+     "common_band_hz": 1172,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 0.89,
+       "where": "only in SBM sample",
+       "centroid_hz": 513,
+       "ms_end": 6.0
+      }
+     ],
+     "fir_cv": 7.0
+    },
+    {
+     "ref": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "cand": "sbm|6|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.6361,
+     "ap": 0.799,
+     "common": 0.9057,
+     "cover": 1.0,
+     "common_band_hz": 1174,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.46,
+       "where": "only in SBM sample",
+       "centroid_hz": 971,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.06,
+       "where": "differs in both",
+       "centroid_hz": 1042,
+       "ms_end": 35.8
+      }
+     ],
+     "fir_cv": 7.8
+    },
+    {
+     "ref": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "cand": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "verdict": "different recording",
+     "hp": -0.0744,
+     "ap": -0.0302,
+     "common": 0.8691,
+     "cover": 1.0,
+     "common_band_hz": 2307,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.98,
+       "where": "only in SBM sample",
+       "centroid_hz": 1662,
+       "ms_end": 47.8
+      },
+      {
+       "ms": 59.7,
+       "share": 0.26,
+       "where": "differs in both",
+       "centroid_hz": 704,
+       "ms_end": 59.7
+      }
+     ],
+     "fir_cv": -11.5
+    },
+    {
+     "ref": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "cand": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "verdict": "different recording",
+     "hp": -0.0851,
+     "ap": -0.504,
+     "common": 0.8699,
+     "cover": 1.0,
+     "common_band_hz": 1171,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 0.52,
+       "where": "only in SBM sample",
+       "centroid_hz": 937,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 29.9,
+       "share": 0.14,
+       "where": "differs in both",
+       "centroid_hz": 708,
+       "ms_end": 29.9
+      }
+     ],
+     "fir_cv": 5.6
+    },
+    {
+     "ref": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "cand": "sbm|6|x",
+     "verdict": "probably same recording, altered",
+     "hp": 0.5041,
+     "ap": 0.7224,
+     "common": 0.9836,
+     "cover": 1.0,
+     "common_band_hz": 1174,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 3.78,
+       "where": "only in candidate",
+       "centroid_hz": 1443,
+       "ms_end": 11.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 833,
+       "ms_end": 35.8
+      },
+      {
+       "ms": 209.0,
+       "share": 0.06,
+       "where": "differs in both",
+       "centroid_hz": 831,
+       "ms_end": 209.0
+      }
+     ],
+     "fir_cv": 16.2
+    },
+    {
+     "ref": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "cand": "joshw|2sf/s/SpongeBob SquarePants - The Yellow Avenger (2005-11-07)(Tantalus)(THQ)[NDS].7z|swar@f5a9c#21",
+     "verdict": "different recording",
+     "hp": -0.1421,
+     "ap": -0.4601,
+     "common": 0.8818,
+     "cover": 0.993,
+     "common_band_hz": 1194,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 1.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 985,
+       "ms_end": 6.0
+      },
+      {
+       "ms": 17.9,
+       "share": 0.48,
+       "where": "only in SBM sample",
+       "centroid_hz": 775,
+       "ms_end": 35.8
+      },
+      {
+       "ms": 59.7,
+       "share": 0.07,
+       "where": "differs in both",
+       "centroid_hz": 819,
+       "ms_end": 59.7
+      }
+     ],
+     "fir_cv": 7.0
+    },
+    {
+     "ref": "joshw|spc/m/Metal Slader Glory - Director's Cut (2000-11-29)(HAL Laboratory)(Nintendo)[SNES].7z|09 Sadness.spc:src0f",
+     "cand": "joshw|psf/k/Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z|gpm_010.psf@11c30",
+     "verdict": "different recording",
+     "hp": -0.1073,
+     "ap": -0.2819,
+     "common": 0.8703,
+     "cover": 0.994,
+     "common_band_hz": 1194,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 0.98,
+       "where": "only in SBM sample",
+       "centroid_hz": 991,
+       "ms_end": 47.8
+      },
+      {
+       "ms": 59.7,
+       "share": 0.05,
+       "where": "differs in both",
+       "centroid_hz": 784,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 89.6,
+       "share": 0.03,
+       "where": "differs in both",
+       "centroid_hz": 993,
+       "ms_end": 89.6
+      }
+     ],
+     "fir_cv": 5.5
+    }
+   ],
+   "note": "control: Gunparade March and Metal Slader Glory (2000) are different recordings of each other yet both reach 0.71-0.78 against SBM's near-sinusoidal Acoustic Bass (report control floor 0.80)"
   }
  },
  "puretone_control": {
