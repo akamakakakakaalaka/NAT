@@ -7,11 +7,11 @@ def one(item):
     try:
         if not scanlib.fetch(item['href'],t+'/a.7z'): return dict(_path='usf/'+item['path'],error='fetch')
         subprocess.run(['7z','x','-y','-o'+t+'/x',t+'/a.7z'],capture_output=True)
-        rom,ram,tags,nm=sv.load_set(t+'/x')
-        r=nb.n64_all(rom,ram)
+        rom,rams,tags,nm=sv.load_states(t+'/x')
+        r=nb.n64_all_states(rom,rams)
         lay=collections.Counter(m['layout']+'/'+m.get('src',m.get('space','')) for _,_,m in r)
         smp=[(n,np.asarray(x,np.float32)[:65536]) for n,x,_ in r if len(x)>=256]
-        meta=dict(date=date(item['path']),platform='usf')
+        meta=dict(date=date(item['path']),platform='usf',matcher='fast')
         hits=scanlib.score_samples(smp,dict(path='usf/'+item['path'],**meta))
         L=[len(x) for _,x,_ in r]
         return dict(_path='usf/'+item['path'],nsamples=len(smp),layouts=dict(lay),median=int(np.median(L)) if L else 0,meta=meta,hits=hits)

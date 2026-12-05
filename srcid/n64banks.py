@@ -26,7 +26,7 @@ def descriptor(buf,h,bs,B):
     s=h-16
     if s>=0:
         base,ln=W(buf,s),W(buf,s+4); typ=buf[s+8]; lp=W(buf,s+12)
-        if typ in (0,1) and 0<ln<0x400000 and lp is not None and lp<0x400000: out.append(('libultra',base,ln,lp,typ))
+        if typ in (0,1) and 0<ln<0x400000 and lp is not None and (lp==0 and buf[s+9]<=1 and buf[s+10]==0 and buf[s+11]==0 and base%2==0 or lp and lp<0x2000000 and 0<=lp+bs<len(buf)): out.append(('libultra',base,ln,lp,typ))
     return out
 def rom_banks(buf,win=1024,minvotes=3):
     bks=books_at(buf); n=len(buf)
@@ -105,9 +105,10 @@ def decode(buf,s,T,bookbuf):
     if s['layout']=='libultra' and s['codec']==1 or s['layout']=='ead64' and s['codec']==5:   # raw PCM16 / s16
         return np.frombuffer(d[:len(d)//2*2],'>i2').astype(np.float32)/32768
     return extx._vad(d,book_arr(bookbuf,s['book'],s['npred']))
-def _loop_ok(buf,L,size):
+def _loop_ok(buf,L,size,allow_null=False):
     st,en,cnt=W(buf,L),W(buf,L+4),W(buf,L+8)
     if st is None or en is None: return False
+    if allow_null and st==0 and en==0 and cnt==0: return True   # null loop record = unlooped sample (RAM pointers only)
     return st<en<=size//9*16+16 and (cnt in (0,0xFFFFFFFF) or cnt<1000)
 def ram_relocated(rom,ram):
     """descriptors in RAM pointing at books in RAM (relocated banks); exact addresses"""
@@ -218,7 +219,7 @@ def ram_relocated2(rom,ram):
                 for lay,start,blen,lptr in _ram_desc(ram,int(q)):
                     sp,off=_space(start,rom,ram)
                     if sp is None: continue
-                    if lptr and not _loop_ok(ram,lptr-0x80000000,blen): continue
+                    if lptr and not _loop_ok(ram,lptr-0x80000000,blen,True): continue
                     out[(lay,sp,off,blen)]=dict(layout=lay,space=sp,addr=off,size=blen,rows=bk['rows'],npred=bk['npred'],codec=0,ptroff=bk['rows']-P_)
                     used.add(bk['rows'])
     by=collections.defaultdict(list)
@@ -233,7 +234,7 @@ def rom_banks2(buf,win=1024,minvotes=3):
     for bk in bks:
         for P_ in bk['ptrs']:
             lo=max(0,(P_-win)//4); hi=min(len(a),(P_+win)//4)
-            v=a[lo:hi].astype(np.int64); ok=(v>0)&(v<=P_)&(v<0x400000)
+            v=a[lo:hi].astype(np.int64); ok=(v>0)&(v<0x2000000)&(v!=P_)
             for k in np.nonzero(ok)[0]:
                 bs=int(P_-v[k]); votes[bs]+=1; cand.setdefault(bs,[]).append((int((lo+k)*4),P_,bk))
     samples={}
@@ -241,15 +242,20 @@ def rom_banks2(buf,win=1024,minvotes=3):
         if c<minvotes: continue
         for h,P_,bk in cand[bs]:
             for lay,addr,size,lp,codec in descriptor(buf,h,bs,P_):
-                samples.setdefault((lay,bs,addr,size),dict(layout=lay,bank=bs,addr=addr,size=size,rows=bk['rows'],npred=bk['npred'],loop=(lp or 0)+bs,codec=codec,ptroff=bk['rows']-P_))
+                samples.setdefault((lay,bs,addr,size),dict(layout=lay,bank=bs,addr=addr,size=size,rows=bk['rows'],npred=bk['npred'],loop=(lp+bs if lp else None),codec=codec,ptroff=bk['rows']-P_))
     groups={}
     for x in samples.values():
-        if x['layout']=='pmario' or _loop_ok(buf,x['loop'],x['size']): groups.setdefault((x['bank'],x['layout'],x['ptroff']),[]).append(x)
+        if x['layout']=='pmario' or (x['loop'] is None and x['layout']=='libultra') or (x['loop'] is not None and _loop_ok(buf,x['loop'],x['size'])): groups.setdefault((x['bank'],x['layout'],x['ptroff']),[]).append(x)
     sc={k:len({x['rows'] for x in v}) for k,v in groups.items()}; keep=[]
     for k in sorted(sc,key=lambda k:-sc[k]):
         if sc[k]<minvotes: break
         if any(abs(k[0]-j[0])<0x400 for j in keep): continue
         keep.append(k)
+    # one layout family per buffer: the family explaining the most codebooks (mixed families are misreadings)
+    if keep:
+        fam=collections.Counter()
+        for k in keep: fam[k[1]]+=sc[k]
+        dom=fam.most_common(1)[0][0]; keep=[k for k in keep if k[1]==dom]
     out=[]; used=set()
     for k in keep: out+=groups[k]; used|={x['rows'] for x in groups[k]}
     return out,used
@@ -279,6 +285,8 @@ def n64_exact2(rom,ram):
         h=hash(x[:4096].tobytes())
         if h in seen: return
         seen.add(h); res.append((nm,x,meta))
+    if ram:
+        for nm_,x_,m_ in libmus_ram(rom,ram): add(nm_,x_,m_,'ram')
     rr,used_ram=ram_relocated2(rom,ram) if ram else ([],set())
     for s in rr:
         buf=rom if s['space']=='rom' else ram
@@ -309,6 +317,8 @@ def n64_exact2(rom,ram):
                 if len(d)<s['size'] or not any(d): continue
                 x=np.frombuffer(d[:len(d)//2*2],'>i2').astype(np.float32)/32768 if (s['layout']=='libultra' and s['codec']==1) else extx._vad(d,rows_arr(buf,s['rows'],s['npred']))
                 add(f"{s['layout']}-{src}bank{bk:x}@{T+s['addr']:x}",x,dict(s,table=T,tspace=tn,src=src),src)
+        for nm_,x_,m_ in wbk_samples(buf):
+            add(nm_+'-'+src,x_,dict(m_,src=src),src); used.add(m_['rows'])
         for s in inline_samples(buf,books_any(buf),used):
             d=buf[s['addr']:s['addr']+s['size']]
             add(f"inline-{src}@{s['addr']:x}",extx._vad(d,rows_arr(buf,s['rows'],s['npred'])),dict(s,src=src),src)
@@ -355,7 +365,7 @@ def n64_all(rom,ram):
                 return [('musyx40',np.zeros(0,np.float32),dict(layout='musyx40'))]   # codec not decoded yet: no samples
     r=n64_exact2(rom,ram)
     fams={m['layout'] for _,_,m in r}
-    if len(r)<12 or fams<={'inline'}:
+    if len(r)<12:
         seen={hash(x[:4096].tobytes()) for _,x,_ in r}
         bks=[]
         for buf in (rom,ram):
@@ -369,3 +379,110 @@ def n64_all(rom,ram):
                 if buf:
                     for nm,x in pcm16_runs(buf): r.append((f'pcm16-{src}',x,dict(layout='pcm16',src=src)))
     return r
+def n64_all_states(rom,rams):
+    """n64_all on the first song's state, plus RAM-relocated instruments from every other song's state"""
+    r=n64_all(rom,rams[0] if rams else b'')
+    if r and r[0][2].get('layout')=='musyx40': return r
+    seen={hash(x[:4096].tobytes()) for _,x,_ in r}; n0=len(r)
+    for ram in rams[1:]:
+        for nm_,x_,m_ in libmus_ram(rom,ram):
+            h=hash(x_[:4096].tobytes())
+            if h not in seen and len(x_)>=32 and np.std(x_)>=2e-3: seen.add(h); r.append((nm_,x_,dict(m_,src='states')))
+        rr,_=ram_relocated2(rom,ram)
+        for s in rr:
+            buf=rom if s['space']=='rom' else ram
+            d=buf[s['addr']:s['addr']+s['size']]
+            if len(d)<s['size'] or not any(d): continue
+            x=extx._vad(d,rows_arr(ram,s['rows'],s['npred']))
+            if len(x)<32 or np.std(x)<2e-3: continue
+            h=hash(x[:4096].tobytes())
+            if h not in seen: seen.add(h); r.append((f"{s['layout']}-ram@{s['addr']:x}",x,dict(s,src='states')))
+    # approximate fallback samples are dropped when the song states supplied enough exact ones
+    if len(r)-n0>=12: r=[t for t in r if t[2].get('layout')!='approx']
+    return r
+# ======================= Eurocom "N64 PtrTablesV2" wave banks (.WBK) =======================
+import re as _re
+_PTRMAGIC=_re.compile(rb'N64 Ptr(?:TablesV2|File )')
+def _ptr_headers(buf):
+    return [m.start() for m in _PTRMAGIC.finditer(buf)]
+def wbk_banks(buf):
+    """header: 'N64 PtrTablesV2'(16) name(16) u32 n, u32 ?, u32 ?, u32 entry-offset table; entry: u32 data_off, u32 size,
+    0, 0, u32 book_off, 0, then ALADPCMBook (order, npred, rows). Data offsets are into a separate sample blob."""
+    out=[]
+    for p in _ptr_headers(buf):
+        if p%4==0 and p+0x40<=len(buf):
+            n=W(buf,p+0x20); tab=W(buf,p+0x2c); ss=[]
+            if 0<n<512 and tab and p+tab+4*n<=len(buf):
+                for i in range(n):
+                    e=p+W(buf,p+tab+4*i)
+                    if e+0x18>len(buf): break
+                    off,size,bo=W(buf,e),W(buf,e+4),W(buf,e+0x10)
+                    b=p+bo
+                    if b+8>len(buf): continue
+                    order,npred=W(buf,b),W(buf,b+4)
+                    if order==2 and 0<npred<=16 and 0<size<0x400000:
+                        ss.append(dict(layout='wbk',bank=p,addr=off,size=size,rows=b+8,npred=npred,codec=0,name=buf[p+0x10:p+0x20].replace(b'\0',b' ').strip().decode('latin1')))
+            if ss: out.append(ss)
+    return out
+def wbk_base(buf,ss,span=0x8000,maxf=24):
+    """first T after the bank header where every sample's first frames have valid, non-zero VADPCM headers"""
+    hdr_end=max(x['rows']+32*x['npred'] for x in ss); amax=max(x['addr']+9*maxf for x in ss)
+    lo=hdr_end; hi=min(len(buf),hdr_end+span+amax)
+    u=np.frombuffer(buf[lo:hi],np.uint8); nT=max(0,min(span,len(u)-amax))
+    if nT<=0: return None
+    ok=np.ones(nT,bool); anyframe=False
+    for x in ss:
+        npf=min(maxf,x['size']//9)
+        for f in range(npf):
+            o=x['addr']+9*f; h=u[o:o+nT]
+            ok&=(h!=0)&((h&15)<x['npred'])&((h>>4)<=12); anyframe=True
+    idx=np.nonzero(ok)[0]
+    return int(lo+idx[0]) if anyframe and len(idx) else None
+def wbk_samples(rom):
+    res=[]
+    for ss in wbk_banks(rom):
+        T=wbk_base(rom,ss)
+        if T is None: continue
+        for s in ss:
+            d=rom[T+s['addr']:T+s['addr']+s['size']]
+            if len(d)<s['size']: continue
+            res.append((f"wbk-{s['name']}@{T+s['addr']:x}",extx._vad(d,rows_arr(rom,s['rows'],s['npred'])),dict(s,table=T)))
+    return res
+def _ptr(v,p,ram):
+    """libmus table pointer: relocated KSEG0 address, or offset from the table start p"""
+    if v is None: return None
+    if 0x80000000<=v<0x80000000+len(ram): return v-0x80000000
+    if v<0x100000 and p+v<len(ram): return p+v
+    return None
+def libmus_ram(rom,ram):
+    """libmus 'N64 PtrTablesV2' tables loaded in RAM: walk the entry table directly (no codebook detection needed).
+    entry (ALWaveTable): base (ROM offset / 0xB0... cart address / wave-bank offset), len, type, flags, loop*, book*"""
+    res=[]
+    for p in _ptr_headers(ram):
+        n=W(ram,p+0x20); tab=_ptr(W(ram,p+0x2c),p,ram)
+        if p%4==0 and n and 0<n<1024 and tab is not None:
+            ents=[]
+            for i in range(n):
+                e=_ptr(W(ram,tab+4*i),p,ram)
+                if e is None or e+0x14>len(ram): continue
+                base,ln,typ,lp,bk=W(ram,e),W(ram,e+4),ram[e+8],W(ram,e+12),W(ram,e+16)
+                b=_ptr(bk,p,ram)
+                if b is None or not (0<ln<0x400000) or typ>1: continue
+                order,npred=W(ram,b),W(ram,b+4)
+                if order!=2 or not (0<npred<=16): continue
+                ents.append(dict(layout='libmus',base=base,size=ln,rows=b+8,npred=npred,codec=typ))
+            # resolve base: absolute cart address, plain ROM offset, or offset into an unknown wave bank (located by frame validity)
+            def fix(x):
+                v=x['base']
+                if 0xB0000000<=v<0xB0000000+len(rom): return v-0xB0000000
+                return v
+            for x in ents: x['addr']=fix(x)
+            T=0
+            if ents and table_score(rom,ents,0,12)[0]<0.8*max(1,table_score(rom,ents,0,12)[1]):
+                T=locate_table(rom,ents) or 0
+            for x in ents:
+                d=rom[T+x['addr']:T+x['addr']+x['size']]
+                if len(d)<x['size'] or not any(d): continue
+                xs=np.frombuffer(d[:len(d)//2*2],'>i2').astype(np.float32)/32768 if x['codec']==1 else extx._vad(d,rows_arr(ram,x['rows'],x['npred']))
+                res.append((f"libmus-ram@{T+x['addr']:x}",xs,dict(x,table=T,src='ram')))
+    return res

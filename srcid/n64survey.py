@@ -97,3 +97,24 @@ if __name__=='__main__':
     with ProcessPoolExecutor(int(sys.argv[1])) as ex, open(out,'a') as f:
         for r in ex.map(one,[i for i in items if i['path'] not in done]):
             f.write(json.dumps(r,default=int)+'\n'); f.flush(); print(r['path'][:60],r.get('error') or {k:v for k,v in r['info'].items() if not k.startswith('str_')},flush=True)
+def load_states(d,maxmini=48):
+    """lib ROM/state plus every miniusf's patched RAM (evenly sampled up to maxmini songs)"""
+    fs=sorted(f for f in glob.glob(d+'/**/*',recursive=True) if os.path.isfile(f))
+    libs=[f for f in fs if f.lower().endswith('usflib')]; minis=[f for f in fs if f.lower().endswith(('miniusf','.usf'))]
+    rom=bytearray(); st=bytearray(); tags={}
+    for f in libs:
+        b=open(f,'rb').read()
+        if b[:4]!=b'PSF\x21': continue
+        v,res,prog,t=extx.psf(b); extx.usf_sections(res,rom,st); tags=tags or t
+    if len(minis)>maxmini: minis=[minis[int(i*len(minis)/maxmini)] for i in range(maxmini)]
+    rams=[]; seen=set()
+    for f in minis:
+        b=open(f,'rb').read()
+        if b[:4]!=b'PSF\x21': continue
+        s2=bytearray(st); v,res,prog,t=extx.psf(b); extx.usf_sections(res,rom,s2); tags=tags or t
+        if len(s2)<=0x75C: continue
+        r=s2[0x75C:0x75C+0x800000]; h=__import__("hashlib").md5(r).hexdigest()
+        if h in seen: continue
+        seen.add(h); rams.append(r)
+    if not rams and len(st)>0x75C: rams=[st[0x75C:0x75C+0x800000]]
+    return extx.swap32(rom),[extx.swap32(r) for r in rams],tags,len(minis)
