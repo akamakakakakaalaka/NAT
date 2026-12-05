@@ -19,8 +19,8 @@ def stretch_exact(x,s):
     if up==dn: return np.array(x,float,copy=True)
     k=(up,dn)
     if k not in _FIR:
-        mx=max(up,dn); hl=10*mx; _FIR[k]=firwin(2*hl+1,1.0/mx,window=('kaiser',5.0))   # same filter resample_poly designs
         if len(_FIR)>4096: _FIR.clear()
+        mx=max(up,dn); hl=10*mx; _FIR[k]=firwin(2*hl+1,1.0/mx,window=('kaiser',5.0))   # same filter resample_poly designs
     return resample_poly(x,up,dn,window=_FIR[k]) if True else None
 def ncc_exact(t,y,maxoff): return match.ncc(t,y,maxoff)
 _TFC={}

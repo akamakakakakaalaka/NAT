@@ -1,6 +1,6 @@
 """Exact N64 sample-bank parsing for banks resident in ROM (unrelocated offsets) and in RAM (relocated pointers)."""
 import struct,collections,numpy as np,sys
-sys.path.insert(0,''+__import__('os').environ.get('SRCID_DIR','.')+'')
+sys.path.insert(0,__import__('os').environ.get('SRCID_DIR','.'))
 import extx
 from n64survey import books_at
 W=lambda b,o: struct.unpack_from('>I',b,o)[0] if 0<=o<=len(b)-4 else None
@@ -356,13 +356,44 @@ def musyx40(buf,bks=None):
         a=np.frombuffer(buf[e+9:e+9+40*64],np.uint8)
         hit+= ok==2 and np.mean(np.frombuffer(buf[e+40:e+40*64],np.uint8)[8::40]!=0)>0.95
     return hit
+def musyx_samples(buf,bks=None,maxblk=0x8000):
+    """MusyX-N64 samples: 256-byte 8-predictor codebook directly followed by 40-byte blocks (see musyx_dec).
+    Partly-detected books (near-zero rows missed) are placed by trying every 8-row codebook position that
+    covers the detected rows and keeping the one whose decode is continuous across frame edges.
+    A sample runs while block headers stay valid, up to the next codebook; trailing all-zero blocks are dropped."""
+    import musyx_dec as md
+    bks=sorted(bks if bks is not None else books_any(buf),key=lambda b:b['rows'])
+    cand=[]
+    for b in bks:
+        best=None
+        for j in range(0,9-min(b['npred'],8)):
+            e=b['rows']+32*b['npred']+32*j; c=e-256
+            if c<0 or e+40*4>len(buf): continue
+            nb_=0
+            while nb_<16 and md.block_ok(buf,e+40*nb_): nb_+=1
+            if nb_<4: continue
+            book=np.frombuffer(buf[c:e],'>i2').reshape(8,2,8)
+            q=md.continuity(md.decode(buf,e,book,nb_))
+            if best is None or q<best[0]: best=(q,e)
+        if best and best[0]<1.6: cand.append(best[1])
+    out=[]
+    for i,e in enumerate(cand):
+        lim=min(cand[i+1]-256 if i+1<len(cand) else len(buf), e+40*maxblk)
+        n=0
+        while e+40*(n+1)<=lim and md.block_ok(buf,e+40*n): n+=1
+        while n and not any(buf[e+40*(n-1):e+40*n]): n-=1
+        if n<2: continue
+        x=md.decode(buf,e,np.frombuffer(buf[e-256:e],'>i2').reshape(8,2,8),n)
+        if not np.any(x): continue
+        out.append((f'musyx-{e:x}',(x.astype(np.float32)/32768.0),dict(layout='musyx40',off=e,blocks=n)))
+    return out
 def n64_all(rom,ram):
     """exact families first; approximate codebook-run fallback when exact parsing finds little or only inline data"""
     for buf in (rom,ram):
         if buf:
             bk=books_any(buf)
             if len(bk)>=8 and musyx40(buf,bk)>=0.4*len(bk):
-                return [('musyx40',np.zeros(0,np.float32),dict(layout='musyx40'))]   # codec not decoded yet: no samples
+                return musyx_samples(buf,bk) or [('musyx40',np.zeros(0,np.float32),dict(layout='musyx40'))]
     r=n64_exact2(rom,ram)
     fams={m['layout'] for _,_,m in r}
     if len(r)<12:
