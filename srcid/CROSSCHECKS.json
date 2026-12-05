@@ -5596,6 +5596,264 @@
      "fir_cv": 7.7
     }
    ]
+  },
+  "11_snare2": {
+   "target": 11,
+   "K": 4,
+   "copies": {
+    "sbm|11|x": {
+     "s": 1.0,
+     "off": 0,
+     "sign": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9989,
+      "ap": 0.9997,
+      "cover": 1.0
+     },
+     "n": 4444,
+     "bits": 7.9,
+     "band_native": 1.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/h/Heisei Inu Monogatari Bow - Pop'n Smash!! (1994-04-28)(-)(Takara)[SNES].7z|02 Sayaka's Theme.spc:src15": {
+     "s": 1.2451643687530085,
+     "off": -42,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "same recording, with differences (candidate covers 66% of the sample)",
+      "hp": 0.5987,
+      "ap": 0.8024,
+      "cover": 0.668
+     },
+     "n": 2384,
+     "bits": 14.7,
+     "band_native": 0.59,
+     "band_in_sbm_frame": 0.474
+    },
+    "n64|usf/c/Chameleon Twist [ut] (1998-12-06)(Japan System Supply)(SunSoft)[N64].7z|libultra-ram@290778": {
+     "s": 0.7490207034717765,
+     "off": -29,
+     "sign": -1.0,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.6262,
+      "ap": 0.8758,
+      "cover": 0.993
+     },
+     "n": 20416,
+     "bits": 16.0,
+     "band_native": 0.355,
+     "band_in_sbm_frame": 0.475
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|11|x",
+     "cand": "joshw|spc/h/Heisei Inu Monogatari Bow - Pop'n Smash!! (1994-04-28)(-)(Takara)[SNES].7z|02 Sayaka's Theme.spc:src15",
+     "verdict": "same recording, with differences (candidate covers 66% of the sample)",
+     "hp": 0.4828,
+     "ap": 0.8003,
+     "common": 0.72,
+     "cover": 0.668,
+     "common_band_hz": 832,
+     "events": [
+      {
+       "ms": 6.0,
+       "share": 2.0,
+       "where": "only in SBM sample",
+       "centroid_hz": 844,
+       "ms_end": 17.9
+      },
+      {
+       "ms": 35.8,
+       "share": 0.91,
+       "where": "only in SBM sample",
+       "centroid_hz": 846,
+       "ms_end": 47.8
+      },
+      {
+       "ms": 59.7,
+       "share": 0.66,
+       "where": "only in SBM sample",
+       "centroid_hz": 1080,
+       "ms_end": 71.7
+      }
+     ],
+     "fir_cv": 2.9
+    },
+    {
+     "ref": "sbm|11|x",
+     "cand": "n64|usf/c/Chameleon Twist [ut] (1998-12-06)(Japan System Supply)(SunSoft)[N64].7z|libultra-ram@290778",
+     "verdict": "same recording, with differences",
+     "hp": 0.6207,
+     "ap": 0.8788,
+     "common": 0.7419,
+     "cover": 0.993,
+     "common_band_hz": 834,
+     "events": [
+      {
+       "ms": 0.0,
+       "share": 4.25,
+       "where": "only in SBM sample",
+       "centroid_hz": 1063,
+       "ms_end": 71.7
+      },
+      {
+       "ms": 83.6,
+       "share": 1.61,
+       "where": "only in SBM sample",
+       "centroid_hz": 1018,
+       "ms_end": 95.6
+      },
+      {
+       "ms": 107.5,
+       "share": 4.51,
+       "where": "only in candidate",
+       "centroid_hz": 1149,
+       "ms_end": 119.5
+      }
+     ],
+     "fir_cv": -0.9
+    },
+    {
+     "ref": "joshw|spc/h/Heisei Inu Monogatari Bow - Pop'n Smash!! (1994-04-28)(-)(Takara)[SNES].7z|02 Sayaka's Theme.spc:src15",
+     "cand": "sbm|11|x",
+     "verdict": "different recording",
+     "hp": 0.1405,
+     "ap": 0.7974,
+     "common": 0.7193,
+     "cover": 0.999,
+     "common_band_hz": 1236,
+     "events": [
+      {
+       "ms": 11.9,
+       "share": 20.5,
+       "where": "only in candidate",
+       "centroid_hz": 1452,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 65.7,
+       "share": 1.09,
+       "where": "differs in both",
+       "centroid_hz": 882,
+       "ms_end": 65.7
+      },
+      {
+       "ms": 89.6,
+       "share": 1.16,
+       "where": "differs in both",
+       "centroid_hz": 1193,
+       "ms_end": 95.6
+      }
+     ],
+     "fir_cv": 2.4
+    },
+    {
+     "ref": "joshw|spc/h/Heisei Inu Monogatari Bow - Pop'n Smash!! (1994-04-28)(-)(Takara)[SNES].7z|02 Sayaka's Theme.spc:src15",
+     "cand": "n64|usf/c/Chameleon Twist [ut] (1998-12-06)(Japan System Supply)(SunSoft)[N64].7z|libultra-ram@290778",
+     "verdict": "different recording",
+     "hp": 0.0463,
+     "ap": 0.2587,
+     "common": 0.8029,
+     "cover": 1.0,
+     "common_band_hz": 851,
+     "events": [
+      {
+       "ms": 17.9,
+       "share": 1.87,
+       "where": "only in SBM sample",
+       "centroid_hz": 923,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 47.8,
+       "share": 2.63,
+       "where": "only in SBM sample",
+       "centroid_hz": 711,
+       "ms_end": 137.4
+      },
+      {
+       "ms": 149.3,
+       "share": 3.68,
+       "where": "differs in both",
+       "centroid_hz": 1265,
+       "ms_end": 161.3
+      }
+     ],
+     "fir_cv": 2.2
+    },
+    {
+     "ref": "n64|usf/c/Chameleon Twist [ut] (1998-12-06)(Japan System Supply)(SunSoft)[N64].7z|libultra-ram@290778",
+     "cand": "sbm|11|x",
+     "verdict": "same recording, with differences",
+     "hp": 0.3624,
+     "ap": 0.8767,
+     "common": 0.7413,
+     "cover": 1.0,
+     "common_band_hz": 1194,
+     "events": [
+      {
+       "ms": 17.9,
+       "share": 1.39,
+       "where": "only in SBM sample",
+       "centroid_hz": 1045,
+       "ms_end": 29.9
+      },
+      {
+       "ms": 95.6,
+       "share": 0.64,
+       "where": "only in SBM sample",
+       "centroid_hz": 1010,
+       "ms_end": 95.6
+      },
+      {
+       "ms": 107.5,
+       "share": 0.96,
+       "where": "only in SBM sample",
+       "centroid_hz": 977,
+       "ms_end": 107.5
+      }
+     ],
+     "fir_cv": 3.3
+    },
+    {
+     "ref": "n64|usf/c/Chameleon Twist [ut] (1998-12-06)(Japan System Supply)(SunSoft)[N64].7z|libultra-ram@290778",
+     "cand": "joshw|spc/h/Heisei Inu Monogatari Bow - Pop'n Smash!! (1994-04-28)(-)(Takara)[SNES].7z|02 Sayaka's Theme.spc:src15",
+     "verdict": "same recording, with differences (candidate covers 66% of the sample)",
+     "hp": 0.4661,
+     "ap": 0.8021,
+     "common": 0.8003,
+     "cover": 0.669,
+     "common_band_hz": 831,
+     "events": [
+      {
+       "ms": 740.6,
+       "share": 0.53,
+       "where": "only in SBM sample",
+       "centroid_hz": 1028,
+       "ms_end": 746.6
+      },
+      {
+       "ms": 758.5,
+       "share": 0.68,
+       "where": "only in SBM sample",
+       "centroid_hz": 1168,
+       "ms_end": 764.5
+      },
+      {
+       "ms": 776.5,
+       "share": 0.78,
+       "where": "only in SBM sample",
+       "centroid_hz": 1131,
+       "ms_end": 782.4
+      }
+     ],
+     "fir_cv": 4.4
+    }
+   ],
+   "note": "control: two candidates that are different recordings of each other both reach ~0.6 against SBM's Snare 2, so 0.6 is chance level for that sample (report control floor 0.66)"
   }
  },
  "puretone_control": {

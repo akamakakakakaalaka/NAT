@@ -5,12 +5,24 @@ sys.path.insert(0, '.')
 import deep, effects, segcorr, deep_report as dr
 INFO = json.load(open('sbm/info.json'))
 SBM_DATE = '2004-10-27'
+F0_FLOOR = 32.5   # the pitch tracker's lowest f0: a sample reported 'voiced' at exactly this pitch is a noise-like drum
+# Per-sample control floors from pairwise checks: two candidates that are different recordings of each other but both
+# reach this fine detail against SBM's sample show the level unrelated sounds reach for it (deep/xcheck2_<n>_*.json).
+CTRL = {11: (0.66, "Heisei Inu Monogatari Bow (SNES, 1994) and Chameleon Twist (N64, 1998) both reach 0.60-0.63 against SBM's "
+                   "Snare 2 while being different recordings of each other (0.05 / 0.47, deep/xcheck2_11_snare2.json)")}
 def rv(o):
     # harmonics guard (deep.MIN_HARM): a pitched copy whose band shared with SBM holds < MIN_HARM harmonics cannot prove
     # the same recording (control: deep/puretone_ctrl*.json)
     I0 = INFO[o['target']]
-    if I0['voiced'] > 0.5 and 'common_band_hz' in o: o['harm_in_band'] = round(o['common_band_hz'] / I0['f0'], 2)
-    return deep.verdict(o)
+    if I0['voiced'] > 0.5 and I0['f0'] <= F0_FLOOR and o.get('detail_ap') is not None:
+        # no real pitch: the 'aperiodic part' is measured against a fake 32 Hz harmonic series - judge the waveform detail
+        o = dict(o); o.pop('detail_ap'); o['detail'] = o['detail_hp']
+    elif I0['voiced'] > 0.5 and 'common_band_hz' in o: o['harm_in_band'] = round(o['common_band_hz'] / I0['f0'], 2)
+    v = deep.verdict(o)
+    c = CTRL.get(o['target'])
+    if c and o['detail_hp'] < c[0] and not v.startswith('different'):
+        v = 'inconclusive: fine detail %.2f is within this sample\'s control floor %.2f' % (o['detail_hp'], c[0])
+    return v
 R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'verdict' in r]
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
 for r in R + GX: r['verdict'] = rv(r)
@@ -117,7 +129,7 @@ def main():
         if t in (15, 19): continue
         I = INFO[t]; rs = by.get(t, []); gs = gby.get(t, [])
         out.append(f"## {t} {I['name']}")
-        out.append(f"SBM: 8-bit, {I['rate']} Hz, {I['dur'] * 1000:.0f} ms, {'pitched (f0 %.1f Hz)' % I['f0'] if I['voiced'] > 0.5 else 'unpitched'}.")
+        out.append(f"SBM: 8-bit, {I['rate']} Hz, {I['dur'] * 1000:.0f} ms, {('unpitched (the pitch tracker only reaches its %.0f Hz floor, so it is judged as a drum)' % I['f0'] if I['f0'] <= F0_FLOOR else 'pitched (f0 %.1f Hz)' % I['f0']) if I['voiced'] > 0.5 else 'unpitched'}.")
         pd = DESC.get(str(t))
         if pd:
             out.append(f"- **Preset (Every Path Ever style): {pd['epe_path']}**" + (f" - {pd['aliases']}" if pd.get('aliases') else ''))
