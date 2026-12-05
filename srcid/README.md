@@ -48,6 +48,7 @@ noised): recall at 0.875 rose from 0.72 to 0.79 (10 gained, 1 lost).
   noise-like copy that starts a few ms late, or sits half a sample off, can fall from 0.91 to 0.6. This scan
   zero-pads every candidate in front, keeps the middle window on, scores 4 sub-sample phases and uses a lower
   gate (0.5; unrelated cymbals reach 0.48, white noise 0.36), over the games the sound-sources sheet credits
-  with a kit or the instrument. It found SBM's hi-hat in 12 games the regular scan had missed.
+  with a kit or the instrument. It found SBM's hi-hat in 12 games and its clap in 5 that the regular scan had missed
+  (`PERC_PRODUCT` limits it to the credits of given products; `deep_hits.py` takes extra hit files via `SRCID_HITS`).
 * Results: `DEEP_ANALYSIS.md` (per-sample report), `SOURCES_FOUND.json` (source products and evidence),
   `PRESET_DESCRIPTIONS.json`, `CROSSCHECKS.json` (pairwise matrices and the control runs; numbers only).
