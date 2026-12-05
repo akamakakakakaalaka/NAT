@@ -15,6 +15,8 @@ def seg(o, win_s=0.04, hp=0.15):
         out.append((round(i / rate * 1000), round(sh, 3), round(c, 2), round(lv, 1)))
     return out
 def summary(o):
+    if 'arr' not in o or not __import__('os').path.exists(f"deep/arr/{o['arr']}.npz"):   # row stored without its aligned arrays
+        return dict(attack=None, tail=None, tail_energy=0.0, worst=None)
     s = seg(o)
     att = [c for ms, sh, c, lv in s if ms < 100]
     tail = [(sh, c) for ms, sh, c, lv in s if ms >= 100 and sh > 0.002]

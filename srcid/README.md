@@ -28,3 +28,20 @@ Drop-in replacement for `match.score`, about 2× faster on real candidates and w
 
 Validation on 132 synthetic positives (every target pitched 0.3–2.5×, offset, bit-crushed, low-passed,
 noised): recall at 0.875 rose from 0.72 to 0.79 (10 gained, 1 lost).
+
+## Same-recording checks (`deep.py` and friends)
+
+* `deep.py` - the per-candidate comparison against SBM's sample (fine detail, time-resolved agreement,
+  EQ/volume fit, leftover events). Its verdict has a **harmonics guard**: a pitched copy that keeps fewer
+  than 2.8 harmonics in the band it shares with SBM is "inconclusive". `puretone_ctrl.py` is the control
+  behind it: two different flutes, both low-passed to their fundamental, score "same recording"; with 3 or
+  more harmonics they are told apart. `reverdict.py` applies the guard to stored results.
+* `xcheck2.py` - pairwise check of the copies of one sample found in several games, at their own fidelity
+  (16-bit, common pitch-normalised frame). `xmatrix.py` prints the matrices, `xtime.py` the agreement per
+  tenth of the sample (shows copies that are the same recording up to a different loop point).
+* `harmprof.py` - harmonic profile of each copy over the stretch that corresponds to SBM's sample.
+* `deep_hits.py` / `deep_early.py` / `probe.py` - deep-check unchecked scan hits, hits older than the
+  current earliest copy, or every sample of one archive (games the sound-sources sheet credits with a
+  candidate preset). `src_trace.py` lists the sheet credits of the games that hold a copy.
+* Results: `DEEP_ANALYSIS.md` (per-sample report), `SOURCES_FOUND.json` (source products and evidence),
+  `PRESET_DESCRIPTIONS.json`, `CROSSCHECKS.json` (pairwise matrices and the control runs; numbers only).

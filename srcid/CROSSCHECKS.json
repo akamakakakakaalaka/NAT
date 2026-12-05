@@ -1,0 +1,2658 @@
+{
+ "note": "Pairwise same-recording cross-checks of the copies of one SBM sample (xcheck2.py: 16-bit, common pitch-normalised frame; 'ap' = breath/beating/noise part, 'hp' = high-passed waveform, 'common_band_hz' = band shared by the pair) and the pure-tone control runs (puretone_ctrl.py). Numbers only; no audio.",
+ "xcheck2": {
+  "18": {
+   "target": 18,
+   "copies": {
+    "sbm|18|x": {
+     "s": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 1.0,
+      "ap": 0.9984,
+      "cover": 1.0
+     },
+     "bits": 7.5,
+     "band_in_sbm_frame": 0.764
+    },
+    "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5": {
+     "s": 0.12886022352667809,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9968,
+      "ap": 0.9728,
+      "cover": 1.0
+     },
+     "bits": 15.8,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04": {
+     "s": 0.6644034920696453,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9788,
+      "ap": 0.9093,
+      "cover": 1.0
+     },
+     "bits": 14.8,
+     "band_in_sbm_frame": 0.22
+    },
+    "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c": {
+     "s": 0.6643956841758547,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9788,
+      "ap": 0.9093,
+      "cover": 1.0
+     },
+     "bits": 14.8,
+     "band_in_sbm_frame": 0.22
+    },
+    "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz": {
+     "s": 0.4586375211599383,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9802,
+      "ap": 0.8906,
+      "cover": 1.0
+     },
+     "bits": 15.1,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20": {
+     "s": 0.69446,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.959,
+      "ap": 0.7275,
+      "cover": 0.968
+     },
+     "bits": 14.3,
+     "band_in_sbm_frame": 0.25
+    },
+    "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b": {
+     "s": 5.263418018772085,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.9394,
+      "ap": 0.723,
+      "cover": 1.0
+     },
+     "bits": 15.0,
+     "band_in_sbm_frame": 0.19
+    },
+    "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650": {
+     "s": 0.3450901313218784,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9993,
+      "ap": 0.9888,
+      "cover": 1.0
+     },
+     "bits": 15.6,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06": {
+     "s": 0.5846737711059753,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9881,
+      "ap": 0.8598,
+      "cover": 1.0
+     },
+     "bits": 13.5,
+     "band_in_sbm_frame": 0.768
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "identical",
+     "ap": 0.9787,
+     "hp": 0.7681,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.3886,
+     "hp": 0.8697,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.4127,
+     "hp": 0.8688,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "same recording, with differences",
+     "ap": 0.8979,
+     "hp": 0.4329,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1245,
+     "hp": 0.8923,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.3889,
+     "hp": 0.7404,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "identical",
+     "ap": 0.9877,
+     "hp": 0.9688,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "different recording",
+     "ap": 0.7974,
+     "hp": 0.3389,
+     "common_band_hz": 1348
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "sbm|18|x",
+     "verdict": "identical",
+     "ap": 0.9182,
+     "hp": 0.6674,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.4143,
+     "hp": 0.8414,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.4118,
+     "hp": 0.868,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": 0.8561,
+     "hp": 0.0378,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0331,
+     "hp": 0.9459,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.4071,
+     "hp": 0.6976,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "same recording, with differences",
+     "ap": 0.9759,
+     "hp": 0.5994,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "different recording",
+     "ap": 0.7934,
+     "hp": -0.1387,
+     "common_band_hz": 1348
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "sbm|18|x",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0672,
+     "hp": 0.961,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0837,
+     "hp": 0.9666,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "identical [pure-tone evidence only]",
+     "ap": 1.0,
+     "hp": 0.9823,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1318,
+     "hp": 0.9685,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1394,
+     "hp": 0.9105,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.2942,
+     "hp": 0.8861,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1514,
+     "hp": 0.9741,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0842,
+     "hp": 0.9514,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "sbm|18|x",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0667,
+     "hp": 0.9618,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0832,
+     "hp": 0.9705,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "identical [pure-tone evidence only]",
+     "ap": 1.0,
+     "hp": 0.9827,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1497,
+     "hp": 0.9718,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1445,
+     "hp": 0.9201,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.2964,
+     "hp": 0.8868,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0725,
+     "hp": 0.9709,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0842,
+     "hp": 0.9518,
+     "common_band_hz": 464
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "sbm|18|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.8652,
+     "hp": 0.4321,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording",
+     "ap": 0.8562,
+     "hp": 0.0354,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.4272,
+     "hp": 0.9004,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.4981,
+     "hp": 0.8494,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.1112,
+     "hp": 0.9905,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "different recording",
+     "ap": 0.3803,
+     "hp": 0.6445,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording",
+     "ap": 0.8706,
+     "hp": -0.0011,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6677,
+     "hp": 0.3971,
+     "common_band_hz": 1348
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "sbm|18|x",
+     "verdict": "different recording",
+     "ap": 0.0369,
+     "hp": 0.1771,
+     "common_band_hz": 684
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording",
+     "ap": -0.0433,
+     "hp": 0.2151,
+     "common_band_hz": 684
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "different recording",
+     "ap": 0.0053,
+     "hp": 0.6103,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "different recording",
+     "ap": 0.1229,
+     "hp": 0.6242,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": 0.0169,
+     "hp": 0.1829,
+     "common_band_hz": 684
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "different recording",
+     "ap": 0.0655,
+     "hp": 0.6421,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording",
+     "ap": 0.0514,
+     "hp": 0.0639,
+     "common_band_hz": 684
+    },
+    {
+     "ref": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "different recording",
+     "ap": 0.0005,
+     "hp": 0.1097,
+     "common_band_hz": 684
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "sbm|18|x",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.2856,
+     "hp": 0.7716,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.6758,
+     "hp": 0.7461,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.3774,
+     "hp": 0.7519,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.3786,
+     "hp": 0.746,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.5242,
+     "hp": 0.8408,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.159,
+     "hp": 0.0564,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.6147,
+     "hp": 0.7656,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.3398,
+     "hp": 0.6912,
+     "common_band_hz": 396
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "sbm|18|x",
+     "verdict": "identical",
+     "ap": 0.9878,
+     "hp": 0.9696,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "identical",
+     "ap": 0.9774,
+     "hp": 0.6193,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.3883,
+     "hp": 0.8847,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.3342,
+     "hp": 0.8755,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": 0.8575,
+     "hp": 0.0684,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "ap": 0.0871,
+     "hp": 0.9224,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "ap": 0.3591,
+     "hp": 0.7387,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "verdict": "same recording, with differences",
+     "ap": 0.8728,
+     "hp": 0.397,
+     "common_band_hz": 1348
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "sbm|18|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.8867,
+     "hp": 0.4059,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording",
+     "ap": 0.7982,
+     "hp": -0.1242,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|spc/s/Saturday Night Slam Masters [Muscle Bomber - The Body Explosion] (1994-03-30)(Capcom)[SNES].7z|10 Mexico.spc:src04",
+     "verdict": "different recording",
+     "ap": 0.2371,
+     "hp": 0.9273,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|spc/m/Mega Man 7 [RockMan 7 - Shukumei no Taiketsu!] (1995-03-24)(Capcom)[SNES].7z|21 Proto Man's Theme.spc:src3c",
+     "verdict": "different recording",
+     "ap": 0.2371,
+     "hp": 0.9271,
+     "common_band_hz": 384
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6668,
+     "hp": 0.395,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|spc/l/Live A Live (1994-09-02)(Square)[SNES].7z|20 Wanderer.spc:src20",
+     "verdict": "different recording",
+     "ap": 0.1018,
+     "hp": 0.9654,
+     "common_band_hz": 440
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|spc/m/Majin Tensei (1994-01-28)(Atlus)[SNES].7z|102 Heavy Wind.spc:src1b",
+     "verdict": "different recording",
+     "ap": 0.2116,
+     "hp": 0.7069,
+     "common_band_hz": 348
+    },
+    {
+     "ref": "joshw|spc/w/Wizardry Gaiden IV - Throb of the Demon's Heart (1996-09-20)(Access)(ASCII)[SNES].7z|01 Throb of The Demon's Heart.spc:src06",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "same recording, with differences",
+     "ap": 0.8224,
+     "hp": 0.3773,
+     "common_band_hz": 1372
+    }
+   ]
+  },
+  "18_uncertain": {
+   "target": 18,
+   "copies": {
+    "sbm|18|x": {
+     "s": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 1.0,
+      "ap": 0.9984,
+      "cover": 1.0
+     },
+     "bits": 7.5,
+     "band_in_sbm_frame": 0.764
+    },
+    "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5": {
+     "s": 0.12886022352667809,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9968,
+      "ap": 0.9728,
+      "cover": 1.0
+     },
+     "bits": 15.8,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650": {
+     "s": 0.3450901313218784,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9993,
+      "ap": 0.9888,
+      "cover": 1.0
+     },
+     "bits": 15.6,
+     "band_in_sbm_frame": 1.0
+    },
+    "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz": {
+     "s": 0.4586375211599383,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9802,
+      "ap": 0.8906,
+      "cover": 1.0
+     },
+     "bits": 15.1,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670": {
+     "s": 0.35341123619462145,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9839,
+      "ap": 0.5196,
+      "cover": 1.0
+     },
+     "bits": 14.9,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0": {
+     "s": 0.4350746007841277,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9464,
+      "ap": 0.4822,
+      "cover": 1.0
+     },
+     "bits": 15.5,
+     "band_in_sbm_frame": 0.795
+    },
+    "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30": {
+     "s": 0.23613085915887388,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9762,
+      "ap": 0.4688,
+      "cover": 1.0
+     },
+     "bits": 15.7,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0": {
+     "s": 0.8177582810096243,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9781,
+      "ap": 0.4807,
+      "cover": 0.969
+     },
+     "bits": 15.8,
+     "band_in_sbm_frame": 0.58
+    },
+    "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620": {
+     "s": 0.12564822493517486,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9493,
+      "ap": 0.4633,
+      "cover": 1.0
+     },
+     "bits": 15.5,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120": {
+     "s": 0.5,
+     "vs_sbm": {
+      "verdict": "uncertain",
+      "hp": 0.9739,
+      "ap": 0.4574,
+      "cover": 0.983
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 0.773
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "identical",
+     "ap": 0.9787,
+     "hp": 0.7681,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "identical",
+     "ap": 0.9877,
+     "hp": 0.9688,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "same recording, with differences",
+     "ap": 0.8979,
+     "hp": 0.4329,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording",
+     "ap": 0.0746,
+     "hp": -0.3626,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording",
+     "ap": 0.0048,
+     "hp": 0.0306,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording",
+     "ap": -0.0018,
+     "hp": 0.1091,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording",
+     "ap": 0.0166,
+     "hp": 0.0066,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording",
+     "ap": -0.021,
+     "hp": -0.055,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "sbm|18|x",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording",
+     "ap": 0.0111,
+     "hp": -0.0257,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "sbm|18|x",
+     "verdict": "identical",
+     "ap": 0.9182,
+     "hp": 0.6674,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "same recording, with differences",
+     "ap": 0.9759,
+     "hp": 0.5994,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": 0.8561,
+     "hp": 0.0378,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording",
+     "ap": 0.0691,
+     "hp": -0.196,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording",
+     "ap": 0.0058,
+     "hp": 0.0395,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording",
+     "ap": 0.0054,
+     "hp": -0.1116,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording",
+     "ap": -0.0148,
+     "hp": -0.4228,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording",
+     "ap": -0.0223,
+     "hp": -0.1292,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording",
+     "ap": -0.0079,
+     "hp": -0.2414,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "sbm|18|x",
+     "verdict": "identical",
+     "ap": 0.9878,
+     "hp": 0.9696,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "identical",
+     "ap": 0.9774,
+     "hp": 0.6193,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": 0.8575,
+     "hp": 0.0684,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording",
+     "ap": 0.0782,
+     "hp": -0.3252,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording",
+     "ap": 0.0079,
+     "hp": 0.0228,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording",
+     "ap": 0.0082,
+     "hp": -0.0799,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording",
+     "ap": 0.0133,
+     "hp": -0.0571,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording",
+     "ap": 0.0376,
+     "hp": 0.054,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording",
+     "ap": -0.0135,
+     "hp": 0.0202,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "sbm|18|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.8652,
+     "hp": 0.4321,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording",
+     "ap": 0.8562,
+     "hp": 0.0354,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording",
+     "ap": 0.8706,
+     "hp": -0.0011,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording",
+     "ap": 0.0674,
+     "hp": 0.0369,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording",
+     "ap": 0.0184,
+     "hp": 0.008,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording",
+     "ap": -0.0054,
+     "hp": 0.0432,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording",
+     "ap": -0.0331,
+     "hp": -0.2286,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording",
+     "ap": -0.0624,
+     "hp": -0.0095,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording",
+     "ap": 0.0037,
+     "hp": 0.0881,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "sbm|18|x",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0722,
+     "hp": -0.3399,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0653,
+     "hp": -0.1841,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0778,
+     "hp": -0.3251,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0759,
+     "hp": 0.0429,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0609,
+     "hp": -0.0103,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0508,
+     "hp": -0.2757,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0282,
+     "hp": -0.0184,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0172,
+     "hp": 0.0903,
+     "common_band_hz": 2032
+    },
+    {
+     "ref": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0096,
+     "hp": 0.0182,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "sbm|18|x",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0052,
+     "hp": 0.0188,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0182,
+     "hp": 0.0336,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0063,
+     "hp": 0.1033,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0579,
+     "hp": 0.0021,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.063,
+     "hp": -0.0259,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.028,
+     "hp": 0.0369,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0131,
+     "hp": 0.0678,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0623,
+     "hp": 0.0365,
+     "common_band_hz": 1400
+    },
+    {
+     "ref": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0089,
+     "hp": 0.077,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "sbm|18|x",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0097,
+     "hp": 0.1677,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0011,
+     "hp": -0.1102,
+     "common_band_hz": 2076
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0085,
+     "hp": -0.0777,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0059,
+     "hp": 0.0591,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0845,
+     "hp": -0.2846,
+     "common_band_hz": 2020
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0072,
+     "hp": -0.0026,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0015,
+     "hp": 0.498,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0164,
+     "hp": 0.0516,
+     "common_band_hz": 3112
+    },
+    {
+     "ref": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0004,
+     "hp": 0.1344,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "sbm|18|x",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0126,
+     "hp": -0.0069,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0159,
+     "hp": -0.4375,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0205,
+     "hp": -0.052,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0351,
+     "hp": -0.2386,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0492,
+     "hp": -0.0946,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.02,
+     "hp": 0.0714,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0049,
+     "hp": 0.4674,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0025,
+     "hp": 0.2117,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0524,
+     "hp": 0.4086,
+     "common_band_hz": 1040
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "sbm|18|x",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0317,
+     "hp": -0.1365,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0497,
+     "hp": -0.0372,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0471,
+     "hp": 0.4869,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0317,
+     "hp": 0.1334,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.008,
+     "hp": 0.2695,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0338,
+     "hp": -0.0443,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": -0.0295,
+     "hp": -0.2017,
+     "common_band_hz": 1372
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0445,
+     "hp": 0.1406,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "cand": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "verdict": "different recording [pure-tone evidence only]",
+     "ap": 0.0234,
+     "hp": 0.4086,
+     "common_band_hz": 1356
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "sbm|18|x",
+     "verdict": "different recording",
+     "ap": 0.0101,
+     "hp": -0.037,
+     "common_band_hz": 1340
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|2sf/s/Summon Night X - Tears Crown (2009-11-05)(Flight-Plan, Think & Feel)(Bandai Namco)[NDS].7z|swar@86d21c#5",
+     "verdict": "different recording",
+     "ap": -0.008,
+     "hp": -0.2227,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/h/Hot Shots Golf 2 [Minna no Golf 2] [Everybody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z|F0034.psf@33650",
+     "verdict": "different recording",
+     "ap": -0.0054,
+     "hp": 0.0202,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "vgm|VGM Rips/SNK Neo Geo/Far East Of Eden - Kabuki Klash|deltat:06%20Rain%20Flute%20(Ziria%20Stage).vgz",
+     "verdict": "different recording",
+     "ap": -0.0055,
+     "hp": 0.1719,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/f/Final Fantasy Tactics (1997-06-20)(Square)[PS1].7z|Final Fantasy Tactics.psflib@74670",
+     "verdict": "different recording",
+     "ap": 0.0158,
+     "hp": -0.0898,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/c/Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z|23 Theme of Love (Piano Solo).psf@10b5b0",
+     "verdict": "different recording",
+     "ap": -0.011,
+     "hp": -0.0448,
+     "common_band_hz": 1396
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/c/Chrono Cross (1999-11-18)(Square)[PS1].7z|306 The Star-Stealing Girl.psf@124c30",
+     "verdict": "different recording",
+     "ap": 0.0963,
+     "hp": 0.0966,
+     "common_band_hz": 2016
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/b/Bomberman Land (2000-12-21)(Hudson)[PS1].7z|bom18.psf@1462c0",
+     "verdict": "different recording",
+     "ap": 0.0163,
+     "hp": 0.3772,
+     "common_band_hz": 1020
+    },
+    {
+     "ref": "joshw|psf/i/Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z|IdolPromotion_SuzukiYumie_02.PSF@51120",
+     "cand": "joshw|psf/a/Angelique Special (1996-03-29)(Koei)[PS1].7z|AnjeliqueSpecial_07.PSF@58620",
+     "verdict": "different recording",
+     "ap": 0.0021,
+     "hp": 0.2837,
+     "common_band_hz": 2016
+    }
+   ]
+  },
+  "21": {
+   "target": 21,
+   "copies": {
+    "sbm|21|x": {
+     "s": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 1.0,
+      "ap": 0.9995,
+      "cover": 1.0
+     },
+     "bits": 8.0,
+     "band_in_sbm_frame": 0.963
+    },
+    "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09": {
+     "s": 0.4414544998517074,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9583,
+      "ap": 0.9672,
+      "cover": 1.0
+     },
+     "bits": 15.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810": {
+     "s": 0.03472,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9236,
+      "ap": 0.9579,
+      "cover": 0.995
+     },
+     "bits": 15.9,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a": {
+     "s": 0.4394684494966397,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered",
+      "hp": 0.9357,
+      "ap": 0.7397,
+      "cover": 0.996
+     },
+     "bits": 14.7,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30": {
+     "s": 0.2973343474267437,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9951,
+      "ap": 0.9919,
+      "cover": 0.992
+     },
+     "bits": 15.9,
+     "band_in_sbm_frame": 1.0
+    },
+    "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom": {
+     "s": 0.18758891530014463,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9025,
+      "ap": 0.8206,
+      "cover": 0.98
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97": {
+     "s": 0.18506,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 0.9948,
+      "ap": 0.99,
+      "cover": 0.992
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|21|x",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "same recording, with differences",
+     "ap": 0.9818,
+     "hp": 0.9521,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "sbm|21|x",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "same recording, with differences",
+     "ap": 0.9753,
+     "hp": 0.9019,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "sbm|21|x",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.725,
+     "hp": 0.6213,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "sbm|21|x",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "same recording, with differences",
+     "ap": 0.9922,
+     "hp": 0.9868,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "sbm|21|x",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "same recording, with differences",
+     "ap": 0.8959,
+     "hp": 0.9416,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "sbm|21|x",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "same recording, with differences",
+     "ap": 0.9908,
+     "hp": 0.9838,
+     "common_band_hz": 1852
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "sbm|21|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.9821,
+     "hp": 0.955,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "same recording, with differences",
+     "ap": 0.9737,
+     "hp": 0.917,
+     "common_band_hz": 2372
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7407,
+     "hp": 0.6001,
+     "common_band_hz": 2196
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "same recording, with differences",
+     "ap": 0.9797,
+     "hp": 0.9549,
+     "common_band_hz": 2044
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "same recording, with differences",
+     "ap": 0.8799,
+     "hp": 0.9277,
+     "common_band_hz": 3556
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "same recording, with differences",
+     "ap": 0.9805,
+     "hp": 0.9547,
+     "common_band_hz": 2188
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "sbm|21|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.976,
+     "hp": 0.9393,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "same recording, with differences",
+     "ap": 0.9745,
+     "hp": 0.93,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6883,
+     "hp": 0.4484,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "same recording, with differences",
+     "ap": 0.9725,
+     "hp": 0.9372,
+     "common_band_hz": 2044
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "same recording, with differences",
+     "ap": 0.853,
+     "hp": 0.9195,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "same recording, with differences",
+     "ap": 0.9747,
+     "hp": 0.9385,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "sbm|21|x",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7219,
+     "hp": 0.4968,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "probably same recording, altered",
+     "ap": 0.718,
+     "hp": 0.6674,
+     "common_band_hz": 2320
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6622,
+     "hp": 0.5498,
+     "common_band_hz": 2320
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7424,
+     "hp": 0.7172,
+     "common_band_hz": 2040
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7983,
+     "hp": 0.8416,
+     "common_band_hz": 2320
+    },
+    {
+     "ref": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7321,
+     "hp": 0.7307,
+     "common_band_hz": 2184
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "sbm|21|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.9925,
+     "hp": 0.9875,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "same recording, with differences",
+     "ap": 0.9788,
+     "hp": 0.9522,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "same recording, with differences",
+     "ap": 0.9723,
+     "hp": 0.9387,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7437,
+     "hp": 0.7108,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "same recording, with differences",
+     "ap": 0.9056,
+     "hp": 0.9657,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "identical",
+     "ap": 0.993,
+     "hp": 0.9847,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "sbm|21|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.896,
+     "hp": 0.9373,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "same recording, with differences",
+     "ap": 0.9045,
+     "hp": 0.9025,
+     "common_band_hz": 3740
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "same recording, with differences",
+     "ap": 0.8558,
+     "hp": 0.9192,
+     "common_band_hz": 2372
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7996,
+     "hp": 0.8543,
+     "common_band_hz": 2196
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "same recording, with differences",
+     "ap": 0.907,
+     "hp": 0.9701,
+     "common_band_hz": 2044
+    },
+    {
+     "ref": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "cand": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "verdict": "same recording, with differences",
+     "ap": 0.8958,
+     "hp": 0.9789,
+     "common_band_hz": 2188
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "sbm|21|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.991,
+     "hp": 0.9758,
+     "common_band_hz": 1692
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "joshw|spc/s/Super Mario World [Super Mario World - Super Mario Bros. 4] (1990-11-21)(Nintendo EAD)(Nintendo)[SNES].7z|01 Nintendo Logo.spc:src09",
+     "verdict": "same recording, with differences",
+     "ap": 0.9804,
+     "hp": 0.954,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "joshw|psf/r/Resident Evil - Trial Edition [BioHazard 15 Minute Preview] (1996)(Capcom Production Studio 4)(Capcom)[PS1].7z|SEP08_1.PSF@40810",
+     "verdict": "same recording, with differences",
+     "ap": 0.9742,
+     "hp": 0.9076,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "joshw|spc/s/Super Mario RPG - The Legend of the Seven Stars [Super Mario RPG] (1996-03-09)(Square)(Nintendo)[SNES].7z|123 Grandpa and the Delightful Tadpoles.spc:src0a",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7353,
+     "hp": 0.7513,
+     "common_band_hz": 2180
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "joshw|psf/k/Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z|KosodateQuizMyAngel_26.psf@14af30",
+     "verdict": "same recording, with differences",
+     "ap": 0.9932,
+     "hp": 0.985,
+     "common_band_hz": 2040
+    },
+    {
+     "ref": "joshw|2sf/s/Secret Files 2 - Puritas Cordis (2009-05-07)(-)(Deep Silver)[NDS].7z|swar@139ebc#97",
+     "cand": "n64|usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z|wbk-skanka.wbk@1e6bfd6-rom",
+     "verdict": "same recording, with differences",
+     "ap": 0.8941,
+     "hp": 0.9783,
+     "common_band_hz": 2180
+    }
+   ]
+  },
+  "8": {
+   "target": 8,
+   "copies": {
+    "sbm|8|x": {
+     "s": 1.0,
+     "vs_sbm": {
+      "verdict": "identical",
+      "hp": 1.0,
+      "ap": 0.9962,
+      "cover": 1.0
+     },
+     "bits": 7.9,
+     "band_in_sbm_frame": 0.961
+    },
+    "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60": {
+     "s": 0.25,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.8973,
+      "ap": 0.8335,
+      "cover": 1.0
+     },
+     "bits": 15.9,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0": {
+     "s": 0.42177872297437136,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered (candidate covers 82% of the sample)",
+      "hp": 0.9087,
+      "ap": 0.7938,
+      "cover": 0.823
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70": {
+     "s": 0.4204742868457637,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9667,
+      "ap": 0.8858,
+      "cover": 1.0
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240": {
+     "s": 0.5030690575690165,
+     "vs_sbm": {
+      "verdict": "same recording, with differences",
+      "hp": 0.9714,
+      "ap": 0.8194,
+      "cover": 1.0
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0": {
+     "s": 0.5793296011314423,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
+      "hp": 0.8669,
+      "ap": 0.6577,
+      "cover": 0.769
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    },
+    "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58": {
+     "s": 0.41996,
+     "vs_sbm": {
+      "verdict": "probably same recording, altered (candidate covers 75% of the sample)",
+      "hp": 0.8775,
+      "ap": 0.7537,
+      "cover": 0.755
+     },
+     "bits": 16.0,
+     "band_in_sbm_frame": 1.0
+    }
+   },
+   "pairs": [
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "same recording, with differences",
+     "ap": 0.8227,
+     "hp": 0.931,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "probably same recording, altered (candidate covers 82% of the sample)",
+     "ap": 0.6695,
+     "hp": 0.9055,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "same recording, with differences",
+     "ap": 0.8157,
+     "hp": 0.9587,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7102,
+     "hp": 0.9758,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "uncertain (candidate covers 76% of the sample)",
+     "ap": 0.5308,
+     "hp": 0.8766,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "sbm|8|x",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "probably same recording, altered (candidate covers 75% of the sample)",
+     "ap": 0.6228,
+     "hp": 0.8707,
+     "common_band_hz": 8315
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "sbm|8|x",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6981,
+     "hp": 0.9284,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "probably same recording, altered (candidate covers 81% of the sample)",
+     "ap": 0.6519,
+     "hp": 0.895,
+     "common_band_hz": 12843
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7814,
+     "hp": 0.96,
+     "common_band_hz": 12843
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "probably same recording, altered",
+     "ap": 0.6679,
+     "hp": 0.965,
+     "common_band_hz": 12843
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "uncertain (candidate covers 76% of the sample)",
+     "ap": 0.5052,
+     "hp": 0.8716,
+     "common_band_hz": 12843
+    },
+    {
+     "ref": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "uncertain (candidate covers 75% of the sample)",
+     "ap": 0.58,
+     "hp": 0.85,
+     "common_band_hz": 12843
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "sbm|8|x",
+     "verdict": "different recording",
+     "ap": 0.1319,
+     "hp": 0.906,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "different recording",
+     "ap": 0.0842,
+     "hp": 0.7957,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "different recording",
+     "ap": 0.1409,
+     "hp": 0.9214,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "different recording",
+     "ap": 0.1087,
+     "hp": 0.8772,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "different recording",
+     "ap": 0.4233,
+     "hp": 0.9562,
+     "common_band_hz": 13607
+    },
+    {
+     "ref": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "uncertain (candidate covers 75% of the sample)",
+     "ap": 0.4794,
+     "hp": 0.9368,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "sbm|8|x",
+     "verdict": "same recording, with differences",
+     "ap": 0.8047,
+     "hp": 0.9596,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "uncertain",
+     "ap": 0.5329,
+     "hp": 0.8463,
+     "common_band_hz": 14198
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "uncertain (candidate covers 82% of the sample)",
+     "ap": 0.5632,
+     "hp": 0.9065,
+     "common_band_hz": 14198
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "uncertain",
+     "ap": 0.5089,
+     "hp": 0.9486,
+     "common_band_hz": 14198
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "different recording",
+     "ap": 0.4436,
+     "hp": 0.8983,
+     "common_band_hz": 13607
+    },
+    {
+     "ref": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "uncertain (candidate covers 75% of the sample)",
+     "ap": 0.5296,
+     "hp": 0.8845,
+     "common_band_hz": 14198
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "sbm|8|x",
+     "verdict": "probably same recording, altered",
+     "ap": 0.7135,
+     "hp": 0.9623,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "uncertain",
+     "ap": 0.454,
+     "hp": 0.8434,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "uncertain (candidate covers 82% of the sample)",
+     "ap": 0.4598,
+     "hp": 0.8772,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "uncertain",
+     "ap": 0.5434,
+     "hp": 0.9531,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "different recording",
+     "ap": 0.3767,
+     "hp": 0.8484,
+     "common_band_hz": 13607
+    },
+    {
+     "ref": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "different recording",
+     "ap": 0.4331,
+     "hp": 0.841,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "sbm|8|x",
+     "verdict": "different recording",
+     "ap": 0.0966,
+     "hp": 0.8553,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "different recording",
+     "ap": 0.371,
+     "hp": 0.8446,
+     "common_band_hz": 13674
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "different recording",
+     "ap": 0.2026,
+     "hp": 0.9562,
+     "common_band_hz": 13674
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "different recording",
+     "ap": 0.1303,
+     "hp": 0.8993,
+     "common_band_hz": 13674
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "different recording",
+     "ap": 0.1278,
+     "hp": 0.8485,
+     "common_band_hz": 13674
+    },
+    {
+     "ref": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "cand": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "verdict": "different recording",
+     "ap": 0.4301,
+     "hp": 0.9677,
+     "common_band_hz": 13674
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "sbm|8|x",
+     "verdict": "different recording",
+     "ap": 0.1018,
+     "hp": 0.8713,
+     "common_band_hz": 7576
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "joshw|psf/k/King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z|034 Korea Team Theme.psf@58f60",
+     "verdict": "uncertain (candidate covers 78% of the sample)",
+     "ap": 0.4529,
+     "hp": 0.8587,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "joshw|psf/f/First Kiss Monogatari (1998-11-26)(HuneX)(Human)[PS1].7z|FirstKissStory_21.PSF@478b0",
+     "verdict": "different recording",
+     "ap": 0.2075,
+     "hp": 0.9337,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "joshw|psf/t/Thousand Arms (1998-12-17)(-)(Atlus)[PS1].7z|34 Kyleen's Theme - Rondo of Deception.psf@4ca70",
+     "verdict": "different recording",
+     "ap": 0.1124,
+     "hp": 0.8809,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "joshw|psf2/d/Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z|BGM42.psf2@6240",
+     "verdict": "different recording",
+     "ap": 0.1261,
+     "hp": 0.8394,
+     "common_band_hz": 15453
+    },
+    {
+     "ref": "joshw|2sf/g/Glory of Heracles [Hercules no Eikou - Tamashii no Shoumei] (2008-05-22)(Paon)(Nintendo)[NDS].7z|swar@31f5dc#58",
+     "cand": "joshw|2sf/n/Nintendogs - Chihuahua & Friends (2005-04-21)(Nintendo EAD)(Nintendo)[NDS].7z|swar@3b19dc#0",
+     "verdict": "different recording",
+     "ap": 0.4278,
+     "hp": 0.9677,
+     "common_band_hz": 13609
+    }
+   ]
+  }
+ },
+ "puretone_control": {
+  "puretone_ctrl": [
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpassed": false,
+    "verdict": "different recording",
+    "hp": 0.9836,
+    "ap": 0.3981,
+    "common_hz": 1342
+   },
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpassed": true,
+    "verdict": "same recording, with differences",
+    "hp": 0.9921,
+    "ap": 0.8868,
+    "common_hz": 387
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpassed": false,
+    "verdict": "different recording",
+    "hp": 0.9264,
+    "ap": 0.3348,
+    "common_hz": 1342
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpassed": true,
+    "verdict": "same recording, with differences",
+    "hp": 0.9527,
+    "ap": 0.9083,
+    "common_hz": 388
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpassed": false,
+    "verdict": "different recording",
+    "hp": 0.8921,
+    "ap": 0.335,
+    "common_hz": 1342
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpassed": true,
+    "verdict": "probably same recording, altered",
+    "hp": 0.9136,
+    "ap": 0.73,
+    "common_hz": 449
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpassed": false,
+    "verdict": "different recording",
+    "hp": 0.96,
+    "ap": 0.2226,
+    "common_hz": 920
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpassed": true,
+    "verdict": "uncertain",
+    "hp": 0.9688,
+    "ap": 0.4917,
+    "common_hz": 442
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpassed": false,
+    "verdict": "identical",
+    "hp": 0.9993,
+    "ap": 0.9888,
+    "common_hz": 1342
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpassed": true,
+    "verdict": "identical",
+    "hp": 0.9994,
+    "ap": 0.9853,
+    "common_hz": 388
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpassed": false,
+    "verdict": "same recording, with differences",
+    "hp": 0.9788,
+    "ap": 0.9093,
+    "common_hz": 387
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpassed": true,
+    "verdict": "same recording, with differences",
+    "hp": 0.979,
+    "ap": 0.9038,
+    "common_hz": 377
+   }
+  ],
+  "puretone_ctrl_1.8_2.5_3.5_4.5": [
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "probably same recording, altered",
+    "hp": 0.9917,
+    "ap": 0.6626,
+    "common_hz": 529
+   },
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "uncertain",
+    "hp": 0.9874,
+    "ap": 0.5006,
+    "common_hz": 713
+   },
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "different recording",
+    "hp": 0.9846,
+    "ap": 0.4394,
+    "common_hz": 1029
+   },
+   {
+    "copy": "wn (2010-10-28)(Camelot)(Nintendo)[NDS][tagged].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "different recording",
+    "hp": 0.9837,
+    "ap": 0.4215,
+    "common_hz": 1342
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "same recording, with differences",
+    "hp": 0.9524,
+    "ap": 0.9084,
+    "common_hz": 398
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "uncertain",
+    "hp": 0.942,
+    "ap": 0.4907,
+    "common_hz": 707
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "different recording",
+    "hp": 0.9307,
+    "ap": 0.3841,
+    "common_hz": 1046
+   },
+   {
+    "copy": "k [SlapStick] (1994-07-08)(Quintet)(Enix)[SNES].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "different recording",
+    "hp": 0.9264,
+    "ap": 0.3345,
+    "common_hz": 1342
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "different recording",
+    "hp": 0.9109,
+    "ap": 0.2996,
+    "common_hz": 674
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "different recording",
+    "hp": 0.902,
+    "ap": 0.4198,
+    "common_hz": 761
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "different recording",
+    "hp": 0.8956,
+    "ap": 0.3689,
+    "common_hz": 1072
+   },
+   {
+    "copy": " Planet Buster (1995-08-11)(Falcom)(Koei)[SNES].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "different recording",
+    "hp": 0.8922,
+    "ap": 0.34,
+    "common_hz": 1342
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "different recording",
+    "hp": 0.9676,
+    "ap": 0.2708,
+    "common_hz": 578
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "different recording",
+    "hp": 0.9608,
+    "ap": 0.2458,
+    "common_hz": 805
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "different recording",
+    "hp": 0.96,
+    "ap": 0.2226,
+    "common_hz": 920
+   },
+   {
+    "copy": "pc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "different recording",
+    "hp": 0.96,
+    "ap": 0.2226,
+    "common_hz": 920
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "identical",
+    "hp": 0.9994,
+    "ap": 0.9883,
+    "common_hz": 527
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "identical",
+    "hp": 0.9994,
+    "ap": 0.9913,
+    "common_hz": 706
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "identical",
+    "hp": 0.9993,
+    "ap": 0.9901,
+    "common_hz": 1034
+   },
+   {
+    "copy": "ody's Golf 2] (1999-07-29)(Clap Hanz)(SCE)[PS1].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "identical",
+    "hp": 0.9993,
+    "ap": 0.9888,
+    "common_hz": 1342
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpass_harm": 1.8,
+    "verdict": "same recording, with differences",
+    "hp": 0.9788,
+    "ap": 0.9095,
+    "common_hz": 387
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpass_harm": 2.5,
+    "verdict": "same recording, with differences",
+    "hp": 0.9788,
+    "ap": 0.9095,
+    "common_hz": 387
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpass_harm": 3.5,
+    "verdict": "same recording, with differences",
+    "hp": 0.9788,
+    "ap": 0.9095,
+    "common_hz": 387
+   },
+   {
+    "copy": " The Body Explosion] (1994-03-30)(Capcom)[SNES].7z",
+    "lowpass_harm": 4.5,
+    "verdict": "same recording, with differences",
+    "hp": 0.9788,
+    "ap": 0.9095,
+    "common_hz": 387
+   }
+  ]
+ }
+}

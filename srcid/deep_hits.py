@@ -42,7 +42,10 @@ def plan(targets, smin, dmax, per=1):
 if __name__ == '__main__':
     targets = [int(a) for a in sys.argv[1].split(',')]; smin = float(sys.argv[2]); dmax = sys.argv[3]
     outf = sys.argv[4] if len(sys.argv) > 4 else 'deep/results_fix.jsonl'; per = int(sys.argv[5]) if len(sys.argv) > 5 else 1
-    P = plan(targets, smin, dmax, per); print(len(P), 'hits to check', flush=True)
+    P = plan(targets, smin, dmax, per)
+    if os.environ.get('SRCID_FILTER'):
+        import re; P = [h for h in P if re.search(os.environ['SRCID_FILTER'], h['_path'])]
+    print(len(P), 'hits to check', flush=True)
     for h in P:
         t = h['target']
         try:

@@ -5,9 +5,15 @@ sys.path.insert(0, '.')
 import deep, effects, segcorr, deep_report as dr
 INFO = json.load(open('sbm/info.json'))
 SBM_DATE = '2004-10-27'
+def rv(o):
+    # harmonics guard (deep.MIN_HARM): a pitched copy whose band shared with SBM holds < MIN_HARM harmonics cannot prove
+    # the same recording (control: deep/puretone_ctrl*.json)
+    I0 = INFO[o['target']]
+    if I0['voiced'] > 0.5 and 'common_band_hz' in o: o['harm_in_band'] = round(o['common_band_hz'] / I0['f0'], 2)
+    return deep.verdict(o)
 R = [json.loads(l) for l in open('deep/results.jsonl')]; R = [r for r in R if 'verdict' in r]
 GX = [json.loads(l) for l in open('deep/gax_results.jsonl')]
-for r in R + GX: r['verdict'] = deep.verdict(r)
+for r in R + GX: r['verdict'] = rv(r)
 EXACT = json.load(open('deep/gax_exact.json'))
 NOTES = {2: "Within SBM, the Ride Cymbal is not its own recording: its bytes are the Hi-Hat sample's (#9) from sample 710 (~202 ms) on, i.e. the cymbal's tail used as a ride.",
          9: "The Ride Cymbal (#2) is this same sample played from ~202 ms.",
@@ -18,14 +24,14 @@ if os.path.exists('deep/perc_verify.jsonl'):
     _have = {(r['target'], r['path'], r.get('sample')) for r in R}
     for o in map(json.loads, open('deep/perc_verify.jsonl')):
         if o['src'] == 'gax': continue                     # GAX copies are covered byte-for-byte above
-        o['verdict'] = deep.verdict(o); o['found_by'] = 'closest-sounding search'; PV[o['target']].append(o)
+        o['verdict'] = rv(o); o['found_by'] = 'closest-sounding search'; PV[o['target']].append(o)
         if (o['target'], o['path'], o.get('sample')) not in _have: R.append(o)     # verified copies join the candidate pool if os.path.exists('deep/perc_top.json') else {}
 for extra in ('deep/ganbaru.jsonl', 'deep/probe.jsonl', 'deep/results_fix.jsonl'):      # targeted checks + the polarity-fixed rescan
     if os.path.exists(extra):
         _have = {(r['target'], r['path'], r.get('sample')) for r in R}
         for o in map(json.loads, open(extra)):
             if 'verdict' not in o or (o['target'], o['path'], o.get('sample')) in _have: continue
-            o['verdict'] = deep.verdict(o); o.setdefault('group', dict(size=1, members=[])); R.append(o)
+            o['verdict'] = rv(o); o.setdefault('group', dict(size=1, members=[])); R.append(o)
 DESC = json.load(open('deep/preset_descriptions.json')) if os.path.exists('deep/preset_descriptions.json') else {}
 SRC = json.load(open('deep/sources_found.json')) if os.path.exists('deep/sources_found.json') else dict(found={}, leads={})
 HI = {}
@@ -66,7 +72,12 @@ def main():
            'Method, per candidate: pitch/offset aligned to 0.1 cent, both copies cut to the band they share and the candidate re-quantised to SBM\'s 8-bit step, '
            'then compared on the fine detail two different recordings never share (high-passed waveform for drums; the breath/bow/noise part for tones), '
            'with time-resolved agreement (attack vs tail), an EQ + volume-curve fit, and a search for leftover events (thumps, clicks) present in only one copy. '
-           '"Firm" = agreement holds through the whole sound (attack >= 0.90 and tail >= 0.85).', '']
+           '"Firm" = agreement holds through the whole sound (attack >= 0.90 and tail >= 0.85).', '',
+           'Harmonics guard: for a pitched sample, a copy that keeps fewer than 2.8 harmonics in the band it shares with SBM is reported as '
+           '"inconclusive" whatever its scores - control runs (deep/puretone_ctrl*.json) showed two different flute recordings, both low-passed to '
+           'their fundamental, scoring "same recording" (breath part 0.89-0.91), while with 3 or more harmonics they are told apart (0.22-0.44). '
+           'Copies of one sample found in several games are also cross-checked against each other at their own fidelity (16-bit, common '
+           'pitch-normalised frame; deep/xcheck2_<n>.json).', '']
     summ = {}
     for t in sorted(set(list(by) + list(gby) + [int(k) for k in PERC])):
         if t in (15, 19): continue
@@ -78,7 +89,7 @@ def main():
             out.append(f"- **Preset (Every Path Ever style): {pd['epe_path']}**" + (f" - {pd['aliases']}" if pd.get('aliases') else ''))
             out.append('  - ' + pd['description'])
         S = {id(o): segcorr.summary(o) for o in rs + gs}
-        vc = collections.Counter(re.split(r' \(| \[', o['verdict'])[0] for o in rs)
+        vc = collections.Counter(re.split(r' \(| \[|: ', o['verdict'])[0] for o in rs)
         out.append(f"Corpus candidates checked: {len(rs)} ({', '.join(f'{k} {v}' for k, v in vc.most_common())}); GAX-engine games checked: {len(gs)}.")
         same = [o for o in rs if dr.vr(o) >= 2]; fs = [o for o in same if firm(o, S[id(o)])]
         gsame = [o for o in gs if dr.vr(o) >= 3]

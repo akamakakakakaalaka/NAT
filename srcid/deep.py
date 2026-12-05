@@ -212,7 +212,7 @@ def residual_character(t, fit, rate):
     lev_ref = float(a[hi].mean() / max(a[mid].mean(), 1e-12)) if hi.any() and mid.any() else 1.0
     return dict(flatness=round(flat, 3), peaks_hz=[int(v) for v in pk], level_growth=round(lev / max(lev_ref, 1e-9), 2))
 
-def compare(T, x, s0, f0_hz=None, src_rate=None):
+def compare(T, x, s0, f0_hz=None, src_rate=None, qbits=8):
     """T: target (x, rate, n, i, name). x: candidate float samples (native). s0: scan stretch."""
     t = np.asarray(T.x, float); n = len(t); rate = T.rate
     al = align(t, np.asarray(x, float), s0)
@@ -225,7 +225,7 @@ def compare(T, x, s0, f0_hz=None, src_rate=None):
     tl = lowpass(t, common); yl = lowpass(y, common)
     g = (yl @ tl) / max(yl @ yl, 1e-20); yl_g = yl * g
     # bit-depth equal footing: quantise the candidate with the target's own step (8-bit, peak-normalised)
-    step = np.abs(t).max() / 127.5
+    step = np.abs(t).max() / (2 ** (qbits - 1) - 0.5)
     yq = np.round(yl_g / step) * step
     out = dict(target=T.i, name=T.name, **al, cover=round(cover, 3),
                cand_edge_native=round(cand_edge_native, 3), cand_edge_tgt=round(cand_edge, 3),
@@ -249,6 +249,7 @@ def compare(T, x, s0, f0_hz=None, src_rate=None):
     for b in bands:
         lo, hi = b / math.sqrt(2) / (rate / 2), b * math.sqrt(2) / (rate / 2)
         if hi >= 0.99: hi = 0.98
+        if hi <= max(lo, 0.005) * 1.05: continue
         sos = butter(4, [max(lo, 0.005), hi], 'band', output='sos')
         bt, by = sosfiltfilt(sos, tl), sosfiltfilt(sos, yq)
         share = float((bt @ bt) / max(tl @ tl, 1e-20))
@@ -277,9 +278,11 @@ def compare(T, x, s0, f0_hz=None, src_rate=None):
     out['cand_bits'] = round(resolution_bits(x), 1)
     out['cand_len_s_tgt'] = round(len(x) * al['stretch'] / rate, 3)
     if src_rate: out['cand_native_rate'] = src_rate
+    if f0_hz: out['harm_in_band'] = round(out['common_band_hz'] / f0_hz, 2)
     out['verdict'] = verdict(out)
     return out, (t, y, tl, yq, fit)
 
+MIN_HARM = 2.8
 def verdict(o):
     """same-recording evidence = fine detail that two different recordings never share:
     voiced -> the aperiodic part (breath / bow / attack noise) ; unvoiced -> the high-passed waveform.
@@ -294,6 +297,11 @@ def verdict(o):
     big = [e for e in o['events'] if e['share'] > 0.5]
     cov = '' if o['cover'] >= 0.9 else ' (candidate covers %d%% of the sample)' % (o['cover'] * 100)
     tag = ' [pure-tone evidence only]' if weak else ''
+    hib = o.get('harm_in_band')
+    if hib is not None and hib < MIN_HARM and det >= 0.45:
+        # control (deep/puretone_ctrl*.json): two DIFFERENT flute recordings both cut down to < ~2.5 harmonics
+        # score 'same' / 'probably same'; with >= 3 harmonics they are told apart
+        return 'inconclusive: only %.1f harmonics survive in the shared band' % hib + cov
     if det >= 0.80:
         if cv >= 20 and not big and o['cover'] >= 0.9: return 'identical' + tag
         return 'same recording, with differences' + cov + tag
