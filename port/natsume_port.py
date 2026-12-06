@@ -306,14 +306,14 @@ class Ctx:
         drum = kind == 'drum'
         fixed = bool(v['type'] & 0x08)
         gain = self.opts.get('drum_gain' if drum else 'pcm_gain', 1.0)
-        b = bucket(amp)
+        b = bucket(amp, self.opts.get('drum_step', 1.5) if drum else 1.5)
         shaped = self.shaped(v)
         band = None
         if shaped and not fixed and not drum:
             band = int(round((key - 60) / self.opts.get('band', 6.0)))
         okey = key if (offset_f not in (0, 'L') and not fixed and not drum) else None   # offsets depend on pitch
         k = (kind, v['ptr'], v['type'], v['key'] if drum else 0, tuple(v['adsr']) if shaped else None, b, band, offset_f, okey)
-        return k, dict(drum=drum, fixed=fixed, v=v, gain=gain * 10 ** (b * 1.5 / 20), band=band, offset_f=offset_f, okey=okey)
+        return k, dict(drum=drum, fixed=fixed, v=v, gain=gain * 10 ** (b * (self.opts.get('drum_step', 1.5) if drum else 1.5) / 20), band=band, offset_f=offset_f, okey=okey)
     def instrument(self, v, key, amp, dur_f, offset_f=0):
         if offset_f:
             s = self.smp(v['ptr'])
