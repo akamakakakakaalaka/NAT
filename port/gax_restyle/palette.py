@@ -87,7 +87,7 @@ def harvest(name, lib):
 
 # ---------------------------------------------------------------- sound features
 def spec(blob):
-    x = np.frombuffer(blob, np.int8).astype(float)
+    x = np.frombuffer(blob, np.uint8).astype(float) - 128          # GAX samples are unsigned 8-bit
     if len(x) < 16: return None
     x = x - x.mean()
     n = min(len(x), 8192); seg = x[:n]
@@ -130,7 +130,7 @@ def tuning(x):
     k = max(r['smp'], 1) - 1
     if k >= len(x['blobs']) or len(x['blobs'][k]) < 600: return None
     blob, sl = x['blobs'][k], x['samples'][k]
-    s = np.frombuffer(blob, np.int8).astype(float) * 256
+    s = (np.frombuffer(blob, np.uint8).astype(float) - 128) * 256
     ls, le = sl['loop_start'], sl['loop_end']
     if le > ls + 256 and le <= len(s): s = s[ls:le]
     else: a = min(len(s) // 8, 2000); s = s[a:a + 8192]
