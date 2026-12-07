@@ -1,0 +1,349 @@
+{
+ "0": [
+  {
+   "tag": "first",
+   "date": "1999-12-08",
+   "path": "usf/c/Custom Robo (1999-12-08)(Noise)(Nintendo)[N64].7z",
+   "verdict": "same recording, with differences [pure-tone evidence only]",
+   "scan": 0.8973,
+   "effects": [
+    "resampled: CB2 stores the sound with 6.313x the samples of this copy (upsampled)",
+    "this copy is duller than CB2 (content only to ~2102 Hz vs CB2 ~13275 Hz) - it is a more degraded copy, not the source of CB2's version",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~42 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz +1 dB, 110 Hz +0 dB, 220 Hz +0 dB, 440 Hz -1 dB, 880 Hz -3 dB, 1760 Hz -0 dB",
+    "length: CB2 is cut at 207 ms; this copy runs 262 ms (CB2 truncated)",
+    "leftover is tonal around 1400 Hz: harmonic balance / interpolation differences",
+    "harmonics (CB2 minus copy, dB): +0 -1 -2 -4 -31 +6 +1 -2",
+    "small blip at 154 ms, only in this copy: +12 dB jump in 50-100 Hz, 24 dB below the main sound (click / splice / thump)",
+    "small blip at 67 ms, only in this copy: +10 dB jump in 50-100 Hz, 26 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "2": [
+  {
+   "tag": "first",
+   "date": "1995-12-28",
+   "path": "spc/s/Sangokushi Eiketsuden (1995-12-28)(-)(Koei)[SNES].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9945,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.333x the samples of this copy (downsampled, 3.0x fewer samples), polarity inverted",
+    "this copy is duller than CB2 (content only to ~348 Hz vs CB2 ~515 Hz) - it is a more degraded copy, not the source of CB2's version",
+    "bit depth: this copy has ~15-bit resolution; CB2 is 8-bit (quantisation noise ~46 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz +0 dB, 220 Hz +3 dB",
+    "event at 0-18 ms: only in SBM sample (leftover 66% of the sound there, centred ~409 Hz)",
+    "event at 30-48 ms: differs in both (leftover 94% of the sound there, centred ~334 Hz)",
+    "leftover is tonal around 41 Hz: harmonic balance / interpolation differences",
+    "harmonics (CB2 minus copy, dB): +0 +0 -0 -1 +2 +2 +8 +2"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "1998-05-28",
+   "path": "psf/l/Lunar 1 - Silver Star Story (1998-05-28)(Game Arts, Studio Alex)(Alfa System)(Kadokawa Shoten)[PS1].7z",
+   "verdict": "identical",
+   "scan": 0.9969,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.500x the samples of this copy (downsampled, 2.0x fewer samples)",
+    "band limit: CB2 keeps only up to ~515 Hz; this copy has content up to ~1283 Hz (everything above 515 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~46 dB below the signal)",
+    "length: CB2 is cut at 620 ms; this copy runs 3042 ms (CB2 truncated)",
+    "leftover is tonal around 75 Hz: harmonic balance / interpolation differences",
+    "small blip at 400 ms, only in this copy: +10 dB jump in 200-400 Hz, 42 dB below the main sound (click / splice / thump)",
+    "small blip at 555 ms, only in this copy: +8 dB jump in 200-400 Hz, 46 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "3": [
+  {
+   "tag": "first",
+   "date": "1999-05-31",
+   "path": "psf/a/Ape Escape [Saru Gecchu] (1999-05-31)(SCE Japan)(SCE)[PS1].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.7733,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.390x the samples of this copy (downsampled, 2.6x fewer samples), polarity inverted",
+    "band limit: CB2 keeps only up to ~7884 Hz; this copy has content up to ~20000 Hz (everything above 7884 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~37 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz -0 dB, 220 Hz +1 dB, 440 Hz +1 dB, 880 Hz +1 dB, 1760 Hz -0 dB, 3520 Hz +0 dB, 7040 Hz -4 dB",
+    "volume: first ~60 ms of CB2 is -8 dB quieter (softened attack / fade-in)",
+    "volume: CB2's end is +13 dB louder (slower decay / tail raised)",
+    "decay: CB2 -31 dB/s vs this copy -106 dB/s",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "small blip at 24 ms, only in CB2: +13 dB jump in 100-200 Hz, 16 dB below the main sound (click / splice / thump)",
+    "small blip at 73 ms, only in CB2: +8 dB jump in 100-200 Hz, 200-400 Hz, 15 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "4": [
+  {
+   "tag": "first",
+   "date": "1995-04-01",
+   "path": "spc/l/Lady Stalker - Kako kara no Chousen (1995-04-01)(Climax)(Taito)[SNES].7z",
+   "verdict": "probably same recording, altered (candidate covers 45% of the sample)",
+   "scan": 0.8846,
+   "effects": [
+    "resampled: CB2 stores the sound with 1.508x the samples of this copy (upsampled), polarity inverted",
+    "this copy is duller than CB2 (content only to ~47019 Hz vs CB2 ~70882 Hz) - it is a more degraded copy, not the source of CB2's version",
+    "bit depth: this copy has ~14-bit resolution; CB2 is 8-bit (quantisation noise ~34 dB below the signal)",
+    "length: this copy is shorter - it covers only 46% of CB2's 35 ms",
+    "leftover is tonal around 1384 Hz: harmonic balance / interpolation differences",
+    "small blip at 22 ms, only in CB2: +8 dB jump in 200-400 Hz, 400-800 Hz, 800-1600 Hz, 23 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "2000-09-21",
+   "path": "psf/k/Kids Station - Kikansha Thomas to Nakamtachi (2000-09-21)(Banpresto)(Bandai)[PS1].7z",
+   "verdict": "same recording, with differences (candidate covers 73% of the sample)",
+   "scan": 0.9122,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.876x the samples of this copy (downsampled, 1.1x fewer samples)",
+    "bit depth: this copy has ~15-bit resolution; CB2 is 8-bit (quantisation noise ~34 dB below the signal)",
+    "length: this copy is shorter - it covers only 73% of CB2's 35 ms",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "small blip at 23 ms, only in this copy: +38 dB jump in 1600-3200 Hz, 200-400 Hz, 3200-6400 Hz, 400-800 Hz, 6400-12800 Hz, 800-1600 Hz, 7 dB below the main sound (click / splice / thump)",
+    "small blip at 22 ms, only in this copy: +12 dB jump in 400-800 Hz, 800-1600 Hz, 19 dB below the main sound (click / splice / thump)",
+    "small blip at 27 ms, only in CB2: +9 dB jump in 200-400 Hz, 400-800 Hz, 800-1600 Hz, 16 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "5": [
+  {
+   "tag": "first",
+   "date": "1999-05-31",
+   "path": "psf/a/Ape Escape [Saru Gecchu] (1999-05-31)(SCE Japan)(SCE)[PS1].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.8904,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.624x the samples of this copy (downsampled, 1.6x fewer samples)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~38 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz -4 dB, 220 Hz -3 dB, 440 Hz +5 dB, 880 Hz +0 dB, 1760 Hz +4 dB",
+    "volume: CB2 fades out by -24 dB towards the end (fade-out added or faster decay)",
+    "decay: CB2 -43 dB/s vs this copy -136 dB/s",
+    "leftover is tonal around 229 Hz: harmonic balance / interpolation differences",
+    "harmonics (CB2 minus copy, dB): +0 +4 +8 -3 +3 +6 +3 +3",
+    "small blip at 593 ms, only in this copy: +53 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 30 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "2002-11-28",
+   "path": "psf2/s/SD Gundam G Generation Neo (2002-11-28)(Tom Create)(Bandai)[PS2].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.8938,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.313x the samples of this copy (downsampled, 3.2x fewer samples), polarity inverted",
+    "band limit: CB2 keeps only up to ~2265 Hz; this copy has content up to ~9927 Hz (everything above 2265 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~39 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -1 dB, 110 Hz -0 dB, 220 Hz +1 dB, 440 Hz +1 dB, 880 Hz +0 dB, 1760 Hz -6 dB",
+    "volume: CB2 fades out by -25 dB towards the end (fade-out added or faster decay)",
+    "decay: CB2 -43 dB/s vs this copy -31 dB/s",
+    "length: CB2 is cut at 685 ms; this copy runs 1158 ms (CB2 truncated)",
+    "event at 89-95 ms: differs in both (leftover 32% of the sound there, centred ~914 Hz)",
+    "event at 107-107 ms: differs in both (leftover 35% of the sound there, centred ~964 Hz)",
+    "leftover is tonal around 213 Hz: harmonic balance / interpolation differences",
+    "harmonics (CB2 minus copy, dB): +0 -18 -20 -18 -9 +0 +3 -4"
+   ]
+  }
+ ],
+ "9": [
+  {
+   "tag": "first",
+   "date": "2000-10-05",
+   "path": "psf/k/Kisou Jidaigeki Sugoroku - Shinobi no Roku (2000-10-05)(-)(Astec21)[PS1].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9459,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.482x the samples of this copy (downsampled, 2.1x fewer samples), polarity inverted",
+    "band limit: CB2 keeps only up to ~4186 Hz; this copy has content up to ~7018 Hz (everything above 4186 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~46 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -6 dB, 110 Hz -9 dB, 220 Hz -9 dB, 440 Hz +2 dB, 880 Hz +1 dB, 1760 Hz +3 dB, 3520 Hz +0 dB",
+    "volume: first ~60 ms of CB2 is -3 dB quieter (softened attack / fade-in)",
+    "volume: CB2 fades out by -23 dB towards the end (fade-out added or faster decay)",
+    "attack time: CB2 10 ms vs this copy 556 ms",
+    "decay: CB2 -1 dB/s vs this copy -1150 dB/s",
+    "event at 867-939 ms: only in SBM sample (leftover 100% of the sound there, centred ~1162 Hz)",
+    "leftover is tonal around 467 Hz: harmonic balance / interpolation differences",
+    "small blip at 852 ms, only in this copy: +81 dB jump in 100-200 Hz, 1600-3200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 44 dB below the main sound (click / splice / thump)",
+    "small blip at 187 ms, only in this copy: +17 dB jump in 100-200 Hz, 200-400 Hz, 50-100 Hz, 49 dB below the main sound (click / splice / thump)",
+    "small blip at 563 ms, only in this copy: +13 dB jump in 100-200 Hz, 200-400 Hz, 55 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "2001-04-05",
+   "path": "psf2/t/True Love Story 3 (2001-04-05)(-)(Enterbrain)[PS2].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9854,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.539x the samples of this copy (downsampled, 1.9x fewer samples), polarity inverted",
+    "band limit: CB2 keeps only up to ~4186 Hz; this copy has content up to ~7505 Hz (everything above 4186 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~46 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -6 dB, 110 Hz -4 dB, 220 Hz +0 dB, 440 Hz +2 dB, 880 Hz +2 dB, 1760 Hz +1 dB, 3520 Hz -4 dB",
+    "volume: first ~60 ms of CB2 is -4 dB quieter (softened attack / fade-in)",
+    "length: CB2 is cut at 949 ms; this copy runs 1335 ms (CB2 truncated)",
+    "leftover is tonal around 1384 Hz: harmonic balance / interpolation differences",
+    "small blip at 548 ms, only in this copy: +11 dB jump in 100-200 Hz, 52 dB below the main sound (click / splice / thump)",
+    "small blip at 866 ms, only in this copy: +10 dB jump in 50-100 Hz, 51 dB below the main sound (click / splice / thump)",
+    "small blip at 679 ms, only in this copy: +8 dB jump in 50-100 Hz, 51 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "tag": "first",
+   "date": "1988-09",
+   "path": "VGM Rips/Arcade/Taito/Top Landing (Air System)",
+   "verdict": "same recording, with differences",
+   "scan": 0.9787,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.681x the samples of this copy (downsampled, 1.5x fewer samples)",
+    "band limit: CB2 keeps only up to ~1670 Hz; this copy has content up to ~2547 Hz (everything above 1670 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -1 dB, 110 Hz +2 dB, 220 Hz +1 dB, 440 Hz -1 dB, 880 Hz +0 dB",
+    "attack time: CB2 139 ms vs this copy 30 ms",
+    "decay: CB2 -56 dB/s vs this copy -44 dB/s",
+    "length: CB2 is cut at 273 ms; this copy runs 4162 ms (CB2 truncated)",
+    "leftover is tonal around 130 Hz: harmonic balance / interpolation differences",
+    "harmonics (CB2 minus copy, dB): +0 +0 -3 -2 -5 +3 -8 +1"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "1993",
+   "path": "Game Mods/Starfox (SNES, 1993)/credits.IT",
+   "verdict": "identical",
+   "scan": 0.9999,
+   "effects": [
+    "resampled: CB2 stores the sound with 1.000x the samples of this copy (same sample count)",
+    "bit depth: this copy has ~14-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "11": [
+  {
+   "tag": "first",
+   "date": "1994-09-23",
+   "path": "spc/a/Angelique (1994-09-23)(Koei)[SNES].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.9398,
+   "effects": [
+    "resampled: CB2 stores the sound with 1.062x the samples of this copy (upsampled), polarity inverted",
+    "bit depth: this copy has ~14-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "volume: CB2 fades out by -4 dB towards the end (fade-out added or faster decay)",
+    "length: CB2 is cut at 633 ms; this copy runs 805 ms (CB2 truncated)",
+    "event at 117-117 ms: only in candidate (leftover 9107% of the sound there, centred ~434 Hz)",
+    "leftover is tonal around 8 Hz: harmonic balance / interpolation differences"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "1997-09-11",
+   "path": "psf/b/Breath of Fire III (1997-09-11)(Capcom Production Studio 3)(Capcom)[PS1].7z",
+   "verdict": "identical",
+   "scan": 0.9975,
+   "effects": [
+    "resampled: CB2 stores the sound with 2.019x the samples of this copy (upsampled)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "length: CB2 is cut at 633 ms; this copy runs 7821 ms (CB2 truncated)",
+    "leftover is tonal around 8 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "13": [
+  {
+   "tag": "first",
+   "date": "1993-11",
+   "path": "spc/t/Total Carnage (1993-11)(Midway)(Black Pearl)(Malibu)[SNES].7z",
+   "verdict": "probably same recording, altered [pure-tone evidence only]",
+   "scan": 0.9019,
+   "effects": [
+    "resampled: CB2 stores the sound with 2.861x the samples of this copy (upsampled)",
+    "this copy is duller than CB2 (content only to ~577 Hz vs CB2 ~1659 Hz) - it is a more degraded copy, not the source of CB2's version",
+    "bit depth: this copy has ~15-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz +0 dB, 220 Hz -0 dB, 440 Hz -3 dB",
+    "length: CB2 is cut at 2634 ms; this copy runs 8347 ms (CB2 truncated)",
+    "leftover is tonal around 51 Hz: harmonic balance / interpolation differences"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "2001-07-26",
+   "path": "gsf/k/Kinniku Banzuke - Kongou-kun no Daibouken! (2001-07-26)(KCE Studios)(Konami)[GBA].7z",
+   "verdict": "probably same recording, altered [pure-tone evidence only]",
+   "scan": 0.9301,
+   "effects": [
+    "resampled: CB2 stores the sound with 2.861x the samples of this copy (upsampled), polarity inverted",
+    "this copy is duller than CB2 (content only to ~559 Hz vs CB2 ~1659 Hz) - it is a more degraded copy, not the source of CB2's version",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz -0 dB, 220 Hz +0 dB, 440 Hz -5 dB",
+    "length: CB2 is cut at 2634 ms; this copy runs 5733 ms (CB2 truncated)",
+    "leftover is tonal around 51 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "19": [
+  {
+   "tag": "first",
+   "date": "1997",
+   "path": "psf/d/Dengeki PS Disc 02 (1997)(-)(Media Works)[PS1].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.9712,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.841x the samples of this copy (downsampled, 1.2x fewer samples), polarity inverted",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz -0 dB, 220 Hz -0 dB, 440 Hz +0 dB, 880 Hz +1 dB, 1760 Hz +0 dB, 3520 Hz -2 dB, 7040 Hz +2 dB",
+    "length: CB2 is cut at 105 ms; this copy runs 455 ms (CB2 truncated)",
+    "leftover is tonal around 434 Hz: harmonic balance / interpolation differences",
+    "small blip at 48 ms, only in this copy: +9 dB jump in 100-200 Hz, 41 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "2002-08-08",
+   "path": "psf2/r/RPG Maker II [RPG Tsukuru 5] (2002-08-08)(Kuusou Kagaku)(Enterbrain)[PS2].7z",
+   "verdict": "identical",
+   "scan": 0.9926,
+   "effects": [
+    "resampled: CB2 stores the sound with 1.426x the samples of this copy (upsampled)",
+    "bit depth: this copy has ~16-bit resolution; CB2 is 8-bit (quantisation noise ~44 dB below the signal)",
+    "decay: CB2 -19 dB/s vs this copy -37 dB/s",
+    "length: CB2 is cut at 105 ms; this copy runs 176 ms (CB2 truncated)",
+    "leftover is tonal around 868 Hz: harmonic balance / interpolation differences",
+    "small blip at 41 ms, only in CB2: +12 dB jump in 100-200 Hz, 45 dB below the main sound (click / splice / thump)",
+    "small blip at 51 ms, only in this copy: +9 dB jump in 100-200 Hz, 46 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "21": [
+  {
+   "tag": "first",
+   "date": "1992",
+   "path": "Game Mods/Snakes (Amiga, 1992)/snake-music-2.mod",
+   "verdict": "probably same recording, altered (candidate covers 81% of the sample)",
+   "scan": 0.9701,
+   "effects": [
+    "resampled: CB2 stores the sound with 1.161x the samples of this copy (upsampled)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz +0 dB, 220 Hz +0 dB, 440 Hz +0 dB, 880 Hz +0 dB, 1760 Hz +0 dB, 3520 Hz +1 dB, 7040 Hz -3 dB",
+    "length: this copy is shorter - it covers only 81% of CB2's 28 ms",
+    "leftover is tonal around 553 Hz: harmonic balance / interpolation differences",
+    "small blip at 18 ms, only in this copy: +60 dB jump in 1600-3200 Hz, 200-400 Hz, 3200-6400 Hz, 400-800 Hz, 6400-12800 Hz, 800-1600 Hz, 18 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "best",
+   "date": "1994-02",
+   "path": "spc/s/Sports Illustrated Championship Football & Baseball [All-American Championship Football] (1994-02)(Malibu)[SNES].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9914,
+   "effects": [
+    "resampled: CB2 stores the sound with 0.873x the samples of this copy (downsampled, 1.1x fewer samples), polarity inverted",
+    "bit depth: this copy has ~15-bit resolution; CB2 is 8-bit (quantisation noise ~43 dB below the signal)",
+    "EQ (CB2 relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz +0 dB, 220 Hz +0 dB, 440 Hz +0 dB, 880 Hz -0 dB, 1760 Hz -1 dB, 3520 Hz -5 dB, 7040 Hz -4 dB",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "small blip at 18 ms, only in this copy: +55 dB jump in 1600-3200 Hz, 200-400 Hz, 3200-6400 Hz, 400-800 Hz, 6400-12800 Hz, 800-1600 Hz, 3 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ]
+}
