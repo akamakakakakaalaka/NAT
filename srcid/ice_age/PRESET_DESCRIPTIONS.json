@@ -1,0 +1,115 @@
+{
+ "_note": "Measured from the 16 distinct samples in the Ice Age (GBA, GAX) 'Native Catalog Calibrated' SoundFont (37 entries; the rest repeat these payloads). 8-bit. Every sample is stored at 8,363 Hz, a tracker-style rate chosen by the ripper, so the band edge of ~4.2 kHz is an artefact of that rate. The '?' names are the ripper's guesses; key is the sample index used in COPIES.json and EFFECTS.json, and 'sf2' lists the SoundFont entries that share it.",
+ "0": {
+  "game": "Ice Age",
+  "name": "N0001 Pizzicato",
+  "sf2": "N0001-N0002",
+  "epe_path": "Orchestral -> Strings -> Pizzicato",
+  "description": "F4, 115 ms: a plucked string section, short and woody; strong fundamental and 2nd harmonic, little above. Loops the last 24 samples, so it hangs on as a faint buzz until the note ends."
+ },
+ "1": {
+  "game": "Ice Age",
+  "name": "N0003 Timpani",
+  "sf2": "N0003-N0004",
+  "epe_path": "Orchestral -> Percussion -> Timpani",
+  "description": "512 ms with a 24 ms attack and a slow −8 dB/s fall, looped from 140 ms: a soft timpani roll rather than a single hit (11 Hz amplitude flutter from the roll)."
+ },
+ "2": {
+  "game": "Ice Age",
+  "name": "N0005 Synth Kick",
+  "sf2": "N0005",
+  "epe_path": "Drums -> Kick -> Synth kick",
+  "description": "398 ms, instant attack and a fast −86 dB/s fall: a pitched electronic kick around D2 with an odd-harmonic, slightly square tone."
+ },
+ "3": {
+  "game": "Ice Age",
+  "name": "N0006 Tom",
+  "sf2": "N0006",
+  "epe_path": "Drums -> Toms -> Low tom",
+  "description": "312 ms, around C2, the pitch drops about 3 semitones as it decays: a deep tom with a pitch bend, mostly fundamental plus shell noise."
+ },
+ "4": {
+  "game": "Ice Age",
+  "name": "N0007 Snare-like Noise",
+  "sf2": "N0007",
+  "epe_path": "Drums -> Cymbals -> Crash / noise wash",
+  "description": "1.26 s of bright noise (centre 2.1 kHz) that swells in over 80 ms and barely decays, looped from 450 ms: a crash or wash rather than a snare. 5-bit (31 levels)."
+ },
+ "5": {
+  "game": "Ice Age",
+  "name": "N0008 Snare-like Noise",
+  "sf2": "N0008-N0009",
+  "epe_path": "Drums -> Snare -> Noise snare",
+  "description": "308 ms, instant attack and a −64 dB/s fall: a noisy snare with a fairly dark top (centre 1.5 kHz). 6-bit (38 levels)."
+ },
+ "6": {
+  "game": "Ice Age",
+  "name": "N0010 Sustained Synth",
+  "sf2": "N0010-N0012, N0036",
+  "epe_path": "Synth -> Pad -> Soft sine-like pad",
+  "description": "D4, ~1 s, swells in over 430 ms and holds: a smooth, nearly pure tone (2nd harmonic strongest, little else) with a slow 3.7 Hz vibrato, like a soft vocal or flute pad."
+ },
+ "7": {
+  "game": "Ice Age",
+  "name": "N0013 Flute",
+  "sf2": "N0013-N0015",
+  "epe_path": "Woodwinds -> Flute -> Flute",
+  "description": "F3, 323 ms with a short loop at the end: a mellow flute; strong 1st and 2nd harmonics and very little noise."
+ },
+ "8": {
+  "game": "Ice Age",
+  "name": "N0016 Strings",
+  "sf2": "N0016-N0024, N0037",
+  "epe_path": "Orchestral -> Strings -> String ensemble",
+  "description": "C#3, 524 ms, looped whole: a bowed string section with a rich, evenly falling harmonic series and a 4.8 Hz vibrato."
+ },
+ "9": {
+  "game": "Ice Age",
+  "name": "N0025 Sustained Synth",
+  "sf2": "N0025-N0026",
+  "epe_path": "Synth -> Lead -> Bright synth tone",
+  "description": "D4, 228 ms; the tone builds up over 175 ms then loops: a reedy, odd-harmonic synth voice (strong 4th and 11th harmonics)."
+ },
+ "10": {
+  "game": "Ice Age",
+  "name": "N0027 Sustained Synth",
+  "sf2": "N0027-N0028",
+  "epe_path": "Synth -> Waveform -> Single-cycle loop",
+  "description": "A 51 ms snippet with a 48-sample loop: a single-cycle waveform used as a sustained tone."
+ },
+ "11": {
+  "game": "Ice Age",
+  "name": "N0029 Brass",
+  "sf2": "N0029-N0031",
+  "epe_path": "Brass -> Section -> Brass section",
+  "description": "C4 (−28 c), ~1 s, 155 ms attack then held, looped from 500 ms: a brass section with a bright, even harmonic series and a 7 Hz vibrato."
+ },
+ "12": {
+  "game": "Ice Age",
+  "name": "N0032 Sustained Synth",
+  "sf2": "N0032",
+  "epe_path": "Synth -> Pad -> Breathy / noisy tone",
+  "description": "183 ms, unpitched to the tracker (pitch not detectable), quick 11 ms attack then looped from 77 ms: a breathy, noisy sustained tone."
+ },
+ "13": {
+  "game": "Ice Age",
+  "name": "N0033 Plucked Tone",
+  "sf2": "N0033",
+  "epe_path": "Plucked -> Mallet / pluck -> Short pluck",
+  "description": "D5 (+42 c), 130 ms, very fast −309 dB/s fall: a short pluck or mallet tone, almost pure fundamental with weak odd harmonics."
+ },
+ "14": {
+  "game": "Ice Age",
+  "name": "N0034 Plucked Tone",
+  "sf2": "N0034",
+  "epe_path": "Plucked -> Guitar -> Bright plucked string",
+  "description": "A2, 667 ms, fast attack and a −45 dB/s fall: a bright plucked string (guitar or bass-like) with a flat, buzzy upper spectrum."
+ },
+ "15": {
+  "game": "Ice Age",
+  "name": "N0035 Snare-like Noise",
+  "sf2": "N0035",
+  "epe_path": "Drums -> Snare -> Reverse / swelled noise",
+  "description": "176 ms of bright noise (centre 2.3 kHz) that swells in over 85 ms and stops sharply: a reversed or gated snare-like burst."
+ }
+}
