@@ -1,0 +1,249 @@
+{
+ "_note": "Measured from the samples as stored in the Iridion 3D (#0-23) and Iridion II (#24-40) GAX SoundFonts: 8-bit. The SoundFonts' sample rates are the ripper's tuning rates (the rate that makes the root key sound right). Iridion 3D's pitched samples are all at 3,516 Hz, so the stored band edge (1.76 kHz) is a tuning artefact, not the real bandwidth. Timings are as played at the root key; the drums with rates of 70-150 kHz are stored slowed down and played many times faster.",
+ "0": {
+  "game": "Iridion 3D",
+  "name": "Iridion Pad",
+  "epe_path": "Synth -> Pad -> Analog-style warm pad",
+  "description": "A1, 8.5 s one-shot, 13 ms attack then a slow level swell (dips about 4 dB in the middle and comes back): a breathing pad. Even harmonic falloff (2nd -7 dB, 3rd -15 dB, then a flat -15 to -19 dB shelf), so it is bright for a pad; band reaches 1.8 kHz."
+ },
+ "1": {
+  "game": "Iridion 3D",
+  "name": "Genesis Piano",
+  "epe_path": "Keys -> Piano -> Soft / layered piano pad",
+  "description": "A2, a 21 s sustain with a 23 ms attack and almost no decay: a piano-like tone with the decay removed, used as a held keyboard pad. Smooth, falling harmonics (-12 to -30 dB over the 2nd-8th), no noise."
+ },
+ "2": {
+  "game": "Iridion 3D",
+  "name": "Genesis Bass",
+  "epe_path": "Synth -> Synth Bass -> Slow-swell resonant bass",
+  "description": "A3, 13.9 s, swells to full level over 2.3 s. The 2nd harmonic is louder than the fundamental and the 6th-7th are almost as strong: a hollow, resonant analog tone. About 18% noise in the tone."
+ },
+ "3": {
+  "game": "Iridion 3D",
+  "name": "Choir",
+  "epe_path": "Vocal -> Choir -> 'Aah' choir",
+  "description": "A1, 1.5 s, swells in over 330 ms and fades 16 dB by the end. Almost a pure fundamental (2nd -13 dB, 3rd -22 dB, 4th -31 dB): a dark, soft 'aah' choir with a little breath noise."
+ },
+ "4": {
+  "game": "Iridion 3D",
+  "name": "Orchestra Hit",
+  "epe_path": "Orchestral -> Hits -> Orchestra hit",
+  "description": "Unpitched stab, 1.9 s, peak at 310 ms and a fast decay (-24 dB/s, -39 dB at the end): the classic sampled orchestra hit (brass and strings chord with a room tail)."
+ },
+ "5": {
+  "game": "Iridion 3D",
+  "name": "Prawl Piano",
+  "epe_path": "Keys -> Piano -> Acoustic piano (short)",
+  "description": "A2, 1.2 s, 6.5 ms attack and a -30 dB/s decay: a plucked piano note with a natural fall. Strong 2nd-3rd harmonics (-7 and -5 dB): a bright, hard piano."
+ },
+ "6": {
+  "game": "Iridion 3D",
+  "name": "Strings",
+  "epe_path": "Orchestral -> Strings -> String ensemble (slow)",
+  "description": "A1 (+32 c, i.e. tuned a third of a semitone sharp), 3.5 s, swells in over 390 ms and holds: a slow-bowed ensemble. Uneven harmonics (3rd louder than 2nd) and 15% bow noise."
+ },
+ "7": {
+  "game": "Iridion 3D",
+  "name": "Tizien Bass",
+  "epe_path": "Synth -> Synth Bass -> Formant / vocal synth bass (\"Tizien\")",
+  "description": "Tuned to C1 (-38 c), 3.0 s with a loop over the whole sample, swells in over 480 ms. The 5th harmonic is the loudest and the 2nd-3rd are almost gone (-36 and -41 dB): a vowel-like, nasal formant bass. Most of its energy is unpitched (noise share 1.0), so it reads as a buzzy, gritty growl."
+ },
+ "8": {
+  "game": "Iridion 3D",
+  "name": "Pwa Bass",
+  "epe_path": "Synth -> Synth Bass -> Resonant 'Pwa' bass",
+  "description": "A3, 3.6 s, 140 ms swell then steady. The 6th harmonic is the strongest and the 1st-2nd are close behind: a hollow, resonant filter-sweep tone ('pwa')."
+ },
+ "9": {
+  "game": "Iridion 3D",
+  "name": "Synth Pad",
+  "epe_path": "Synth -> Pad -> Bright saw pad",
+  "description": "A1 (+22 c), 1.2 s, 13 ms attack, slow fall (-1.6 dB/s). Strong upper harmonics (-10 to -17 dB up to the 8th) and a high flatness for a pad: a bright, buzzy sawtooth-style pad."
+ },
+ "10": {
+  "game": "Iridion 3D",
+  "name": "Synth Strings",
+  "epe_path": "Synth -> Strings -> Synth strings (sustain segment)",
+  "description": "A2, 0.9 s, 23 ms attack and a flat level: a sustain segment of a synth-string tone. Smooth harmonic falloff (-12 to -29 dB over the 2nd-8th), very clean (no noise)."
+ },
+ "11": {
+  "game": "Iridion 3D",
+  "name": "Piano",
+  "epe_path": "Keys -> Piano -> Piano (sustained)",
+  "description": "A1, 5.0 s, 260 ms to peak and a very slow fall (-0.6 dB/s): a long piano note with the attack softened. Even harmonics (-13 to -22 dB)."
+ },
+ "12": {
+  "game": "Iridion 3D",
+  "name": "Short Bass",
+  "epe_path": "Synth -> Synth Bass -> Formant bass (short)",
+  "description": "Tuned to C1 (-38 c), 541 ms. Same harmonic shape as Tizien Bass (5th harmonic loudest, 2nd-3rd missing) but cut short: a short, buzzy formant bass hit."
+ },
+ "13": {
+  "game": "Iridion 3D",
+  "name": "Cymbal 2",
+  "epe_path": "Cymbals -> Crash -> Crash cymbal",
+  "description": "Unpitched, 3.0 s, 26 ms attack, -9 dB/s decay, -35 dB by the end: a full crash with its tail. Noise-like (flatness 0.43), centred at 1.1 kHz as stored."
+ },
+ "14": {
+  "game": "Iridion 3D",
+  "name": "Snare",
+  "epe_path": "Drums -> Snare -> Tight acoustic snare",
+  "description": "65 ms as played (stored slowed ~32x), instant attack and a very fast fall (-453 dB/s): a short, dry snare with the ring cut off. About half noise (snare wires), half shell tone."
+ },
+ "15": {
+  "game": "Iridion 3D",
+  "name": "Tom",
+  "epe_path": "Drums -> Tom -> Low tom (deep)",
+  "description": "D1 (+32 c), 1.2 s, 12 ms attack, -26 dB/s decay: a deep, boomy tom. Almost a pure fundamental; 42% noise from the stick and head."
+ },
+ "16": {
+  "game": "Iridion 3D",
+  "name": "Shin'en Guitar",
+  "epe_path": "Guitar -> Electric Guitar -> Clean / chorus guitar (\"Shin'en Guitar\")",
+  "description": "A1, 92.5 s, rises slowly to its peak at 23 s: a long guitar-like tone with a very slow swell (a held, reversed or volume-swelled guitar). Harmonics fall evenly (-8 to -22 dB)."
+ },
+ "17": {
+  "game": "Iridion 3D",
+  "name": "Cymbal 1",
+  "epe_path": "Cymbals -> Crash -> Crash cymbal (long)",
+  "description": "Unpitched, 2.0 s, 26 ms attack and a slow -3.7 dB/s decay, only -10 dB at the end: a long, washy crash or splash with its tail cut. Centred at 1.2 kHz as stored."
+ },
+ "18": {
+  "game": "Iridion 3D",
+  "name": "Pew Bass",
+  "epe_path": "Synth -> Synth Bass -> Slow-swell 'Pew' bass",
+  "description": "A#2, 6.2 s, swells to full level at 4.9 s then falls 6 dB/s: a slow, swelling synth bass. Even harmonics (-6 to -21 dB), band to 4.4 kHz."
+ },
+ "19": {
+  "game": "Iridion 3D",
+  "name": "Hi-Hat",
+  "epe_path": "Drums -> Hi-Hat -> Closed hi-hat",
+  "description": "27 ms as played (stored slowed ~32x), 0.5 ms attack, falls 1,500 dB/s: a very short closed hat tick. Noise only (flatness 0.67), centred near 28 kHz as stored."
+ },
+ "20": {
+  "game": "Iridion 3D",
+  "name": "Tiew Bass",
+  "epe_path": "Synth -> Synth Bass -> Slow-swell 'Tiew' bass",
+  "description": "A#1 (-8 c), 5.0 s, 1.1 s swell and a slow fall: a soft synth bass with a long rise. Almost flat harmonics (-6 to -12 dB up to the 8th): a bright, sawtooth-like tone."
+ },
+ "21": {
+  "game": "Iridion 3D",
+  "name": "Kick",
+  "epe_path": "Drums -> Kick -> Electronic / sampled kick",
+  "description": "186 ms as played, 46 ms to peak, then falls 278 dB/s: a round, boomy kick with a soft click. Mostly noise (81%) at the attack and a low body around D#1."
+ },
+ "22": {
+  "game": "Iridion 3D",
+  "name": "Bass",
+  "epe_path": "Synth -> Synth Bass -> Sub bass",
+  "description": "C2 (+7 c), 1.6 s, 53 ms attack, -4.7 dB/s fall: a dark, round bass that is almost a pure sine (2nd harmonic -15 dB). Most of the leftover is noise."
+ },
+ "23": {
+  "game": "Iridion 3D",
+  "name": "Ride Cymbal",
+  "epe_path": "Cymbals -> Ride -> Ride cymbal",
+  "description": "Unpitched, 1.75 s with a loop, 37 ms attack and a -6.7 dB/s decay: a ride with its ping and wash. Centred at 740 Hz as stored."
+ },
+ "24": {
+  "game": "Iridion II",
+  "name": "Guitar",
+  "epe_path": "Guitar -> Electric Guitar -> Clean electric guitar",
+  "description": "A3, 2.7 s, 70 ms attack and an almost flat level: a held clean guitar tone. The 2nd harmonic is louder than the fundamental (by 15 dB) and odd harmonics are weak: a hollow, octave-heavy tone; band to 8.8 kHz."
+ },
+ "25": {
+  "game": "Iridion II",
+  "name": "Snare",
+  "epe_path": "Drums -> Snare -> Electronic snare",
+  "description": "204 ms at 44.1 kHz, 30 ms to peak, -127 dB/s fall: a full snare with body and a short tail. Tonal body (flatness 0.004) centred at 1.6 kHz."
+ },
+ "26": {
+  "game": "Iridion II",
+  "name": "Synth Bass 2",
+  "epe_path": "Synth -> Synth Bass -> Analog synth bass (looped)",
+  "description": "G#1 (-8 c), 294 ms with a sustain loop, 250 ms to peak: a smooth analog bass. Strong 1st-2nd harmonics (2nd -2 dB) and a fast falloff above: a round, fat tone with some noise (34%)."
+ },
+ "27": {
+  "game": "Iridion II",
+  "name": "Piano",
+  "epe_path": "Keys -> Piano -> Bright piano (short)",
+  "description": "A4, 362 ms one-shot, 4 ms attack, -3 dB/s: a short, plucked piano note. The 3rd harmonic is louder than the 2nd and even harmonics above the 4th are weak (-44 to -60 dB): a clean, almost hollow tone."
+ },
+ "28": {
+  "game": "Iridion II",
+  "name": "Kick",
+  "epe_path": "Drums -> Kick -> Tight electronic kick",
+  "description": "117 ms at 44.1 kHz, 0.4 ms attack, -227 dB/s: a short, punchy kick with a click; band to 8.6 kHz."
+ },
+ "29": {
+  "game": "Iridion II",
+  "name": "Galactic",
+  "epe_path": "Synth -> Lead -> Hollow square lead (\"Galactic\")",
+  "description": "A4, 513 ms with a sustain loop, 200 ms swell: odd harmonics are almost all there and even harmonics above the 4th are missing (5th -51 dB, 7th -48 dB but 6th/8th about -5 dB). A bright, hollow pulse/square-like lead; band to 8.8 kHz."
+ },
+ "30": {
+  "game": "Iridion II",
+  "name": "Strings",
+  "epe_path": "Orchestral -> Strings -> String ensemble (looped)",
+  "description": "A3 (-8 c), 619 ms with a long sustain loop, 170 ms swell, -5.6 dB/s: a bowed ensemble. Smooth harmonics (-9 to -28 dB), very clean."
+ },
+ "31": {
+  "game": "Iridion II",
+  "name": "Overdrive Guitar",
+  "epe_path": "Guitar -> Electric Guitar -> Overdrive / distortion guitar",
+  "description": "A1 (-8 c), 460 ms with a sustain loop, 16 ms attack, -24 dB/s: an overdriven guitar note. 2nd harmonic louder than the fundamental and very noisy upper band (flatness 0.45): a crunchy, distorted tone; band to 6.7 kHz."
+ },
+ "32": {
+  "game": "Iridion II",
+  "name": "Synth Strings",
+  "epe_path": "Synth -> Strings -> Synth strings (looped)",
+  "description": "A3, 786 ms with a long loop, 45 ms attack, -5.4 dB/s: a smooth synth string. Harmonics fall evenly (-9 to -22 dB)."
+ },
+ "33": {
+  "game": "Iridion II",
+  "name": "Snare 2",
+  "epe_path": "Drums -> Snare -> Snare (body)",
+  "description": "321 ms as played, 13 ms to peak, -105 dB/s: a snare with a tonal body and a long ring (centroid 650 Hz as played)."
+ },
+ "34": {
+  "game": "Iridion II",
+  "name": "Timpani",
+  "epe_path": "Orchestral -> Timpani -> Timpani",
+  "description": "B2 (-8 c), 358 ms one-shot, 200 ms to peak and still at -3 dB at the end: a timpani roll or swell cut short. Pure fundamental with 80% noise (mallet and head)."
+ },
+ "35": {
+  "game": "Iridion II",
+  "name": "Bass",
+  "epe_path": "Synth -> Synth Bass -> Formant bass (short loop)",
+  "description": "Tuned to C1 (-38 c), 108 ms with a sustain loop, -113 dB/s fall: a short attack and loop of a buzzy formant bass (the 5th harmonic is the strongest after the fundamental)."
+ },
+ "36": {
+  "game": "Iridion II",
+  "name": "Hi-Hat",
+  "epe_path": "Drums -> Hi-Hat -> Closed hi-hat (tick)",
+  "description": "24 ms as played (stored slowed ~34x), 8 ms to peak: a very short closed hat tick, centred near 58 kHz as stored."
+ },
+ "37": {
+  "game": "Iridion II",
+  "name": "Ride Cymbal",
+  "epe_path": "Cymbals -> Ride -> Ride cymbal (ping)",
+  "description": "65 ms as played (stored slowed ~34x), 14 ms to peak, -65 dB/s: the ping of a ride with very little wash; still at -9 dB at the cut."
+ },
+ "38": {
+  "game": "Iridion II",
+  "name": "Synth Bass F#2",
+  "epe_path": "Synth -> Synth Bass -> Formant bass (F#)",
+  "description": "F#1 (+22 c), 133 ms with a sustain loop, 72 ms to peak: a short buzzy bass. The 6th harmonic is almost as strong as the fundamental and the 2nd-3rd are weak: the same formant family as the other 'Synth Bass' samples, at another pitch."
+ },
+ "39": {
+  "game": "Iridion II",
+  "name": "Synth Bass A1",
+  "epe_path": "Synth -> Synth Bass -> Formant bass (A)",
+  "description": "Tuned to C1 (-38 c), 225 ms with a sustain loop, 120 ms to peak, very slow fall: a buzzy formant bass. 5th harmonic -8 dB, 2nd-3rd almost missing (-29 and -47 dB): a nasal, vowel-like bass."
+ },
+ "40": {
+  "game": "Iridion II",
+  "name": "Reed",
+  "epe_path": "Wind -> Reed -> Reed / oboe-like",
+  "description": "A3 (+12 c), 469 ms with a long sustain loop, 13 ms attack, -12.6 dB/s: a reed tone. The 2nd harmonic is louder than the fundamental and the 4th is strong: a nasal, double-reed (oboe-like) colour; band to 13.8 kHz."
+ }
+}
