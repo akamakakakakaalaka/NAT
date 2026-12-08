@@ -9,3 +9,4 @@ tools/gbarun
 __pycache__/
 tools/gbs2wav
 tools/sm83dis
+tools/gsfcov

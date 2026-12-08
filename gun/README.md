@@ -51,3 +51,28 @@ render instead. Emulation is deterministic, so a loop repeats its audio:
 
 29 songs loop (13.8–102 s; intros up to 5.3 s, except track 30's 23.5 s first pass). Tracks 0 and 2 are
 long one-shots (22.6 s, 103 s), and 21–26 are jingles (3–7 s).
+
+## Which driver build it is
+
+The public GSF rips zero every byte the music never touches, so comparing them with a full ROM makes
+the sound-effect and control code look unique to the full ROM. For a fair comparison the set was
+blanked the same way: `tools/gsfcov` recorded every ROM byte executed or read while each of the 37
+songs played for 240 s, and `tools/gsfblank.py` zeroed the rest. The blanked library keeps 1.47 MB of
+the 16 MB ROM (1.1 MB compressed), and all 37 songs render byte-identical to the full-ROM set.
+
+Against the other GUN GSF sets, instruction by instruction, over the code both sets keep:
+
+| set | date | identical |
+| --- | --- | --- |
+| Shaman King: Master of Spirits (BSOE) | 2004-11-09 | 99.2% |
+| Shaman King: Master of Spirits 2 (B2ME) | 2005-08-02 | 99.2% |
+| Yu-Gi-Oh! GX Duel Academy (BYGJ) | 2005-11-13 | 98.2% |
+| Tennis no Ouji-sama 2004 (B4GJ) | 2004-03-18 | 97.4% |
+| Yu-Gi-Oh! Ultimate Masters 2006 (BY6J) | 2006-02-23 | 97.1% |
+
+Every remaining "difference" is a literal-pool word (an address constant read as an instruction),
+which changes only because the driver sits at a different address in each game. Of the 2,908
+instructions the set keeps, all but 48 appear in at least one other GSF set, and those 48 are all such
+address constants. Animal Yokochou uses the same 2004–2006 16-track build as the Shaman King and late
+Yu-Gi-Oh! games. Its songs also play correctly when Yu-Gi-Oh! GX's song and instrument data is swapped
+in, with the same pitch, timing and levels.
