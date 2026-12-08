@@ -30,8 +30,8 @@ their games, so 38 samples are distinct.
 
 | # | game | sample | earliest copy before the game | date | verdict (scan score) | source product (sheet credit on a copy) |
 |---|---|---|---|---|---|---|
-| 13 | 3D | Cymbal 2 | *Final Fight* (Amiga) mod | 1991 | probably same, altered (weak: 0.68) | none (the Amiga game is not credited) |
-| 17 | 3D | Cymbal 1 | *Final Fight* (Amiga) mod, the same sample as #13 | 1991 | probably same, altered (weak: 0.65) | none |
+| 13 | 3D | Cymbal 2 | *Final Fight* (Amiga) mod | 1991 | probably same, altered (weak: 0.71) | none (the Amiga game is not credited) |
+| 17 | 3D | Cymbal 1 | *Final Fight* (Amiga) mod, the same sample as #13 | 1991 | probably same, altered (weak: 0.67) | none |
 | 15 | 3D | Tom | *TaleSpin* (Genesis) | 1992 | probably same, altered (0.890) | none found; also *Greendog* (Genesis, 1992-12-07), *Burning Rubber* (Amiga, 1993) |
 | 14 | 3D | Snare | *Chuck Rock 2* (Amiga) `chuck2end.mod` | 1993 | same recording, with differences (0.938) | none found; also *Sports Illustrated Championship Football & Baseball* (SNES, 1994-02) and 36 more copies, mostly SNES and PS1 |
 | 21 | 3D | Kick | *Fantastic Voyage* (Amiga) `FANTASTIC_V_BRAIN.MOD` | 1994 | identical (1.000) | none |
