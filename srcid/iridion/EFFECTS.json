@@ -1,0 +1,245 @@
+{
+ "_note": "What differs between the Iridion sample and each copy (Iridion's version relative to the copy).",
+ "4": [
+  {
+   "tag": "first",
+   "date": "1996",
+   "path": "VGM Rips/Arcade/Capcom/X-Men vs Street Fighter (CP System II)",
+   "verdict": "same recording, with differences",
+   "scan": 0.8984,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.624x the samples of this copy (downsampled, 1.6x fewer samples), polarity inverted",
+    "band limit: Iridion 3D keeps only up to ~1758 Hz; this copy has content up to ~2816 Hz (everything above 1758 Hz removed by the downsampling / low-pass)",
+    "volume: Iridion 3D fades out by -25 dB towards the end (fade-out added or faster decay)",
+    "decay: Iridion 3D -21 dB/s vs this copy -5 dB/s",
+    "length: Iridion 3D is cut at 1917 ms; this copy runs 3902 ms (Iridion 3D truncated)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2000-02-10",
+   "path": "psf/v/Vagrant Story (2000-02-10)(Square)[PS1].7z",
+   "verdict": "same recording, with differences (candidate covers 71% of the sample)",
+   "scan": 0.8884,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.270x the samples of this copy (downsampled, 3.7x fewer samples), polarity inverted",
+    "band limit: Iridion 3D keeps only up to ~1758 Hz; this copy has content up to ~5714 Hz (everything above 1758 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Iridion 3D is 8-bit (quantisation noise ~42 dB below the signal)",
+    "EQ (Iridion 3D relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz -1 dB, 220 Hz +0 dB, 440 Hz +0 dB, 880 Hz -3 dB",
+    "volume: Iridion 3D fades out by -26 dB towards the end (fade-out added or faster decay)",
+    "attack time: Iridion 3D 80 ms vs this copy 149 ms",
+    "decay: Iridion 3D -21 dB/s vs this copy -81 dB/s",
+    "length: this copy is shorter - it covers only 71% of Iridion 3D's 1917 ms",
+    "event at 36-42 ms: differs in both (leftover 115% of the sound there, centred ~439 Hz)",
+    "leftover is tonal around 20 Hz: harmonic balance / interpolation differences",
+    "small blip at 1356 ms, only in this copy: +72 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 16 dB below the main sound (click / splice / thump)",
+    "small blip at 36 ms, only in Iridion 3D: +11 dB jump in 100-200 Hz, 9 dB below the main sound (click / splice / thump)",
+    "small blip at 1592 ms, only in Iridion 3D: +10 dB jump in 200-400 Hz, 50-100 Hz, 3 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "13": [
+  {
+   "tag": "first (credited pass)",
+   "date": "1991",
+   "path": "Game Mods/Final Fight (Amiga, 1991)/Final_Fight-Lost-in-Time.mod",
+   "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
+   "scan": 0.7084,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.927x the samples of this copy (downsampled, 1.1x fewer samples)",
+    "EQ (Iridion 3D relative to this copy, per octave band): 55 Hz -11 dB, 110 Hz -2 dB, 220 Hz +1 dB, 440 Hz +0 dB, 880 Hz +2 dB",
+    "volume: Iridion 3D fades out by -22 dB towards the end (fade-out added or faster decay)",
+    "decay: Iridion 3D -9 dB/s vs this copy -39 dB/s",
+    "length: this copy is shorter - it covers only 77% of Iridion 3D's 2965 ms",
+    "event at 120-120 ms: differs in both (leftover 42% of the sound there, centred ~1172 Hz)",
+    "event at 155-161 ms: differs in both (leftover 37% of the sound there, centred ~1214 Hz)",
+    "leftover is tonal around 1400 Hz: harmonic balance / interpolation differences",
+    "small blip at 2257 ms, only in this copy: +72 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 12 dB below the main sound (click / splice / thump)",
+    "small blip at 1356 ms, only in Iridion 3D: +11 dB jump in 50-100 Hz, 20 dB below the main sound (click / splice / thump)",
+    "small blip at 882 ms, only in Iridion 3D: +11 dB jump in 50-100 Hz, 21 dB below the main sound (click / splice / thump)",
+    "small blip at 1010 ms, only in this copy: +11 dB jump in 50-100 Hz, 20 dB below the main sound (click / splice / thump)",
+    "(6 more blips of the same kind)"
+   ]
+  }
+ ],
+ "14": [
+  {
+   "tag": "first",
+   "date": "1993",
+   "path": "Game Mods/Chuck Rock 2 (Amiga, 1993)/chuck2end.mod",
+   "verdict": "same recording, with differences (candidate covers 52% of the sample)",
+   "scan": 0.9379,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.670x the samples of this copy (downsampled, 1.5x fewer samples)",
+    "band limit: Iridion 3D keeps only up to ~56259 Hz; this copy has content up to ~20000 Hz (everything above 56259 Hz removed by the downsampling / low-pass)",
+    "decay: Iridion 3D -554 dB/s vs this copy -2494 dB/s",
+    "length: this copy is shorter - it covers only 53% of Iridion 3D's 65 ms",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "harmonics (Iridion 3D minus copy, dB): +0 -1 +5 -1 +1 +2 +1 -4",
+    "small blip at 34 ms, only in this copy: +62 dB jump in 1600-3200 Hz, 200-400 Hz, 3200-6400 Hz, 400-800 Hz, 6400-12800 Hz, 800-1600 Hz, 9 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1999-07-22",
+   "path": "psf/m/Misadventures of Tron Bonne [Tron ni Kobun - RockMan Dash Series] (1999-07-22)(Capcom)[PS1].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9725,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.349x the samples of this copy (downsampled, 2.9x fewer samples), polarity inverted",
+    "band limit: Iridion 3D keeps only up to ~56259 Hz; this copy has content up to ~20000 Hz (everything above 56259 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Iridion 3D is 8-bit (quantisation noise ~38 dB below the signal)",
+    "length: Iridion 3D is cut at 65 ms; this copy runs 76 ms (Iridion 3D truncated)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "15": [
+  {
+   "tag": "first",
+   "date": "1992",
+   "path": "VGM Rips/Sega Genesis/TaleSpin",
+   "verdict": "probably same recording, altered (candidate covers 51% of the sample)",
+   "scan": 0.8905,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 1.153x the samples of this copy (upsampled), polarity inverted",
+    "this copy is duller than Iridion 3D (content only to ~976 Hz vs Iridion 3D ~1733 Hz) - it is a more degraded copy, not the source of Iridion 3D's version",
+    "EQ (Iridion 3D relative to this copy, per octave band): 55 Hz +3 dB, 110 Hz +6 dB, 220 Hz -1 dB, 440 Hz -9 dB, 880 Hz +0 dB",
+    "volume: Iridion 3D fades out by -24 dB towards the end (fade-out added or faster decay)",
+    "decay: Iridion 3D -26 dB/s vs this copy -145 dB/s",
+    "length: this copy is shorter - it covers only 52% of Iridion 3D's 1166 ms",
+    "event at 0-24 ms: differs in both (leftover 43% of the sound there, centred ~366 Hz)",
+    "event at 36-84 ms: only in SBM sample (leftover 33% of the sound there, centred ~402 Hz)",
+    "leftover is tonal around 41 Hz: harmonic balance / interpolation differences",
+    "harmonics (Iridion 3D minus copy, dB): +0 -2 -1 -6 -2 -4 -4 -2",
+    "small blip at 591 ms, only in this copy: +76 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 6 dB below the main sound (click / splice / thump)",
+    "small blip at 209 ms, only in Iridion 3D: +9 dB jump in 100-200 Hz, 14 dB below the main sound (click / splice / thump)",
+    "small blip at 728 ms, only in Iridion 3D: +8 dB jump in 100-200 Hz, 22 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1993",
+   "path": "Game Mods/Burning Rubber (Amiga, 1993)/ingame1(aga).mod",
+   "verdict": "probably same recording, altered (candidate covers 54% of the sample)",
+   "scan": 0.9021,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.353x the samples of this copy (downsampled, 2.8x fewer samples), polarity inverted",
+    "band limit: Iridion 3D keeps only up to ~1733 Hz; this copy has content up to ~3163 Hz (everything above 1733 Hz removed by the downsampling / low-pass)",
+    "EQ (Iridion 3D relative to this copy, per octave band): 55 Hz +3 dB, 110 Hz +6 dB, 220 Hz +0 dB, 440 Hz -3 dB, 880 Hz -3 dB",
+    "volume: Iridion 3D fades out by -24 dB towards the end (fade-out added or faster decay)",
+    "decay: Iridion 3D -26 dB/s vs this copy -147 dB/s",
+    "length: this copy is shorter - it covers only 55% of Iridion 3D's 1166 ms",
+    "event at 60-72 ms: differs in both (leftover 31% of the sound there, centred ~418 Hz)",
+    "leftover is tonal around 41 Hz: harmonic balance / interpolation differences",
+    "small blip at 627 ms, only in this copy: +57 dB jump in 100-200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 39 dB below the main sound (click / splice / thump)",
+    "small blip at 728 ms, only in Iridion 3D: +8 dB jump in 100-200 Hz, 22 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "17": [
+  {
+   "tag": "first (credited pass)",
+   "date": "1991",
+   "path": "Game Mods/Final Fight (Amiga, 1991)/Final_Fight-Lost-in-Time.mod",
+   "verdict": "probably same recording, altered",
+   "scan": 0.6717,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 0.927x the samples of this copy (downsampled, 1.1x fewer samples)",
+    "EQ (Iridion 3D relative to this copy, per octave band): 55 Hz -10 dB, 110 Hz -2 dB, 220 Hz +1 dB, 440 Hz +0 dB, 880 Hz +2 dB",
+    "volume: Iridion 3D fades out by -16 dB towards the end (fade-out added or faster decay)",
+    "leftover is tonal around 1400 Hz: harmonic balance / interpolation differences",
+    "small blip at 1356 ms, only in Iridion 3D: +17 dB jump in 50-100 Hz, 18 dB below the main sound (click / splice / thump)",
+    "small blip at 882 ms, only in Iridion 3D: +11 dB jump in 50-100 Hz, 21 dB below the main sound (click / splice / thump)",
+    "small blip at 1829 ms, only in Iridion 3D: +10 dB jump in 200-400 Hz, 50-100 Hz, 21 dB below the main sound (click / splice / thump)",
+    "small blip at 1774 ms, only in Iridion 3D: +10 dB jump in 100-200 Hz, 14 dB below the main sound (click / splice / thump)",
+    "(3 more blips of the same kind)"
+   ]
+  }
+ ],
+ "21": [
+  {
+   "tag": "first",
+   "date": "1994",
+   "path": "Game Mods/Fantastic Voyage (Amiga, 1994)/FANTASTIC_V_BRAIN.MOD",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Iridion 3D stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "36": [
+  {
+   "tag": "first (credited pass)",
+   "date": "2006-03-20",
+   "path": "2sf/m/Metroid Prime - Hunters (2006-03-20)(NST)(Nintendo)[NDS].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.715,
+   "effects": [
+    "resampled: Iridion II stores the sound with 0.875x the samples of this copy (downsampled, 1.1x fewer samples), polarity inverted",
+    "bit depth: this copy has ~16-bit resolution; Iridion II is 8-bit (quantisation noise ~40 dB below the signal)",
+    "length: Iridion II is cut at 24 ms; this copy runs 30 ms (Iridion II truncated)",
+    "leftover is tonal around 63949 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "37": [
+  {
+   "tag": "first",
+   "date": "2003-01",
+   "path": "gax/Crash Bandicoot 2 - N-Tranced",
+   "verdict": "same recording, with differences (candidate covers 81% of the sample)",
+   "scan": 0.9146695539423949,
+   "effects": [
+    "resampled: Iridion II stores the sound with 1.000x the samples of this copy (same sample count)",
+    "EQ (Iridion II relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz +0 dB, 220 Hz -0 dB, 440 Hz -1 dB, 880 Hz -5 dB, 1760 Hz -2 dB, 3520 Hz +14 dB, 7040 Hz +21 dB",
+    "decay: Iridion II -114 dB/s vs this copy -140 dB/s",
+    "length: this copy is shorter - it covers only 82% of Iridion II's 65 ms",
+    "event at 48-54 ms: differs in both (leftover 100% of the sound there, centred ~23401 Hz)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  },
+  {
+   "tag": "first (credited pass)",
+   "date": "1996",
+   "path": "VGM Rips/Arcade/Capcom/X-Men vs Street Fighter (CP System II)",
+   "verdict": "probably same recording, altered",
+   "scan": 0.7004,
+   "effects": [
+    "resampled: Iridion II stores the sound with 0.885x the samples of this copy (downsampled, 1.1x fewer samples), polarity inverted",
+    "EQ (Iridion II relative to this copy, per octave band): 55 Hz -0 dB, 110 Hz -0 dB, 220 Hz -0 dB, 440 Hz -0 dB, 880 Hz +0 dB, 1760 Hz +1 dB, 3520 Hz +4 dB, 7040 Hz +5 dB",
+    "decay: Iridion II -114 dB/s vs this copy -135 dB/s",
+    "length: Iridion II is cut at 65 ms; this copy runs 98 ms (Iridion II truncated)",
+    "leftover is tonal around 66043 Hz: harmonic balance / interpolation differences",
+    "small blip at 51 ms, only in Iridion II: +14 dB jump in 1600-3200 Hz, 800-1600 Hz, 38 dB below the main sound (click / splice / thump)",
+    "small blip at 45 ms, only in Iridion II: +10 dB jump in 200-400 Hz, 400-800 Hz, 800-1600 Hz, 35 dB below the main sound (click / splice / thump)",
+    "small blip at 27 ms, only in this copy: +9 dB jump in 400-800 Hz, 39 dB below the main sound (click / splice / thump)",
+    "small blip at 56 ms, only in Iridion II: +9 dB jump in 200-400 Hz, 400-800 Hz, 30 dB below the main sound (click / splice / thump)",
+    "(2 more blips of the same kind)"
+   ]
+  },
+  {
+   "tag": "closest",
+   "date": "2000",
+   "path": "Game Mods/Deus Ex (PC∕DOS, 2000)/MJ12.it",
+   "verdict": "same recording, with differences",
+   "scan": 0.821,
+   "effects": [
+    "resampled: Iridion II stores the sound with 0.665x the samples of this copy (downsampled, 1.5x fewer samples), polarity inverted",
+    "band limit: Iridion II keeps only up to ~74154 Hz; this copy has content up to ~20000 Hz (everything above 74154 Hz removed by the downsampling / low-pass)",
+    "EQ (Iridion II relative to this copy, per octave band): 55 Hz -1 dB, 110 Hz -1 dB, 220 Hz -1 dB, 440 Hz -0 dB, 880 Hz +0 dB, 1760 Hz +3 dB, 3520 Hz +7 dB, 7040 Hz +10 dB",
+    "decay: Iridion II -114 dB/s vs this copy -155 dB/s",
+    "length: Iridion II is cut at 65 ms; this copy runs 218 ms (Iridion II truncated)",
+    "event at 54-54 ms: differs in both (leftover 147% of the sound there, centred ~49147 Hz)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "small blip at 51 ms, only in Iridion II: +14 dB jump in 1600-3200 Hz, 200-400 Hz, 400-800 Hz, 800-1600 Hz, 38 dB below the main sound (click / splice / thump)",
+    "small blip at 45 ms, only in Iridion II: +9 dB jump in 200-400 Hz, 800-1600 Hz, 35 dB below the main sound (click / splice / thump)",
+    "small blip at 30 ms, only in this copy: +9 dB jump in 400-800 Hz, 44 dB below the main sound (click / splice / thump)",
+    "small blip at 17 ms, only in this copy: +8 dB jump in 400-800 Hz, 800-1600 Hz, 41 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ]
+}

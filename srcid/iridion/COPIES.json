@@ -1,0 +1,423 @@
+{
+ "_note": "Confirmed copies (deep verdict probably-same or better) of each Iridion sample in other games; sample index = PRESET_DESCRIPTIONS.json key. Dates: Iridion 3D 2001-05-29, Iridion II 2003-05-29.",
+ "4": {
+  "game": "Iridion 3D",
+  "name": "Orchestra Hit",
+  "copies": [
+   {
+    "date": "1996",
+    "archive": "Arcade/Capcom/X-Men vs Street Fighter (CP System II)",
+    "verdict": "same recording, with differences",
+    "scan": 0.898
+   },
+   {
+    "date": "1996-03-25",
+    "archive": "Arcade/Capcom/Street Fighter Alpha 2, Zero 2 (CP System II)",
+    "verdict": "same recording, with differences",
+    "scan": 0.924
+   },
+   {
+    "date": "1997",
+    "archive": "Arcade/Capcom/Marvel Super Heroes vs Street Fighter (CP System II)",
+    "verdict": "same recording, with differences",
+    "scan": 0.898
+   },
+   {
+    "date": "1997",
+    "archive": "FIFA - Road to World Cup 98 (1997)(Electronic Arts)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 86% of the sample)",
+    "scan": 0.888
+   },
+   {
+    "date": "1997-04-25",
+    "archive": "PAL - Shinken Densetsu (1997-04-25)(Fill-in-Cafe)(Tohoku Shinsha)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.918
+   },
+   {
+    "date": "1998",
+    "archive": "Dead or Alive++ (Arcade)(1998)(Tecmo)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.91
+   },
+   {
+    "date": "1998-04-23",
+    "archive": "Speed Power Gunbike (1998-04-23)(Inti Creates)(Sony Music)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.894
+   },
+   {
+    "date": "1998-10-29",
+    "archive": "Zen Super Robot Taisen - Denshi Daihyakka (1998-10-29)(-)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.937
+   },
+   {
+    "date": "1999-12-02",
+    "archive": "Legend of Dragoon, The (1999-12-02)(SCE Japan)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.979
+   },
+   {
+    "date": "2000-02-10",
+    "archive": "Vagrant Story (2000-02-10)(Square)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 71% of the sample)",
+    "scan": 0.888
+   }
+  ]
+ },
+ "11": {
+  "game": "Iridion 3D",
+  "name": "Piano",
+  "copies": [
+   {
+    "date": "?",
+    "archive": "gax/Finding Nemo",
+    "verdict": "identical",
+    "scan": 1.0
+   }
+  ]
+ },
+ "13": {
+  "game": "Iridion 3D",
+  "name": "Cymbal 2",
+  "copies": [
+   {
+    "date": "1991",
+    "archive": "Final Fight (Amiga, 1991)/Final_Fight-Lost-in-Time.mod",
+    "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
+    "scan": 0.708
+   }
+  ]
+ },
+ "14": {
+  "game": "Iridion 3D",
+  "name": "Snare",
+  "copies": [
+   {
+    "date": "1993",
+    "archive": "Chuck Rock 2 (Amiga, 1993)/chuck2end.mod",
+    "verdict": "same recording, with differences (candidate covers 52% of the sample)",
+    "scan": 0.938
+   },
+   {
+    "date": "1994-02",
+    "archive": "Sports Illustrated Championship Football & Baseball [All-American Championship Football] (1994-02)(Malibu)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 74% of the sample)",
+    "scan": 0.923
+   },
+   {
+    "date": "1994-11-18",
+    "archive": "Dream Basketball - Dunk & Hoop (1994-11-18)(-)(Human)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 81% of the sample)",
+    "scan": 0.892
+   },
+   {
+    "date": "1995-02-19",
+    "archive": "Majin Tensei II - Spiral Nemesis (1995-02-19)(Atlus)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 47% of the sample)",
+    "scan": 0.883
+   },
+   {
+    "date": "1996",
+    "archive": "SNK Neo Geo/Waku Waku 7",
+    "verdict": "probably same recording, altered",
+    "scan": 0.888
+   },
+   {
+    "date": "1996-03-29",
+    "archive": "Bishoujo Senshi Sailor Moon Super S - Zenin Sanka!! Shuyaku Soudatsusen (1996-03-29)(Monolith)(Angel)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 34% of the sample)",
+    "scan": 0.955
+   },
+   {
+    "date": "1996-03-29",
+    "archive": "Angelique Special (1996-03-29)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.924
+   },
+   {
+    "date": "1996-05-03",
+    "archive": "Pandora Project - The Logic Master (1996-05-03)(NK System)(Team Bughouse)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.923
+   },
+   {
+    "date": "1996-05-31",
+    "archive": "Idol Promotion - Suzuki Yumie (1996-05-31)(-)(Allumer)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.97
+   },
+   {
+    "date": "1996-11-01",
+    "archive": "Arc the Lad II (1996-11-01)(G-Craft, Winds)(SCE)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.917
+   },
+   {
+    "date": "1997-02-28",
+    "archive": "Fushigi no Kuni no Angelique (1997-02-28)(-)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.924
+   },
+   {
+    "date": "1997-10-31",
+    "archive": "Crash Bandicoot 2 - Cortex Strikes Back [Crash Bandicoot 2 - Cortex no Gyakushuu!] (1997-10-31)(Naughty Dog)(SCE America)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.935
+   },
+   {
+    "date": "1997-11-06",
+    "archive": "Granstream Saga, The [Granstream Denki - The Granstream Saga] (1997-11-06)(Quintet, Shade)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.976
+   },
+   {
+    "date": "1997-11-13",
+    "archive": "Kosodate Quiz My Angel (1997-11-13)(-)(Namco)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 51% of the sample)",
+    "scan": 0.973
+   },
+   {
+    "date": "1998",
+    "archive": "Cool Boarders Arcade Jam (Arcade)(1998)(-)(Tecmo)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 77% of the sample)",
+    "scan": 0.97
+   },
+   {
+    "date": "1998",
+    "archive": "Dengeki PS Disc 08 (1998)(-)(Media Works)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.956
+   },
+   {
+    "date": "1998-01-29",
+    "archive": "Back Gainer - Yomigaeru Yusha-tachi Hisho-hen Uragiri no Senjo (1998-01-29)(-)(Ving)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.984
+   },
+   {
+    "date": "1998-04-23",
+    "archive": "Thoroughbred Breeder - Sekai Seiha-hen (1998-04-23)(-)(Hect)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.954
+   },
+   {
+    "date": "1998-06-25",
+    "archive": "Cruis'n World (1998-06-25)(Midway)(Eurocom)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.89
+   },
+   {
+    "date": "1998-07-30",
+    "archive": "Angelique Duet (1998-07-30)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.931
+   },
+   {
+    "date": "1998-11-26",
+    "archive": "Eurasia Express Satsujin Jiken (1998-11-26)(System Sacom)(Enix)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.89
+   },
+   {
+    "date": "1999-02-05",
+    "archive": "Harvest Moon 64 [Bokujou Monogatari 2] [ut] (1999-02-05)(Toy Box Creative)(Pack-In-Soft)[N64].7z",
+    "verdict": "same recording, with differences (candidate covers 45% of the sample)",
+    "scan": 0.968
+   },
+   {
+    "date": "1999-02-25",
+    "archive": "Aoki Ookami to Shiroki Mejika IV - Genghis Khan (1999-02-25)(-)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.925
+   },
+   {
+    "date": "1999-03-18",
+    "archive": "Waku Puyo Dungeon - Ketteiban (1999-03-18)(-)(Compile)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 74% of the sample)",
+    "scan": 0.953
+   },
+   {
+    "date": "1999-03-25",
+    "archive": "Kosodate Quiz Motto My Angel (1999-03-25)(Microvision)(Namco)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 69% of the sample)",
+    "scan": 0.925
+   },
+   {
+    "date": "1999-03-26",
+    "archive": "Super Bowling [ut] (1999-03-26)(Athena)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 72% of the sample)",
+    "scan": 0.908
+   },
+   {
+    "date": "1999-05-28",
+    "archive": "Last Legion UX [ut] (1999-05-28)(Yuke's)(Hudson)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.881
+   },
+   {
+    "date": "1999-06-03",
+    "archive": "Segare Ijiri (1999-06-03)(Enix)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.91
+   },
+   {
+    "date": "1999-06-24",
+    "archive": "Persona 2 - Tsumi (1999-06-24)(Atlus)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.929
+   },
+   {
+    "date": "1999-06-29",
+    "archive": "Disney's Tarzan (1999-06-29)(Eurocom)(Disney Interactive)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 72% of the sample)",
+    "scan": 0.917
+   },
+   {
+    "date": "1999-07-22",
+    "archive": "Misadventures of Tron Bonne [Tron ni Kobun - RockMan Dash Series] (1999-07-22)(Capcom)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.973
+   },
+   {
+    "date": "1999-09-14",
+    "archive": "Purumui Purumui (1999-09-14)(F2 Company)(Culture Publishers)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 57% of the sample)",
+    "scan": 0.967
+   },
+   {
+    "date": "1999-09-30",
+    "archive": "Pixygarden (Escot.)(1999-09-30)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.959
+   },
+   {
+    "date": "1999-10-21",
+    "archive": "Cross Tantei Monogatari (1999-10-21)(WorkJam)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.948
+   },
+   {
+    "date": "2000",
+    "archive": "Crash Bash Demo [Crash Bandicoot Carnival] (2000)(Eurocom)(SCE America)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.908
+   },
+   {
+    "date": "2000-02-10",
+    "archive": "Neues (2000-02-10)(-)(Escot)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.954
+   },
+   {
+    "date": "2000-10-24",
+    "archive": "Mega Man Legends 2 [Rockman Dash 2 - Episode 2 - Ooinaru Isan] (2000-10-24)(Capcom Production Studio 2)(Capcom)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.917
+   },
+   {
+    "date": "2000-12-14",
+    "archive": "Dark Cloud (2000-12-14)(Level 5)(SCE)[PS2].7z",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.972
+   }
+  ]
+ },
+ "15": {
+  "game": "Iridion 3D",
+  "name": "Tom",
+  "copies": [
+   {
+    "date": "1992",
+    "archive": "Sega Genesis/TaleSpin",
+    "verdict": "probably same recording, altered (candidate covers 51% of the sample)",
+    "scan": 0.89
+   },
+   {
+    "date": "1992-12-07",
+    "archive": "Sega Genesis/Greendog - The Beached Surfer Dude",
+    "verdict": "probably same recording, altered (candidate covers 51% of the sample)",
+    "scan": 0.891
+   },
+   {
+    "date": "1993",
+    "archive": "Burning Rubber (Amiga, 1993)/ingame1(aga).mod",
+    "verdict": "probably same recording, altered (candidate covers 54% of the sample)",
+    "scan": 0.902
+   }
+  ]
+ },
+ "17": {
+  "game": "Iridion 3D",
+  "name": "Cymbal 1",
+  "copies": [
+   {
+    "date": "1991",
+    "archive": "Final Fight (Amiga, 1991)/Final_Fight-Lost-in-Time.mod",
+    "verdict": "probably same recording, altered",
+    "scan": 0.672
+   }
+  ]
+ },
+ "21": {
+  "game": "Iridion 3D",
+  "name": "Kick",
+  "copies": [
+   {
+    "date": "1994",
+    "archive": "Fantastic Voyage (Amiga, 1994)/FANTASTIC_V_BRAIN.MOD",
+    "verdict": "identical",
+    "scan": 1.0
+   }
+  ]
+ },
+ "36": {
+  "game": "Iridion II",
+  "name": "Hi-Hat",
+  "copies": [
+   {
+    "date": "2006-03-20",
+    "archive": "Metroid Prime - Hunters (2006-03-20)(NST)(Nintendo)[NDS].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.715
+   }
+  ]
+ },
+ "37": {
+  "game": "Iridion II",
+  "name": "Ride Cymbal",
+  "copies": [
+   {
+    "date": "1996",
+    "archive": "Arcade/Capcom/X-Men vs Street Fighter (CP System II)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.7
+   },
+   {
+    "date": "1997",
+    "archive": "Arcade/Capcom/Marvel Super Heroes vs Street Fighter (CP System II)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.7
+   },
+   {
+    "date": "1997-11-17 ",
+    "archive": "Arcade/Capcom/Rival Schools - United by Fate (ZN-2)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.721
+   },
+   {
+    "date": "2000",
+    "archive": "Deus Ex (PC∕DOS, 2000)/MJ12.it",
+    "verdict": "same recording, with differences",
+    "scan": 0.821
+   },
+   {
+    "date": "2003-01",
+    "archive": "gax/Crash Bandicoot 2 - N-Tranced",
+    "verdict": "same recording, with differences (candidate covers 81% of the sample)",
+    "scan": 0.915
+   }
+  ]
+ }
+}
