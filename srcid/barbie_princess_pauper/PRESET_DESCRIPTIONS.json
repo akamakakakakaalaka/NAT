@@ -1,0 +1,101 @@
+{
+ "_note": "Measured from the 14 distinct samples in the Barbie as The Princess and the Pauper (GBA, GAX) 'Native Sample Catalog' SoundFont (90 entries; the rest repeat these payloads). 8-bit. Every sample is stored at 8,363 Hz, a tracker-style rate chosen by the ripper, so the ~4.2 kHz band edge and the pitches (G2/G3 +22 cents) depend on that rate. The names after the N-numbers (pizz1, string1, ...) are the game's own instrument names. Key is the sample index used in COPIES.json and EFFECTS.json; 'sf2' lists the SoundFont entries that share it.",
+ "0": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0001 pizz1",
+  "sf2": "N0001-N0004",
+  "epe_path": "Orchestral -> Strings -> Pizzicato",
+  "description": "G2 (root key G2/G1), 1.04 s, looped 154-868 ms: a low string pizzicato with a strong fundamental and 2nd harmonic and almost nothing above 1.2 kHz. Its level pulses at about 8 Hz (10 dB), so the loop sounds like repeated plucks rather than one decaying note."
+ },
+ "1": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0005 string1",
+  "sf2": "N0005-N0029",
+  "epe_path": "Orchestral -> Strings -> Ensemble",
+  "description": "G2, 1.07 s, looped almost whole (49-1,054 ms): a full string section that swells in over half a second, with a warm, even harmonic series down to -24 dB at the 12th and ~7 Hz vibrato. Mapped to 25 SoundFont entries, the game's main pad."
+ },
+ "2": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0030 oboe1",
+  "sf2": "N0030-N0043",
+  "epe_path": "Orchestral -> Woodwinds -> Oboe",
+  "description": "G2, 0.90 s, looped 319-883 ms: a nasal double-reed tone with a weak fundamental (-27 dB) and strong 2nd-4th harmonics, attack 130 ms, steady level and ~8 Hz vibrato."
+ },
+ "3": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0044 harpsichord1",
+  "sf2": "N0044-N0048",
+  "epe_path": "Keyboards -> Harpsichord",
+  "description": "G2 (root G1), 0.79 s, looped 488-740 ms: a bright plucked keyboard tone with a jagged harmonic series reaching 4 kHz. It barely decays, so the loop sustains it like an organ."
+ },
+ "4": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0049 harp1",
+  "sf2": "N0049-N0053",
+  "epe_path": "Orchestral -> Harp",
+  "description": "G3, 357 ms, looped 178-344 ms: a plucked harp, sharp 8 ms attack falling 6 dB at once, then a near-pure tone (2nd harmonic -26 dB) held by the loop."
+ },
+ "5": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0054 piccolo1",
+  "sf2": "N0054-N0058",
+  "epe_path": "Orchestral -> Woodwinds -> Piccolo / Flute",
+  "description": "G3, 1.04 s, looped 399-998 ms: a pure, breathless flute tone (harmonics -9 to -13 dB, nothing above the 4th) that swells in over 450 ms, with ~9 Hz vibrato."
+ },
+ "6": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0059 crash1",
+  "sf2": "N0059-N0060",
+  "epe_path": "Drums -> Cymbals -> Crash",
+  "description": "1.10 s of bright noise (centre 3.1 kHz, flatness 0.22) that swells for 270 ms and does not decay, looped from 275 ms: a crash cymbal turned into a sustained wash."
+ },
+ "7": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0061 timpani1",
+  "sf2": "N0061-N0062",
+  "epe_path": "Orchestral -> Percussion -> Timpani",
+  "description": "813 ms, looped 85-698 ms: a low drum strike (centre 300 Hz) peaking at 80 ms and then held with an 11 Hz flutter, like a timpani roll."
+ },
+ "8": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0063 snaredrum7",
+  "sf2": "N0063-N0065",
+  "epe_path": "Drums -> Snare",
+  "description": "172 ms, root C4: a short snare hit, 5 ms attack, decaying about 59 dB/s with noise up to 4 kHz. Looped from 14 ms, so a long note buzzes. 7-bit (109 levels)."
+ },
+ "9": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0066 ice1",
+  "sf2": "N0066-N0068",
+  "epe_path": "Synth -> Bell / Glass pad",
+  "description": "G3, 1.19 s, looped 289-1,139 ms: a soft, almost pure sine-like tone (2nd harmonic -30 dB) that swells in over 280 ms with ~8.5 Hz vibrato; a glassy 'ice' pad, the game's own sound name."
+ },
+ "10": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0069 piano2",
+  "sf2": "N0069-N0072",
+  "epe_path": "Keyboards -> Piano -> Grand",
+  "description": "G3 (root G2), 1.76 s, looped 1,298-1,515 ms: an acoustic piano note, 90 ms to peak then falling 12 dB/s, with stretched upper partials (+25 cents at the 8th) as in a real string."
+ },
+ "11": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0073 choir2",
+  "sf2": "N0073-N0081",
+  "epe_path": "Vocals -> Choir -> Aahs",
+  "description": "G3 (root G4/G2), 3.87 s, looped 1,026-2,737 ms: a vowel choir that swells over 2.5 s, with a strong fundamental and 2nd harmonic, a formant near the 6th, 5 Hz vibrato. The longest sample in the set."
+ },
+ "12": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0082 orch1",
+  "sf2": "N0082-N0089",
+  "epe_path": "Orchestral -> Ensemble -> Tutti",
+  "description": "G2 (root G1), 1.60 s, looped almost whole (94-1,578 ms): a sustained orchestral chord or tutti, strings and winds together, with an uneven harmonic series and slow 3 Hz swell."
+ },
+ "13": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "N0090 tubular1",
+  "sf2": "N0090",
+  "epe_path": "Orchestral -> Percussion -> Tubular Bells",
+  "description": "G3 (perceived), 1.77 s, looped 1,434-1,696 ms: a struck chime, 27 ms attack, with almost no fundamental (-59 dB), strong inharmonic partials (up to ±89 cents off) and a 7 dB/s decay."
+ }
+}
