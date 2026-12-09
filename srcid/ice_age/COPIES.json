@@ -1,0 +1,595 @@
+{
+ "_note": "Confirmed copies (deep verdict probably-same or better) of each Ice Age sample in other games; sample index = PRESET_DESCRIPTIONS.json key. Ice Age (GBA) date: 2002-03-18. Entries in GAX games (Ice Age's engine) are marked gax.",
+ "0": {
+  "game": "Ice Age",
+  "name": "Pizzicato",
+  "copies": [
+   {
+    "date": "1988-09",
+    "archive": "Arcade/Taito/Top Landing (Air System)",
+    "verdict": "same recording, with differences",
+    "scan": 0.979
+   },
+   {
+    "date": "1992-02",
+    "archive": "Super Smash T.V. (1992-02)(Williams)(Beam)(Nintendo)[SNES].7z",
+    "verdict": "identical",
+    "scan": 0.907
+   },
+   {
+    "date": "1993",
+    "archive": "Starfox (SNES, 1993)/credits.IT",
+    "verdict": "identical",
+    "scan": 1.0
+   },
+   {
+    "date": "1993-02-21",
+    "archive": "Star Fox (1993-02-21)(Argonaut)(Nintendo)[SNES].7z",
+    "verdict": "identical",
+    "scan": 1.0
+   },
+   {
+    "date": "1994",
+    "archive": "Hero Quest 2 (Amiga, 1994)/notthesame.mod",
+    "verdict": "same recording, with differences",
+    "scan": 0.895
+   },
+   {
+    "date": "1994-03-31",
+    "archive": "Young Merlin (1994-03-31)(Westwood)(Virgin)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.891
+   },
+   {
+    "date": "1994-04-15",
+    "archive": "Sega Genesis/Urusei Yatsura - Dear My Friends (Sega CD)",
+    "verdict": "same recording, with differences",
+    "scan": 0.897
+   },
+   {
+    "date": "1994-07-15",
+    "archive": "Samsara Naga 2 (1994-07-15)(Victor)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.912
+   },
+   {
+    "date": "1995",
+    "archive": "Tower of Souls (Amiga, 1995)/SeelenTurm-0-Titel.mod",
+    "verdict": "identical",
+    "scan": 0.908
+   },
+   {
+    "date": "1995",
+    "archive": "Cooly Skunk (1995)(Ukiyotei)(Visit)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.931
+   },
+   {
+    "date": "1995-01",
+    "archive": "Might and Magic III - Isles of Terra (1995-01)(New World Computing)(-)(FCI)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.877
+   },
+   {
+    "date": "1995-06-30",
+    "archive": "Arc the Lad (1995-06-30)(G-Craft, Winds)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.892
+   },
+   {
+    "date": "1996-08-02",
+    "archive": "Mortal Kombat II (1996-08-02)(Midway)(Probe)(Acclaim Japan)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.906
+   },
+   {
+    "date": "1999-06-17",
+    "archive": "Ore no Shikabane o Koete Yuke (1999-06-17)(Alfa System)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.892
+   },
+   {
+    "date": "2003",
+    "archive": "Finding Nemo",
+    "verdict": "identical (same sample data as the Crash Bandicoot 2 copy, b8aa2d52b1ac)",
+    "scan": 1.0,
+    "gax": true
+   },
+   {
+    "date": "2003-01",
+    "archive": "Crash Bandicoot 2 - N-Tranced",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true
+   },
+   {
+    "date": "2004",
+    "archive": "Shrek 2",
+    "verdict": "identical (same sample data as the Crash Bandicoot 2 copy, b8aa2d52b1ac)",
+    "scan": 1.0,
+    "gax": true
+   }
+  ]
+ },
+ "1": {
+  "game": "Ice Age",
+  "name": "Timpani",
+  "copies": [
+   {
+    "date": "1992-12-06",
+    "archive": "Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.742
+   },
+   {
+    "date": "1993",
+    "archive": "Starfox (SNES, 1993)/andross.IT",
+    "verdict": "same recording, with differences",
+    "scan": 0.775
+   },
+   {
+    "date": "1993-02-21",
+    "archive": "Star Fox (1993-02-21)(Argonaut)(Nintendo)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.774
+   },
+   {
+    "date": "1993-12-10",
+    "archive": "Romancing SaGa 2 (1993-12-10)(Square)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.728
+   },
+   {
+    "date": "1994",
+    "archive": "Horde, The (PC∕DOS, 1994)/03 - Battle Theme.MOD",
+    "verdict": "probably same recording, altered",
+    "scan": 0.698
+   },
+   {
+    "date": "1994-04-28",
+    "archive": "Ranma 1-2 - Chougi Ranbu Hen (1994-04-28)(Atelier Double)(Shogakukan)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.782
+   },
+   {
+    "date": "1995",
+    "archive": "- Soundtrack -/Super Mario World 2 (SNES, 1995)/29. Credits.it",
+    "verdict": "same recording, with differences",
+    "scan": 0.772
+   },
+   {
+    "date": "1995",
+    "archive": "Super Mario World 2 (SNES, 1995)/ending part 2.it",
+    "verdict": "same recording, with differences",
+    "scan": 0.775
+   },
+   {
+    "date": "1995",
+    "archive": "Star Fox 2 (Prototype) (1995)(Argonaut)(-)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.774
+   },
+   {
+    "date": "1999-05-27",
+    "archive": "Lunar 2 - Eternal Blue (1999-05-27)(Game Arts, Studio Alex)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.71
+   }
+  ]
+ },
+ "2": {
+  "game": "Ice Age",
+  "name": "Synth Kick",
+  "copies": [
+   {
+    "date": "1993-12-24",
+    "archive": "Shin Momotarou Densetsu (1993-12-24)(-)(Hudson)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.879
+   },
+   {
+    "date": "1994-02-03",
+    "archive": "SNK Neo Geo/Art of Fighting 2",
+    "verdict": "same recording, with differences (candidate covers 82% of the sample)",
+    "scan": 0.946
+   },
+   {
+    "date": "1994-10-28",
+    "archive": "SNK Neo Geo/Samurai Shodown II",
+    "verdict": "same recording, with differences",
+    "scan": 0.962
+   },
+   {
+    "date": "1994-12-09",
+    "archive": "Kikuni Masahiko Jirushi - Warau Fukei-san Pachi-Slot Hunter (1994-12-09)(Media Entertainment)(Human)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 28% of the sample)",
+    "scan": 0.878
+   },
+   {
+    "date": "1995-01",
+    "archive": "Arcade/Capcom/Quiz Tonosama no Yabou 2 - Zenkoku Ban (CP System)",
+    "verdict": "same recording, with differences",
+    "scan": 0.979
+   },
+   {
+    "date": "1995-12-28",
+    "archive": "Sangokushi Eiketsuden (1995-12-28)(-)(Koei)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 66% of the sample)",
+    "scan": 0.979
+   },
+   {
+    "date": "1996-07-19",
+    "archive": "Umi no Nushi Tsuri (1996-07-19)(Yuu Yuu)(Pack-In-Video)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.944
+   },
+   {
+    "date": "1996-10-25",
+    "archive": "SNK Neo Geo/Samurai Shodown IV - Amakusa's Revenge",
+    "verdict": "same recording, with differences",
+    "scan": 0.936
+   },
+   {
+    "date": "1997",
+    "archive": "Dengeki PS Disc 03 (1997)(-)(Media Works)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.963
+   },
+   {
+    "date": "1997-01-17",
+    "archive": "Bushi Seiryuuden - Futari no Yuusha (1997-01-17)(Game Freak)(T&E)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.934
+   },
+   {
+    "date": "1997-02-28",
+    "archive": "Turok - Dinosaur Hunter [Jikku Senshi Turok] (1997-02-28)(Iguana)(Acclaim)[N64].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.9
+   },
+   {
+    "date": "1998",
+    "archive": "Dark Vengeance (Windows, 1998)/(song1).xm",
+    "verdict": "same recording, with differences (candidate covers 60% of the sample)",
+    "scan": 0.98
+   },
+   {
+    "date": "1998-12-23",
+    "archive": "Momotarou Densetsu (1998-12-23)(Hudson)(Make)(Hudson)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 83% of the sample)",
+    "scan": 0.99
+   },
+   {
+    "date": "1998-12-23",
+    "archive": "Tower Dream 2 (1998-12-23)(Crea-Tech)(Axela)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.963
+   },
+   {
+    "date": "1999-01-01",
+    "archive": "Power Soukoban (1999-01-01)(Atelier Double)(Nintendo)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 67% of the sample)",
+    "scan": 0.933
+   },
+   {
+    "date": "1999-02-25",
+    "archive": "Kunoichi Torimonochou (1999-02-25)(Polestar)(GMF)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.894
+   },
+   {
+    "date": "1999-06-24",
+    "archive": "Persona 2 - Tsumi (1999-06-24)(Atlus)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "2000-04-07",
+    "archive": "Daikatana [ut] (2000-04-07)(Ion Storm)(Kemco)(Kemco)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.959
+   },
+   {
+    "date": "2000-10-05",
+    "archive": "Khamrai (2000-10-05)(TamTam)(Namco)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.914
+   },
+   {
+    "date": "2001",
+    "archive": "Uplink (PC∕DOS, 2001)/Timelord - Mystique Part II.s3m",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.925
+   },
+   {
+    "date": "2001-10-05",
+    "archive": "Pocky & Rocky with Betty [Kiki KaiKai Advance] (2001-10-05)(Taito)(Altron)(Altron)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.99
+   },
+   {
+    "date": "2001-11-30",
+    "archive": "Okuman Chouja Game - Nottori Daisakusen! (2001-11-30)(Mobile21)(Takara)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.898
+   },
+   {
+    "date": "2001-12-20",
+    "archive": "Tokimeki Memorial 3 - Yakusoku no Ano Basho de (2001-12-20)(KCE Tokyo)(Konami)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "2002-01-31",
+    "archive": "Saikyou Toudai Shogi Special (2002-01-31)(NCS)(Mycom)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.983
+   }
+  ]
+ },
+ "3": {
+  "game": "Ice Age",
+  "name": "Tom",
+  "copies": [
+   {
+    "date": "1995-12-28",
+    "archive": "Sangokushi Eiketsuden (1995-12-28)(-)(Koei)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 86% of the sample)",
+    "scan": 0.985
+   },
+   {
+    "date": "1996-07-19",
+    "archive": "Umi no Nushi Tsuri (1996-07-19)(Yuu Yuu)(Pack-In-Video)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.937
+   },
+   {
+    "date": "1998-05-28",
+    "archive": "Lunar 1 - Silver Star Story (1998-05-28)(Game Arts, Studio Alex)(Alfa System)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.943
+   },
+   {
+    "date": "1998-07",
+    "archive": "Arcade/Capcom/Street Fighter Alpha 3, Zero 3 (CP System II)",
+    "verdict": "same recording, with differences",
+    "scan": 0.945
+   },
+   {
+    "date": "1999-06-24",
+    "archive": "Persona 2 - Tsumi (1999-06-24)(Atlus)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.935
+   },
+   {
+    "date": "1999-12-02",
+    "archive": "Legend of Dragoon, The (1999-12-02)(SCE Japan)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.947
+   },
+   {
+    "date": "1999-12-02",
+    "archive": "Daikoukai Jidai IV - Porto Estado (1999-12-02)(-)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.942
+   },
+   {
+    "date": "2000-01-06",
+    "archive": "Summon Night (2000-01-06)(Flight-Plan)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.949
+   },
+   {
+    "date": "2000-03-23",
+    "archive": "Seireiki Rayblade (2000-03-23)(Winkysoft)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.897
+   },
+   {
+    "date": "2000-08-03",
+    "archive": "Orphen - Scion of Sorcery [Sorcerous Stabber Orphen] (2000-08-03)(Shade)(Kadokawa Shoten)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.932
+   },
+   {
+    "date": "2001-05-31",
+    "archive": "Sengoku Mugen (2001-05-31)(Alpha Unit)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.945
+   },
+   {
+    "date": "2001-07-21",
+    "archive": "Mario Kart - Super Circuit [Mario Kart Advance] (2001-07-21)(Intelligent Systems)(Nintendo)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.957
+   },
+   {
+    "date": "2001-10-05",
+    "archive": "Pocky & Rocky with Betty [Kiki KaiKai Advance] (2001-10-05)(Taito)(Altron)(Altron)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.939
+   },
+   {
+    "date": "2001-11-29",
+    "archive": "Abarenbou Princess (2001-11-29)(-)(Kadokawa)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.94
+   },
+   {
+    "date": "2002-01-31",
+    "archive": "Saikyou Toudai Shogi Special (2002-01-31)(NCS)(Mycom)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.935
+   },
+   {
+    "date": "2004",
+    "archive": "Codename - Kids Next Door - Operation S.O.D.A.",
+    "verdict": "same recording, with differences",
+    "scan": 0.948,
+    "gax": true
+   },
+   {
+    "date": "2005",
+    "archive": "everGirl",
+    "verdict": "same recording, with differences",
+    "scan": 0.948,
+    "gax": true
+   }
+  ]
+ },
+ "4": {
+  "game": "Ice Age",
+  "name": "Snare-like No",
+  "copies": [
+   {
+    "date": "1995-07-21",
+    "archive": "Castlevania - Dracula X [Akumajou Dracula XX] [Castlevania - Vampire's Kiss] (1995-07-21)(KCE Osaka)(Konami)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 67% of the sample)",
+    "scan": 0.914
+   },
+   {
+    "date": "2003",
+    "archive": "Finding Nemo",
+    "verdict": "same recording, with differences (candidate covers 67% of the sample)",
+    "scan": 0.914,
+    "gax": true
+   }
+  ]
+ },
+ "5": {
+  "game": "Ice Age",
+  "name": "Snare-like No",
+  "copies": [
+   {
+    "date": "1995-07-21",
+    "archive": "Castlevania - Dracula X [Akumajou Dracula XX] [Castlevania - Vampire's Kiss] (1995-07-21)(KCE Osaka)(Konami)[SNES].7z",
+    "verdict": "identical",
+    "scan": 1.0
+   },
+   {
+    "date": "2003",
+    "archive": "Finding Nemo",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true
+   }
+  ]
+ },
+ "7": {
+  "game": "Ice Age",
+  "name": "Flute",
+  "copies": [
+   {
+    "date": "1999-03-11",
+    "archive": "Final Fantasy VI (1999-03-11)(Square)(Tose)(Square)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.989
+   }
+  ]
+ },
+ "8": {
+  "game": "Ice Age",
+  "name": "Strings",
+  "copies": [
+   {
+    "date": "1990-08",
+    "archive": "Arcade/Taito/Aqua Jack (Taito Z System)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.893
+   },
+   {
+    "date": "1991",
+    "archive": "Trex Warrior (Amiga, 1991)/03-trexendsequence.mod",
+    "verdict": "probably same recording, altered",
+    "scan": 0.946
+   },
+   {
+    "date": "1993",
+    "archive": "Starfox (SNES, 1993)/andross.IT",
+    "verdict": "identical",
+    "scan": 1.0
+   },
+   {
+    "date": "1993-02-21",
+    "archive": "Star Fox (1993-02-21)(Argonaut)(Nintendo)[SNES].7z",
+    "verdict": "identical",
+    "scan": 1.0
+   },
+   {
+    "date": "1994-07-15",
+    "archive": "Samsara Naga 2 (1994-07-15)(Victor)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.969
+   },
+   {
+    "date": "2002-10-29",
+    "archive": "Powerpuff Girls, The - Him and Seek",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true
+   }
+  ]
+ },
+ "9": {
+  "game": "Ice Age",
+  "name": "Sustained Syn",
+  "copies": [
+   {
+    "date": "2004",
+    "archive": "Shrek 2",
+    "verdict": "probably same recording, altered",
+    "scan": 0.939,
+    "gax": true
+   }
+  ]
+ },
+ "10": {
+  "game": "Ice Age",
+  "name": "Sustained Syn",
+  "copies": [
+   {
+    "date": "1991-11-21",
+    "archive": "Legend of Zelda, The - A Link to the Past [Zelda no Densetsu - Kamigami no Triforce] (1991-11-21)(Nintendo EAD)(Nintendo)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.968
+   },
+   {
+    "date": "1993",
+    "archive": "Starfox (SNES, 1993)/credits.IT",
+    "verdict": "same recording, with differences",
+    "scan": 0.977
+   },
+   {
+    "date": "1993-02-21",
+    "archive": "Star Fox (1993-02-21)(Argonaut)(Nintendo)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.976
+   },
+   {
+    "date": "1997",
+    "archive": "7th Legion (PC∕DOS, 1997)/BGM18.XM",
+    "verdict": "same recording, with differences",
+    "scan": 0.885
+   },
+   {
+    "date": "1999-02-11",
+    "archive": "Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.878
+   }
+  ]
+ },
+ "15": {
+  "game": "Ice Age",
+  "name": "Snare-like No",
+  "copies": [
+   {
+    "date": "2005-04",
+    "archive": "Maya the Bee - Sweet Gold",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true
+   }
+  ]
+ }
+}

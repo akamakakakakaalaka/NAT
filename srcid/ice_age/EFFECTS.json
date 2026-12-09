@@ -1,0 +1,280 @@
+{
+ "_note": "What differs between the Ice Age sample and each copy (Ice Age's version relative to the copy).",
+ "0": [
+  {
+   "tag": "first",
+   "date": "1988-09",
+   "path": "VGM Rips/Arcade/Taito/Top Landing (Air System)",
+   "verdict": "same recording, with differences",
+   "scan": 0.9787,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.681x the samples of this copy (downsampled, 1.5x fewer samples)",
+    "band limit: Ice Age keeps only up to ~3972 Hz; this copy has content up to ~6058 Hz (everything above 3972 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -5 dB, 110 Hz -3 dB, 220 Hz +0 dB, 440 Hz +1 dB, 880 Hz +1 dB, 1760 Hz +0 dB, 3520 Hz -6 dB",
+    "attack time: Ice Age 50 ms vs this copy 10 ms",
+    "decay: Ice Age -144 dB/s vs this copy -38 dB/s",
+    "length: Ice Age is cut at 115 ms; this copy runs 1750 ms (Ice Age truncated)",
+    "leftover is tonal around 310 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): +0 +0 -3 -2 -6 +3 -8 +1"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1995-06-30",
+   "path": "psf/a/Arc the Lad (1995-06-30)(G-Craft, Winds)(SCE)[PS1].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.892,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.286x the samples of this copy (downsampled, 3.5x fewer samples)",
+    "band limit: Ice Age keeps only up to ~3972 Hz; this copy has content up to ~8452 Hz (everything above 3972 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz +2 dB, 110 Hz +1 dB, 220 Hz -4 dB, 440 Hz +0 dB, 880 Hz -2 dB, 1760 Hz +1 dB, 3520 Hz -6 dB",
+    "attack time: Ice Age 50 ms vs this copy 10 ms",
+    "decay: Ice Age -144 dB/s vs this copy -84 dB/s",
+    "length: Ice Age is cut at 115 ms; this copy runs 145 ms (Ice Age truncated)",
+    "leftover is tonal around 1404 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "1": [
+  {
+   "tag": "first",
+   "date": "1992-12-06",
+   "path": "spc/f/Final Fantasy V (1992-12-06)(Square)[SNES].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.7423,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.010x the samples of this copy (same sample count)",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~41 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -2 dB, 110 Hz -1 dB, 220 Hz +1 dB, 440 Hz +0 dB, 880 Hz +2 dB, 1760 Hz +0 dB, 3520 Hz -3 dB",
+    "volume: Ice Age fades out by -26 dB towards the end (fade-out added or faster decay)",
+    "decay: Ice Age -10 dB/s vs this copy -26 dB/s",
+    "length: Ice Age is cut at 512 ms; this copy runs 966 ms (Ice Age truncated)",
+    "event at 323-502 ms: only in Ice Age sample (leftover 150% of the sound there, centred ~655 Hz)",
+    "leftover is tonal around 114 Hz: harmonic balance / interpolation differences",
+    "small blip at 306 ms, only in Ice Age: +19 dB jump in 50-100 Hz, 13 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1993",
+   "path": "Game Mods/Starfox (SNES, 1993)/andross.IT",
+   "verdict": "same recording, with differences",
+   "scan": 0.7747,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.000x the samples of this copy (same sample count)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~41 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -3 dB, 110 Hz -2 dB, 220 Hz +0 dB, 440 Hz +0 dB, 880 Hz +1 dB, 1760 Hz +1 dB, 3520 Hz -1 dB",
+    "volume: Ice Age fades out by -26 dB towards the end (fade-out added or faster decay)",
+    "decay: Ice Age -10 dB/s vs this copy -36 dB/s",
+    "length: Ice Age is cut at 512 ms; this copy runs 633 ms (Ice Age truncated)",
+    "event at 323-502 ms: differs in both (leftover 370% of the sound there, centred ~567 Hz)",
+    "leftover is tonal around 114 Hz: harmonic balance / interpolation differences",
+    "small blip at 306 ms, only in Ice Age: +19 dB jump in 50-100 Hz, 13 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "2": [
+  {
+   "tag": "first",
+   "date": "1993-12-24",
+   "path": "spc/s/Shin Momotarou Densetsu (1993-12-24)(-)(Hudson)[SNES].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.8787,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.398x the samples of this copy (upsampled)",
+    "this copy is duller than Ice Age (content only to ~2587 Hz vs Ice Age ~3077 Hz) - it is a more degraded copy, not the source of Ice Age's version",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~39 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -10 dB, 110 Hz -6 dB, 220 Hz -0 dB, 440 Hz +0 dB, 880 Hz +2 dB, 1760 Hz +4 dB",
+    "volume: first ~60 ms of Ice Age is -6 dB quieter (softened attack / fade-in)",
+    "decay: Ice Age -84 dB/s vs this copy -119 dB/s",
+    "length: Ice Age is cut at 398 ms; this copy runs 463 ms (Ice Age truncated)",
+    "leftover is tonal around 228 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): -14 -4 +0 -1 +2 +2 +4 +1"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2001-11-30",
+   "path": "gsf/o/Okuman Chouja Game - Nottori Daisakusen! (2001-11-30)(Mobile21)(Takara)[GBA].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.8983,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.823x the samples of this copy (downsampled, 1.2x fewer samples)",
+    "band limit: Ice Age keeps only up to ~3077 Hz; this copy has content up to ~5069 Hz (everything above 3077 Hz removed by the downsampling / low-pass)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -11 dB, 110 Hz -5 dB, 220 Hz +0 dB, 440 Hz -0 dB, 880 Hz +0 dB, 1760 Hz +3 dB",
+    "volume: Ice Age fades out by -17 dB towards the end (fade-out added or faster decay)",
+    "decay: Ice Age -84 dB/s vs this copy -223 dB/s",
+    "leftover is tonal around 228 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): -7 -3 +0 +2 +1 +3 +3 +2",
+    "small blip at 321 ms, only in this copy: +16 dB jump in 100-200 Hz, 1600-3200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 18 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "3": [
+  {
+   "tag": "first",
+   "date": "1995-12-28",
+   "path": "spc/s/Sangokushi Eiketsuden (1995-12-28)(-)(Koei)[SNES].7z",
+   "verdict": "same recording, with differences (candidate covers 86% of the sample)",
+   "scan": 0.9847,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.333x the samples of this copy (downsampled, 3.0x fewer samples), polarity inverted",
+    "this copy is duller than Ice Age (content only to ~828 Hz vs Ice Age ~1216 Hz) - it is a more degraded copy, not the source of Ice Age's version",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~45 dB below the signal)",
+    "volume: Ice Age fades out by -15 dB towards the end (fade-out added or faster decay)",
+    "attack time: Ice Age 30 ms vs this copy 79 ms",
+    "decay: Ice Age -146 dB/s vs this copy -355 dB/s",
+    "length: this copy is shorter - it covers only 87% of Ice Age's 312 ms",
+    "event at 0-18 ms: only in Ice Age sample (leftover 34% of the sound there, centred ~761 Hz)",
+    "event at 245-263 ms: only in Ice Age sample (leftover 49094% of the sound there, centred ~689 Hz)",
+    "leftover is tonal around 98 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): +0 -2 +0 +1 +5 +2 +2 +3"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1998-05-28",
+   "path": "psf/l/Lunar 1 - Silver Star Story (1998-05-28)(Game Arts, Studio Alex)(Alfa System)(Kadokawa Shoten)[PS1].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9431,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.500x the samples of this copy (downsampled, 2.0x fewer samples)",
+    "band limit: Ice Age keeps only up to ~1216 Hz; this copy has content up to ~3052 Hz (everything above 1216 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~45 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz +0 dB, 110 Hz +1 dB, 220 Hz +1 dB, 440 Hz -6 dB, 880 Hz -1 dB",
+    "volume: Ice Age fades out by -16 dB towards the end (fade-out added or faster decay)",
+    "decay: Ice Age -146 dB/s vs this copy -17 dB/s",
+    "length: Ice Age is cut at 312 ms; this copy runs 1279 ms (Ice Age truncated)",
+    "event at 239-275 ms: differs in both (leftover 42194% of the sound there, centred ~341 Hz)",
+    "leftover is tonal around 49 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): +0 -1 +0 +1 -5 -0 +1 +1"
+   ]
+  }
+ ],
+ "4": [
+  {
+   "tag": "first",
+   "date": "1995-07-21",
+   "path": "spc/c/Castlevania - Dracula X [Akumajou Dracula XX] [Castlevania - Vampire's Kiss] (1995-07-21)(KCE Osaka)(Konami)[SNES].7z",
+   "verdict": "same recording, with differences (candidate covers 67% of the sample)",
+   "scan": 0.9144,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.000x the samples of this copy (same sample count)",
+    "volume: Ice Age fades out by -29 dB towards the end (fade-out added or faster decay)",
+    "decay: Ice Age -6 dB/s vs this copy -126 dB/s",
+    "length: this copy is shorter - it covers only 68% of Ice Age's 1263 ms",
+    "event at 855-1256 ms: only in Ice Age sample (leftover 100% of the sound there, centred ~1683 Hz)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation",
+    "small blip at 841 ms, only in this copy: +70 dB jump in 1600-3200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 13 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "5": [
+  {
+   "tag": "first",
+   "date": "1995-07-21",
+   "path": "spc/c/Castlevania - Dracula X [Akumajou Dracula XX] [Castlevania - Vampire's Kiss] (1995-07-21)(KCE Osaka)(Konami)[SNES].7z",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "7": [
+  {
+   "tag": "first",
+   "date": "1999-03-11",
+   "path": "psf/f/Final Fantasy VI (1999-03-11)(Square)(Tose)(Square)[PS1].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.9888,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.860x the samples of this copy (downsampled, 1.2x fewer samples)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~46 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -2 dB, 110 Hz -1 dB, 220 Hz -0 dB, 440 Hz +0 dB, 880 Hz +3 dB, 1760 Hz +7 dB",
+    "leftover is tonal around 359 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): -1 +0 -0 +0 +2 +5 +4 +5"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "tag": "first",
+   "date": "1990-08",
+   "path": "VGM Rips/Arcade/Taito/Aqua Jack (Taito Z System)",
+   "verdict": "probably same recording, altered",
+   "scan": 0.8927,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.861x the samples of this copy (downsampled, 1.2x fewer samples)",
+    "band limit: Ice Age keeps only up to ~3315 Hz; this copy has content up to ~4855 Hz (everything above 3315 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~43 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz +3 dB, 110 Hz +3 dB, 220 Hz +1 dB, 440 Hz -1 dB, 880 Hz -5 dB, 1760 Hz -1 dB",
+    "attack time: Ice Age 60 ms vs this copy 10 ms",
+    "length: Ice Age is cut at 524 ms; this copy runs 10968 ms (Ice Age truncated)",
+    "leftover is tonal around 130 Hz: harmonic balance / interpolation differences",
+    "harmonics (Ice Age minus copy, dB): +0 -1 -4 -4 -4 -5 -5 -5"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1993",
+   "path": "Game Mods/Starfox (SNES, 1993)/andross.IT",
+   "verdict": "identical",
+   "scan": 0.9999,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.000x the samples of this copy (same sample count)",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~43 dB below the signal)",
+    "length: Ice Age is cut at 524 ms; this copy runs 746 ms (Ice Age truncated)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "tag": "first",
+   "date": "1991-11-21",
+   "path": "spc/l/Legend of Zelda, The - A Link to the Past [Zelda no Densetsu - Kamigami no Triforce] (1991-11-21)(Nintendo EAD)(Nintendo)[SNES].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9677,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.993x the samples of this copy (same sample count)",
+    "this copy is duller than Ice Age (content only to ~2622 Hz vs Ice Age ~4152 Hz) - it is a more degraded copy, not the source of Ice Age's version",
+    "bit depth: this copy has ~15-bit resolution; Ice Age is 8-bit (quantisation noise ~40 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -1 dB, 110 Hz -1 dB, 220 Hz +0 dB, 440 Hz +0 dB, 880 Hz +1 dB, 1760 Hz +3 dB",
+    "length: Ice Age is cut at 51 ms; this copy runs 380 ms (Ice Age truncated)",
+    "leftover is tonal around 545 Hz: harmonic balance / interpolation differences"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1999-02-11",
+   "path": "usf/m/Mario Artist Paint Studio (prototype)(1999-02-11)(Software Creations)(Nintendo)[N64].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.8783,
+   "effects": [
+    "resampled: Ice Age stores the sound with 0.962x the samples of this copy (downsampled, 1.0x fewer samples)",
+    "bit depth: this copy has ~16-bit resolution; Ice Age is 8-bit (quantisation noise ~40 dB below the signal)",
+    "EQ (Ice Age relative to this copy, per octave band): 55 Hz -8 dB, 110 Hz -6 dB, 220 Hz -2 dB, 440 Hz +0 dB, 880 Hz +2 dB, 1760 Hz +2 dB, 3520 Hz +0 dB",
+    "length: Ice Age is cut at 51 ms; this copy runs 5936 ms (Ice Age truncated)",
+    "leftover is tonal around 545 Hz: harmonic balance / interpolation differences",
+    "small blip at 37 ms, only in this copy: +9 dB jump in 50-100 Hz, 42 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "15": [
+  {
+   "tag": "fidelity",
+   "date": "2005-04",
+   "path": "gax/Maya the Bee - Sweet Gold",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Ice Age stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ]
+}
