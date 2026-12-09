@@ -1,0 +1,1912 @@
+{
+ "_note": "Confirmed copies (deep verdict probably-same or better) of each Barbie sample in other games; sample index = PRESET_DESCRIPTIONS.json key. Barbie as The Princess and the Pauper (GBA) date: 2004-09-09. Entries in GAX games (Barbie's engine) are marked gax.",
+ "2": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "oboe1",
+  "copies": [
+   {
+    "date": "1999-01-28",
+    "archive": "Machi - Unmei no Kousaten (1999-01-28)(-)(Chunsoft)[PS1].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.888
+   },
+   {
+    "date": "2002-04-26",
+    "archive": "Slot! Pro 2 Advance - Go Go Juggler & New Tairyou (2002-04-26)(-)(Telenet Japan)[GBA].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.952
+   },
+   {
+    "date": "2004-11",
+    "archive": "gax/Polar Express, The",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Bibi Blocksberg - Der Magische Hexenkreis (Germany)",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Looney Tunes Double Pack",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/That's So Raven 2 - Supernatural Style",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Batman Begins",
+    "verdict": "same recording, with differences [pure-tone evidence only]",
+    "scan": 0.922,
+    "gax": true,
+    "sample_hash": "e1424874ea43"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Shrek 2 - Beg for Mercy",
+    "verdict": "same recording, with differences [pure-tone evidence only]",
+    "scan": 0.922,
+    "gax": true,
+    "sample_hash": "e1424874ea43"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Ant Bully, The",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Cabbage Patch Kids - The Patch Puppy Rescue",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Sims 2, The - Pets",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Over the Hedge",
+    "verdict": "same recording, with differences [pure-tone evidence only]",
+    "scan": 0.922,
+    "gax": true,
+    "sample_hash": "e1424874ea43"
+   },
+   {
+    "date": "2007",
+    "archive": "gax/Enchanted - Once Upon Andalasia",
+    "verdict": "identical [pure-tone evidence only]",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "321954f8823d"
+   }
+  ]
+ },
+ "3": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "harpsichord1",
+  "copies": [
+   {
+    "date": "2000-01-06",
+    "archive": "Summon Night (2000-01-06)(Flight-Plan)(Banpresto)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.887
+   },
+   {
+    "date": "2004-11",
+    "archive": "gax/Polar Express, The",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0e07fdf8a78a"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0e07fdf8a78a"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0e07fdf8a78a"
+   }
+  ]
+ },
+ "4": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "harp1",
+  "copies": [
+   {
+    "date": "1995-04-19",
+    "archive": "Arcade/Konami/TwinBee Yahho! - Fushigi no Kuni de Ooabare!! (Konami GX)",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "1995-12-22",
+    "archive": "Metamor Panic - Doki Doki Youma Busters (1995-12-22)(Fill-in-Cafe)(Family Soft)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1996-06-14",
+    "archive": "Arabian Nights - Sabaku no Seirei Ou (1996-06-14)(Pandora Box)(Takara)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.944
+   },
+   {
+    "date": "1996-10-04",
+    "archive": "Suikoden - Tenmei no Chikai (1996-10-04)(-)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.956
+   },
+   {
+    "date": "1996-11-25",
+    "archive": "Killer Instinct Gold (1996-11-25)(Rare)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.951
+   },
+   {
+    "date": "1996-12-27",
+    "archive": "Daikoukai Jidai II (1996-12-27)(-)(Koei)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.992
+   },
+   {
+    "date": "1996-12-27",
+    "archive": "Shin Super Robot Taisen (1996-12-27)(Winkysoft)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.961
+   },
+   {
+    "date": "1997-03-28",
+    "archive": "Conveni, The - Ano Machi wo Dokusen Seyo (1997-03-28)(Masterpiece)(Human)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.992
+   },
+   {
+    "date": "1997-07-03",
+    "archive": "Angel Blade - Neo Tokyo Guardians (1997-07-03)(Nippon Ichi Software)(On Dimand)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.956
+   },
+   {
+    "date": "1997-08-07",
+    "archive": "Doukyuusei 2 (1997-08-07)(elf)(Banpresto)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1997-11-06",
+    "archive": "Granstream Saga, The [Granstream Denki - The Granstream Saga] (1997-11-06)(Quintet, Shade)(SCE)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1997-11-27",
+    "archive": "RPG Maker [RPG Tsukuru 3] (1997-11-27)(Kuusou Kagaku)(ASCII)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1997-11-27",
+    "archive": "Happy Hotel (1997-11-27)(-)(Tohoku Shinsha)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.983
+   },
+   {
+    "date": "1997-12-21",
+    "archive": "Yoshi's Story [Yoshi Story] (1997-12-21)(Nintendo EAD)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.978
+   },
+   {
+    "date": "1998",
+    "archive": "Dengeki PS Disc 06 (1998)(-)(Media Works)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1998",
+    "archive": "SNK Neo Geo/The Last Blade 2",
+    "verdict": "same recording, with differences",
+    "scan": 0.95
+   },
+   {
+    "date": "1998-02-26",
+    "archive": "''Butagee'' de Iin Janai (1998-02-26)(-)(Shangri-La)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.976
+   },
+   {
+    "date": "1998-04-02",
+    "archive": "Uno (1998-04-02)(Tose)(Media Quest)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1998-04-16",
+    "archive": "Brave Prove (1998-04-16)(DataWest)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1998-04-16",
+    "archive": "Bomberman Wars (1998-04-16)(Hudson)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.993
+   },
+   {
+    "date": "1998-05-28",
+    "archive": "Lunar 1 - Silver Star Story (1998-05-28)(Game Arts, Studio Alex)(Alfa System)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.964
+   },
+   {
+    "date": "1998-06-18",
+    "archive": "Another Memories (1998-06-18)(Starlight Marry)(Hearty Robin)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.975
+   },
+   {
+    "date": "1998-06-25",
+    "archive": "Masumon Kids - The Another World of The Master of Monsters (1998-06-25)(-)(Toshiba EMI)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1998-06-25",
+    "archive": "Slayers Royal (1998-06-25)(Onion Egg)(Japan Art Media)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "1998-08-27",
+    "archive": "King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "1998-09-17",
+    "archive": "Mikagura Shoujo Tanteidan (1998-09-17)(Human)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1998-10-15",
+    "archive": "Spectral Force 2 - Eien Naru Kiseki (1998-10-15)(-)(Idea Factory)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "1998-10-29",
+    "archive": "Zen Super Robot Taisen - Denshi Daihyakka (1998-10-29)(-)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.965
+   },
+   {
+    "date": "1998-11-30",
+    "archive": "Jade Cocoon - Story of the Tamamayu [Tamamayu Monogatari] (1998-11-30)(Genki)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "1998-12-04",
+    "archive": "Arcade/Asura Blade - Sword of Dynasty (Fuuki FG-3 System)",
+    "verdict": "same recording, with differences",
+    "scan": 0.957
+   },
+   {
+    "date": "1998-12-10",
+    "archive": "Gakkou wo Tsukurou!! 2 (1998-12-10)(Groove Box Japan)(Victor)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.975
+   },
+   {
+    "date": "1998-12-23",
+    "archive": "Momotarou Densetsu (1998-12-23)(Hudson)(Make)(Hudson)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "1998-12-24",
+    "archive": "Bakushō Jinsei 64: Mezase! Resort Ō [ut] (1998-12-24)(Taito)(Taito)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "1999",
+    "archive": "Dengeki PS Disc 19 (1999)(-)(Media Works)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1999",
+    "archive": "Civilization II (1999)(LTI Gray Matter)(Activision)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.989
+   },
+   {
+    "date": "1999-01-28",
+    "archive": "Digimon World (1999-01-28)(BEC)(Bandai)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.989
+   },
+   {
+    "date": "1999-03-01",
+    "archive": "Quinty (Prototype - quinty990301) (1999-03-01)(Game Freak)[SNES].7z",
+    "verdict": "identical",
+    "scan": 0.996
+   },
+   {
+    "date": "1999-04-09",
+    "archive": "Onegai Monster [ut] (1999-04-09)(Bottom Up)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "1999-04-15",
+    "archive": "Super Robot Taisen F Kanketsu-hen (1999-04-15)(Winkysoft)(Banpresto)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1999-06-11",
+    "archive": "Mario Golf [Mario Golf 64] (1999-06-11)(Camelot)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.973
+   },
+   {
+    "date": "1999-07-01",
+    "archive": "Slayers Royal 2 (1999-07-01)(Onion Egg)(Tose)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.993
+   },
+   {
+    "date": "1999-07-08",
+    "archive": "Vandal Hearts II [Vandal Hearts II - Tenjou no Mon] (1999-07-08)(Konami)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.971
+   },
+   {
+    "date": "1999-07-14",
+    "archive": "Ogre Battle 64 - Person of Lordly Caliber (1999-07-14)(Quest)(Nintendo)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "1999-08-05",
+    "archive": "Animetic Story Game Card Captor Sakura (1999-08-05)(Arika-Ancient)(Arika)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.994
+   },
+   {
+    "date": "1999-08-12",
+    "archive": "Real Robot Battle Line (1999-08-12)(Winkysoft)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.951
+   },
+   {
+    "date": "1999-09-09",
+    "archive": "Nobunaga no Yabou - Reppuuden (1999-09-09)(-)(Koei)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "1999-09-09",
+    "archive": "Star Ixiom (1999-09-09)(Kuusou Kagaku)(Namco)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.976
+   },
+   {
+    "date": "1999-10-28",
+    "archive": "Hyouryuu Ki - The Reportage Beyond the Sea (1999-10-28)(Mediamuse)(KSS)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.993
+   },
+   {
+    "date": "1999-11-18",
+    "archive": "Chrono Cross (1999-11-18)(Square)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.985
+   },
+   {
+    "date": "1999-12-02",
+    "archive": "Daikoukai Jidai IV - Porto Estado (1999-12-02)(-)(Koei)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.996
+   },
+   {
+    "date": "1999-12-03",
+    "archive": "Bomberman 64 - The Second Attack [Baku Bomberman 2] (1999-12-03)(Hudson)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.993
+   },
+   {
+    "date": "1999-12-16",
+    "archive": "Harvest Moon - Back to Nature [Bokujou Monogatari - Harvest Moon] (1999-12-16)(Tose)(Victor)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "1999-12-25",
+    "archive": "Goemon Mononoke Sugoroku (1999-12-25)(KCE Kobe)(Konami)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.956
+   },
+   {
+    "date": "2000-01-06",
+    "archive": "Summon Night (2000-01-06)(Flight-Plan)(Banpresto)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.98
+   },
+   {
+    "date": "2000-02-10",
+    "archive": "Vagrant Story (2000-02-10)(Square)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.97
+   },
+   {
+    "date": "2000-03-04",
+    "archive": "Aura Battler Dunbine [Seisenshi Dunbine - Seisenshi Densetsu] (2000-03-04)(-)(Bandai)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "2000-04-13",
+    "archive": "Devilman (2000-04-13)(BEC)(Bandai)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.991
+   },
+   {
+    "date": "2000-04-20",
+    "archive": "Warera Mitsurin Tankentai!! (2000-04-20)(-)(Victor)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.991
+   },
+   {
+    "date": "2000-04-20",
+    "archive": "Wizardry - Dimguil (2000-04-20)(Access)(ASCII)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 89% of the sample)",
+    "scan": 0.961
+   },
+   {
+    "date": "2000-06-06",
+    "archive": "PlayOnline Viewer (2000-06-06)(Square Enix)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.994
+   },
+   {
+    "date": "2000-06-29",
+    "archive": "Persona 2 - Eternal Punishment [Persona 2 - Batsu] (2000-06-29)(Atlus)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.992
+   },
+   {
+    "date": "2000-08-11",
+    "archive": "Paper Mario [Mario Story] (2000-08-11)(Intelligent Systems)(Nintendo)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.994
+   },
+   {
+    "date": "2000-09-21",
+    "archive": "Kids Station - Kikansha Thomas to Nakamtachi (2000-09-21)(Banpresto)(Bandai)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.996
+   },
+   {
+    "date": "2000-09-28",
+    "archive": "Bealphareth (2000-09-28)(SCE)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "2000-09-28",
+    "archive": "Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.99
+   },
+   {
+    "date": "2000-10-24",
+    "archive": "Mega Man Legends 2 [Rockman Dash 2 - Episode 2 - Ooinaru Isan] (2000-10-24)(Capcom Production Studio 2)(Capcom)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.949
+   },
+   {
+    "date": "2000-11-12",
+    "archive": "Rugrats in Paris - The Movie [ut] (2000-11-12)(Avalanche Software)(THQ)[N64].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "2000-11-16",
+    "archive": "Solid Link - Dungeon Side (2000-11-16)(-)(Hect)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.963
+   },
+   {
+    "date": "2000-12-21",
+    "archive": "Ikuze! Onsen Takkyuu!! (2000-12-21)(Psikyo)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.993
+   },
+   {
+    "date": "2001-03-21",
+    "archive": "Tweety and the Magic Gems [Tweety to Hearty Party] (2001-03-21)(Kemco)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.953
+   },
+   {
+    "date": "2001-05-24",
+    "archive": "Emmyrea (2001-05-24)(KID)(Square)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.996
+   },
+   {
+    "date": "2001-07-12",
+    "archive": "Lunar Wing - Toki wo Koeta Seisen (2001-07-12)(-)(Shoeisha)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.99
+   },
+   {
+    "date": "2001-08-02",
+    "archive": "Summon Night 2 (2001-08-02)(Flight-Plan)(Banpresto)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.992
+   },
+   {
+    "date": "2001-11-29",
+    "archive": "Abarenbou Princess (2001-11-29)(-)(Kadokawa)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "2001-12-20",
+    "archive": "Sonic Advance (2001-12-20)(Sonic Team, Dimps)(Sega)[GBA].7z",
+    "verdict": "identical",
+    "scan": 0.992
+   },
+   {
+    "date": "2001-12-20",
+    "archive": "Tiny Chao Garden (2001-12-20)(Sonic Team)(Sega)[GBA].7z",
+    "verdict": "identical",
+    "scan": 0.992
+   },
+   {
+    "date": "2001-12-20",
+    "archive": "Tokimeki Memorial 3 - Yakusoku no Ano Basho de (2001-12-20)(KCE Tokyo)(Konami)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.973
+   },
+   {
+    "date": "2002-02",
+    "archive": "Peter Pan in Disney's Return to Never Land [ut] (2002-02)(Doki Denki Studio)(SCE America)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.982
+   },
+   {
+    "date": "2002-03-28",
+    "archive": "Kingdom Hearts (2002-03-28)(Square)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.985
+   },
+   {
+    "date": "2002-03-28",
+    "archive": "Youkaidou (2002-03-28)(-)(Fuuki)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.971
+   },
+   {
+    "date": "2002-03-28",
+    "archive": "Simple 1500 Series Vol. 88 - The Gal Mahjong - Love Songs - Idol wa High Rate (2002-03-28)(HuneX)(D3 Publisher)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.954
+   },
+   {
+    "date": "2002-05-16",
+    "archive": "Captain Tsubasa - Aratanaru Densetsu Joshou (2002-05-16)(Winkysoft)(Konami)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "2002-08-08",
+    "archive": "RPG Maker II [RPG Tsukuru 5] (2002-08-08)(Kuusou Kagaku)(Enterbrain)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.994
+   },
+   {
+    "date": "2002-09-19",
+    "archive": "Romance ha Ken no Kagayaki II - Gin no Niji wo Sagashite (2002-09-19)(-)(Kadokawa Shoten)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.991
+   },
+   {
+    "date": "2002-10-31",
+    "archive": "Silk to Cotton (2002-10-31)(-)(KiKi)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.966
+   },
+   {
+    "date": "2002-11-28",
+    "archive": "SD Gundam G Generation Neo (2002-11-28)(Tom Create)(Bandai)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.969
+   },
+   {
+    "date": "2002-12-06",
+    "archive": "Derby Stallion Advance (2002-12-06)(ParityBit)(Enterbrain)[GBA].7z",
+    "verdict": "identical",
+    "scan": 0.983
+   },
+   {
+    "date": "2002-12-19",
+    "archive": "Tomak - Save the Earth (2002-12-19)(SEED9)(thinkArts)(Sunsoft)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.979
+   },
+   {
+    "date": "2003-01-09",
+    "archive": "Fushigi no Kuni no Alice (2003-01-09)(-)(Global A)[GBA].7z",
+    "verdict": "identical",
+    "scan": 0.995
+   },
+   {
+    "date": "2003-06-12",
+    "archive": "Fushigi no Kuni no Alice (2003-06-12)(Global A)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.964
+   },
+   {
+    "date": "2003-06-20",
+    "archive": "Metal Max 2 Kai (2003-06-20)(Data East)(Crea-Tech)(Now Production)[GBA].7z",
+    "verdict": "identical",
+    "scan": 0.974
+   },
+   {
+    "date": "2003-08-07",
+    "archive": "Ys I & II Eternal Story (2003-08-07)(Falcom)(-)(DigiCube)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.999
+   },
+   {
+    "date": "2003-09-10",
+    "archive": "gax/Scooby-Doo! - Mystery Mayhem",
+    "verdict": "identical",
+    "scan": 0.977,
+    "gax": true,
+    "sample_hash": "49ee6e2af687"
+   },
+   {
+    "date": "2003-12-12",
+    "archive": "Card Captor Sakura - Sakura Card de Mini Game (2003-12-12)(-)(TDK Core)[GBA].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.946
+   },
+   {
+    "date": "2004-01-22",
+    "archive": "Uchuu no Stellvia (2004-01-22)(-)(Bandai)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.97
+   },
+   {
+    "date": "2004-05-13",
+    "archive": "Black Matrix 00 (2004-05-13)(Flight-Plan)(NEC Interchannel)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.998
+   },
+   {
+    "date": "2004-06-03",
+    "archive": "Nobunaga Senki (2004-06-03)(Global A)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.996
+   },
+   {
+    "date": "2004-06-03",
+    "archive": "gax/Spyro Orange - The Cortex Conspiracy",
+    "verdict": "identical",
+    "scan": 0.957,
+    "gax": true,
+    "sample_hash": "f89b087a84f0"
+   },
+   {
+    "date": "2004-07-08",
+    "archive": "Dokapon DX - Wataru Sekai wa Oni Darake (2004-07-08)(Dual)(Asmik Ace)[PS2].7z",
+    "verdict": "identical",
+    "scan": 0.99
+   },
+   {
+    "date": "2004-07-15",
+    "archive": "Kaiketsu Zorori to Mahou no Yuuenchi - Ohimesama wo Sukue! (2004-07-15)(Suzak)(Bandai)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.97
+   },
+   {
+    "date": "2004-11",
+    "archive": "gax/Polar Express, The",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Foster's Home for Imaginary Friends",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Kong - King of Atlantis",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Looney Tunes Double Pack",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Scooby-Doo! - Unmasked",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Teen Titans",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Tak - The Great Juju Challenge",
+    "verdict": "identical",
+    "scan": 0.977,
+    "gax": true,
+    "sample_hash": "11813d56d15f"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Bibi Blocksberg - Der Magische Hexenkreis (Germany)",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/That's So Raven 2 - Supernatural Style",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Unfabulous",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/everGirl",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Ant Bully, The",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Happy Feet",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Justice League Heroes - The Flash",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Sims 2, The - Pets",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Bibi und Tina - Ferien auf dem Martinshof (Germany)",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Cabbage Patch Kids - The Patch Puppy Rescue",
+    "verdict": "same recording, with differences",
+    "scan": 0.99,
+    "gax": true,
+    "sample_hash": "2ea4c7434f78"
+   },
+   {
+    "date": "2007",
+    "archive": "gax/Enchanted - Once Upon Andalasia",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "349003c7dc1d"
+   }
+  ]
+ },
+ "5": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "piccolo1",
+  "copies": [
+   {
+    "date": "1993",
+    "archive": "Fantastic Dizzy (Amiga, 1993)/f.a.dizzy-rapids.mod",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.879
+   },
+   {
+    "date": "1995-11",
+    "archive": "Izzy's Quest for the Olympic Rings (1995-11)(Alexandria)(U.S. Gold)[SNES].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.904
+   },
+   {
+    "date": "1999-02-04",
+    "archive": "Uchuu Senkan Yamato - Harukanaru Hoshi Iskandar (1999-02-04)(Vingt Systems)(Bandai)[PS1].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.905
+   },
+   {
+    "date": "2002-11-28",
+    "archive": "SD Gundam G Generation Neo (2002-11-28)(Tom Create)(Bandai)[PS2].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.889
+   },
+   {
+    "date": "2003-08-07",
+    "archive": "Summon Night 3 (2003-08-07)(Flight-Plan)(Banpresto)[PS2].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.921
+   },
+   {
+    "date": "2003-11-14",
+    "archive": "Double Dragon Advance (2003-11-14)(Million)(Atlus)[GBA].7z",
+    "verdict": "probably same recording, altered [pure-tone evidence only]",
+    "scan": 0.879
+   },
+   {
+    "date": "2004-11",
+    "archive": "gax/Polar Express, The",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "098fddd14380"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Looney Tunes Double Pack",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "098fddd14380"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "098fddd14380"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Sims 2, The - Pets",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "098fddd14380"
+   }
+  ]
+ },
+ "8": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "snaredrum7",
+  "copies": [
+   {
+    "date": "1996-05-14",
+    "archive": "Fire Emblem - Seisen no Keifu (1996-05-14)(Intelligent Systems)(Nintendo)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.939
+   },
+   {
+    "date": "2000-12-07",
+    "archive": "RPG Tsukuru 4 (2000-12-07)(Agenda)(Enterbrain)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.929
+   },
+   {
+    "date": "2003-11-11",
+    "archive": "gax/Crash Nitro Kart",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-07-20",
+    "archive": "gax/Catwoman",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-09-13",
+    "archive": "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (conv)(2002-09-13)(Tantalus)(THQ)[GBA].7z",
+    "verdict": "identical",
+    "scan": 1.0,
+    "date_note": "rip collection says 2002-09-13; GBA release was 2004-09-13"
+   },
+   {
+    "date": "2004-09-13",
+    "archive": "gax/Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-09-15",
+    "archive": "gax/Kim Possible 2 - Drakken's Demise",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-09-24",
+    "archive": "gax/Action Man - Robot Atak",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-09-28",
+    "archive": "gax/Shark Tale",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-10",
+    "archive": "gax/Lizzie McGuire 2 - Lizzie Diaries",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-10",
+    "archive": "gax/That's So Raven",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2004-11",
+    "archive": "gax/Mighty Beanz - Pocket Puzzles",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "6f701226a936"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Looney Tunes Double Pack",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "6f701226a936"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Bibi Blocksberg - Der Magische Hexenkreis (Germany)",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Foster's Home for Imaginary Friends",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Kim Possible 3 - Team Possible",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Scooby-Doo! - Unmasked",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Tak - The Great Juju Challenge",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Teen Titans",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/That's So Raven 2 - Supernatural Style",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Unfabulous",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "6f701226a936"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/American Dragon - Jake Long - Rise of the Huntsclan",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Ant Bully, The",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Bibi und Tina - Ferien auf dem Martinshof (Germany)",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Cabbage Patch Kids - The Patch Puppy Rescue",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Happy Feet",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Justice League Heroes - The Flash",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Over the Hedge - Hammy Goes Nuts!",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Teen Titans 2",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/X-Men - The Official Game",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2007",
+    "archive": "gax/Drake & Josh",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   },
+   {
+    "date": "2007",
+    "archive": "gax/Enchanted - Once Upon Andalasia",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "0634853498c2"
+   }
+  ]
+ },
+ "10": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "piano2",
+  "copies": [
+   {
+    "date": "1988",
+    "archive": "Super Mario Bros 3 (NES, 1988)/mario3_over1.it",
+    "verdict": "same recording, with differences",
+    "scan": 0.965,
+    "fan_cover": "tracker cover of a console game; dated by the game, not by when the file was made"
+   },
+   {
+    "date": "1993-05-28",
+    "archive": "S.O.S. [Septentrion] (1993-05-28)(Human)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 43% of the sample)",
+    "scan": 0.902
+   },
+   {
+    "date": "1993-08-06",
+    "archive": "Kunio-kun no Dodgeball dayo - Zenin Shuugou (1993-08-06)(Technos Japan)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.984
+   },
+   {
+    "date": "1993-12-17",
+    "archive": "Downtown Nekketsu Baseball Monogatari - Baseball de Shoufuda! Kunio-kun (1993-12-17)(-)(Technos Japan)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 83% of the sample)",
+    "scan": 0.99
+   },
+   {
+    "date": "1994-10-21",
+    "archive": "Funaki Masakatsu Hybrid Wrestler (1994-10-21)(-)(Technos Japan)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.987
+   },
+   {
+    "date": "1994-12-03",
+    "archive": "A.IV. Evolution - A Ressha de Ikou 4 (1994-12-03)(Artdink)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.982
+   },
+   {
+    "date": "1995",
+    "archive": "Mr Tomato (Amiga, 1995)/jazz.mod",
+    "verdict": "same recording, with differences (candidate covers 60% of the sample)",
+    "scan": 0.975
+   },
+   {
+    "date": "1995",
+    "archive": "- Soundtrack -/Super Mario World 2 (SNES, 1995)/01. Introduction.it",
+    "verdict": "same recording, with differences (candidate covers 54% of the sample)",
+    "scan": 0.97,
+    "fan_cover": "tracker cover of a console game; dated by the game, not by when the file was made"
+   },
+   {
+    "date": "1995",
+    "archive": "- Soundtrack -/Super Mario World 2 (SNES, 1995)/13. Middle Boss.it",
+    "verdict": "same recording, with differences (candidate covers 54% of the sample)",
+    "scan": 0.97,
+    "fan_cover": "tracker cover of a console game; dated by the game, not by when the file was made"
+   },
+   {
+    "date": "1995",
+    "archive": "- Soundtrack -/Super Mario World 2 (SNES, 1995)/29. Credits.it",
+    "verdict": "same recording, with differences (candidate covers 54% of the sample)",
+    "scan": 0.97,
+    "fan_cover": "tracker cover of a console game; dated by the game, not by when the file was made"
+   },
+   {
+    "date": "1995",
+    "archive": "Mr Tomato (Amiga, 1995)/krzystr2.mod",
+    "verdict": "same recording, with differences (candidate covers 46% of the sample)",
+    "scan": 0.953
+   },
+   {
+    "date": "1995",
+    "archive": "Arcade/Capcom/Mega Man - The Power Battle (CP System II)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.941
+   },
+   {
+    "date": "1995-02-24",
+    "archive": "Turf Memories (1995-02-24)(BEC)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.981
+   },
+   {
+    "date": "1995-03-21",
+    "archive": "Turf Hero (1995-03-21)(Tecmo)[SNES].7z",
+    "verdict": "same recording, with differences (candidate covers 27% of the sample)",
+    "scan": 0.884
+   },
+   {
+    "date": "1995-04-21",
+    "archive": "Rejoice! Aretha Oukoku no Kanata (1995-04-21)(Japan Art Media)(Yanoman)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 27% of the sample)",
+    "scan": 0.881
+   },
+   {
+    "date": "1995-10-23",
+    "archive": "Hissatsu Pachinko Collection 3 (1995-10-23)(-)(Sunsoft)[SNES].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.991
+   },
+   {
+    "date": "1996",
+    "archive": "Arcade/Capcom/Mega Man 2 - The Power Fighters (CP System II)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.941
+   },
+   {
+    "date": "1996",
+    "archive": "Woden (Mac, 1996)/Woden3.XM",
+    "verdict": "probably same recording, altered (candidate covers 37% of the sample)",
+    "scan": 0.928
+   },
+   {
+    "date": "1996-03-15",
+    "archive": "Touge Densetsu Saisoku Battle (1996-03-15)(Lenar)(Bullet-Proof Software)[SNES].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.951
+   },
+   {
+    "date": "1996-04-19",
+    "archive": "Hourai Gakuen no Bouken! - Tenkousei Scramble (1996-04-19)(Dynamite)(J-Wing)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 37% of the sample)",
+    "scan": 0.928
+   },
+   {
+    "date": "1996-05-24",
+    "archive": "Dezaemon Plus (1996-05-24)(Athena)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 74% of the sample)",
+    "scan": 0.988
+   },
+   {
+    "date": "1996-06-21",
+    "archive": "Shin Fortune Quest - Shokutaku no Kishi-tachi (1996-06-21)(-)(Media Works)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 26% of the sample)",
+    "scan": 0.883
+   },
+   {
+    "date": "1996-07-12",
+    "archive": "PoPoLoCrois Monogatari (1996-07-12)(G-Artists)(SCE)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 32% of the sample)",
+    "scan": 0.896
+   },
+   {
+    "date": "1996-07-16",
+    "archive": "Arcade/Capcom/Star Gladiator Episode I - Final Crusade (ZN-1)",
+    "verdict": "probably same recording, altered",
+    "scan": 0.9
+   },
+   {
+    "date": "1996-07-30",
+    "archive": "SNK Neo Geo/The King of Fighters '96",
+    "verdict": "probably same recording, altered",
+    "scan": 0.935
+   },
+   {
+    "date": "1996-08-02",
+    "archive": "Daikaijuu Monogatari 2 (1996-08-02)(AIM)(Hudson)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 49% of the sample)",
+    "scan": 0.917
+   },
+   {
+    "date": "1996-08-09",
+    "archive": "Harvest Moon [Bokujou Monogatari] (1996-08-09)(Pack-In-Video)[SNES].7z",
+    "verdict": "probably same recording, altered (candidate covers 27% of the sample)",
+    "scan": 0.881
+   },
+   {
+    "date": "1996-09-27",
+    "archive": "Wave Race 64 (1996-09-27)(Nintendo EAD)(Nintendo)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 82% of the sample)",
+    "scan": 0.967
+   },
+   {
+    "date": "1996-10-26",
+    "archive": "Bubsy 3D - Furbitten Planet (1996-10-26)(Eidetic)(Accolade Inc.)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.994
+   },
+   {
+    "date": "1996-11-15",
+    "archive": "Harukaze Sentai V Force (1996-11-15)(-)(Ving)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.98
+   },
+   {
+    "date": "1997",
+    "archive": "Dengeki PS Disc 04 (1997)(-)(Media Works)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 85% of the sample)",
+    "scan": 0.985
+   },
+   {
+    "date": "1997",
+    "archive": "SNK Neo Geo/The King Of Fighters '97",
+    "verdict": "probably same recording, altered",
+    "scan": 0.896
+   },
+   {
+    "date": "1997-01-10",
+    "archive": "Lupin the Third - Castle of Cagliostro -Reunion- (1997-01-10)(-)(Asmik Ace)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.98
+   },
+   {
+    "date": "1997-02-28",
+    "archive": "Blast Corps [Blastdozer] (1997-02-28)(Rare)(Nintendo)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 57% of the sample)",
+    "scan": 0.952
+   },
+   {
+    "date": "1997-07-24",
+    "archive": "Choukousoku Grandoll (1997-07-24)(KID)(Bandai Visual)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 79% of the sample)",
+    "scan": 0.979
+   },
+   {
+    "date": "1997-09-30",
+    "archive": "Clay Fighter 63 1-3 [ut] (1997-09-30)(Danger Productions)(Interplay)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 79% of the sample)",
+    "scan": 0.973
+   },
+   {
+    "date": "1997-10-09",
+    "archive": "Kuro no Ken - Blade of the Darkness (1997-10-09)(-)(CD Bros.)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.942
+   },
+   {
+    "date": "1998",
+    "archive": "Dengeki PS Disc 10 (1998)(-)(Media Works)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 80% of the sample)",
+    "scan": 0.954
+   },
+   {
+    "date": "1998",
+    "archive": "Actua Tennis (1998)(Gremlin)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.948
+   },
+   {
+    "date": "1998",
+    "archive": "Slithereens (Mac, 1998)/river.xm",
+    "verdict": "probably same recording, altered (candidate covers 37% of the sample)",
+    "scan": 0.924
+   },
+   {
+    "date": "1998-01-29",
+    "archive": "Back Gainer - Yomigaeru Yusha-tachi Hisho-hen Uragiri no Senjo (1998-01-29)(-)(Ving)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.95
+   },
+   {
+    "date": "1998-02-26",
+    "archive": "Nectaris - Military Madness [Nectaris] (1998-02-26)(Matrix)(Hudson)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 85% of the sample)",
+    "scan": 0.983
+   },
+   {
+    "date": "1998-04-02",
+    "archive": "Sotsugyou III - Wedding Bell (1998-04-02)(Westone)(Shogakukan)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.983
+   },
+   {
+    "date": "1998-06-18",
+    "archive": "Heroine Dream 2 (1998-06-18)(-)(Map Japan)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 42% of the sample)",
+    "scan": 0.954
+   },
+   {
+    "date": "1998-06-18",
+    "archive": "Tokyo Majin Gakuen - Kenpuu Chou (1998-06-18)(Shout! Designworks)(Asmik Ace)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.947
+   },
+   {
+    "date": "1998-06-25",
+    "archive": "Yarudora Series Vol. 1 - Double Cast (1998-06-25)(Sugar & Rockets)(SCE)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 57% of the sample)",
+    "scan": 0.945
+   },
+   {
+    "date": "1998-08-07",
+    "archive": "64 Trump Collection - Alice no Wakuwaku Trump World [ut] (1998-08-07)(Bottom Up)[N64].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.951
+   },
+   {
+    "date": "1998-08-27",
+    "archive": "King of Fighters Kyo, The (1998-08-27)(Yumekobo, Japan Media Programming)(SNK)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.974
+   },
+   {
+    "date": "1998-09-23",
+    "archive": "End Sector (1998-09-23)(-)(ASCII)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.943
+   },
+   {
+    "date": "1998-10-29",
+    "archive": "Zen Super Robot Taisen - Denshi Daihyakka (1998-10-29)(-)(Banpresto)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.885
+   },
+   {
+    "date": "1998-11-26",
+    "archive": "PoPoRoGue (1998-11-26)(G-Artists)(SCE)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 33% of the sample)",
+    "scan": 0.919
+   },
+   {
+    "date": "1998-12-23",
+    "archive": "Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (1998-12-23)(Square)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 79% of the sample)",
+    "scan": 0.989
+   },
+   {
+    "date": "1999",
+    "archive": "Sentry (Sentinel Remake) (PC∕DOS, 1999)/INTRO.MOD",
+    "verdict": "same recording, with differences",
+    "scan": 0.97
+   },
+   {
+    "date": "1999",
+    "archive": "Dengeki PS Disc 26 (1999)(-)(Media Works)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.956
+   },
+   {
+    "date": "1999-01-11",
+    "archive": "Captain Love (1999-01-11)(Rit's)(Toshiba EMI)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.936
+   },
+   {
+    "date": "1999-01-28",
+    "archive": "Machi - Unmei no Kousaten (1999-01-28)(-)(Chunsoft)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.961
+   },
+   {
+    "date": "1999-03-26",
+    "archive": "Super Bowling [ut] (1999-03-26)(Athena)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 85% of the sample)",
+    "scan": 0.979
+   },
+   {
+    "date": "1999-04-01",
+    "archive": "SaGa Frontier 2 (1999-04-01)(Square)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 64% of the sample)",
+    "scan": 0.959
+   },
+   {
+    "date": "1999-06-24",
+    "archive": "Persona 2 - Tsumi (1999-06-24)(Atlus)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.961
+   },
+   {
+    "date": "1999-07-01",
+    "archive": "Mirano no Arbeit Collection (1999-07-01)(Westone)(Victor)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.982
+   },
+   {
+    "date": "1999-07-22",
+    "archive": "Misadventures of Tron Bonne [Tron ni Kobun - RockMan Dash Series] (1999-07-22)(Capcom)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.893
+   },
+   {
+    "date": "1999-09-30",
+    "archive": "Jet Force Gemini (Kiosk Demo) [Star Twins] (1999-09-30)(Rare)(Nintendo)[N64].7z",
+    "verdict": "probably same recording, altered (candidate covers 81% of the sample)",
+    "scan": 0.976
+   },
+   {
+    "date": "1999-10-21",
+    "archive": "Planet Laika (1999-10-21)(Zeque)(Enix)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.955
+   },
+   {
+    "date": "1999-10-31",
+    "archive": "Paperboy [ut] (1999-10-31)(High Voltage Software)(Midway)[N64].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.887
+   },
+   {
+    "date": "1999-11-18",
+    "archive": "Chrono Cross (1999-11-18)(Square)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 60% of the sample)",
+    "scan": 0.95
+   },
+   {
+    "date": "1999-12-02",
+    "archive": "Daikoukai Jidai IV - Porto Estado (1999-12-02)(-)(Koei)[PS1].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.928
+   },
+   {
+    "date": "1999-12-11",
+    "archive": "Mario Artist Paint Studio (1999-12-11)(Software Creations)(Nintendo)[N64].7z",
+    "verdict": "same recording, with differences (candidate covers 82% of the sample)",
+    "scan": 0.981
+   },
+   {
+    "date": "1999-12-22",
+    "archive": "Chocobo Stallion (1999-12-22)(ParityBit)(Square)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.984
+   },
+   {
+    "date": "2000-02-10",
+    "archive": "Vagrant Story (2000-02-10)(Square)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 36% of the sample)",
+    "scan": 0.926
+   },
+   {
+    "date": "2000-04-20",
+    "archive": "Heisa Byoin (2000-04-20)(-)(Visit)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 70% of the sample)",
+    "scan": 0.896
+   },
+   {
+    "date": "2000-04-27",
+    "archive": "Breath of Fire IV [Breath of Fire IV - Utsuruwazaru-mono] (2000-04-27)(Capcom Production Studio 3)(Capcom)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.959
+   },
+   {
+    "date": "2000-06-29",
+    "archive": "Persona 2 - Eternal Punishment [Persona 2 - Batsu] (2000-06-29)(Atlus)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 85% of the sample)",
+    "scan": 0.96
+   },
+   {
+    "date": "2000-07-27",
+    "archive": "Baroque Syndrome (2000-07-27)(Sting)[PS1].7z",
+    "verdict": "same recording, with differences (candidate covers 52% of the sample)",
+    "scan": 0.974
+   },
+   {
+    "date": "2000-08-03",
+    "archive": "Orphen - Scion of Sorcery [Sorcerous Stabber Orphen] (2000-08-03)(Shade)(Kadokawa Shoten)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.927
+   },
+   {
+    "date": "2000-08-30",
+    "archive": "Turok 3 - Shadow of Oblivion [ut][rr] (2000-08-30)(Acclaim Austin)(Acclaim)[N64].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.91
+   },
+   {
+    "date": "2000-09-28",
+    "archive": "Koukidou Gensou GPM - Gunparade March (2000-09-28)(Alfa System)(Sony)[PS1].7z",
+    "verdict": "identical",
+    "scan": 0.997
+   },
+   {
+    "date": "2000-12-14",
+    "archive": "Dark Cloud (2000-12-14)(Level 5)(SCE)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.959
+   },
+   {
+    "date": "2001",
+    "archive": "Shapes II (Mac, 2001)/classic.XM",
+    "verdict": "same recording, with differences",
+    "scan": 0.901
+   },
+   {
+    "date": "2001-04-05",
+    "archive": "True Love Story 3 (2001-04-05)(-)(Enterbrain)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.952
+   },
+   {
+    "date": "2001-04-26",
+    "archive": "Konohana - True Report (2001-04-26)(Vridge)(Success)[PS1].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.957
+   },
+   {
+    "date": "2001-06-29",
+    "archive": "Gadget Racers [Choro Q Advance] [Penny Racers] (2001-06-29)(Eleca)(Takara)[GBA].7z",
+    "verdict": "same recording, with differences (candidate covers 39% of the sample)",
+    "scan": 0.941
+   },
+   {
+    "date": "2001-10-19",
+    "archive": "Hamster Monogatari 2 GBA (2001-10-19)(Yumenosuke Project)(Culture Brain)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.955
+   },
+   {
+    "date": "2001-10-30",
+    "archive": "Batman - Vengeance (2001-10-30)(Ubisoft Montreal)(Ubisoft)[GBA].7z",
+    "verdict": "same recording, with differences (candidate covers 54% of the sample)",
+    "scan": 0.969
+   },
+   {
+    "date": "2001-11-29",
+    "archive": "Abarenbou Princess (2001-11-29)(-)(Kadokawa)[PS2].7z",
+    "verdict": "same recording, with differences (candidate covers 52% of the sample)",
+    "scan": 0.974
+   },
+   {
+    "date": "2001-12-20",
+    "archive": "Sonic Advance (2001-12-20)(Sonic Team, Dimps)(Sega)[GBA].7z",
+    "verdict": "probably same recording, altered (candidate covers 88% of the sample)",
+    "scan": 0.976
+   },
+   {
+    "date": "2001-12-21",
+    "archive": "Sweet Cookie Pie (2001-12-21)(Yumenosuke Project)(Culture Brain)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.955
+   },
+   {
+    "date": "2002-03-28",
+    "archive": "Black Matrix II (2002-03-28)(Flight-Plan)(NEC Interchannel)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.985
+   },
+   {
+    "date": "2002-04-18",
+    "archive": "Simple 1500 Jitsuyou Series Vol. 17 - Planetarium (2002-04-18)(Highwaystar)(D3 Publisher)[PS1].7z",
+    "verdict": "probably same recording, altered (candidate covers 85% of the sample)",
+    "scan": 0.985
+   },
+   {
+    "date": "2002-11-07",
+    "archive": "Kikou Busou G-Breaker - Legend of Cloudia (2002-11-07)(Atelier-Sai)(Sunrise)[PS2].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.94
+   },
+   {
+    "date": "2002-11-14",
+    "archive": "Dan Doh!! Xi (2002-11-14)(-)(GameVillage)[GBA].7z",
+    "verdict": "probably same recording, altered (candidate covers 77% of the sample)",
+    "scan": 0.955
+   },
+   {
+    "date": "2002-11-28",
+    "archive": "SD Gundam G Generation Neo (2002-11-28)(Tom Create)(Bandai)[PS2].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.96
+   },
+   {
+    "date": "2002-12-19",
+    "archive": "Wagamama Fairy Mirumo de Pon! - Ougon Maracas no Densetsu (2002-12-19)(Jupiter, Future Creates)(Konami)[GBA].7z",
+    "verdict": "probably same recording, altered",
+    "scan": 0.898
+   },
+   {
+    "date": "2003",
+    "archive": "GameBox Gems (Pocket PC, 2003)/MINESHAFT.XM",
+    "verdict": "same recording, with differences",
+    "scan": 0.966
+   },
+   {
+    "date": "2003-04-24",
+    "archive": "Doko Demo Issho - Watashi na Ehon (2003-04-24)(SCE Japan Studio)(SCEI)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.898
+   },
+   {
+    "date": "2003-08-01",
+    "archive": "Tales of Phantasia (2003-08-01)(Wolfteam)(Namco Tales Studio)(Namco)[GBA].7z",
+    "verdict": "same recording, with differences (candidate covers 67% of the sample)",
+    "scan": 0.984
+   },
+   {
+    "date": "2003-08-07",
+    "archive": "Kyoufu Shinbun - Heiseiban - Kaiki! Shinrei File (2003-08-07)(KCE Japan)(Konami)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.92
+   },
+   {
+    "date": "2003-08-28",
+    "archive": "Mahjong Hiryuu Densetsu - Tenpai (2003-08-28)(-)(Nippon Telenet)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.963
+   },
+   {
+    "date": "2004-04-08",
+    "archive": "Kokoro no Tobira (2004-04-08)(-)(GeneX)[PS2].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.959
+   },
+   {
+    "date": "2004-04-29",
+    "archive": "Zero One SP (2004-04-29)(-)(Fuuki)[GBA].7z",
+    "verdict": "same recording, with differences",
+    "scan": 0.943
+   },
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.995,
+    "gax": true,
+    "sample_hash": "93c9bc088f16"
+   },
+   {
+    "date": "2006",
+    "archive": "gax/Barbie in the 12 Dancing Princesses",
+    "verdict": "same recording, with differences (candidate covers 87% of the sample)",
+    "scan": 0.995,
+    "gax": true,
+    "sample_hash": "93c9bc088f16"
+   }
+  ]
+ },
+ "13": {
+  "game": "Barbie as The Princess and the Pauper",
+  "name": "tubular1",
+  "copies": [
+   {
+    "date": "2005",
+    "archive": "gax/Barbie and the Magic of Pegasus",
+    "verdict": "identical",
+    "scan": 1.0,
+    "gax": true,
+    "sample_hash": "1df5a89e19cf"
+   }
+  ]
+ }
+}

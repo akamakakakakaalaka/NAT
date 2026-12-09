@@ -1,0 +1,197 @@
+{
+ "_note": "What differs between the Barbie sample and each copy (Barbie's version relative to the copy).",
+ "2": [
+  {
+   "tag": "first",
+   "date": "1999-01-28",
+   "path": "psf/m/Machi - Unmei no Kousaten (1999-01-28)(-)(Chunsoft)[PS1].7z",
+   "verdict": "probably same recording, altered [pure-tone evidence only]",
+   "scan": 0.8881,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.938x the samples of this copy (downsampled, 1.1x fewer samples)",
+    "band limit: Barbie as The Princess and the Pauper keeps only up to ~1501 Hz; this copy has content up to ~4432 Hz (everything above 1501 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~44 dB below the signal)",
+    "EQ (Barbie as The Princess and the Pauper relative to this copy, per octave band): 55 Hz +1 dB, 110 Hz +1 dB, 220 Hz +0 dB, 440 Hz -5 dB, 880 Hz -7 dB",
+    "volume: Barbie as The Princess and the Pauper fades out by -4 dB towards the end (fade-out added or faster decay)",
+    "attack time: Barbie as The Princess and the Pauper 79 ms vs this copy 734 ms",
+    "length: Barbie as The Princess and the Pauper is cut at 903 ms; this copy runs 6264 ms (Barbie as The Princess and the Pauper truncated)",
+    "event at 897-897 ms: differs in both (leftover 32% of the sound there, centred ~883 Hz)",
+    "leftover is tonal around 392 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): -8 +2 -2 -3 -4 -4 -3 -5"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2004-11",
+   "path": "gax/Polar Express, The",
+   "verdict": "identical [pure-tone evidence only]",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "3": [
+  {
+   "tag": "first",
+   "date": "2000-01-06",
+   "path": "psf/s/Summon Night (2000-01-06)(Flight-Plan)(Banpresto)[PS1].7z",
+   "verdict": "probably same recording, altered",
+   "scan": 0.8867,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.841x the samples of this copy (downsampled, 1.2x fewer samples), polarity inverted",
+    "band limit: Barbie as The Princess and the Pauper keeps only up to ~4164 Hz; this copy has content up to ~4913 Hz (everything above 4164 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~43 dB below the signal)",
+    "EQ (Barbie as The Princess and the Pauper relative to this copy, per octave band): 55 Hz -7 dB, 110 Hz -3 dB, 220 Hz +2 dB, 440 Hz -0 dB, 880 Hz +0 dB, 1760 Hz +3 dB, 3520 Hz +8 dB",
+    "attack time: Barbie as The Princess and the Pauper 10 ms vs this copy 149 ms",
+    "length: Barbie as The Princess and the Pauper is cut at 787 ms; this copy runs 1748 ms (Barbie as The Princess and the Pauper truncated)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): -6 +2 +0 -0 -0 +1 +1 -2",
+    "small blip at 168 ms, only in this copy: +8 dB jump in 100-200 Hz, 50-100 Hz, 17 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2004-11",
+   "path": "gax/Polar Express, The",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is tonal around 98 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "4": [
+  {
+   "tag": "first",
+   "date": "1995-04-19",
+   "path": "VGM Rips/Arcade/Konami/TwinBee Yahho! - Fushigi no Kuni de Ooabare!! (Konami GX)",
+   "verdict": "identical",
+   "scan": 0.9947,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.660x the samples of this copy (downsampled, 1.5x fewer samples)",
+    "this copy is duller than Barbie as The Princess and the Pauper (content only to ~2015 Hz vs Barbie as The Princess and the Pauper ~2860 Hz) - it is a more degraded copy, not the source of Barbie as The Princess and the Pauper's version",
+    "length: Barbie as The Princess and the Pauper is cut at 357 ms; this copy runs 2386 ms (Barbie as The Princess and the Pauper truncated)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "1999-07-08",
+   "path": "psf/v/Vandal Hearts II [Vandal Hearts II - Tenjou no Mon] (1999-07-08)(Konami)[PS1].7z",
+   "verdict": "identical",
+   "scan": 0.9708,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.602x the samples of this copy (downsampled, 1.7x fewer samples), polarity inverted",
+    "band limit: Barbie as The Princess and the Pauper keeps only up to ~2860 Hz; this copy has content up to ~4940 Hz (everything above 2860 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~42 dB below the signal)",
+    "length: Barbie as The Princess and the Pauper is cut at 357 ms; this copy runs 552 ms (Barbie as The Princess and the Pauper truncated)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): +0 -0 -1 -1 -2 -3 -4 -4"
+   ]
+  }
+ ],
+ "5": [
+  {
+   "tag": "first",
+   "date": "1993",
+   "path": "Game Mods/Fantastic Dizzy (Amiga, 1993)/f.a.dizzy-rapids.mod",
+   "verdict": "probably same recording, altered [pure-tone evidence only]",
+   "scan": 0.8795,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 2.501x the samples of this copy (upsampled), polarity inverted",
+    "this copy is duller than Barbie as The Princess and the Pauper (content only to ~1155 Hz vs Barbie as The Princess and the Pauper ~3060 Hz) - it is a more degraded copy, not the source of Barbie as The Princess and the Pauper's version",
+    "EQ (Barbie as The Princess and the Pauper relative to this copy, per octave band): 55 Hz -7 dB, 110 Hz -4 dB, 220 Hz +0 dB, 440 Hz +7 dB, 880 Hz +14 dB",
+    "volume: first ~60 ms of Barbie as The Princess and the Pauper is -7 dB quieter (softened attack / fade-in)",
+    "attack time: Barbie as The Princess and the Pauper 70 ms vs this copy 40 ms",
+    "event at 18-36 ms: differs in both (leftover 116% of the sound there, centred ~662 Hz)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): +0 +8 +9 +19 +7 +10 -10 -32",
+    "small blip at 566 ms, only in this copy: +8 dB jump in 50-100 Hz, 42 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2004-11",
+   "path": "gax/Polar Express, The",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is noise-like (flat spectrum): added noise, dither or heavier quantisation"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "tag": "first",
+   "date": "1996-05-14",
+   "path": "spc/f/Fire Emblem - Seisen no Keifu (1996-05-14)(Intelligent Systems)(Nintendo)[SNES].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.9391,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.919x the samples of this copy (downsampled, 1.1x fewer samples), polarity inverted",
+    "bit depth: this copy has ~15-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~43 dB below the signal)",
+    "decay: Barbie as The Princess and the Pauper -64 dB/s vs this copy -94 dB/s",
+    "length: Barbie as The Princess and the Pauper is cut at 172 ms; this copy runs 450 ms (Barbie as The Princess and the Pauper truncated)",
+    "leftover is tonal around 81 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "tag": "first",
+   "date": "1993-05-28",
+   "path": "spc/s/S.O.S. [Septentrion] (1993-05-28)(Human)[SNES].7z",
+   "verdict": "probably same recording, altered (candidate covers 43% of the sample)",
+   "scan": 0.9018,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 1.314x the samples of this copy (upsampled)",
+    "bit depth: this copy has ~15-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~40 dB below the signal)",
+    "volume: first ~60 ms of Barbie as The Princess and the Pauper is +24 dB louder than the rest relative to this copy (attack boosted / compressed tail)",
+    "decay: Barbie as The Princess and the Pauper -12 dB/s vs this copy -95 dB/s",
+    "length: this copy is shorter - it covers only 43% of Barbie as The Princess and the Pauper's 1763 ms",
+    "event at 0-0 ms: only in Barbie sample (leftover 100% of the sound there, centred ~788 Hz)",
+    "event at 729-729 ms: only in Barbie sample (leftover 103% of the sound there, centred ~728 Hz)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): +0 -4 +2 -4 -2 -3 -2 -5",
+    "small blip at 765 ms, only in this copy: +73 dB jump in 100-200 Hz, 1600-3200 Hz, 200-400 Hz, 400-800 Hz, 50-100 Hz, 800-1600 Hz, 12 dB below the main sound (click / splice / thump)",
+    "small blip at 1392 ms, only in Barbie as The Princess and the Pauper: +8 dB jump in 50-100 Hz, 43 dB below the main sound (click / splice / thump)"
+   ]
+  },
+  {
+   "tag": "fidelity",
+   "date": "2003-04-24",
+   "path": "psf2/d/Doko Demo Issho - Watashi na Ehon (2003-04-24)(SCE Japan Studio)(SCEI)[PS2].7z",
+   "verdict": "same recording, with differences",
+   "scan": 0.898,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 0.376x the samples of this copy (downsampled, 2.7x fewer samples), polarity inverted",
+    "band limit: Barbie as The Princess and the Pauper keeps only up to ~3391 Hz; this copy has content up to ~5633 Hz (everything above 3391 Hz removed by the downsampling / low-pass)",
+    "bit depth: this copy has ~16-bit resolution; Barbie as The Princess and the Pauper is 8-bit (quantisation noise ~40 dB below the signal)",
+    "volume: first ~60 ms of Barbie as The Princess and the Pauper is +4 dB louder than the rest relative to this copy (attack boosted / compressed tail)",
+    "volume: Barbie as The Princess and the Pauper fades out by -11 dB towards the end (fade-out added or faster decay)",
+    "length: Barbie as The Princess and the Pauper is cut at 1763 ms; this copy runs 6518 ms (Barbie as The Princess and the Pauper truncated)",
+    "leftover is tonal around 196 Hz: harmonic balance / interpolation differences",
+    "harmonics (Barbie as The Princess and the Pauper minus copy, dB): +0 +1 +2 +1 -1 -2 -3 -5",
+    "small blip at 979 ms, only in this copy: +11 dB jump in 50-100 Hz, 47 dB below the main sound (click / splice / thump)",
+    "small blip at 1392 ms, only in Barbie as The Princess and the Pauper: +8 dB jump in 50-100 Hz, 43 dB below the main sound (click / splice / thump)"
+   ]
+  }
+ ],
+ "13": [
+  {
+   "tag": "fidelity",
+   "date": "2005",
+   "path": "gax/Barbie and the Magic of Pegasus",
+   "verdict": "identical",
+   "scan": 1.0,
+   "effects": [
+    "resampled: Barbie as The Princess and the Pauper stores the sound with 1.000x the samples of this copy (same sample count)",
+    "leftover is tonal around 245 Hz: harmonic balance / interpolation differences"
+   ]
+  }
+ ]
+}
