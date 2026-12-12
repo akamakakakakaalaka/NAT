@@ -121,7 +121,51 @@ The DirectSound voice state matched the original in 1,799 of 1,800 frames: key, 
 
 ### Summon Night: Swordcraft Story on Hachiemon
 
-RESULTS_TABLE
+All 36 tracks (32,768 Hz renders, first 90 s, port shifted by its measured lag of -571 to -506 samples, i.e. one frame):
+
+* level difference at most 0.14 dB
+* PCM waveform correlation 0.995–1.000, median 0.999 (31 tracks use PCM)
+* PSG spectral correlation 0.962–0.999, median 0.985
+* full-mix spectral correlation 0.960–0.999, median 0.979
+
+| track | level orig / port (dB) | PCM waveform | PCM spectral | PSG spectral | mix spectral |
+| --- | --- | --- | --- | --- | --- |
+| 01 Title Theme | -21.7 / -21.7 | 0.996 | 0.998 | 0.986 | 0.977 |
+| 02 Feast of Gratitude | -24.6 / -24.6 | 0.999 | 0.999 | 0.974 | 0.966 |
+| 03 Sword & Water Capital | -24.3 / -24.3 | 1.000 | 1.000 | 0.990 | 0.984 |
+| 04 Not Gonna Make It In Time! | -23.8 / -23.8 | 0.999 | 1.000 | 0.979 | 0.976 |
+| 05 Warm Look | -23.8 / -23.8 | 1.000 | 1.000 | 0.987 | 0.982 |
+| 06 Glad! Happy! | -22.6 / -22.7 | 1.000 | 1.000 | 0.979 | 0.971 |
+| 07 Central Craftsman Castle | -25.8 / -25.8 | – | – | 0.983 | 0.983 |
+| 08 Let's Make It! | -23.4 / -23.4 | 0.999 | 0.999 | 0.982 | 0.976 |
+| 09 Last Bastion | -22.7 / -22.7 | 0.996 | 0.998 | 0.979 | 0.970 |
+| 10 Together With You ~A Certain Rookie Blacksmith~ | -26.7 / -26.7 | 0.995 | 0.999 | 0.996 | 0.996 |
+| 11 Lonesome Feeling | -23.0 / -23.0 | 0.999 | 1.000 | 0.994 | 0.995 |
+| 12 Welcome, We're Open! | -24.6 / -24.6 | 0.999 | 0.999 | 0.987 | 0.980 |
+| 13 Excited Rage!! | -23.6 / -23.6 | 0.999 | 0.999 | 0.974 | 0.966 |
+| 14 Sealed Labyrinth | -24.8 / -24.8 | 0.997 | 0.999 | 0.984 | 0.981 |
+| 15 A Deadly Swordfight! | -22.9 / -22.9 | 0.999 | 1.000 | 0.983 | 0.977 |
+| 16 Game Over... | -24.3 / -24.3 | 0.998 | 0.999 | 0.993 | 0.992 |
+| 17 Proof of Victory | -24.1 / -24.1 | 0.997 | 0.998 | 0.987 | 0.977 |
+| 18 Infiltration Operation | -23.5 / -23.5 | 0.999 | 0.999 | 0.982 | 0.978 |
+| 19 Creeping Dread | -25.4 / -25.4 | 0.995 | 0.999 | 0.991 | 0.987 |
+| 20 Sealed Labyrinth vision2 | -21.9 / -21.9 | 0.999 | 0.999 | 0.979 | 0.969 |
+| 21 I Must Not Lose The Battle! | -23.5 / -23.5 | 0.999 | 1.000 | 0.975 | 0.966 |
+| 22 Port Where Snow Flutters | -23.0 / -23.0 | 1.000 | 1.000 | 0.990 | 0.987 |
+| 23 Volcanic Island Wharf | -23.3 / -23.3 | 0.997 | 0.998 | 0.989 | 0.983 |
+| 24 A Formidable Enemy Appears! | -24.6 / -24.6 | 0.999 | 1.000 | 0.967 | 0.960 |
+| 25 Curry Palace | -22.0 / -22.0 | 0.999 | 0.999 | 0.988 | 0.979 |
+| 26 Sea Bottom Cave | -23.4 / -23.4 | 1.000 | 1.000 | 0.980 | 0.972 |
+| 27 Volcanic Island Kaguro | -23.1 / -23.1 | 0.998 | 0.999 | 0.988 | 0.976 |
+| 28 Prison of Ice | -25.0 / -24.9 | 1.000 | 1.000 | 0.986 | 0.981 |
+| 29 Paristaparis | -23.0 / -23.0 | 0.999 | 0.999 | 0.974 | 0.963 |
+| 30 Ending Theme | -22.2 / -22.2 | 0.999 | 1.000 | 0.991 | 0.989 |
+| 31 Next | -21.5 / -21.5 | 0.999 | 1.000 | 0.983 | 0.971 |
+| 32 A Deadly Swordfight! (Competition ver.) | -23.8 / -23.8 | – | – | 0.962 | 0.962 |
+| 91 New Formula! | -25.9 / -25.9 | – | – | 0.998 | 0.999 |
+| 92 Battle Won! | -25.3 / -25.5 | 0.999 | 0.999 | 0.982 | 0.981 |
+| 93 Level Up! | -27.5 / -27.5 | – | – | 0.999 | 0.999 |
+| 94 Weapon Forged! | -28.1 / -28.1 | – | – | 0.998 | 0.998 |
 
 ### What still differs
 

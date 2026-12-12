@@ -20,19 +20,23 @@ def render(src, wav, rate, secs=None, only=None):
     return sf.read(wav)[0]
 
 
-def lag_of(a, b, sr):
-    m = a.mean(1)
-    loud = [i for i in range(1, len(m) // sr - 5) if m[i * sr:(i + 1) * sr].std() > 1e-3]   # start where the music does
-    s = loud[0] if loud else 2
-    x = m[s * sr:(s + 4) * sr]; y = b[(s - 1) * sr:(s + 5) * sr].mean(1)
-    if x.std() == 0 or y.std() == 0: return 0
+def lag_of(a, b, sr, maxlag=None):
+    """lag of b against a, searched within half a second, over the first 10 s after the music starts"""
+    m, n = a.mean(1), b.mean(1)
+    maxlag = maxlag or sr // 2
+    loud = np.nonzero(abs(m) > 1e-3)[0]
+    s = int(loud[0]) if len(loud) else 0
+    x = m[s:s + 10 * sr]
+    if x.std() == 0: return 0
+    lo = max(0, s - maxlag); y = n[lo:s + len(x) + maxlag]
+    if len(y) < len(x): return 0
     c = correlate(y, x, 'valid', method='fft')
-    return int(c.argmax()) - sr
+    return int(c.argmax()) + lo - s
 
 
 def measure(a, b, sr, lag):
     b = np.roll(b, -lag, axis=0)
-    n = min(len(a), len(b), 90 * sr); a, b = a[sr:n], b[sr:n]
+    n = min(len(a), len(b), 90 * sr); k = sr if n > 3 * sr else 0; a, b = a[k:n], b[k:n]
     db = lambda x: float(20 * np.log10(x.std() + 1e-9))
     wc = float(np.corrcoef(a.ravel(), b.ravel())[0, 1]) if a.std() and b.std() else None
     _, _, A = stft(a.mean(1), sr, nperseg=4096); _, _, B = stft(b.mean(1), sr, nperseg=4096)
