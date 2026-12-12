@@ -154,7 +154,7 @@ def count_songs(img, t):
     n = last = 0
     while t - 0x08000000 + 8 * n + 8 <= len(img) and n < 4096:
         h = u32(img, t + 8 * n)
-        if h == 0 and n - last < 16: n += 1; continue          # unused slots (some games leave song 0 empty)
+        if h == 0 and n - last < 256: n += 1; continue         # unused slots (song 0, gaps before jingles)
         if not 0x08000000 <= h < 0x08000000 + len(img): break
         if valid_header(img, h): last = n + 1
         n += 1

@@ -21,7 +21,10 @@ def render(src, wav, rate, secs=None, only=None):
 
 
 def lag_of(a, b, sr):
-    x = a[2 * sr:6 * sr].mean(1); y = b[sr:7 * sr].mean(1)
+    m = a.mean(1)
+    loud = [i for i in range(1, len(m) // sr - 5) if m[i * sr:(i + 1) * sr].std() > 1e-3]   # start where the music does
+    s = loud[0] if loud else 2
+    x = m[s * sr:(s + 4) * sr]; y = b[(s - 1) * sr:(s + 5) * sr].mean(1)
     if x.std() == 0 or y.std() == 0: return 0
     c = correlate(y, x, 'valid', method='fft')
     return int(c.argmax()) - sr
