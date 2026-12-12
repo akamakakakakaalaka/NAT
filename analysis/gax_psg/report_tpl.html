@@ -67,12 +67,12 @@ input{font:16px inherit;padding:8px 10px;border:1px solid var(--rule);background
 <div>
 <h2>What gets moved, and how it plays</h2>
 <p><b>Moved:</b> samples that are a pulse wave a GB square can play (duty 12.5, 25, 50 or 75 %), and unpitched noise-like hits (hats, snares, cymbals, noise effects). The test is the sample data itself: periodicity, then correlation of one cycle against the four GB pulse shapes, or spectral flatness. Duty in use across the corpus: 50 % on <span id="d50"></span> samples, 75 % on <span id="d75"></span> (the same sound as 25 % on a GB), 12.5 % on <span id="d12"></span>.</p>
-<p><b>Played as GHX would:</b> pitch is the GAX note plus the instrument's tuning, quantised to the 11-bit frequency register. Volume is the GAX envelope, quantised to 4-bit levels. Duty comes from the sample. Noise gets an NR43 clock chosen from the sample's spectrum. Two squares share pulse parts, with the oldest stolen. One noise channel takes the newest hit.</p>
+<p><b>Played by GHX itself:</b> each moved part becomes a real GHX instrument and its notes become GHX pattern rows, played by the GHX Ver.01206t driver from <i>Spider-Man 2: The Sinister Six</i> (GBC). Pitch, level curve and engine latency are measured from the game's own render of the part. The driver's note table gets one fine-tune offset, because many GAX parts sit off equal temperament. Duty comes from the sample. Noise steps through the driver's NR43 table. The lead takes square 1, the rest square 2, and one noise channel takes the newest hit. A pulse part below the squares' 64 Hz floor (a pulse-wave kick) becomes a GHX pitch-drop.</p>
 </div>
 <div>
 <h2>What gets added on the free time</h2>
 <p>GHX habits fill the time the bank isn't playing moved parts. That is <span id="sqf"></span> of square time and <span id="nzf"></span> of noise time on average:</p>
-<p>a one-frame octave blip on lead attacks and a delayed vibrato (GHX lead macros); an echo of the lead three rows later at ¼ level on the idle square (GHX's attenuation bits); a 12.5 % duty attack from GAX 3.0 on; and from 3.05, the echo panned right.</p>
+<p>on held lead notes (4+ rows), a one-frame octave blip, a light delayed vibrato and an echo three rows later at ¼ on the idle square; from GAX 3.0, a 12.5 % duty attack; from 3.05, the second square panned right. All four showcase songs have short lead notes, so the echo and blip stay off there, as GHX would leave them.</p>
 <p class="note">Freed overall: <span id="freed"></span> of sample ROM, and an average <span id="vox"></span> fewer PCM voices for the software mixer.</p>
 </div>
 </div></div>
@@ -80,9 +80,9 @@ input{font:16px inherit;padding:8px 10px;border:1px solid var(--rule);background
 <div class="band" style="padding-top:0"><div class="wrap">
 <h2>Four showcase songs, one per era, rendered and checked against the originals</h2>
 <div class="scroll"><table>
-<thead><tr><th>Era</th><th>Game</th><th>Song</th><th>Parts moved</th><th class="n">Chroma vs original chip parts</th><th class="n">Level orig / hybrid dB</th><th class="n">Echo delay</th></tr></thead>
+<thead><tr><th>Era</th><th>Game</th><th>Song</th><th>Parts moved</th><th class="n">Pitch match (chroma)</th><th class="n">Envelope match</th><th class="n">Level orig / hybrid dB</th><th class="n">GHX instruments</th></tr></thead>
 <tbody id="show"></tbody></table></div>
-<p class="note">PCM half: the game's own GAX engine (mGBA core) with the moved samples silenced. PSG half: a Game Boy APU model driven frame by frame, levelled to the parts it replaces. Each song comes as original, hybrid and PSG-only FLACs.</p>
+<p class="note">PCM half: the game's own GAX engine (mGBA core) with the moved samples silenced. PSG half: GHX data played by the GHX driver (mGBA Game Boy core), levelled to the parts it replaces. Each song comes as original, hybrid and PSG-only FLACs. Pitch and envelope matches compare the PSG part with the original parts it replaces (1.0 is identical).</p>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
@@ -109,12 +109,12 @@ document.getElementById('d50').textContent=dut('0.5');document.getElementById('d
 const w=(k)=>G.reduce((a,g)=>a+g[k],0)/G.length;
 document.getElementById('sqf').textContent=pct(w('sq_free'));document.getElementById('nzf').textContent=pct(w('nz_free'));
 document.getElementById('freed').textContent=(fr/1024).toFixed(1)+' MB of '+(tot/1024).toFixed(0)+' MB';document.getElementById('vox').textContent=(vb-va).toFixed(2);
-const ERA={A:['A · GAX 1.99–2.0x','2001–early 2002','Signed 8-bit samples. Song entries are handler lists. The 1.99d song header has no volume field.','GHX Ver.01206t core: pulse macros (note offset, duty, volume retrigger), NR12 hardware decay, vibrato table, attenuation ×1, ½, ¼, 1/16, rows of 1–15 frames. Mono.'],
-B:['B · GAX 2.1x–2.3','2002','Mixing rate and FX-voice count passed at init (2.1x); a flags field from 2.2. Song info gains a volume word.','The PSG volume follows GAX envelope points (sustain, loop) in software instead of NR12. FX voices may borrow a square. Song flags say which PSG channels the music owns.'],
-C:['C · GAX 3.0–3.03','late 2002–2003','Unsigned 8-bit samples. The header holds mixing rate, FX rate and FX slots. Instruments get per-row tables (relative note, fixed note, sample switch, effects).','The same row tables drive the PSG: per-row duty, arpeggio and fixed notes. The volume column maps to 4-bit levels. Duty attack macros (12.5 % → part duty).'],
-D:['D · GAX 3.05–3.05B','2004–2007','The engine of most late games: more PCM voices and much bigger sample sets.','Per-channel stereo (NR51), with the echo square on the right and the lead centred. Fine volume. The bank is mostly free time for GHX-style counterlines.']};
+const ERA={A:['A · GAX 1.99–2.0x','2001–early 2002','Signed 8-bit samples. Song entries are handler lists. The 1.99d song header has no volume field.','GHX Ver.01206t as of 2001: one-step instruments with an NR12/NR42 hardware envelope fitted to each part, duty, vibrato (delay, depth row, speed), pitch macros for pulse kicks, the 2-bit row attenuation (×1, ½, ¼, 1/16) for note volume, rows of 1–15 frames. Lead extras: octave blip and echo on held notes; chord arpeggios when three pulse parts meet. Mono.'],
+B:['B · GAX 2.1x–2.3','2002','Mixing rate and FX-voice count passed at init (2.1x); a flags field from 2.2. Song info gains a volume word.','Volume macros: the GAX envelope becomes timed volume-retrigger steps on top of the hardware decay, so attacks, holds and sustains follow the PCM version. Song flags say which PSG channels the music owns.'],
+C:['C · GAX 3.0–3.03','late 2002–2003','Unsigned 8-bit samples. The header holds mixing rate, FX rate and FX slots. Instruments get per-row tables (relative note, fixed note, sample switch, effects).','Duty macros (a 12.5 % attack, then the part’s duty) and multi-step noise drums: NR43 steps that follow the sample’s brightness frame by frame.'],
+D:['D · GAX 3.05–3.05B','2004–2007','The engine of most late games: more PCM voices and much bigger sample sets.','Per-channel stereo (NR51): the second square to the right, the lead square centred. The bank is mostly free time for GHX-style counterlines.']};
 document.getElementById('eras').innerHTML='ABCD'.split('').map(e=>{const x=E[e],m=ERA[e];return '<tr><td><b>'+m[0]+'</b><br><span class="note">'+m[1]+' · '+x.games+' games</span></td><td>'+m[2]+'</td><td>'+m[3]+'</td><td class="n">'+pct(x.pulse_share+x.noise_share)+'</td><td class="n">'+x.pcm_before.toFixed(2)+' → '+x.pcm_after.toFixed(2)+'</td><td class="n">'+pct(x.sq_free)+' / '+pct(x.nz_free)+'</td></tr>'}).join('');
-document.getElementById('show').innerHTML=[...D.showcase].sort((a,b)=>a.era<b.era?-1:1).map(s=>'<tr><td><span class="era">'+s.era+'</span></td><td>'+esc(s.game)+'</td><td>'+esc(s.song)+'</td><td>'+s.moved+' instruments ('+esc(s.kinds.join(' + '))+')</td><td class="n">'+s.chroma.toFixed(3)+'</td><td class="n">'+s.orig_db.toFixed(1)+' / '+s.hyb_db.toFixed(1)+'</td><td class="n">'+s.echo+' frames</td></tr>').join('');
+document.getElementById('show').innerHTML=[...D.showcase].sort((a,b)=>a.era<b.era?-1:1).map(s=>'<tr><td><span class="era">'+s.era+'</span></td><td>'+esc(s.game)+'</td><td>'+esc(s.song)+'</td><td>'+s.moved+' instruments ('+esc(s.kinds.join(' + '))+')</td><td class="n">'+s.chroma.toFixed(2)+'</td><td class="n">'+s.env.toFixed(2)+'</td><td class="n">'+s.orig_db.toFixed(1)+' / '+s.hyb_db.toFixed(1)+'</td><td class="n">'+s.ghx+'</td></tr>').join('');
 // dot chart
 const box=document.getElementById('dots');
 const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=46,mr=14,mt=30,mb=40,cw=(W-ml-mr)/4,ymax=0.5,y=v=>mt+(H-mt-mb)*(1-Math.min(v,ymax)/ymax);
