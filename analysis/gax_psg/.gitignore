@@ -1,0 +1,10 @@
+games/
+index.json
+extract.json
+analysis.json
+analysis_dedup.json
+era_summary.json
+show/
+*.flac
+*.wav
+__pycache__/

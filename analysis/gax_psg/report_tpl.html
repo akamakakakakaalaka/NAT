@@ -1,0 +1,137 @@
+<title>GAX with a PSG bank</title>
+<meta name="claude:search" content="A report on a hypothetical version of Shin'en's GAX sound engine with a Game Boy style PSG bank of two squares and a noise channel. It shows, era by era and game by game, which parts of 117 GBA soundtracks the bank would take over, what that frees, and how four showcase songs measure. Charts, an era design table and a sortable table of every game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research report
+   IDEA an engine spec sheet from a sound-driver studio: era columns, ruled tables, one brick accent
+   PICTURE every analysed game as a dot in its GAX era column, height = share of voice-time the PSG bank takes
+   COLOUR stone ground, black ink, brick accent for PSG, slate for PCM
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT title + finding + figures across the top; the dot chart full width beneath; tables follow */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5750,#a59e95);--rule:light-dark(#c9c3bb,#3a352f);--psg:light-dark(#c8371e,#ff6a4d);--pcm:light-dark(#3d4a57,#9fb0c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:700;max-width:46ch}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;max-width:64ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:3px solid var(--ink);margin-top:22px}
+.figs div{padding:12px 14px 12px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+.fig{position:relative;height:380px;background:var(--panel);border:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th[data-k]{cursor:pointer}th[data-k]:hover{color:var(--psg)}
+.bar{display:inline-block;height:10px;background:var(--psg);vertical-align:middle;margin-right:6px}
+.era{display:inline-block;min-width:1.6em;text-align:center;font-weight:700;border:1px solid var(--ink);border-radius:3px;font-size:12px;padding:0 4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+input{font:16px inherit;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;width:min(100%,320px);margin-bottom:10px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.hide-s{display:none}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>A PSG bank would have mattered most to GAX's first two years</h1>
+<p class="lede">I gave a hypothetical GAX a Game Boy PSG bank: two squares and a noise channel. Its instrument settings are borrowed from Shin'en's own GHX tracker, and its features grow with each GAX version. Then I measured all 117 GAX games I could read. Chip-like parts make up <b>19 %</b> of instruments in GAX 1.99–2.0x but only <b>5 %</b> by 3.05. So the bank takes over real work early on, and is mostly free for GHX-style extras later.</p>
+<div class="figs" id="figs"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Each dot is a game: the share of its music's voice-time the PSG bank would play</h2>
+<div class="fig" id="dots"></div>
+<p class="cap">Voice-time = frames × sounding voices. Parts beyond 2 squares + 1 noise at once stay on PCM. Diamonds mark the era median. Hover a dot for the game.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>The engine, era by era: the PSG section grows with the PCM section</h2>
+<div class="scroll"><table>
+<thead><tr><th>Era</th><th>GAX PCM section (what the games show)</th><th>PSG bank in this design</th><th class="n">Chip-like instruments</th><th class="n">PCM voices before → after</th><th class="n">Square / noise time left free</th></tr></thead>
+<tbody id="eras"></tbody></table></div>
+<p class="note">The PSG column is the hypothetical part. The PCM column and every number are measured from the games.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>What gets moved, and how it plays</h2>
+<p><b>Moved:</b> samples that are a pulse wave a GB square can play (duty 12.5, 25, 50 or 75 %), and unpitched noise-like hits (hats, snares, cymbals, noise effects). The test is the sample data itself: periodicity, then correlation of one cycle against the four GB pulse shapes, or spectral flatness. Duty in use across the corpus: 50 % on <span id="d50"></span> samples, 75 % on <span id="d75"></span> (the same sound as 25 % on a GB), 12.5 % on <span id="d12"></span>.</p>
+<p><b>Played as GHX would:</b> pitch is the GAX note plus the instrument's tuning, quantised to the 11-bit frequency register. Volume is the GAX envelope, quantised to 4-bit levels. Duty comes from the sample. Noise gets an NR43 clock chosen from the sample's spectrum. Two squares share pulse parts, with the oldest stolen. One noise channel takes the newest hit.</p>
+</div>
+<div>
+<h2>What gets added on the free time</h2>
+<p>GHX habits fill the time the bank isn't playing moved parts. That is <span id="sqf"></span> of square time and <span id="nzf"></span> of noise time on average:</p>
+<p>a one-frame octave blip on lead attacks and a delayed vibrato (GHX lead macros); an echo of the lead three rows later at ¼ level on the idle square (GHX's attenuation bits); a 12.5 % duty attack from GAX 3.0 on; and from 3.05, the echo panned right.</p>
+<p class="note">Freed overall: <span id="freed"></span> of sample ROM, and an average <span id="vox"></span> fewer PCM voices for the software mixer.</p>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Four showcase songs, one per era, rendered and checked against the originals</h2>
+<div class="scroll"><table>
+<thead><tr><th>Era</th><th>Game</th><th>Song</th><th>Parts moved</th><th class="n">Chroma vs original chip parts</th><th class="n">Level orig / hybrid dB</th><th class="n">Echo delay</th></tr></thead>
+<tbody id="show"></tbody></table></div>
+<p class="note">PCM half: the game's own GAX engine (mGBA core) with the moved samples silenced. PSG half: a Game Boy APU model driven frame by frame, levelled to the parts it replaces. Each song comes as original, hybrid and PSG-only FLACs.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Every game</h2>
+<input id="q" type="search" placeholder="Filter by game" aria-label="Filter by game">
+<div class="scroll"><table id="games">
+<thead><tr><th data-k="game">Game</th><th data-k="era">Era</th><th class="n hide-s" data-k="songs">Songs</th><th class="n" data-k="pulse">Pulse</th><th class="n" data-k="noise">Noise</th><th class="n hide-s" data-k="pcm">PCM</th><th data-k="moved">PSG share</th><th class="n hide-s" data-k="v_before">Voices before → after</th><th class="n hide-s" data-k="freed_kb">Freed KB</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note">Pulse / Noise / PCM = instruments of each kind the songs use. 117 games, 1,776 songs, from GSF sets of GAX 1.99 to 3.05B. Of the 139 catalogued GAX games, five share a soundtrack with another, four have sets whose songs I couldn't read statically, and the rest weren't on disk.</p>
+</div></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const G=D.games,E=D.eras,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>(100*x).toFixed(x<0.1?1:0)+' %';
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0};
+const songs=G.reduce((a,g)=>a+g.songs,0),vb=G.reduce((a,g)=>a+g.v_before,0)/G.length,va=G.reduce((a,g)=>a+g.v_after,0)/G.length;
+const fr=G.reduce((a,g)=>a+g.freed_kb,0),tot=G.reduce((a,g)=>a+g.sample_kb,0);
+document.getElementById('figs').innerHTML=[[G.length,'games, '+songs.toLocaleString()+' songs'],[pct(med(G.map(g=>g.moved))),'median voice-time on PSG'],[G.filter(g=>g.moved>0).length,'games with a chip-like part'],[(fr/1024).toFixed(1)+' MB','of '+(tot/1024).toFixed(0)+' MB samples freed'],[vb.toFixed(2)+'→'+va.toFixed(2),'mean PCM voices']].map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+const dut=k=>G.reduce((a,g)=>a+(g.duties[k]||0),0);
+document.getElementById('d50').textContent=dut('0.5');document.getElementById('d75').textContent=dut('0.75');document.getElementById('d12').textContent=dut('0.125');
+const w=(k)=>G.reduce((a,g)=>a+g[k],0)/G.length;
+document.getElementById('sqf').textContent=pct(w('sq_free'));document.getElementById('nzf').textContent=pct(w('nz_free'));
+document.getElementById('freed').textContent=(fr/1024).toFixed(1)+' MB of '+(tot/1024).toFixed(0)+' MB';document.getElementById('vox').textContent=(vb-va).toFixed(2);
+const ERA={A:['A · GAX 1.99–2.0x','2001–early 2002','Signed 8-bit samples. Song entries are handler lists. The 1.99d song header has no volume field.','GHX Ver.01206t core: pulse macros (note offset, duty, volume retrigger), NR12 hardware decay, vibrato table, attenuation ×1, ½, ¼, 1/16, rows of 1–15 frames. Mono.'],
+B:['B · GAX 2.1x–2.3','2002','Mixing rate and FX-voice count passed at init (2.1x); a flags field from 2.2. Song info gains a volume word.','The PSG volume follows GAX envelope points (sustain, loop) in software instead of NR12. FX voices may borrow a square. Song flags say which PSG channels the music owns.'],
+C:['C · GAX 3.0–3.03','late 2002–2003','Unsigned 8-bit samples. The header holds mixing rate, FX rate and FX slots. Instruments get per-row tables (relative note, fixed note, sample switch, effects).','The same row tables drive the PSG: per-row duty, arpeggio and fixed notes. The volume column maps to 4-bit levels. Duty attack macros (12.5 % → part duty).'],
+D:['D · GAX 3.05–3.05B','2004–2007','The engine of most late games: more PCM voices and much bigger sample sets.','Per-channel stereo (NR51), with the echo square on the right and the lead centred. Fine volume. The bank is mostly free time for GHX-style counterlines.']};
+document.getElementById('eras').innerHTML='ABCD'.split('').map(e=>{const x=E[e],m=ERA[e];return '<tr><td><b>'+m[0]+'</b><br><span class="note">'+m[1]+' · '+x.games+' games</span></td><td>'+m[2]+'</td><td>'+m[3]+'</td><td class="n">'+pct(x.pulse_share+x.noise_share)+'</td><td class="n">'+x.pcm_before.toFixed(2)+' → '+x.pcm_after.toFixed(2)+'</td><td class="n">'+pct(x.sq_free)+' / '+pct(x.nz_free)+'</td></tr>'}).join('');
+document.getElementById('show').innerHTML=[...D.showcase].sort((a,b)=>a.era<b.era?-1:1).map(s=>'<tr><td><span class="era">'+s.era+'</span></td><td>'+esc(s.game)+'</td><td>'+esc(s.song)+'</td><td>'+s.moved+' instruments ('+esc(s.kinds.join(' + '))+')</td><td class="n">'+s.chroma.toFixed(3)+'</td><td class="n">'+s.orig_db.toFixed(1)+' / '+s.hyb_db.toFixed(1)+'</td><td class="n">'+s.echo+' frames</td></tr>').join('');
+// dot chart
+const box=document.getElementById('dots');
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=46,mr=14,mt=30,mb=40,cw=(W-ml-mr)/4,ymax=0.5,y=v=>mt+(H-mt-mb)*(1-Math.min(v,ymax)/ymax);
+let s='';[0,.1,.2,.3,.4,.5].forEach(t=>{s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--rule)"/><text x="'+(ml-8)+'" y="'+(y(t)+4)+'" text-anchor="end">'+(t*100)+'%</text>'});
+[...'ABCD'].forEach((e,i)=>{const L=G.filter(g=>g.era===e).sort((a,b)=>a.moved-b.moved),cx=ml+cw*i+cw/2;
+s+='<text x="'+cx+'" y="'+(H-14)+'" text-anchor="middle" font-weight="700">'+ERA[e][0].split(' · ')[0]+' · '+(W<520?'':ERA[e][0].split(' · ')[1].replace('GAX ',''))+'</text>';
+let seed=7+i;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+L.forEach(g=>{const jx=(rnd()-.5)*Math.min(cw*0.7,110);s+='<circle cx="'+(cx+jx).toFixed(1)+'" cy="'+y(g.moved).toFixed(1)+'" r="'+(W<520?3.5:5)+'" fill="var(--psg)" fill-opacity=".72"><title>'+esc(g.game)+' — '+pct(g.moved)+'</title></circle>'});
+const m=med(L.map(g=>g.moved));s+='<path d="M'+(cx-9)+' '+y(m)+'l9 -9 9 9 -9 9z" fill="var(--ink)"/><text x="'+(cx+14)+'" y="'+(y(m)+4)+'">'+pct(m)+'</text>'});
+const top=G.reduce((a,g)=>g.moved>a.moved?g:a);s+='<text x="'+(ml+cw/2+12)+'" y="'+(y(top.moved)-10)+'">'+esc(W<520?'Mojo Jojo A-Go-Go':top.game)+'</text>';
+box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="PSG share per game by GAX era">'+s+'</svg>'};
+const ro=new ResizeObserver(draw);ro.observe(box);
+// games table
+let key='moved',dir=-1;const tb=document.querySelector('#games tbody'),q=document.getElementById('q');
+const render=()=>{const f=q.value.toLowerCase();const rows=G.filter(g=>g.game.toLowerCase().includes(f)).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+tb.innerHTML=rows.map(g=>'<tr><td>'+esc(g.game)+'<br><span class="note">GAX '+esc(g.ver)+(g.year?' · '+g.year:'')+'</span></td><td><span class="era">'+g.era+'</span></td><td class="n hide-s">'+g.songs+'</td><td class="n">'+g.pulse+'</td><td class="n">'+g.noise+'</td><td class="n hide-s">'+g.pcm+'</td><td style="white-space:nowrap"><span class="bar" style="width:'+Math.round(g.moved*120)+'px"></span>'+pct(g.moved)+'</td><td class="n hide-s">'+g.v_before.toFixed(1)+' → '+g.v_after.toFixed(1)+'</td><td class="n hide-s">'+g.freed_kb.toFixed(0)+'</td></tr>').join('')};
+document.querySelectorAll('#games th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;dir=key===k?-dir:(k==='game'||k==='era'?1:-1);key=k;render()}));
+q.addEventListener('input',render);render();
+}
+</script>
