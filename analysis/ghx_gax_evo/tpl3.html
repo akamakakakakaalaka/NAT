@@ -1,0 +1,135 @@
+<title>GAX with a PSG bank</title>
+<meta name="claude:search" content="A report on an alternate history of Shin'en's sound engines in which the GHX Game Boy Color PSG engine was kept inside the GBA's GAX engine and revised with every GAX version from 1.99 (2001) to 3.05B (2006). It shows the measured evolution of ten GHX builds from 1999 to 2001, the projected nine revisions, the verification of the engine, a 117-game analysis with the wave channel, and nine showcase renders. Timeline, tables and a sortable game list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research report
+   IDEA an engine spec sheet from a sound-driver studio: build columns, ruled tables, one brick accent
+   PICTURE a true-scale 1999-2006 timeline: ten measured GHX builds, then nine GHX-A revisions riding GAX versions
+   COLOUR stone ground, black ink, brick accent for PSG, slate for measured GBC builds
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT finding + figures across the top; the timeline full width beneath; tables follow */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5750,#a59e95);--rule:light-dark(#c9c3bb,#3a352f);--psg:light-dark(#c8371e,#ff6a4d);--pcm:light-dark(#3d4a57,#9fb0c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700;max-width:24ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:700;max-width:48ch}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:66ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:3px solid var(--ink);margin-top:22px}
+.figs div{padding:12px 14px 12px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+.fig{position:relative;height:330px;background:var(--panel);border:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th[data-k]{cursor:pointer}th[data-k]:hover{color:var(--psg)}
+.bar{display:inline-block;height:10px;background:var(--psg);vertical-align:middle;margin-right:6px}
+.bar.w{background:var(--pcm)}
+.tag{display:inline-block;font-weight:700;border:1px solid var(--ink);border-radius:3px;font-size:12px;padding:0 5px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+input{font:16px inherit;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;width:min(100%,320px);margin-bottom:10px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.hide-s{display:none}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1 id="h1"></h1>
+<p class="lede" id="lede"></p>
+<div class="figs" id="figs"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Ten GHX builds measured, then nine GHX-A revisions riding the GAX versions</h2>
+<div class="fig" id="tl"></div>
+<p class="cap">True time scale. Slate: GHX builds as found in 26 GBC games (version string = build date), dot height = driver code size. Brick: the projected GHX-A revisions, one per GAX version, placed at the year of the showcase game's GAX version. Hover a mark for details.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>1999–2001: what the GBC builds show GHX moving towards</h2>
+<div class="scroll"><table>
+<thead><tr><th>Build</th><th>Games</th><th class="n">Code bytes</th><th class="n">RAM vars</th><th>What changed</th><th class="n hide-s">Square notes/s</th><th class="n hide-s">Noise steps/hit</th><th class="n hide-s">Panned songs</th></tr></thead>
+<tbody id="builds"></tbody></table></div>
+<p class="note">Code bytes run from the driver entry to its frequency table. The behaviour columns come from 337 register logs (60 s per song): medians per build. Every build already has the core: pulse and noise macros, volume retrigger, 2-bit attenuation, vibrato table, absolute notes and the wave-channel synth. Fades and PCM existed but no music log uses them, and no build ever touches the square-1 sweep.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>2001–2006: one GHX-A revision per GAX version, each keeping the data format of the last</h2>
+<div class="scroll"><table>
+<thead><tr><th>GHX-A</th><th>GAX</th><th>Added</th><th>Why (the trend it continues)</th></tr></thead>
+<tbody id="revs"></tbody></table></div>
+<p class="note">Revision 1.0 is not invented: it is the Ver.01206t player, re-implemented and checked write for write against the real driver. On all 9 Spider-Man 2 songs and 6 test banks, 60 s each, the sound-register writes are identical, the wave synth included. It is then ported to the GBA's PSG. The only change the GBA forces is wave RAM: the CPU sees the bank that is not playing.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>The wave channel adds about a third more PSG work</h2>
+<p id="wavep"></p>
+<p><b>Wave class:</b> a periodic sample (not a pulse, not noise) with a steady timbre, whose mean cycle survives as a 4-bit table: 32 points (one bank, from 1.0) or 64 points (both banks, from 2.1). The test resamples the cycle, quantizes it to 16 levels and correlates it with the original; 0.95 passes.</p>
+</div>
+<div>
+<h2>How the showcases are played</h2>
+<p>The game's own GAX engine plays the PCM half with the moved samples silenced. GHX-A runs frame by frame, and its register writes go into the same emulated GBA (<code>gsf2wav --inject</code>), so the hardware mixes the two halves. Levels are set the way the engine could set them: per-instrument volumes in the data, then the PSG master (NR50), the PSG/DMA ratio (from 1.3), and a balance that halves DirectSound when the PSG at full scale is still too quiet. No gain is applied after mixing. Each output file is volume-matched to the original as a whole.</p>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Nine showcase songs, one per revision, checked against the originals</h2>
+<div class="scroll"><table>
+<thead><tr><th>GHX-A</th><th>Game</th><th>Song</th><th>Parts moved</th><th>Revision features in use</th><th class="n">Pitch match</th><th class="n">Envelope match</th><th class="n">PSG level short</th></tr></thead>
+<tbody id="show"></tbody></table></div>
+<p class="note">Pitch match = chroma similarity and envelope match = loudness-curve correlation of the PSG part against the original parts it replaces (1.0 is identical). PSG level short = how far the PSG at full scale stays below the replaced samples' level after balancing (0 dB = matched).</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Every game</h2>
+<input id="q" type="search" placeholder="Filter by game" aria-label="Filter by game">
+<div class="scroll"><table id="games">
+<thead><tr><th data-k="game">Game</th><th data-k="rev">GHX-A</th><th class="n" data-k="pulse">Pulse</th><th class="n" data-k="noise">Noise</th><th class="n" data-k="wave">Wave</th><th data-k="moved">PSG share</th><th class="n hide-s" data-k="wave_t">Of it wave</th><th class="n hide-s" data-k="freed_kb">Freed KB</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note">Pulse / Noise / Wave = instruments of each class the songs use. PSG share = the share of voice time (frames × sounding voices) that 2 squares + wave + noise play. Parts beyond one voice per channel stay on PCM. 117 games, GAX 1.99 to 3.05B. Games whose GAX version I couldn't read are listed with “?” and analysed with the 2.1+ wave rules.</p>
+</div></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>(100*x).toFixed(x<0.1?1:0)+' %';
+const $=id=>document.getElementById(id);
+const C=D.corpus;
+$('h1').textContent=D.title;$('lede').textContent=D.lede;
+$('figs').innerHTML=D.figs.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('');
+$('wavep').textContent=D.wave_text;
+$('builds').innerHTML=D.builds.map(b=>'<tr><td><b>'+esc(b.ver)+'</b><br><span class="note">'+esc(b.date)+'</span></td><td>'+esc(b.games)+'</td><td class="n">'+b.code+'</td><td class="n">'+b.ram+'</td><td>'+esc(b.changed)+'</td><td class="n hide-s">'+(b.sq==null?'–':b.sq.toFixed(1))+'</td><td class="n hide-s">'+(b.nz==null?'–':b.nz.toFixed(1))+'</td><td class="n hide-s">'+(b.pan==null?'–':pct(b.pan))+'</td></tr>').join('');
+$('revs').innerHTML=D.revs.map(r=>'<tr><td><span class="tag">'+esc(r.rev)+'</span><br><span class="note">'+r.year+'</span></td><td>'+esc(r.gax)+'</td><td>'+esc(r.added)+'</td><td>'+esc(r.why)+'</td></tr>').join('');
+$('show').innerHTML=D.showcase.map(s=>'<tr><td><span class="tag">'+esc(s.rev)+'</span></td><td>'+esc(s.game)+'</td><td>'+esc(s.song)+'</td><td>'+esc(s.parts)+'</td><td>'+esc(s.features)+'</td><td class="n">'+s.chroma.toFixed(2)+'</td><td class="n">'+s.env.toFixed(2)+'</td><td class="n">'+s.short.toFixed(1)+' dB</td></tr>').join('');
+// timeline
+const box=$('tl');
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=20,mr=20,mt=34,mb=44,t0=1999.5,t1=2006.8,x=t=>ml+(W-ml-mr)*(t-t0)/(t1-t0);
+const small=W<620,cmax=5000,yb=v=>mt+(H-mt-mb)*0.55*(1-v/cmax),yr=i=>mt+(H-mt-mb)*(0.6+0.38*(i%3)/2);
+let s='';for(let y=2000;y<=2006;y++){s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--rule)"/><text x="'+x(y)+'" y="'+(H-mb+20)+'" text-anchor="middle">'+(small&&y%2?'':y)+'</text>'}
+const sw=x(D.switch);s+='<line x1="'+sw+'" x2="'+sw+'" y1="'+(mt-14)+'" y2="'+(H-mb)+'" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="'+(sw+6)+'" y="'+(mt-4)+'">'+(small?'GBA':'Iridion moves to the GBA, GHX comes along')+'</text>';
+D.builds.forEach((b,i)=>{const cx=x(b.t),cy=yb(b.code);s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--pcm)"><title>'+esc(b.ver+' ('+b.date+'): '+b.code+' code bytes. '+b.changed)+'</title></circle>';if(!small||i%3==0)s+='<text x="'+cx+'" y="'+(cy-11)+'" text-anchor="middle" font-size="12">'+esc(b.ver.replace('Ver.',''))+'</text>'});
+D.revs.forEach((r,i)=>{const cx=x(r.t),cy=yr(i);s+='<rect x="'+(cx-7)+'" y="'+(cy-7)+'" width="14" height="14" fill="var(--psg)"><title>'+esc('GHX-A '+r.rev+' · '+r.gax+' · '+r.added)+'</title></rect><text x="'+(cx+11)+'" y="'+(cy+4)+'">'+esc(r.rev)+(small?'':' · '+r.short)+'</text>'});
+box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Timeline of GHX builds and GHX-A revisions">'+s+'</svg>'};
+const ro=new ResizeObserver(draw);ro.observe(box);
+// games
+const G=D.games;let key='moved',dir=-1;const tb=document.querySelector('#games tbody'),q=$('q');
+const render=()=>{const f=q.value.toLowerCase();const rows=G.filter(g=>g.game.toLowerCase().includes(f)).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+tb.innerHTML=rows.map(g=>'<tr><td>'+esc(g.game)+'<br><span class="note">GAX '+esc(g.ver||'?')+'</span></td><td><span class="tag">'+esc(g.rev)+'</span></td><td class="n">'+g.pulse+'</td><td class="n">'+g.noise+'</td><td class="n">'+g.wave+'</td><td style="white-space:nowrap"><span class="bar" style="width:'+Math.round((g.moved-g.wave_t)*120)+'px"></span><span class="bar w" style="width:'+Math.round(g.wave_t*120)+'px;margin-left:-6px"></span>'+pct(g.moved)+'</td><td class="n hide-s">'+pct(g.wave_t)+'</td><td class="n hide-s">'+g.freed_kb.toFixed(0)+'</td></tr>').join('')};
+document.querySelectorAll('#games th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;dir=key===k?-dir:(k==='game'||k==='rev'?1:-1);key=k;render()}));
+q.addEventListener('input',render);render();
+}
+</script>

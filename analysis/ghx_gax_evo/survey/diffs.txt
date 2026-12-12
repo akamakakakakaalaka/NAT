@@ -1,0 +1,237 @@
+##### v0926 -> v2.0207
+-- insert old 0 lines io[] | new 5 lines io[]
+   NEW: jr nz, L | halt | ld [hl-], a | ld l, $30 | ld [hl-], a
+-- insert old 0 lines io[] | new 5 lines io[]
+   NEW: jr nz, L | jr nz, L | jr nz, L | ld h, e | add hl, hl
+-- replace old 3 lines io[] | new 9 lines io[]
+   OLD: ld [hl], $20 | jr z, L | add hl, hl
+   NEW: jr nc, L | jr nc, L | ld d, e | ld c, b | ld c, c | ld c, [hl] | daa | ld b, l | ld c, [hl]
+-- replace old 3 lines io[] | new 5 lines io[]
+   OLD: add hl, sp | add hl, sp | add hl, sp
+   NEW: ld b, e | ld l, a | ld h, h | ld h, l | ld a, [hl-]
+-- replace old 6 lines io[] | new 2 lines io[]
+   OLD: ld h, c | ld [hl], d | ld [hl], h | ld l, c | ld l, [hl] | jr nz, L
+   NEW: ld l, $20 | ld d, a
+-- delete old 4 lines io[] | new 0 lines io[]
+   OLD: ld l, $20 | ld b, c | ld l, h | ld l, h
+-- replace old 4 lines io[] | new 2 lines io[]
+   OLD: ld h, a | ld l, b | ld [hl], h | ld [hl], e
+   NEW: ld h, e | ld a, [hl-]
+-- replace old 2 lines io[] | new 5 lines io[]
+   OLD: ld h, l | ld [hl], e
+   NEW: ld l, $4C | ld l, c | ld l, [hl] | ld a, d | ld l, [hl]
+-- replace old 1 lines io[] | new 7 lines io[]
+   OLD: halt
+   NEW: jr nz, L | ld [hl], a | ld [hl], a | ld l, $73 | ld l, b | ld l, c | ld l, [hl]
+-- replace old 4 lines io[] | new 8 lines io[]
+   OLD: ld h, h | ld l, $FA | add hl, sp | jp R-149
+   NEW: ld l, [hl] | ld l, $63 | ld l, a | ld l, l | jr nz, L | ld a, [R0E9] | or a | ret nz
+-- replace old 17 lines io[] | new 17 lines io[]
+   OLD: ld [R139], a | ld a, [R131] | ld [R132], a | ld a, [R10E] | ld [R11C], a | ld a, [R10F] | ld [R11D], a | ld a, [R110] | ld [R11E], a | ld a, [R111] | ld [R11F], a | ld a, [R112] | ld [R120], a | ld a, [R113]
+   NEW: ld [R0E9], a | ld a, [R0E1] | ld [R0E2], a | ld a, [R0BE] | ld [R0CC], a | ld a, [R0BF] | ld [R0CD], a | ld a, [R0C0] | ld [R0CE], a | ld a, [R0C1] | ld [R0CF], a | ld a, [R0C2] | ld [R0D0], a | ld a, [R0C3]
+-- replace old 28 lines io['10', '12', '17', '21'] | new 5 lines io[]
+   OLD: ld [hl+], a | dec c | jr nz, L | ld hl, R084 | ld c, $2C | xor a | ld [hl+], a | dec c | jr nz, L | xor a | ld [$FF10], a | ld [$FF12], a | ld [$FF17], a | ld [$FF21], a
+   NEW: ld [R0BD], a | ld [R0E3], a | ld [R0C1], a | ld [R0C2], a | ld [R0BF], a
+-- delete old 5 lines io[] | new 0 lines io[]
+   OLD: ld a, [R13A] | or a | jr z, L | xor a | ld [R13A], a
+-- replace old 3 lines io[] | new 7 lines io[]
+   OLD: ld a, [R139] | or a | ret z
+   NEW: ld a, [R0E2] | ld [R0E1], a | ld c, a | ld a, [R0CC] | ld [R0BE], a | ld a, [R0CE] | ld [R0C0], a
+-- replace old 21 lines io[] | new 12 lines io[]
+   OLD: ld [R139], a | ld a, [R132] | ld [R131], a | ld c, a | ld a, [R11C] | ld [R10E], a | ld a, [R11E] | ld [R110], a | xor a | ld [R10D], a | ld [R133], a | ld a, [R11F] | ld [R111], a | ld a, [R120]
+   NEW: ld [R0BD], a | ld [R0E3], a | ld a, [R0CF] | ld [R0C1], a | ld a, [R0D0] | ld [R0C2], a | ld a, [R0D1] | ld [R0C3], a | ld a, [R0D2] | ld [R0C4], a | ld a, [R0CD] | ld [R0BF], a
+-- delete old 5 lines io[] | new 0 lines io[]
+   OLD: ld a, [R13A] | or a | jr z, L | xor a | ld [R13A], a
+-- delete old 44 lines io[] | new 0 lines io[]
+   OLD: ld hl, R000 | ld de, R123 | ld b, $02 | ld a, [de] | ld [hl+], a | inc de | ld a, [de] | ld [hl+], a | inc de | ld a, [de] | ld [hl+], a | inc de | ld c, $29 | xor a
+-- replace old 8 lines io[] | new 2 lines io[]
+   OLD: ld [R134], a | ld [R135], a | ld [R136], a | ld [R137], a | ld [R138], a | ld [R139], a | cpl | ld [R13A], a
+   NEW: ld [R0E9], a | ld [R0E5], a
+-- delete old 6 lines io[] | new 0 lines io[]
+   OLD: ld a, [R136] | or a | jr z, L | call L | xor a | ld [R136], a
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: cp $01 | jr nz, L | ld a, [R137] | or a | jr nz, L | ld a, [R138] | ld [R136], a | ld a, [R05B]
+-- delete old 20 lines io[] | new 0 lines io[]
+   OLD: ld a, [R064] | bit $00, a | jr z, L | ld a, [R134] | ld l, a | ld h, $00 | add hl, hl | add hl, hl | add hl, hl | ld a, [R12F] | add $18 | xor $4C | ld [R12F], a | and $7F
+##### v2.0207 -> v00218
+-- replace old 3 lines io[] | new 12 lines io[]
+   OLD: jr nz, L | jr nz, L | jr nz, L
+   NEW: ret | nop | nop | jp L | jp L | jp L | jp L | jp L | nop | nop | nop | ld b, a
+-- replace old 13 lines io[] | new 11 lines io['24']
+   OLD: jr nz, L | ld [hl], a | ld [hl], a | ld l, $73 | ld l, b | ld l, c | ld l, [hl] | ld h, l | ld l, [hl] | ld l, $63 | ld l, a | ld l, l | jr nz, L
+   NEW: ld b, a | swap a | ld [R0EE], a | or b | ld [$FF24], a | ret | ld [R0ED], a | ret | set $07, a | ld [R0ED], a | ret
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: push af | xor a | ld [R0B0], a | pop af
+-- replace old 1 lines io[] | new 8 lines io[]
+   OLD: ret
+   NEW: jp L | ld a, [R0E9] | or a | ret z | xor a | ld [R0E9], a | xor a | ld [R0B0], a
+-- insert old 0 lines io[] | new 10 lines io[]
+   NEW: ld a, [R0B0] | push af | xor a | ld [R0B0], a | pop af | cp $0F | jr nz, L | ld a, $01 | ld [R0BD], a | jr L
+-- insert old 0 lines io[] | new 9 lines io['FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [R0EF] | or a | jr z, L | ld a, [$FFFF] | or $04 | ld [$FFFF], a
+-- insert old 0 lines io[] | new 11 lines io['10', 'FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $04 | ld [R0EF], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a | ld a, [$FF10] | ld [R019], a
+-- insert old 0 lines io[] | new 24 lines io['12', '17', '1C', '21', 'FF']
+   NEW: ret | ld a, $0F | ld [R0B0], a | xor a | ld [$FF12], a | ld [$FF17], a | ld [$FF21], a | ld [$FF1C], a | ld [R05B], a | ld [R06C], a | ld a, [R074] | or a | jr z, L | ld a, [$FFFF]
+-- insert old 0 lines io[] | new 31 lines io['24', '26']
+   NEW: ld a, [R0ED] | or a | jr z, L | bit $07, a | jr z, L | res $07, a | ld b, a | ld a, [R0EE] | sub b | bit $07, a | jr z, L | xor a | ld [R0ED], a | ld [$FF26], a
+-- delete old 98 lines io[] | new 0 lines io[]
+   OLD: ld a, [R0C1] | or a | jp nz, L | ld a, [R0B5] | ld [R0C1], a | ld a, [R0C2] | or a | jp nz, L | ld a, [R0BB] | ld l, a | ld a, [R0BC] | ld h, a | ld a, [R0BF] | ld c, a
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R001] | ld l, a | ld a, [R002] | ld h, a | ld a, [hl+] | ld [R015], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R016], a | bit $07, e | jr z, L | ld a, [hl+]
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R02D] | ld l, a | ld a, [R02E] | ld h, a | ld a, [hl+] | ld [R041], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R042], a | bit $07, e | jr z, L | ld a, [hl+]
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R059] | ld l, a | ld a, [R05A] | ld h, a | ld a, [hl+] | ld [R06D], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R06E], a | bit $07, e | jr z, L | ld a, [hl+]
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R085] | ld l, a | ld a, [R086] | ld h, a | ld a, [hl+] | ld [R099], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R09A], a | bit $07, e | jr z, L | ld a, [hl+]
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R00D], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R00D], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R039], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R039], a
+-- insert old 0 lines io[] | new 9 lines io[]
+   NEW: ld d, a | rrc a | rrc a | and $0F | jr z, L | ld [R065], a | ld a, d | and $03 | jr z, L
+-- insert old 0 lines io[] | new 9 lines io[]
+   NEW: ld d, a | rrc a | rrc a | and $0F | jr z, L | ld [R065], a | ld a, d | and $03 | jr z, L
+-- insert old 0 lines io[] | new 241 lines io[]
+   NEW: ld a, [R0BD] | or a | ret nz | ld a, [R0C1] | or a | jp nz, L | ld a, [R0B5] | ld [R0C1], a | ld a, [R0C2] | or a | jp nz, L | ld a, [R0BB] | ld l, a | ld a, [R0BC]
+-- insert old 0 lines io[] | new 5 lines io[]
+   NEW: ld a, [R0B0] | push af | xor a | ld [R0B0], a | ld a, c
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: or a | jr z, L | push af | ld a, [R0E7] | or a | jr z, L | ld [R0E8], a | pop af
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: pop af | jr nz, L | ld e, $00 | ld a, [R0C9] | or a | jr z, L | ld a, e | ld [R0E7], a
+##### v2.0207 -> Ver.00316
+-- insert old 0 lines io[] | new 11 lines io[]
+   NEW: push af | ld a, c | dec a | ld [R0FB], a | ld de, R0EC | ld hl, L | ld c, $0F | ld a, [hl+] | ld [de], a | inc de | dec c
+-- replace old 12 lines io[] | new 3 lines io[]
+   OLD: ld [hl], a | ld [hl], a | ld l, $73 | ld l, b | ld l, c | ld l, [hl] | ld h, l | ld l, [hl] | ld l, $63 | ld l, a | ld l, l | jr nz, L
+   NEW: pop af | ld [R0F6], a | ret
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: push af | xor a | ld [R0B0], a | pop af
+-- replace old 1 lines io[] | new 8 lines io[]
+   OLD: ret
+   NEW: jp L | ld a, [R0E9] | or a | ret z | xor a | ld [R0E9], a | xor a | ld [R0B0], a
+-- delete old 98 lines io[] | new 0 lines io[]
+   OLD: ld a, [R0C1] | or a | jp nz, L | ld a, [R0B5] | ld [R0C1], a | ld a, [R0C2] | or a | jp nz, L | ld a, [R0BB] | ld l, a | ld a, [R0BC] | ld h, a | ld a, [R0BF] | ld c, a
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R001] | ld l, a | ld a, [R002] | ld h, a | ld a, [hl+] | ld [R015], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R016], a | bit $07, e | jr z, L | ld a, [hl+]
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R02D] | ld l, a | ld a, [R02E] | ld h, a | ld a, [hl+] | ld [R041], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R042], a | bit $07, e | jr z, L | ld a, [hl+]
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R059] | ld l, a | ld a, [R05A] | ld h, a | ld a, [hl+] | ld [R06D], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R06E], a | bit $07, e | jr z, L | ld a, [hl+]
+-- insert old 0 lines io[] | new 44 lines io['06', '07', '0F', '1A', '1B', '1C', 'FF']
+   NEW: jr z, L | rlc a | rlc a | ld [R077], a | ld a, [hl+] | ld [R076], a | ld a, [hl+] | ld [R079], a | ld a, [hl+] | ld [R078], a | ld a, [hl+] | ld [R07F], a | ld a, [hl+] | ld [R080], a
+-- delete old 35 lines io[] | new 0 lines io[]
+   OLD: ld a, [R085] | ld l, a | ld a, [R086] | ld h, a | ld a, [hl+] | ld [R099], a | ld e, a | bit $06, e | jr z, L | ld a, [hl+] | ld [R09A], a | bit $07, e | jr z, L | ld a, [hl+]
+-- insert old 0 lines io[] | new 315 lines io['1A', '1D', '1E', '30', '4D', 'FF']
+   NEW: ld a, [R0BD] | or a | ret nz | ld a, [R0C1] | or a | jp nz, L | ld a, [R0B5] | ld [R0C1], a | ld a, [R0C2] | or a | jp nz, L | ld a, [R0BB] | ld l, a | ld a, [R0BC]
+-- insert old 0 lines io[] | new 5 lines io[]
+   NEW: ld a, [R0B0] | push af | xor a | ld [R0B0], a | ld a, c
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: or a | jr z, L | push af | ld a, [R0E7] | or a | jr z, L | ld [R0E8], a | pop af
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: pop af | jr nz, L | ld e, $00 | ld a, [R0C9] | or a | jr z, L | ld a, e | ld [R0E7], a
+-- insert old 0 lines io[] | new 44 lines io['06', '07', '0F', '1A', '1B', '1C', 'FF']
+   NEW: jr z, L | rlc a | rlc a | ld [R077], a | ld a, [hl+] | ld [R076], a | ld a, [hl+] | ld [R079], a | ld a, [hl+] | ld [R078], a | ld a, [hl+] | ld [R07F], a | ld a, [hl+] | ld [R080], a
+##### v00218 -> Ver.00530
+-- delete old 9 lines io['FF'] | new 0 lines io[]
+   OLD: ld a, [R074] | or a | jr z, L | ld a, [R0EF] | or a | jr z, L | ld a, [$FFFF] | or $04 | ld [$FFFF], a
+-- replace old 9 lines io['FF'] | new 2 lines io[]
+   OLD: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $04 | ld [R0EF], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+   NEW: xor a | ld [R0B0], a
+-- delete old 8 lines io['FF'] | new 0 lines io[]
+   OLD: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $FB | ld [$FFFF], a | xor a | ld [R0EF], a
+##### Ver.00316 -> Ver.00530
+-- insert old 0 lines io[] | new 8 lines io[]
+   NEW: ret | nop | nop | jp L | jp L | ret | nop | nop
+-- replace old 1 lines io[] | new 6 lines io[]
+   OLD: jr nz, L
+   NEW: nop | nop | nop | nop | nop | nop
+-- replace old 14 lines io[] | new 10 lines io['24']
+   OLD: push af | ld a, c | dec a | ld [R0FB], a | ld de, R0EC | ld hl, L | ld c, $0F | ld a, [hl+] | ld [de], a | inc de | dec c | jr nz, L | pop af | ld [R0F6], a
+   NEW: ld b, a | swap a | ld [R0EE], a | or b | ld [$FF24], a | ret | ld [R0ED], a | ret | set $07, a | ld [R0ED], a
+-- insert old 0 lines io[] | new 6 lines io[]
+   NEW: pop af | cp $0F | jr nz, L | ld a, $01 | ld [R0BD], a | jr L
+-- insert old 0 lines io[] | new 16 lines io['12', '17', '1C', '21']
+   NEW: ret | ld a, $0F | ld [R0B0], a | xor a | ld [$FF12], a | ld [$FF17], a | ld [$FF21], a | ld [$FF1C], a | ld [R05B], a | ld [R06C], a | ld [R003], a | ld [R02F], a | ld [R087], a | ld [R014], a
+-- insert old 0 lines io[] | new 31 lines io['24', '26']
+   NEW: ld a, [R0ED] | or a | jr z, L | bit $07, a | jr z, L | res $07, a | ld b, a | ld a, [R0EE] | sub b | bit $07, a | jr z, L | xor a | ld [R0ED], a | ld [$FF26], a
+-- replace old 40 lines io['06', '07', '0F', '1A', '1B', '1C'] | new 1 lines io[]
+   OLD: and $C0 | jr z, L | rlc a | rlc a | ld [R077], a | ld a, [hl+] | ld [R076], a | ld a, [hl+] | ld [R079], a | ld a, [hl+] | ld [R078], a | ld a, [hl+] | ld [R07F], a | ld a, [hl+]
+   NEW: and $E0
+-- delete old 8 lines io['FF'] | new 0 lines io[]
+   OLD: ld a, [$FFFF] | or $04 | ld [$FFFF], a | jp L | ld [R074], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R00D], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R00D], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R039], a
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld d, a | and $C0 | cp $C0 | jr z, L
+-- insert old 0 lines io[] | new 4 lines io[]
+   NEW: ld a, d | and $0F | jr z, L | ld [R039], a
+-- insert old 0 lines io[] | new 9 lines io[]
+   NEW: ld d, a | rrc a | rrc a | and $0F | jr z, L | ld [R065], a | ld a, d | and $03 | jr z, L
+-- insert old 0 lines io[] | new 9 lines io[]
+   NEW: ld d, a | rrc a | rrc a | and $0F | jr z, L | ld [R065], a | ld a, d | and $03 | jr z, L
+-- delete old 74 lines io['1A', '1D', '1E', '30', '4D', 'FF'] | new 0 lines io[]
+   OLD: ei | ld a, [R074] | or a | jp z, L | ld a, [$FF4D] | bit $07, a | jr z, L | ld a, [R0EB] | inc a | ld [R0EB], a | bit $00, a | jr nz, L | reti | ld a, [R07F]
+-- replace old 40 lines io['06', '07', '0F', '1A', '1B', '1C'] | new 1 lines io[]
+   OLD: and $C0 | jr z, L | rlc a | rlc a | ld [R077], a | ld a, [hl+] | ld [R076], a | ld a, [hl+] | ld [R079], a | ld a, [hl+] | ld [R078], a | ld a, [hl+] | ld [R07F], a | ld a, [hl+]
+   NEW: and $E0
+-- delete old 8 lines io['FF'] | new 0 lines io[]
+   OLD: ld a, [$FFFF] | or $04 | ld [$FFFF], a | jp L | ld [R074], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+##### Ver.00530 -> Ver.01018
+-- delete old 8 lines io[] | new 0 lines io[]
+   OLD: ret | nop | nop | jp L | jp L | ret | nop | nop
+-- replace old 3 lines io[] | new 5 lines io[]
+   OLD: nop | nop | nop
+   NEW: jp L | jp L | jp L | jp L | jp L
+-- insert old 0 lines io[] | new 15 lines io[]
+   NEW: ret | push af | ld a, c | dec a | ld [R0FF], a | ld de, R0F0 | ld hl, L | ld c, $0F | ld a, [hl+] | ld [de], a | inc de | dec c | jr nz, L | pop af
+-- insert old 0 lines io[] | new 9 lines io['FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [R0EF] | or a | jr z, L | ld a, [$FFFF] | or $04 | ld [$FFFF], a
+-- insert old 0 lines io[] | new 6 lines io['FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+-- insert old 0 lines io[] | new 11 lines io['10', 'FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $04 | ld [R0EF], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a | ld a, [$FF10] | ld [R019], a
+-- insert old 0 lines io[] | new 8 lines io['FF']
+   NEW: ld a, [R074] | or a | jr z, L | ld a, [$FFFF] | and $FB | ld [$FFFF], a | xor a | ld [R0EF], a
+-- insert old 0 lines io[] | new 47 lines io['06', '07', '0F', '1B']
+   NEW: jr z, L | rlc a | rlc a | bit $07, a | res $07, a | ld [R077], a | ld a, $01 | jr z, L | or $80 | push af | ld a, [hl+] | ld [R076], a | ld [R07E], a | ld a, [hl+]
+-- insert old 0 lines io[] | new 8 lines io['FF']
+   NEW: ld a, [$FFFF] | or $04 | ld [$FFFF], a | jp L | ld [R074], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+-- insert old 0 lines io[] | new 100 lines io['1A', '1C', '1D', '1E', '25', '30', '4D', 'FF']
+   NEW: ld a, [R074] | or a | jp z, L | ld a, [$FF4D] | bit $07, a | jr z, L | ld a, [R0EB] | inc a | ld [R0EB], a | bit $00, a | jr nz, L | reti | ld a, [R07F] | ld l, a
+-- insert old 0 lines io[] | new 47 lines io['06', '07', '0F', '1B']
+   NEW: jr z, L | rlc a | rlc a | bit $07, a | res $07, a | ld [R077], a | ld a, $01 | jr z, L | or $80 | push af | ld a, [hl+] | ld [R076], a | ld [R07E], a | ld a, [hl+]
+-- insert old 0 lines io[] | new 8 lines io['FF']
+   NEW: ld a, [$FFFF] | or $04 | ld [$FFFF], a | jp L | ld [R074], a | ld a, [$FFFF] | and $FB | ld [$FFFF], a
+##### Ver.01018 -> Ver.01206t
+-- replace old 1 lines io[] | new 4 lines io['FF']
+   OLD: di
+   NEW: ld a, [$FFFF] | push af | and $0A | ld [$FFFF], a
+##### Ver.01206t -> Ver.10423t
+-- replace old 3 lines io[] | new 5 lines io[]
+   OLD: ld l, $30 | ld sp, $3032 | ld [hl], $74
+   NEW: ld l, $31 | jr nc, L | ld [hl-], a | inc sp | ld [hl], h

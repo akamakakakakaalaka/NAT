@@ -21,6 +21,12 @@
  *        add  --timers FILE  to single-step 30000 instructions after frames 120, 600, 1200,
  *        1800 and 2400 and write, for each, u16 min/max of TM0CNT_L and TM1CNT_L seen while
  *        the timer was enabled (the min is the reload value) plus the sample counts
+ *        add  --inject FILE  to write sound registers into the running game, for a PSG part played on the
+ *        GBA's own PSG next to the game's DirectSound: records of u32 frame (counted from the first output
+ *        frame), u8 register offset from 0x04000000 (0x60-0x9F), u8 value, applied before that frame runs.
+ *        SOUNDCNT_L (NR50/NR51) and the PSG ratio bits of SOUNDCNT_H (0x82: bits 0-1 PSG ratio, bit 2 set =
+ *        both DirectSound FIFOs at 50 %) from the stream are
+ *        re-applied every frame, so a driver that rewrites them cannot take the PSG mix away.
  *        gsf2wav --probe <file.minigsf> <out.bin> <frames> <ptr> <off> <stride> <count>
  *        runs <frames> video frames and, after each, writes <count> u32 words read
  *        from (*(u32*)ptr) + off + i*stride: for the Natsume driver these are the
@@ -223,6 +229,26 @@ static int probe(int argc, char **argv) {
 static void wr32(FILE *f, uint32_t v) { uint8_t b[4] = { v, v >> 8, v >> 16, v >> 24 }; fwrite(b, 1, 4, f); }
 static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 1, 2, f); }
 
+
+static uint8_t *injRec; static long injN, injPos; static int injL = -1, injH = -1, injR = -1;
+static void inject(struct mCore *core, uint32_t frame) {
+	while (injPos < injN) {
+		const uint8_t *r = injRec + injPos * 6;
+		uint32_t f = rd32(r);
+		if (f > frame) break;
+		uint8_t a = r[4], v = r[5]; injPos++;
+		if (a == 0x80) injL = v; else if (a == 0x81) injH = v;
+		else if (a == 0x82) { injR = v & 7; continue; }
+		core->busWrite8(core, 0x04000000u | a, v);
+	}
+	if (injL >= 0) core->busWrite8(core, 0x04000080u, injL);
+	if (injH >= 0) core->busWrite8(core, 0x04000081u, injH);
+	if (injR >= 0) {   /* bits 0-1: PSG ratio; bit 2: both DirectSound FIFOs at 50 % */
+		uint16_t h = (core->busRead16(core, 0x04000082u) & ~3) | (injR & 3);
+		if (injR & 4) h &= ~0x0C;
+		core->busWrite16(core, 0x04000082u, h);
+	}
+}
 static int probe(int argc, char **argv);
 
 int main(int argc, char **argv) {
@@ -247,6 +273,14 @@ int main(int argc, char **argv) {
 	}
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--hw")) {
 		hwf = fopen(argv[i + 1], "wb"); if (!hwf) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--inject")) {
+		FILE *f = fopen(argv[i + 1], "rb"); if (!f) { perror(argv[i + 1]); return 1; }
+		fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
+		injRec = malloc(n + 1); if (fread(injRec, 1, n, f) != (size_t)n) { perror("inject"); return 1; } fclose(f);
+		injN = n / 6;
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
 		argc -= 2; break;
 	}
@@ -300,6 +334,7 @@ int main(int argc, char **argv) {
 	int frameNo = 0;
 	static const uint32_t ioRegs[10] = { 0x04000080, 0x04000082, 0x04000084, 0x04000088, 0x04000100, 0x04000102, 0x04000104, 0x04000106, 0x040000C6, 0x040000D2 };
 	while (done < total) {
+		if (injRec) inject(core, frameNo);
 		core->runFrame(core);
 		++frameNo;
 		if (tmf && (frameNo == 120 || frameNo == 600 || frameNo == 1200 || frameNo == 1800 || frameNo == 2400)) {

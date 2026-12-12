@@ -1,0 +1,251 @@
+{
+ "all_r10": {
+  "n": 117,
+  "moved_time": 0.1107123463335967,
+  "wave_time": 0.026079228717793942,
+  "fits": 0.83829528237835,
+  "pcm_before": 5.012466573347236,
+  "pcm_after": 4.503333296039357,
+  "freed_kb": 3949.9970703125,
+  "sample_kb": 34146.353515625,
+  "games_with_wave": 47,
+  "moved_share": 0.16647756670971608
+ },
+ "all_r21": {
+  "n": 117,
+  "moved_time": 0.11094237277573349,
+  "wave_time": 0.026309255159930742,
+  "fits": 0.8375830316660993,
+  "pcm_before": 5.012466573347236,
+  "pcm_after": 4.502548757378548,
+  "freed_kb": 3953.52734375,
+  "sample_kb": 34146.353515625,
+  "games_with_wave": 48,
+  "moved_share": 0.16683569438598472
+ },
+ "old_pulse_noise": {
+  "moved_time": 0.08463311761580276,
+  "fits": 0.9333717346966025,
+  "freed_kb": 3310.822265625,
+  "pcm_after": 4.62455125149247
+ },
+ "by_revision": {
+  "1.0": {
+   "n": 1,
+   "moved_time": 0.09977143585962049,
+   "wave_time": 0.0,
+   "fits": 0.8181818181818182,
+   "pcm_before": 4.624259753416268,
+   "pcm_after": 4.175830195041293,
+   "freed_kb": 15.615234375,
+   "sample_kb": 142.9736328125,
+   "games_with_wave": 0,
+   "moved_share": 0.11090169201113728,
+   "games": [
+    "Iridion 3D"
+   ]
+  },
+  "1.1": {
+   "n": 12,
+   "moved_time": 0.22509788059384536,
+   "wave_time": 0.06871271148832157,
+   "fits": 0.5931007800573017,
+   "pcm_before": 4.09296049418458,
+   "pcm_after": 3.2497023130382767,
+   "freed_kb": 202.919921875,
+   "sample_kb": 1691.5087890625,
+   "games_with_wave": 8,
+   "moved_share": 0.3022546394435354,
+   "games": [
+    "American Tail, An - Fievel's Gold Rush",
+    "Caesars Palace Advance - Millennium Gold Edition",
+    "Dark Arena",
+    "Dexter's Laboratory - Deesaster Strikes!",
+    "Downforce",
+    "FILA Decathlon",
+    "M&M's - Blast!",
+    "Mike Tyson Boxing",
+    "Planet of the Apes",
+    "Power Rangers - Time Force",
+    "Powerpuff Girls, The - Mojo Jojo A-Go-Go",
+    "Tang Tang"
+   ]
+  },
+  "1.2": {
+   "n": 4,
+   "moved_time": 0.15355719745572816,
+   "wave_time": 0.04108482339967059,
+   "fits": 0.9285714285714286,
+   "pcm_before": 3.9483404417592713,
+   "pcm_after": 3.343062615790256,
+   "freed_kb": 140.880859375,
+   "sample_kb": 957.7646484375,
+   "games_with_wave": 2,
+   "moved_share": 0.2495776386187477,
+   "games": [
+    "Frogger Advance - The Great Quest",
+    "NBA Jam 2002",
+    "Next Generation Tennis",
+    "Tony Hawk's Pro Skater 3"
+   ]
+  },
+  "1.3": {
+   "n": 2,
+   "moved_time": 0.08224119414016028,
+   "wave_time": 0.0,
+   "fits": 0.9772727272727273,
+   "pcm_before": 3.3719155271404597,
+   "pcm_after": 3.156429717526787,
+   "freed_kb": 114.0947265625,
+   "sample_kb": 689.603515625,
+   "games_with_wave": 0,
+   "moved_share": 0.0759382493767686,
+   "games": [
+    "CT Special Forces",
+    "Pinky and the Brain - The Master Plan"
+   ]
+  },
+  "2.0": {
+   "n": 3,
+   "moved_time": 0.1537812113103896,
+   "wave_time": 0.04264514889982358,
+   "fits": 0.5625,
+   "pcm_before": 5.801971425738119,
+   "pcm_after": 4.986250171329776,
+   "freed_kb": 46.8701171875,
+   "sample_kb": 281.1328125,
+   "games_with_wave": 2,
+   "moved_share": 0.3243012325345675,
+   "games": [
+    "F1 2002",
+    "Powerpuff Girls, The - Him and Seek",
+    "Top Gear Rally"
+   ]
+  },
+  "2.1": {
+   "n": 6,
+   "moved_time": 0.06901237318515521,
+   "wave_time": 0.02046621633282457,
+   "fits": 0.9666666666666667,
+   "pcm_before": 3.7942428848434804,
+   "pcm_after": 3.4270653496803685,
+   "freed_kb": 142.134765625,
+   "sample_kb": 1192.32421875,
+   "games_with_wave": 2,
+   "moved_share": 0.08271574124241941,
+   "games": [
+    "CT Special Forces 2 - Back in the Trenches",
+    "Harry Potter - Quidditch World Cup",
+    "Monster Truck Madness",
+    "Road Rash - Jailbreak",
+    "Scooby-Doo! - Mystery Mayhem",
+    "Tony Hawk's Underground"
+   ]
+  },
+  "2.2": {
+   "n": 13,
+   "moved_time": 0.067801103836563,
+   "wave_time": 0.0029210415555457137,
+   "fits": 0.9615384615384616,
+   "pcm_before": 5.331542104826128,
+   "pcm_after": 5.054334704199773,
+   "freed_kb": 280.7666015625,
+   "sample_kb": 2270.2294921875,
+   "games_with_wave": 1,
+   "moved_share": 0.07786554515582021,
+   "games": [
+    "Action Man - Robot Atak",
+    "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies",
+    "Baldur's Gate - Dark Alliance",
+    "Cat in the Hat, The",
+    "Catwoman",
+    "Ford Racing 3",
+    "Kill Switch",
+    "Kim Possible 2 - Drakken's Demise",
+    "Lizzie McGuire 2 - Lizzie Diaries",
+    "Mighty Beanz - Pocket Puzzles",
+    "Polar Express, The",
+    "That's So Raven",
+    "Trick Star"
+   ]
+  },
+  "2.3": {
+   "n": 29,
+   "moved_time": 0.06476894450406777,
+   "wave_time": 0.010613316157281784,
+   "fits": 0.9124835640262138,
+   "pcm_before": 5.328544014456003,
+   "pcm_after": 5.021210946251416,
+   "freed_kb": 932.171875,
+   "sample_kb": 11814.912109375,
+   "games_with_wave": 8,
+   "moved_share": 0.10120454900056845,
+   "games": [
+    "Ant Bully, The",
+    "Barbie in the 12 Dancing Princesses",
+    "Bibi Blocksberg - Der Magische Hexenkreis",
+    "Bibi und Tina - Ferien auf dem Martinshof",
+    "Cabbage Patch Kids - The Patch Puppy Rescue",
+    "Camp Lazlo - Leaky Lake Games",
+    "Chicken Little",
+    "Drake & Josh",
+    "Ed, Edd n Eddy - The Mis-Edventures",
+    "Enchanted - Once Upon Andalasia",
+    "Foster's Home for Imaginary Friends",
+    "Ghost Rider",
+    "Harry Potter and the Goblet of Fire",
+    "Herbie - Fully Loaded",
+    "Justice League Heroes - The Flash",
+    "Kim Possible 3 - Team Possible",
+    "Kong - King of Atlantis",
+    "Looney Tunes Double Pack",
+    "Monster House",
+    "My Animal Centre in Africa",
+    "Scooby-Doo! - Unmasked",
+    "Sims 2, The - Pets",
+    "Teen Titans",
+    "That's So Raven 2 - Supernatural Style",
+    "Top Spin 2",
+    "Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf",
+    "Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land",
+    "X-Men - The Official Game",
+    "everGirl"
+   ]
+  },
+  "2.4": {
+   "n": 2,
+   "moved_time": 0.06673019579262673,
+   "wave_time": 0.0030414842443112237,
+   "fits": 0.8181818181818181,
+   "pcm_before": 5.048958908885205,
+   "pcm_after": 4.650765812876576,
+   "freed_kb": 67.4140625,
+   "sample_kb": 638.251953125,
+   "games_with_wave": 1,
+   "moved_share": 0.14305783188948723,
+   "games": [
+    "Cars - Mater-National Championship",
+    "Happy Feet"
+   ]
+  },
+  "?": {
+   "n": 45,
+   "moved_time": 0.12461587588536366,
+   "wave_time": 0.03249825747944952,
+   "fits": 0.8086764154987226,
+   "pcm_before": 5.246099942014847,
+   "pcm_after": 4.619577371269973,
+   "freed_kb": 2008.4833984375,
+   "sample_kb": 14467.65234375,
+   "games_with_wave": 23,
+   "moved_share": 0.19756944888562558
+  }
+ },
+ "sample_kinds": {
+  "pcm": 3101,
+  "pulse": 294,
+  "wave64": 2,
+  "noise": 170,
+  "wave32": 134
+ }
+}
