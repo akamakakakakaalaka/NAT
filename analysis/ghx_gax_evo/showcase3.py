@@ -218,6 +218,11 @@ def main():
                 t, N, c = winfo[u]
                 tq = np.clip(tgt / 15, 0, 1) * (wl if wl is not None else 1)
                 q = lambda v, L: max([l for l in L if l > 0], key=lambda l: -abs(np.log(l) - np.log(max(v, 1e-3)))) if v > 0.02 else 0.0
+                # quieter than the lowest NR32 step (25 %): the table itself is stored at a smaller swing
+                pk = float(tq.max()) if len(tq) else 1.0
+                if 0.02 < pk < 0.25 / 1.26:
+                    k = max(pk / 0.25, 2 / 15)
+                    t = np.clip(np.round(7.5 + (t - 7.5) * k), 0, 15).astype(int); tq = tq / k
                 l0 = q(tq[:3].max() if len(tq) else 1, wlevels) or 0.25
                 code = {1.0: 0x20, 0.75: 0x80, 0.5: 0x40, 0.25: 0x60, 0.0: 0x00}[l0]
                 if N == 64:
@@ -394,7 +399,7 @@ def main():
     dma_half = G > 1.41
     Gt = G / 2 if dma_half else G
     # still short after that: the GAX mixer's own music volume (a software scale on the PCM mix) comes down
-    pcm_gain = 1.0 / Gt if Gt > 1.41 else 1.0
+    pcm_gain = 1.0 / Gt if Gt > 1.12 else 1.0
     Gt = Gt * pcm_gain
     nr50, ratio, fac = min(opts, key=lambda o: abs(np.log(o[2]) - np.log(min(1.0, Gt))))
     # ---- pass 2: levels in the data, the master and ratio on the hardware; final renders

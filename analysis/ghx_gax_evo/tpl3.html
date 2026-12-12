@@ -87,9 +87,9 @@ input{font:16px inherit;padding:8px 10px;border:1px solid var(--rule);background
 <div class="band" style="padding-top:0"><div class="wrap">
 <h2>Nine showcase songs, one per revision, checked against the originals</h2>
 <div class="scroll"><table>
-<thead><tr><th>GHX-A</th><th>Game</th><th>Song</th><th>Parts moved</th><th>Revision features in use</th><th class="n">Pitch match</th><th class="n">Envelope match</th><th class="n">PSG level short</th></tr></thead>
+<thead><tr><th>GHX-A</th><th>Game</th><th>Song</th><th>Parts moved</th><th>Revision features in use</th><th class="n">Pitch match</th><th class="n">Envelope match</th><th class="n">Worst group level</th></tr></thead>
 <tbody id="show"></tbody></table></div>
-<p class="note">Pitch match = chroma similarity and envelope match = loudness-curve correlation of the PSG part against the original parts it replaces (1.0 is identical). PSG level short = how far the PSG at full scale stays below the replaced samples' level after balancing (0 dB = matched).</p>
+<p class="note">Pitch match = chroma similarity and envelope match = loudness-curve correlation of the PSG part against the original parts it replaces (1.0 is identical). Worst group level = the largest level error of the pulse, wave or noise group against the samples it replaces (0 dB = matched). Where the PSG at full scale was still quieter than the samples, the GAX music volume was lowered by the amount shown under features. The wave channel's lowest hardware step is 25 %, so quieter wave parts use a wave table stored at a smaller swing.</p>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
@@ -118,10 +118,14 @@ $('show').innerHTML=D.showcase.map(s=>'<tr><td><span class="tag">'+esc(s.rev)+'<
 // timeline
 const box=$('tl');
 const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=20,mr=20,mt=34,mb=44,t0=1999.5,t1=2006.8,x=t=>ml+(W-ml-mr)*(t-t0)/(t1-t0);
-const small=W<620,cmax=5000,yb=v=>mt+(H-mt-mb)*0.55*(1-v/cmax),yr=i=>mt+(H-mt-mb)*(0.6+0.38*(i%3)/2);
+const small=W<620,cmax=5000,yb=v=>mt+72+(H-mt-mb-72)*0.42*(1-v/cmax),yr=i=>mt+(H-mt-mb)*(0.6+0.38*(i%3)/2);
 let s='';for(let y=2000;y<=2006;y++){s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--rule)"/><text x="'+x(y)+'" y="'+(H-mb+20)+'" text-anchor="middle">'+(small&&y%2?'':y)+'</text>'}
-const sw=x(D.switch);s+='<line x1="'+sw+'" x2="'+sw+'" y1="'+(mt-14)+'" y2="'+(H-mb)+'" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="'+(sw+6)+'" y="'+(mt-4)+'">'+(small?'GBA':'Iridion moves to the GBA, GHX comes along')+'</text>';
-D.builds.forEach((b,i)=>{const cx=x(b.t),cy=yb(b.code);s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--pcm)"><title>'+esc(b.ver+' ('+b.date+'): '+b.code+' code bytes. '+b.changed)+'</title></circle>';if(!small||i%3==0)s+='<text x="'+cx+'" y="'+(cy-11)+'" text-anchor="middle" font-size="12">'+esc(b.ver.replace('Ver.',''))+'</text>'});
+const sw=x(D.switch);s+='<line x1="'+sw+'" x2="'+sw+'" y1="'+(mt-14)+'" y2="'+(H-mb)+'" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="'+(sw+6)+'" y="'+(H-mb-8)+'">'+(small?'GBA':'Iridion moves to the GBA')+'</text>';
+D.builds.forEach((b,i)=>{const cx=x(b.t),cy=yb(b.code);s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--pcm)"><title>'+esc(b.ver+' ('+b.date+'): '+b.code+' code bytes. '+b.changed)+'</title></circle>';});
+const grp=[];D.builds.forEach(b=>{const l=grp[grp.length-1];if(l&&b.t-l[l.length-1].t<0.1)l.push(b);else grp.push([b])});
+grp.forEach((g,j)=>{if(small&&j>0&&j<grp.length-1)return;const L=small?[g[0]]:g,gx=x(g[0].t),top=small?mt-8:mt-8+(j%2)*44,last=top+15*(L.length-1);
+s+='<line x1="'+gx+'" x2="'+gx+'" y1="'+(last+4)+'" y2="'+(Math.min(...g.map(b=>yb(b.code)))-7)+'" stroke="var(--rule)"/>';
+L.forEach((b,k)=>{s+='<text x="'+(gx+3)+'" y="'+(top+15*k)+'" font-size="12">'+esc(b.ver.replace('Ver.',''))+'</text>'})});
 D.revs.forEach((r,i)=>{const cx=x(r.t),cy=yr(i);s+='<rect x="'+(cx-7)+'" y="'+(cy-7)+'" width="14" height="14" fill="var(--psg)"><title>'+esc('GHX-A '+r.rev+' · '+r.gax+' · '+r.added)+'</title></rect><text x="'+(cx+11)+'" y="'+(cy+4)+'">'+esc(r.rev)+(small?'':' · '+r.short)+'</text>'});
 box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Timeline of GHX builds and GHX-A revisions">'+s+'</svg>'};
 const ro=new ResizeObserver(draw);ro.observe(box);

@@ -1,0 +1,2703 @@
+{
+ "title": "Kept inside GAX, GHX would have grown into a four-channel PSG engine by 2006",
+ "lede": "In this version of the story, Iridion takes its GHX PSG part from the Game Boy Color to the GBA, and the part is revised with every GAX version until 3.05B. Ten GHX builds from 1999\u20132001 show where it was heading: more stereo, longer drum macros, a busier wave channel, and nothing ever done with the sweep. Nine revisions continue those trends. I re-implemented and verified the 2001 driver, built the revisions on top, played them on the GBA\u2019s own PSG next to GAX, and measured 117 games with all four channels.",
+ "figs": [
+  [
+   "10",
+   "GHX builds measured, 1999\u20132001"
+  ],
+  [
+   "9",
+   "GHX-A revisions, GAX 1.99\u20133.05B"
+  ],
+  [
+   "100 %",
+   "register writes identical to the real driver"
+  ],
+  [
+   "11.1 %",
+   "of voice time on PSG (was 8.5 % without wave)"
+  ],
+  [
+   "47",
+   "games with wave-channel parts"
+  ]
+ ],
+ "wave_text": "With two squares and noise only, the PSG would have played 8.5 % of the corpus\u2019s voice time. The wave channel raises that to 11.1 %: 2.6 points are wave parts, mostly bass and synth loops in 47 of 117 games. It also frees 3.9 MB of sample ROM, up from 3.2 MB. The cost is crowding: one wave voice can\u2019t hold a whole chordal sample part, so 84 % of songs fit cleanly, down from 93 %. The 64-point tables from 2.1 rescue only 2 more samples (134 fit in 32 points). The 32-point table was already enough for what GAX games actually loop.",
+ "switch": 2001.0,
+ "builds": [
+  {
+   "ver": "v0920",
+   "date": "1999-09-20",
+   "t": 1999.7214611872148,
+   "games": "Pro Darts",
+   "code": 4182,
+   "ram": 151,
+   "changed": "The core is already complete: pulse and noise macros, volume retrigger, 2-bit attenuation, vibrato table, absolute notes, and the wave synth that slides a 16-byte window through ROM.",
+   "sq": 14.690846819196429,
+   "nz": 4.4101874685002525,
+   "pan": 0.0
+  },
+  {
+   "ver": "v0926",
+   "date": "1999-09-26",
+   "t": 1999.7378995433792,
+   "games": "Wacky Races [Chiki Chiki Machine Mou Race]",
+   "code": 4182,
+   "ram": 152,
+   "changed": "Same driver, six days on.",
+   "sq": 16.432416294642856,
+   "nz": 4.559598231674067,
+   "pan": 0.0
+  },
+  {
+   "ver": "v1026",
+   "date": "1999-10-26",
+   "t": 1999.8212328767124,
+   "games": "Polaris SnoCross [SnowCross]",
+   "code": 3246,
+   "ram": 143,
+   "changed": "A cut-down build with no wave channel at all (Polaris SnoCross).",
+   "sq": 20.865502232142855,
+   "nz": 3.359608573845015,
+   "pan": 0.0
+  },
+  {
+   "ver": "v2.0207",
+   "date": "2000-02-07",
+   "t": 2000.102511415525,
+   "games": "Test Drive Le Mans [Le Mans 24 Hours]",
+   "code": 4003,
+   "ram": 148,
+   "changed": "RAM moved around; a random-number/SFX routine dropped.",
+   "sq": 13.349255022321428,
+   "nz": 5.80494142101285,
+   "pan": 0.0
+  },
+  {
+   "ver": "v00218",
+   "date": "2000-02-18",
+   "t": 2000.1326484018264,
+   "games": "Asterix - Search for Dogmatix, Tomb Raider",
+   "code": 3978,
+   "ram": 144,
+   "changed": "Master fade (NR50), stop/mute-all, interrupt save for timer mode, an extended duty command (duty 3 = keep, plus a 4-bit parameter), and volume retrigger now reuses the stored envelope instead of reading NR12 back.",
+   "sq": 5.316369977678571,
+   "nz": 10.944954128440367,
+   "pan": 0.0
+  },
+  {
+   "ver": "Ver.00316",
+   "date": "2000-03-16",
+   "t": 2000.2105022831051,
+   "games": "Hoyle Card Games, NBA Jam 2001, Spider-Man",
+   "code": 4353,
+   "ram": 150,
+   "changed": "Vicarious Visions branch: timer-interrupt PCM sample playback on the wave channel (writes wave RAM from the timer, checks GBC double speed).",
+   "sq": 6.874616350446429,
+   "nz": 8.485563973063973,
+   "pan": 0.0
+  },
+  {
+   "ver": "Ver.00530",
+   "date": "2000-05-30",
+   "t": 2000.4155251141551,
+   "games": "Barbie - Magic Genie Adventure, Blue's Clues - Blue's Alphabet Book, Dave Mirra Freestyle BMX, Fix & Foxi - Episode 1 Lupo, Jimmy White's Cueball, Kaept'n Blaubaer - Die Verrueckte Schatzsuche, NASCAR Heat, Rescue Heroes - Fire Frenzy, Supercross Freestyle, Wild Thornberrys, The - Rambler",
+   "code": 4390,
+   "ram": 155,
+   "changed": "The two lines merge: the v00218 features plus optional PCM mode.",
+   "sq": 8.432862723214285,
+   "nz": 8.992462311557789,
+   "pan": 0.0
+  },
+  {
+   "ver": "Ver.01018",
+   "date": "2000-10-18",
+   "t": 2000.7993150684931,
+   "games": "Power Spike - Pro Beach Volleyball [Beach'n Ball]",
+   "code": 4854,
+   "ram": 162,
+   "changed": "PCM mode gains NR51 panning and an instrument flag bit. Every song pans.",
+   "sq": 1.8832282366071427,
+   "nz": 30.853448275862068,
+   "pan": 1.0
+  },
+  {
+   "ver": "Ver.01206t",
+   "date": "2000-12-06",
+   "t": 2000.9331050228311,
+   "games": "Kelly Club - Clubhouse Fun [Shelly Club], Planet of the Apes, Spider-Man 2 - The Sinister Six, SpongeBob SquarePants - Legend of the Lost Spatula, Tomb Raider - Curse of the Sword",
+   "code": 4388,
+   "ram": 156,
+   "changed": "Interrupt-mask safeguarding. The build in use when Iridion 3D shipped: GHX-A 1.0 is this player.",
+   "sq": 10.982720424107143,
+   "nz": 10.167613636363637,
+   "pan": 0.32075471698113206
+  },
+  {
+   "ver": "Ver.10423t",
+   "date": "2001-04-23",
+   "t": 2001.3130136986301,
+   "games": "Prince Naseem Boxing",
+   "code": 4863,
+   "ram": 162,
+   "changed": "Only the version string changes.",
+   "sq": 5.049718191964286,
+   "nz": 6.213541666666666,
+   "pan": 1.0
+  }
+ ],
+ "revs": [
+  {
+   "rev": "1.0",
+   "gax": "GAX 1.99",
+   "t": 2001.4,
+   "short": "port",
+   "added": "The ARM port of Ver.01206t, data format unchanged. Wave RAM goes through the GBA bank select.",
+   "why": "Iridion moves from the GBC to the GBA and keeps its composer\u2019s tracker.",
+   "year": 2001
+  },
+  {
+   "rev": "1.1",
+   "gax": "GAX 2.01\u20132.02",
+   "t": 2001.8,
+   "short": "stereo",
+   "added": "Per-instrument pan, plus a pan step command in the duty command\u2019s spare nibble (stored by every GBC build since v00218, never read). The engine owns NR51; the wave synth no longer resets it.",
+   "why": "Panning grows from no songs (1999) to 32\u2013100 % of songs (Ver.01018\u201310423t).",
+   "year": 2001
+  },
+  {
+   "rev": "1.2",
+   "gax": "GAX 2.11",
+   "t": 2002.3,
+   "short": "7-bit noise",
+   "added": "Per-instrument 7-bit noise (metallic hats and snares) next to the 15-bit table.",
+   "why": "Noise steps per hit rise from 4 (1999) to 10\u201331 (2000): drums get more detailed every build.",
+   "year": 2002
+  },
+  {
+   "rev": "1.3",
+   "gax": "GAX 2.2\u20132.3",
+   "t": 2002.7,
+   "short": "wave RAM",
+   "added": "The GBA\u2019s two wave banks: the synth writes the idle bank and flips, with no retrigger click. Row attenuation reaches the 75 % wave volume. Per-song PSG master (NR50) and PSG/DMA ratio.",
+   "why": "The wave synth rewrote RAM with the channel off since 1999; master volume and fades arrived in v00218.",
+   "year": 2002
+  },
+  {
+   "rev": "2.0",
+   "gax": "GAX 3.0\u20133.01",
+   "t": 2003.2,
+   "short": "sweep",
+   "added": "Square-1 hardware sweep per instrument (kicks, toms, zaps), and pitch slide per instrument.",
+   "why": "The last NR register no build used; GAX 3 rewrote its own instrument format the same year.",
+   "year": 2003
+  },
+  {
+   "rev": "2.1",
+   "gax": "GAX 3.03",
+   "t": 2003.7,
+   "short": "64-pt waves",
+   "added": "64-sample waves across both banks: wave instruments taken from the game\u2019s own looped samples.",
+   "why": "Wave timbres came from ROM tables since 1999; PCM on the wave channel was tried in Ver.00316.",
+   "year": 2003
+  },
+  {
+   "rev": "2.2",
+   "gax": "GAX 3.05",
+   "t": 2004.3,
+   "short": "echo",
+   "added": "Engine echo: the lead repeated on the idle square, delayed and attenuated, wherever that square is free.",
+   "why": "Hand-written echoes are a GHX habit in every build; the engine takes the bookkeeping over.",
+   "year": 2004
+  },
+  {
+   "rev": "2.3",
+   "gax": "GAX 3.05A",
+   "t": 2005.0,
+   "short": "75 % steps",
+   "added": "Wave volume steps gain the 75 % level.",
+   "why": "Finer wave dynamics for the sample-derived waves of 2.1.",
+   "year": 2005
+  },
+  {
+   "rev": "2.4",
+   "gax": "GAX 3.05B",
+   "t": 2006.0,
+   "short": "stereo echo",
+   "added": "The echo answers from the other side of the stereo field.",
+   "why": "Combines the 1.1 stereo and 2.2 echo: the last GAX version.",
+   "year": 2006
+  }
+ ],
+ "corpus": {
+  "all_r10": {
+   "n": 117,
+   "moved_time": 0.1107123463335967,
+   "wave_time": 0.026079228717793942,
+   "fits": 0.83829528237835,
+   "pcm_before": 5.012466573347236,
+   "pcm_after": 4.503333296039357,
+   "freed_kb": 3949.9970703125,
+   "sample_kb": 34146.353515625,
+   "games_with_wave": 47,
+   "moved_share": 0.16647756670971608
+  },
+  "all_r21": {
+   "n": 117,
+   "moved_time": 0.11094237277573349,
+   "wave_time": 0.026309255159930742,
+   "fits": 0.8375830316660993,
+   "pcm_before": 5.012466573347236,
+   "pcm_after": 4.502548757378548,
+   "freed_kb": 3953.52734375,
+   "sample_kb": 34146.353515625,
+   "games_with_wave": 48,
+   "moved_share": 0.16683569438598472
+  },
+  "old_pulse_noise": {
+   "moved_time": 0.08463311761580276,
+   "fits": 0.9333717346966025,
+   "freed_kb": 3310.822265625,
+   "pcm_after": 4.62455125149247
+  },
+  "by_revision": {
+   "1.0": {
+    "n": 1,
+    "moved_time": 0.09977143585962049,
+    "wave_time": 0.0,
+    "fits": 0.8181818181818182,
+    "pcm_before": 4.624259753416268,
+    "pcm_after": 4.175830195041293,
+    "freed_kb": 15.615234375,
+    "sample_kb": 142.9736328125,
+    "games_with_wave": 0,
+    "moved_share": 0.11090169201113728,
+    "games": [
+     "Iridion 3D"
+    ]
+   },
+   "1.1": {
+    "n": 12,
+    "moved_time": 0.22509788059384536,
+    "wave_time": 0.06871271148832157,
+    "fits": 0.5931007800573017,
+    "pcm_before": 4.09296049418458,
+    "pcm_after": 3.2497023130382767,
+    "freed_kb": 202.919921875,
+    "sample_kb": 1691.5087890625,
+    "games_with_wave": 8,
+    "moved_share": 0.3022546394435354,
+    "games": [
+     "American Tail, An - Fievel's Gold Rush",
+     "Caesars Palace Advance - Millennium Gold Edition",
+     "Dark Arena",
+     "Dexter's Laboratory - Deesaster Strikes!",
+     "Downforce",
+     "FILA Decathlon",
+     "M&M's - Blast!",
+     "Mike Tyson Boxing",
+     "Planet of the Apes",
+     "Power Rangers - Time Force",
+     "Powerpuff Girls, The - Mojo Jojo A-Go-Go",
+     "Tang Tang"
+    ]
+   },
+   "1.2": {
+    "n": 4,
+    "moved_time": 0.15355719745572816,
+    "wave_time": 0.04108482339967059,
+    "fits": 0.9285714285714286,
+    "pcm_before": 3.9483404417592713,
+    "pcm_after": 3.343062615790256,
+    "freed_kb": 140.880859375,
+    "sample_kb": 957.7646484375,
+    "games_with_wave": 2,
+    "moved_share": 0.2495776386187477,
+    "games": [
+     "Frogger Advance - The Great Quest",
+     "NBA Jam 2002",
+     "Next Generation Tennis",
+     "Tony Hawk's Pro Skater 3"
+    ]
+   },
+   "1.3": {
+    "n": 2,
+    "moved_time": 0.08224119414016028,
+    "wave_time": 0.0,
+    "fits": 0.9772727272727273,
+    "pcm_before": 3.3719155271404597,
+    "pcm_after": 3.156429717526787,
+    "freed_kb": 114.0947265625,
+    "sample_kb": 689.603515625,
+    "games_with_wave": 0,
+    "moved_share": 0.0759382493767686,
+    "games": [
+     "CT Special Forces",
+     "Pinky and the Brain - The Master Plan"
+    ]
+   },
+   "2.0": {
+    "n": 3,
+    "moved_time": 0.1537812113103896,
+    "wave_time": 0.04264514889982358,
+    "fits": 0.5625,
+    "pcm_before": 5.801971425738119,
+    "pcm_after": 4.986250171329776,
+    "freed_kb": 46.8701171875,
+    "sample_kb": 281.1328125,
+    "games_with_wave": 2,
+    "moved_share": 0.3243012325345675,
+    "games": [
+     "F1 2002",
+     "Powerpuff Girls, The - Him and Seek",
+     "Top Gear Rally"
+    ]
+   },
+   "2.1": {
+    "n": 6,
+    "moved_time": 0.06901237318515521,
+    "wave_time": 0.02046621633282457,
+    "fits": 0.9666666666666667,
+    "pcm_before": 3.7942428848434804,
+    "pcm_after": 3.4270653496803685,
+    "freed_kb": 142.134765625,
+    "sample_kb": 1192.32421875,
+    "games_with_wave": 2,
+    "moved_share": 0.08271574124241941,
+    "games": [
+     "CT Special Forces 2 - Back in the Trenches",
+     "Harry Potter - Quidditch World Cup",
+     "Monster Truck Madness",
+     "Road Rash - Jailbreak",
+     "Scooby-Doo! - Mystery Mayhem",
+     "Tony Hawk's Underground"
+    ]
+   },
+   "2.2": {
+    "n": 13,
+    "moved_time": 0.067801103836563,
+    "wave_time": 0.0029210415555457137,
+    "fits": 0.9615384615384616,
+    "pcm_before": 5.331542104826128,
+    "pcm_after": 5.054334704199773,
+    "freed_kb": 280.7666015625,
+    "sample_kb": 2270.2294921875,
+    "games_with_wave": 1,
+    "moved_share": 0.07786554515582021,
+    "games": [
+     "Action Man - Robot Atak",
+     "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies",
+     "Baldur's Gate - Dark Alliance",
+     "Cat in the Hat, The",
+     "Catwoman",
+     "Ford Racing 3",
+     "Kill Switch",
+     "Kim Possible 2 - Drakken's Demise",
+     "Lizzie McGuire 2 - Lizzie Diaries",
+     "Mighty Beanz - Pocket Puzzles",
+     "Polar Express, The",
+     "That's So Raven",
+     "Trick Star"
+    ]
+   },
+   "2.3": {
+    "n": 29,
+    "moved_time": 0.06476894450406777,
+    "wave_time": 0.010613316157281784,
+    "fits": 0.9124835640262138,
+    "pcm_before": 5.328544014456003,
+    "pcm_after": 5.021210946251416,
+    "freed_kb": 932.171875,
+    "sample_kb": 11814.912109375,
+    "games_with_wave": 8,
+    "moved_share": 0.10120454900056845,
+    "games": [
+     "Ant Bully, The",
+     "Barbie in the 12 Dancing Princesses",
+     "Bibi Blocksberg - Der Magische Hexenkreis",
+     "Bibi und Tina - Ferien auf dem Martinshof",
+     "Cabbage Patch Kids - The Patch Puppy Rescue",
+     "Camp Lazlo - Leaky Lake Games",
+     "Chicken Little",
+     "Drake & Josh",
+     "Ed, Edd n Eddy - The Mis-Edventures",
+     "Enchanted - Once Upon Andalasia",
+     "Foster's Home for Imaginary Friends",
+     "Ghost Rider",
+     "Harry Potter and the Goblet of Fire",
+     "Herbie - Fully Loaded",
+     "Justice League Heroes - The Flash",
+     "Kim Possible 3 - Team Possible",
+     "Kong - King of Atlantis",
+     "Looney Tunes Double Pack",
+     "Monster House",
+     "My Animal Centre in Africa",
+     "Scooby-Doo! - Unmasked",
+     "Sims 2, The - Pets",
+     "Teen Titans",
+     "That's So Raven 2 - Supernatural Style",
+     "Top Spin 2",
+     "Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf",
+     "Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land",
+     "X-Men - The Official Game",
+     "everGirl"
+    ]
+   },
+   "2.4": {
+    "n": 2,
+    "moved_time": 0.06673019579262673,
+    "wave_time": 0.0030414842443112237,
+    "fits": 0.8181818181818181,
+    "pcm_before": 5.048958908885205,
+    "pcm_after": 4.650765812876576,
+    "freed_kb": 67.4140625,
+    "sample_kb": 638.251953125,
+    "games_with_wave": 1,
+    "moved_share": 0.14305783188948723,
+    "games": [
+     "Cars - Mater-National Championship",
+     "Happy Feet"
+    ]
+   },
+   "?": {
+    "n": 45,
+    "moved_time": 0.12461587588536366,
+    "wave_time": 0.03249825747944952,
+    "fits": 0.8086764154987226,
+    "pcm_before": 5.246099942014847,
+    "pcm_after": 4.619577371269973,
+    "freed_kb": 2008.4833984375,
+    "sample_kb": 14467.65234375,
+    "games_with_wave": 23,
+    "moved_share": 0.19756944888562558
+   }
+  },
+  "sample_kinds": {
+   "pcm": 3101,
+   "pulse": 294,
+   "wave64": 2,
+   "noise": 170,
+   "wave32": 134
+  }
+ },
+ "showcase": [
+  {
+   "rev": "1.0",
+   "game": "Iridion 3D",
+   "song": "18 Reactor Core [Stage 6 Boss]",
+   "parts": "3 instruments (pulse + wave + noise)",
+   "features": "Ver.01206t data as is; DirectSound at 50 %; GAX music volume -3.5 dB",
+   "chroma": 0.9331760001295931,
+   "env": 0.771583109726937,
+   "short": 1.8436573473049114
+  },
+  {
+   "rev": "1.1",
+   "game": "Powerpuff Girls, The - Mojo Jojo A-Go-Go",
+   "song": "ingame 3",
+   "parts": "7 instruments (pulse + wave + noise)",
+   "features": "pan per instrument; DirectSound at 50 %; GAX music volume -3.4 dB",
+   "chroma": 0.8679935265538937,
+   "env": 0.40355775064375254,
+   "short": 1.8794399801580841
+  },
+  {
+   "rev": "1.2",
+   "game": "NBA Jam 2002",
+   "song": "hiphop",
+   "parts": "3 instruments (pulse + wave + noise)",
+   "features": "all parts centred, no new feature needed; new in this revision but not needed here: 7-bit noise; DirectSound at 50 %",
+   "chroma": 0.9508750445298766,
+   "env": 0.7274861141726189,
+   "short": -0.9977093695893764
+  },
+  {
+   "rev": "1.3",
+   "game": "Pinky and the Brain - The Master Plan",
+   "song": "Electro",
+   "parts": "5 instruments (pulse + noise)",
+   "features": "PSG master 0x77, ratio 100%; DirectSound at 50 %",
+   "chroma": 0.8564529552744865,
+   "env": 0.6015245847037626,
+   "short": -0.3231247301499991
+  },
+  {
+   "rev": "2.0",
+   "game": "Powerpuff Girls, The - Him and Seek",
+   "song": "main",
+   "parts": "9 instruments (pulse + wave + noise)",
+   "features": "pan per instrument, square-1 hardware sweep kick, PSG master 0x77, ratio 100%, wave bank flip; DirectSound at 50 %; GAX music volume -12.9 dB",
+   "chroma": 0.9231704291151505,
+   "env": 0.4727410770450627,
+   "short": 1.9372202050831557
+  },
+  {
+   "rev": "2.1",
+   "game": "Scooby-Doo! - Mystery Mayhem",
+   "song": "Newlibrary1",
+   "parts": "3 instruments (pulse + wave)",
+   "features": "pan per instrument, PSG master 0x77, ratio 100%, wave bank flip; new in this revision but not needed here: 64-point waves; DirectSound at 50 %; GAX music volume -11.1 dB; 33 notes had no free channel",
+   "chroma": 0.8991036569657853,
+   "env": 0.8562110171592915,
+   "short": 11.110522160580517
+  },
+  {
+   "rev": "2.2",
+   "game": "Cat in the Hat, The",
+   "song": "ingame1",
+   "parts": "3 instruments (pulse + noise)",
+   "features": "pan per instrument, PSG master 0x77, ratio 100%, engine echo; DirectSound at 50 %; GAX music volume -4.6 dB",
+   "chroma": 0.8181404160667752,
+   "env": 0.6865456838434376,
+   "short": 1.2186609601100526
+  },
+  {
+   "rev": "2.3",
+   "game": "Harry Potter and the Goblet of Fire",
+   "song": "CC_GBA_COMC_Wander_03",
+   "parts": "3 instruments (pulse + wave)",
+   "features": "PSG master 0x66, ratio 100%, wave bank flip, engine echo; 43 notes had no free channel",
+   "chroma": 0.8834688845001979,
+   "env": 0.23959890974415482,
+   "short": 0.09474337054150794
+  },
+  {
+   "rev": "2.4",
+   "game": "Happy Feet",
+   "song": "Emperor Colony",
+   "parts": "4 instruments (pulse + noise)",
+   "features": "PSG master 0x77, ratio 100%, stereo echo; GAX music volume -2.7 dB",
+   "chroma": 0.9493824392071906,
+   "env": 0.8839029622333718,
+   "short": -0.2672160113336961
+  }
+ ],
+ "games": [
+  {
+   "game": "Action Man - Robot Atak",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 5,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.05071018061798919,
+   "wave_t": 0.0,
+   "freed_kb": 3.041015625
+  },
+  {
+   "game": "American Tail, An - Fievel's Gold Rush",
+   "ver": "2.02B",
+   "rev": "1.1",
+   "pulse": 2,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.09931993027157947,
+   "wave_t": 0.0,
+   "freed_kb": 2.0009765625
+  },
+  {
+   "game": "Ant Bully, The",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0065464551761459395,
+   "wave_t": 0.0,
+   "freed_kb": 7.3798828125
+  },
+  {
+   "game": "Baldur's Gate - Dark Alliance",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.2857142857142857,
+   "wave_t": 0.0,
+   "freed_kb": 185.53125
+  },
+  {
+   "game": "Barbie in the 12 Dancing Princesses",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Batman Begins",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 0,
+   "wave": 2,
+   "moved": 0.08567050716682624,
+   "wave_t": 0.011583139387984446,
+   "freed_kb": 41.9765625
+  },
+  {
+   "game": "Bibi Blocksberg - Der Magische Hexenkreis",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 5,
+   "moved": 0.033145109411461676,
+   "wave_t": 0.019733688895224717,
+   "freed_kb": 13.1826171875
+  },
+  {
+   "game": "Bibi und Tina - Ferien auf dem Martinshof",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.013326646956269825,
+   "wave_t": 0.0,
+   "freed_kb": 1.552734375
+  },
+  {
+   "game": "Brother Bear",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.015251088958777307,
+   "wave_t": 0.0,
+   "freed_kb": 12.42578125
+  },
+  {
+   "game": "Bruce Lee - Return of the Legend",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.07119672041300668,
+   "wave_t": 0.0,
+   "freed_kb": 16.087890625
+  },
+  {
+   "game": "CT Special Forces",
+   "ver": "2.3B",
+   "rev": "1.3",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.008712486435345635,
+   "wave_t": 0.0,
+   "freed_kb": 10.6875
+  },
+  {
+   "game": "CT Special Forces 2 - Back in the Trenches",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.011644716630939689,
+   "wave_t": 0.0,
+   "freed_kb": 11.0859375
+  },
+  {
+   "game": "Cabbage Patch Kids - The Patch Puppy Rescue",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 1,
+   "wave": 4,
+   "moved": 0.08589313967086414,
+   "wave_t": 0.07395578232311796,
+   "freed_kb": 1.6201171875
+  },
+  {
+   "game": "Caesars Palace Advance - Millennium Gold Edition",
+   "ver": "2.01a",
+   "rev": "1.1",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.05400960009762189,
+   "wave_t": 0.0,
+   "freed_kb": 5.23828125
+  },
+  {
+   "game": "Camp Lazlo - Leaky Lake Games",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.029134887490415744,
+   "wave_t": 0.0,
+   "freed_kb": 2.41015625
+  },
+  {
+   "game": "Cars - Mater-National Championship",
+   "ver": "3.05B",
+   "rev": "2.4",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Cat in the Hat, The",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 7,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.300807311309137,
+   "wave_t": 0.0,
+   "freed_kb": 28.91796875
+  },
+  {
+   "game": "Catwoman",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Chicken Little",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 11,
+   "moved": 0.10611222214593631,
+   "wave_t": 0.030084661095946888,
+   "freed_kb": 9.958984375
+  },
+  {
+   "game": "Codename - Kids Next Door - Operation S.O.D.A.",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.028286743312706177,
+   "wave_t": 0.0,
+   "freed_kb": 14.6328125
+  },
+  {
+   "game": "Comix Zone",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.24840959903831983,
+   "wave_t": 0.0,
+   "freed_kb": 59.5234375
+  },
+  {
+   "game": "Crash Bandicoot 2 - N-Tranced",
+   "ver": null,
+   "rev": "?",
+   "pulse": 7,
+   "noise": 9,
+   "wave": 18,
+   "moved": 0.31845136398862334,
+   "wave_t": 0.10641233396047536,
+   "freed_kb": 58.1435546875
+  },
+  {
+   "game": "Crash Bandicoot Purple - Ripto's Rampage",
+   "ver": null,
+   "rev": "?",
+   "pulse": 12,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.18972626944943038,
+   "wave_t": 0.0,
+   "freed_kb": 50.5595703125
+  },
+  {
+   "game": "Crash Nitro Kart",
+   "ver": null,
+   "rev": "?",
+   "pulse": 11,
+   "noise": 5,
+   "wave": 0,
+   "moved": 0.16419210309536042,
+   "wave_t": 0.0,
+   "freed_kb": 37.4140625
+  },
+  {
+   "game": "Dark Arena",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 0,
+   "noise": 4,
+   "wave": 2,
+   "moved": 0.3136883538120503,
+   "wave_t": 0.08466683318291426,
+   "freed_kb": 10.453125
+  },
+  {
+   "game": "Dexter's Laboratory - Deesaster Strikes!",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 0,
+   "noise": 4,
+   "wave": 7,
+   "moved": 0.2512794793776044,
+   "wave_t": 0.19456494684107242,
+   "freed_kb": 13.5126953125
+  },
+  {
+   "game": "Disney's Extreme Skate Adventure",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 1,
+   "wave": 1,
+   "moved": 0.16803863527014104,
+   "wave_t": 0.014051799316065912,
+   "freed_kb": 52.2890625
+  },
+  {
+   "game": "Downforce",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 8,
+   "noise": 1,
+   "wave": 3,
+   "moved": 0.3160243954560399,
+   "wave_t": 0.26762794165812204,
+   "freed_kb": 57.02734375
+  },
+  {
+   "game": "Drake & Josh",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 2,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.07192815299194914,
+   "wave_t": 0.0,
+   "freed_kb": 15.8232421875
+  },
+  {
+   "game": "Earthworm Jim",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 22,
+   "wave": 20,
+   "moved": 0.22869055439737257,
+   "wave_t": 0.14963767400074793,
+   "freed_kb": 58.404296875
+  },
+  {
+   "game": "Ed, Edd n Eddy - The Mis-Edventures",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.07013286555858433,
+   "wave_t": 0.0,
+   "freed_kb": 4.486328125
+  },
+  {
+   "game": "Enchanted - Once Upon Andalasia",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.013385970678120435,
+   "wave_t": 0.0,
+   "freed_kb": 19.2568359375
+  },
+  {
+   "game": "Extreme Skate Adventure",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 1,
+   "wave": 1,
+   "moved": 0.16803863527014104,
+   "wave_t": 0.014051799316065912,
+   "freed_kb": 52.2890625
+  },
+  {
+   "game": "F1 2002",
+   "ver": "3.01",
+   "rev": "2.0",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 3,
+   "moved": 0.12627048330221946,
+   "wave_t": 0.10646131507985894,
+   "freed_kb": 10.4462890625
+  },
+  {
+   "game": "FILA Decathlon",
+   "ver": "2.02",
+   "rev": "1.1",
+   "pulse": 2,
+   "noise": 9,
+   "wave": 5,
+   "moved": 0.08051742793832085,
+   "wave_t": 0.044175009401345396,
+   "freed_kb": 31.29296875
+  },
+  {
+   "game": "Finding Nemo",
+   "ver": null,
+   "rev": "?",
+   "pulse": 1,
+   "noise": 3,
+   "wave": 12,
+   "moved": 0.1737226764787592,
+   "wave_t": 0.14961209577754642,
+   "freed_kb": 26.3388671875
+  },
+  {
+   "game": "Ford Racing 3",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0004262346159837981,
+   "wave_t": 0.0,
+   "freed_kb": 8.6748046875
+  },
+  {
+   "game": "Foster's Home for Imaginary Friends",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 2,
+   "moved": 0.02711137078657867,
+   "wave_t": 0.02711137078657867,
+   "freed_kb": 0.0673828125
+  },
+  {
+   "game": "Frogger Advance - The Great Quest",
+   "ver": "2.11",
+   "rev": "1.2",
+   "pulse": 6,
+   "noise": 6,
+   "wave": 0,
+   "moved": 0.08682161168929618,
+   "wave_t": 0.0,
+   "freed_kb": 20.6748046875
+  },
+  {
+   "game": "Ghost Rider",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 3,
+   "wave": 0,
+   "moved": 0.20796161153354104,
+   "wave_t": 0.0,
+   "freed_kb": 143.9228515625
+  },
+  {
+   "game": "Happy Feet",
+   "ver": "3.05B",
+   "rev": "2.4",
+   "pulse": 10,
+   "noise": 3,
+   "wave": 1,
+   "moved": 0.13346039158525347,
+   "wave_t": 0.006082968488622447,
+   "freed_kb": 67.4140625
+  },
+  {
+   "game": "Harry Potter - Quidditch World Cup",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Harry Potter and the Goblet of Fire",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 3,
+   "noise": 5,
+   "wave": 44,
+   "moved": 0.1004005288104645,
+   "wave_t": 0.08834119789548078,
+   "freed_kb": 279.576171875
+  },
+  {
+   "game": "Herbie - Fully Loaded",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 3,
+   "wave": 0,
+   "moved": 0.10492019552137159,
+   "wave_t": 0.0,
+   "freed_kb": 34.8955078125
+  },
+  {
+   "game": "Ice Age",
+   "ver": null,
+   "rev": "?",
+   "pulse": 0,
+   "noise": 4,
+   "wave": 7,
+   "moved": 0.24444467821860932,
+   "wave_t": 0.13221736581611754,
+   "freed_kb": 14.94921875
+  },
+  {
+   "game": "Iridion 3D",
+   "ver": "1.99",
+   "rev": "1.0",
+   "pulse": 7,
+   "noise": 6,
+   "wave": 0,
+   "moved": 0.09977143585962049,
+   "wave_t": 0.0,
+   "freed_kb": 15.615234375
+  },
+  {
+   "game": "Iridion II",
+   "ver": null,
+   "rev": "?",
+   "pulse": 26,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.11816079990286082,
+   "wave_t": 0.0,
+   "freed_kb": 12.685546875
+  },
+  {
+   "game": "Jackie Chan Adventures - Legend of the Dark Hand",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 0,
+   "wave": 1,
+   "moved": 0.1718324229942763,
+   "wave_t": 0.04542971317490354,
+   "freed_kb": 6.3662109375
+  },
+  {
+   "game": "Jazz Jackrabbit",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 0,
+   "wave": 3,
+   "moved": 0.09540194240134284,
+   "wave_t": 0.04694486980370894,
+   "freed_kb": 34.634765625
+  },
+  {
+   "game": "Jet Grind Radio",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 7,
+   "wave": 1,
+   "moved": 0.09216186956409667,
+   "wave_t": 0.03682499370163635,
+   "freed_kb": 88.3759765625
+  },
+  {
+   "game": "Justice League Heroes - The Flash",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 4,
+   "noise": 4,
+   "wave": 1,
+   "moved": 0.05243107792634705,
+   "wave_t": 0.004291185360799941,
+   "freed_kb": 39.205078125
+  },
+  {
+   "game": "Kill Switch",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 0,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.02478377421475899,
+   "wave_t": 0.0,
+   "freed_kb": 9.1611328125
+  },
+  {
+   "game": "Kim Possible 2 - Drakken's Demise",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Kim Possible 3 - Team Possible",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 5,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.04186832007236815,
+   "wave_t": 0.0,
+   "freed_kb": 4.66796875
+  },
+  {
+   "game": "Kong - King of Atlantis",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 4,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0978669586223229,
+   "wave_t": 0.0,
+   "freed_kb": 17.48046875
+  },
+  {
+   "game": "Lion King 1 1-2, The",
+   "ver": null,
+   "rev": "?",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.02321363152893326,
+   "wave_t": 0.0,
+   "freed_kb": 6.6875
+  },
+  {
+   "game": "Lizzie McGuire 2 - Lizzie Diaries",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.012610792873381245,
+   "wave_t": 0.0,
+   "freed_kb": 6.7265625
+  },
+  {
+   "game": "Looney Tunes Double Pack",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 5,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.11466270239865377,
+   "wave_t": 0.0,
+   "freed_kb": 11.7978515625
+  },
+  {
+   "game": "M&M's - Blast!",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 14,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.259399487428382,
+   "wave_t": 0.0,
+   "freed_kb": 17.89453125
+  },
+  {
+   "game": "Madagascar",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 3,
+   "wave": 0,
+   "moved": 0.05695419309008417,
+   "wave_t": 0.0,
+   "freed_kb": 20.26953125
+  },
+  {
+   "game": "Madagascar - Operation Penguin",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.07036683737768307,
+   "wave_t": 0.0,
+   "freed_kb": 20.3271484375
+  },
+  {
+   "game": "Maya the Bee - Sweet Gold",
+   "ver": null,
+   "rev": "?",
+   "pulse": 5,
+   "noise": 6,
+   "wave": 13,
+   "moved": 0.21050846281676333,
+   "wave_t": 0.06148930715247264,
+   "freed_kb": 19.2646484375
+  },
+  {
+   "game": "Maya the Bee - The Great Adventure",
+   "ver": null,
+   "rev": "?",
+   "pulse": 9,
+   "noise": 10,
+   "wave": 16,
+   "moved": 0.24720520681503638,
+   "wave_t": 0.10463586839719405,
+   "freed_kb": 69.9716796875
+  },
+  {
+   "game": "Mighty Beanz - Pocket Puzzles",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 1,
+   "moved": 0.09838297846401543,
+   "wave_t": 0.03797354022209428,
+   "freed_kb": 12.513671875
+  },
+  {
+   "game": "Mike Tyson Boxing",
+   "ver": "2.02C",
+   "rev": "1.1",
+   "pulse": 1,
+   "noise": 5,
+   "wave": 0,
+   "moved": 0.2931086480858837,
+   "wave_t": 0.0,
+   "freed_kb": 12.53515625
+  },
+  {
+   "game": "Monster House",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 8,
+   "moved": 0.06815118440350365,
+   "wave_t": 0.06088606724405529,
+   "freed_kb": 53.375
+  },
+  {
+   "game": "Monster Truck Madness",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 0,
+   "noise": 2,
+   "wave": 1,
+   "moved": 0.10652871287269415,
+   "wave_t": 0.041131656157416895,
+   "freed_kb": 3.2802734375
+  },
+  {
+   "game": "My Animal Centre in Africa",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.16026651538659467,
+   "wave_t": 0.0,
+   "freed_kb": 17.96875
+  },
+  {
+   "game": "NBA Jam 2002",
+   "ver": "2.11",
+   "rev": "1.2",
+   "pulse": 2,
+   "noise": 2,
+   "wave": 1,
+   "moved": 0.26646011392110347,
+   "wave_t": 0.14997066885672536,
+   "freed_kb": 22.8544921875
+  },
+  {
+   "game": "Next Generation Tennis",
+   "ver": "2.11",
+   "rev": "1.2",
+   "pulse": 7,
+   "noise": 3,
+   "wave": 1,
+   "moved": 0.1695522696242787,
+   "wave_t": 0.014368624741956992,
+   "freed_kb": 67.5478515625
+  },
+  {
+   "game": "Over the Hedge",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 1,
+   "wave": 4,
+   "moved": 0.061895543972961216,
+   "wave_t": 0.014442720705032436,
+   "freed_kb": 17.982421875
+  },
+  {
+   "game": "Over the Hedge - Hammy Goes Nuts",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 1,
+   "wave": 7,
+   "moved": 0.23700760519816536,
+   "wave_t": 0.05985650601422603,
+   "freed_kb": 17.982421875
+  },
+  {
+   "game": "Pinky and the Brain - The Master Plan",
+   "ver": "2.2",
+   "rev": "1.3",
+   "pulse": 15,
+   "noise": 14,
+   "wave": 0,
+   "moved": 0.1557699018449749,
+   "wave_t": 0.0,
+   "freed_kb": 103.4072265625
+  },
+  {
+   "game": "Planet of the Apes",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 0,
+   "noise": 2,
+   "wave": 3,
+   "moved": 0.18684447572888985,
+   "wave_t": 0.06328784252763278,
+   "freed_kb": 10.578125
+  },
+  {
+   "game": "Polar Express, The",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Power Rangers - Time Force",
+   "ver": "2.01b",
+   "rev": "1.1",
+   "pulse": 4,
+   "noise": 0,
+   "wave": 1,
+   "moved": 0.13660503382178488,
+   "wave_t": 0.06406308239227196,
+   "freed_kb": 14.9013671875
+  },
+  {
+   "game": "Powerpuff Girls, The - Him and Seek",
+   "ver": "3.0",
+   "rev": "2.0",
+   "pulse": 7,
+   "noise": 6,
+   "wave": 6,
+   "moved": 0.22004847736797542,
+   "wave_t": 0.021474131619611793,
+   "freed_kb": 26.65625
+  },
+  {
+   "game": "Powerpuff Girls, The - Mojo Jojo A-Go-Go",
+   "ver": "2.01C",
+   "rev": "1.1",
+   "pulse": 8,
+   "noise": 4,
+   "wave": 4,
+   "moved": 0.5581796673175915,
+   "wave_t": 0.09565805262527276,
+   "freed_kb": 19.4638671875
+  },
+  {
+   "game": "Rayman Raving Rabbids",
+   "ver": null,
+   "rev": "?",
+   "pulse": 15,
+   "noise": 5,
+   "wave": 4,
+   "moved": 0.15927299106747955,
+   "wave_t": 0.029174122908759134,
+   "freed_kb": 609.310546875
+  },
+  {
+   "game": "Road Rash - Jailbreak",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Santa Claus Jr. Advance",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 5,
+   "wave": 8,
+   "moved": 0.1417394491967252,
+   "wave_t": 0.1031620936426991,
+   "freed_kb": 32.1328125
+  },
+  {
+   "game": "Scooby-Doo! - Mystery Mayhem",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 5,
+   "noise": 0,
+   "wave": 4,
+   "moved": 0.19848023673889487,
+   "wave_t": 0.08166564183953051,
+   "freed_kb": 18.2158203125
+  },
+  {
+   "game": "Scooby-Doo! - Unmasked",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 4,
+   "noise": 3,
+   "wave": 3,
+   "moved": 0.08531274277381558,
+   "wave_t": 0.003382214959967513,
+   "freed_kb": 21.1240234375
+  },
+  {
+   "game": "Shark Tale",
+   "ver": null,
+   "rev": "?",
+   "pulse": 5,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.1667296096129798,
+   "wave_t": 0.0,
+   "freed_kb": 16.19140625
+  },
+  {
+   "game": "Shrek 2",
+   "ver": null,
+   "rev": "?",
+   "pulse": 5,
+   "noise": 3,
+   "wave": 6,
+   "moved": 0.12018339861002687,
+   "wave_t": 0.051299950817641805,
+   "freed_kb": 59.587890625
+  },
+  {
+   "game": "Shrek 2 - Beg for Mercy",
+   "ver": null,
+   "rev": "?",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "Shrek the Third",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.15682801423697226,
+   "wave_t": 0.0,
+   "freed_kb": 29.02734375
+  },
+  {
+   "game": "Sigma Star Saga",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.035710562210253864,
+   "wave_t": 0.0,
+   "freed_kb": 13.05859375
+  },
+  {
+   "game": "Sims 2, The - Pets",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 7,
+   "noise": 8,
+   "wave": 0,
+   "moved": 0.09971293371471841,
+   "wave_t": 0.0,
+   "freed_kb": 73.9150390625
+  },
+  {
+   "game": "Spider-Man 3",
+   "ver": null,
+   "rev": "?",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.030228009297312067,
+   "wave_t": 0.0,
+   "freed_kb": 25.30078125
+  },
+  {
+   "game": "Spider-Man - Mysterio's Menace",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 2,
+   "wave": 10,
+   "moved": 0.21540604937897162,
+   "wave_t": 0.06764478340226031,
+   "freed_kb": 22.1875
+  },
+  {
+   "game": "SpongeBob SquarePants - Battle for Bikini Bottom",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 1,
+   "wave": 3,
+   "moved": 0.12387135388109098,
+   "wave_t": 0.060752873954561706,
+   "freed_kb": 22.1826171875
+  },
+  {
+   "game": "SpongeBob SquarePants - Creature from the Krusty Krab",
+   "ver": null,
+   "rev": "?",
+   "pulse": 6,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.06139298141659154,
+   "wave_t": 0.0,
+   "freed_kb": 23.45703125
+  },
+  {
+   "game": "SpongeBob SquarePants - Lights, Camera, Pants",
+   "ver": null,
+   "rev": "?",
+   "pulse": 3,
+   "noise": 1,
+   "wave": 4,
+   "moved": 0.06713643793984977,
+   "wave_t": 0.0491943084289342,
+   "freed_kb": 17.07421875
+  },
+  {
+   "game": "SpongeBob SquarePants Movie, The",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 1,
+   "wave": 3,
+   "moved": 0.10905732807370928,
+   "wave_t": 0.052422777100239085,
+   "freed_kb": 19.431640625
+  },
+  {
+   "game": "SpongeBob SquarePants - Revenge of The Flying Dutchman",
+   "ver": null,
+   "rev": "?",
+   "pulse": 4,
+   "noise": 1,
+   "wave": 2,
+   "moved": 0.10768825776007193,
+   "wave_t": 0.03240821968281837,
+   "freed_kb": 18.412109375
+  },
+  {
+   "game": "Spyro Orange - The Cortex Conspiracy",
+   "ver": null,
+   "rev": "?",
+   "pulse": 13,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.16216245654153152,
+   "wave_t": 0.0,
+   "freed_kb": 66.859375
+  },
+  {
+   "game": "Tang Tang",
+   "ver": "2.01a",
+   "rev": "1.1",
+   "pulse": 4,
+   "noise": 0,
+   "wave": 2,
+   "moved": 0.15219806779039582,
+   "wave_t": 0.010508829231227288,
+   "freed_kb": 8.021484375
+  },
+  {
+   "game": "Teen Titans",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 0,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0,
+   "wave_t": 0.0,
+   "freed_kb": 0.0
+  },
+  {
+   "game": "That's So Raven",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.06585766676287107,
+   "wave_t": 0.0,
+   "freed_kb": 6.7265625
+  },
+  {
+   "game": "That's So Raven 2 - Supernatural Style",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 3,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.05367512450745578,
+   "wave_t": 0.0,
+   "freed_kb": 17.140625
+  },
+  {
+   "game": "Tony Hawk's American Sk8land",
+   "ver": null,
+   "rev": "?",
+   "pulse": 5,
+   "noise": 3,
+   "wave": 0,
+   "moved": 0.13185280472048824,
+   "wave_t": 0.0,
+   "freed_kb": 25.1337890625
+  },
+  {
+   "game": "Tony Hawk's Pro Skater 3",
+   "ver": "2.11",
+   "rev": "1.2",
+   "pulse": 11,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.09139479458823434,
+   "wave_t": 0.0,
+   "freed_kb": 29.8037109375
+  },
+  {
+   "game": "Tony Hawk's Underground",
+   "ver": "3.03A",
+   "rev": "2.1",
+   "pulse": 4,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.09742057286840254,
+   "wave_t": 0.0,
+   "freed_kb": 109.552734375
+  },
+  {
+   "game": "Tony Hawk's Underground 2",
+   "ver": null,
+   "rev": "?",
+   "pulse": 1,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.12324124867612841,
+   "wave_t": 0.0,
+   "freed_kb": 86.841796875
+  },
+  {
+   "game": "Top Gear Rally",
+   "ver": "3.01",
+   "rev": "2.0",
+   "pulse": 3,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.11502467326097394,
+   "wave_t": 0.0,
+   "freed_kb": 9.767578125
+  },
+  {
+   "game": "Top Spin 2",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.0829368795654617,
+   "wave_t": 0.0,
+   "freed_kb": 51.6796875
+  },
+  {
+   "game": "Treasure Planet",
+   "ver": null,
+   "rev": "?",
+   "pulse": 1,
+   "noise": 11,
+   "wave": 7,
+   "moved": 0.12696471145676108,
+   "wave_t": 0.06917227011313724,
+   "freed_kb": 32.2197265625
+  },
+  {
+   "game": "Trick Star",
+   "ver": "3.05",
+   "rev": "2.2",
+   "pulse": 3,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.042121125302896474,
+   "wave_t": 0.0,
+   "freed_kb": 19.4736328125
+  },
+  {
+   "game": "Ultimate Spider-Man",
+   "ver": null,
+   "rev": "?",
+   "pulse": 5,
+   "noise": 3,
+   "wave": 0,
+   "moved": 0.05260302057310137,
+   "wave_t": 0.0,
+   "freed_kb": 58.3203125
+  },
+  {
+   "game": "Wilden Fussball-Kerle, Die - Entscheidung im Teufelstopf",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 3,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.019747281632253692,
+   "wave_t": 0.0,
+   "freed_kb": 24.4189453125
+  },
+  {
+   "game": "Wilden Fussball-Kerle, Die - Gefahr im Wilde Kerle Land",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.009743243493680427,
+   "wave_t": 0.0,
+   "freed_kb": 37.126953125
+  },
+  {
+   "game": "X2 - Wolverine's Revenge",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.013408819735521067,
+   "wave_t": 0.0,
+   "freed_kb": 11.0859375
+  },
+  {
+   "game": "X-Men 2 - Wolverine's Revenge",
+   "ver": null,
+   "rev": "?",
+   "pulse": 2,
+   "noise": 0,
+   "wave": 0,
+   "moved": 0.013408819735521067,
+   "wave_t": 0.0,
+   "freed_kb": 11.0859375
+  },
+  {
+   "game": "X-Men - The Official Game",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 1,
+   "noise": 1,
+   "wave": 0,
+   "moved": 0.01297594268366103,
+   "wave_t": 0.0,
+   "freed_kb": 9.572265625
+  },
+  {
+   "game": "everGirl",
+   "ver": "3.05A",
+   "rev": "2.3",
+   "pulse": 3,
+   "noise": 2,
+   "wave": 0,
+   "moved": 0.10894932670542529,
+   "wave_t": 0.0,
+   "freed_kb": 18.56640625
+  }
+ ],
+ "showcase_raw": [
+  {
+   "game": "Iridion 3D",
+   "song": "18 Reactor Core [Stage 6 Boss]",
+   "revision": "1.0",
+   "gax": "GAX 1.99",
+   "year": 2001,
+   "seconds": 33.15,
+   "moved": [
+    81,
+    89,
+    95
+   ],
+   "kinds": {
+    "81": "wave",
+    "89": "pulse",
+    "95": "noise"
+   },
+   "groups": [
+    "pulse",
+    "wave",
+    "noise"
+   ],
+   "tune": {
+    "81": -16.6,
+    "89": 13.4
+   },
+   "detune_semitones": 0.4,
+   "lead": null,
+   "lead_square": 1,
+   "kicks": [
+    89
+   ],
+   "row_frames": 6,
+   "engine_latency_frames": 8,
+   "align_frames": 9,
+   "pass1_gain": {
+    "pulse": 3.0000756676435882,
+    "wave": 1.19879372374375,
+    "noise": 0.7328743764917107
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "wave": 0.39958782929143366,
+    "noise": 0.24428529733296608
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": -0.007965484509004916,
+    "wave": 1.8436573473049114,
+    "noise": 1.1895838057078363
+   },
+   "gax_music_volume_db": -3.5220442586179166,
+   "chroma_psg_vs_original": 0.9331760001295931,
+   "envelope_corr": 0.771583109726937,
+   "orig_db": -20.574471619868273,
+   "hybrid_db_on_hardware": -26.019554259164327,
+   "playback_gain_db": 5.445082639296054,
+   "solo_db": -23.962988008463228,
+   "psg_db": -27.404665388900145,
+   "stereo_side_db_psg": -158.6159344225162,
+   "stereo_side_db_orig": -165.44612824701244,
+   "ghx_instruments": 3,
+   "ghx_rows": 330,
+   "bank_bytes_free": 7480,
+   "wave_tables": 1,
+   "spill_notes": 0,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {}
+  },
+  {
+   "game": "Powerpuff Girls, The - Mojo Jojo A-Go-Go",
+   "song": "ingame 3",
+   "revision": "1.1",
+   "gax": "GAX 2.01-2.02",
+   "year": 2001,
+   "seconds": 60.0,
+   "moved": [
+    3,
+    20,
+    21,
+    22,
+    23,
+    31,
+    32
+   ],
+   "kinds": {
+    "3": "pulse",
+    "20": "pulse",
+    "21": "noise",
+    "22": "noise",
+    "23": "noise",
+    "31": "pulse",
+    "32": "wave"
+   },
+   "groups": [
+    "pulse",
+    "wave",
+    "noise"
+   ],
+   "tune": {
+    "3": -36.9,
+    "20": -2.2,
+    "31": -24.9,
+    "32": -19.9
+   },
+   "detune_semitones": 0.046,
+   "lead": 20,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 6,
+   "engine_latency_frames": 2,
+   "align_frames": 4,
+   "pass1_gain": {
+    "pulse": 2.946012737238337,
+    "wave": 0.42174813338339545,
+    "noise": 2.150335979160283
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "wave": 0.14315896467533681,
+    "noise": 0.729914012923128
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": 0.05611158772007663,
+    "wave": 1.8794399801580841,
+    "noise": -0.6313993145203494
+   },
+   "gax_music_volume_db": -3.3640924908265912,
+   "chroma_psg_vs_original": 0.8679935265538937,
+   "envelope_corr": 0.40355775064375254,
+   "orig_db": -19.99919886301504,
+   "hybrid_db_on_hardware": -28.63899893954738,
+   "playback_gain_db": 8.639800076532344,
+   "solo_db": -20.20176114357515,
+   "psg_db": -20.823673237305474,
+   "stereo_side_db_psg": -7.523674374988802,
+   "stereo_side_db_orig": -166.02140100683914,
+   "ghx_instruments": 7,
+   "ghx_rows": 598,
+   "bank_bytes_free": 6678,
+   "wave_tables": 1,
+   "spill_notes": 0,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    },
+    "4": {
+     "pan": 1
+    },
+    "5": {
+     "pan": 0
+    },
+    "6": {
+     "pan": 1
+    },
+    "7": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "NBA Jam 2002",
+   "song": "hiphop",
+   "revision": "1.2",
+   "gax": "GAX 2.11",
+   "year": 2002,
+   "seconds": 34.95,
+   "moved": [
+    2,
+    6,
+    7
+   ],
+   "kinds": {
+    "2": "noise",
+    "6": "pulse",
+    "7": "wave"
+   },
+   "groups": [
+    "pulse",
+    "wave",
+    "noise"
+   ],
+   "tune": {
+    "6": 22.9,
+    "7": 22.5
+   },
+   "detune_semitones": -0.3,
+   "lead": null,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 6,
+   "engine_latency_frames": 2,
+   "align_frames": 3,
+   "pass1_gain": {
+    "pulse": 1.8745934866397,
+    "wave": 0.2895626185180151,
+    "noise": 2.236956975897858
+   },
+   "group_levels": {
+    "pulse": 0.838010523598598,
+    "wave": 0.1294448760695507,
+    "noise": 1.0
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.9725527117925624,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": -0.9384498632015266,
+    "wave": -0.5531183915018367,
+    "noise": -0.9977093695893764
+   },
+   "gax_music_volume_db": 0.0,
+   "chroma_psg_vs_original": 0.9508750445298766,
+   "envelope_corr": 0.7274861141726189,
+   "orig_db": -20.372311834552903,
+   "hybrid_db_on_hardware": -26.38543771607068,
+   "playback_gain_db": 6.013125881517777,
+   "solo_db": -28.017483402979273,
+   "psg_db": -28.908836948731246,
+   "stereo_side_db_psg": -157.1117628434255,
+   "stereo_side_db_orig": -165.64828803339523,
+   "ghx_instruments": 3,
+   "ghx_rows": 417,
+   "bank_bytes_free": 6111,
+   "wave_tables": 1,
+   "spill_notes": 0,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Pinky and the Brain - The Master Plan",
+   "song": "Electro",
+   "revision": "1.3",
+   "gax": "GAX 2.2-2.3",
+   "year": 2002,
+   "seconds": 22.43,
+   "moved": [
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "kinds": {
+    "51": "noise",
+    "52": "noise",
+    "53": "noise",
+    "54": "noise",
+    "55": "pulse"
+   },
+   "groups": [
+    "pulse",
+    "noise"
+   ],
+   "tune": {
+    "55": -31.5
+   },
+   "detune_semitones": -0.5,
+   "lead": null,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 4,
+   "engine_latency_frames": 2,
+   "align_frames": 1,
+   "pass1_gain": {
+    "pulse": 2.08818684748621,
+    "noise": 1.2152241451191763
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "noise": 0.5819518241780333
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.374787207057323,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": -0.3231247301499991,
+    "noise": 0.20030834380971996
+   },
+   "chroma_psg_vs_original": 0.8564529552744865,
+   "envelope_corr": 0.6015245847037626,
+   "orig_db": -19.353565227462266,
+   "hybrid_db_on_hardware": -25.630108387875147,
+   "playback_gain_db": 6.276543160412881,
+   "solo_db": -19.49107221960706,
+   "psg_db": -19.4951191260763,
+   "stereo_side_db_psg": -166.52548074622632,
+   "stereo_side_db_orig": -166.66703464550272,
+   "ghx_instruments": 5,
+   "ghx_rows": 335,
+   "bank_bytes_free": 7548,
+   "wave_tables": 0,
+   "spill_notes": 0,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    },
+    "4": {
+     "pan": 0
+    },
+    "5": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Powerpuff Girls, The - Him and Seek",
+   "song": "main",
+   "revision": "2.0",
+   "gax": "GAX 3.0-3.01",
+   "year": 2003,
+   "seconds": 30.45,
+   "moved": [
+    3,
+    4,
+    12,
+    15,
+    19,
+    21,
+    22,
+    65,
+    106
+   ],
+   "kinds": {
+    "3": "pulse",
+    "4": "noise",
+    "12": "pulse",
+    "15": "pulse",
+    "19": "wave",
+    "21": "noise",
+    "22": "noise",
+    "65": "pulse",
+    "106": "wave"
+   },
+   "groups": [
+    "pulse",
+    "wave",
+    "noise"
+   ],
+   "tune": {
+    "3": 2.0,
+    "12": -2.0,
+    "15": -2.0,
+    "19": 25.9,
+    "65": 5.8,
+    "106": 37.8
+   },
+   "detune_semitones": -0.082,
+   "lead": 12,
+   "lead_square": 2,
+   "kicks": [
+    3
+   ],
+   "row_frames": 5,
+   "engine_latency_frames": 2,
+   "align_frames": 3,
+   "pass1_gain": {
+    "pulse": 8.792697042050817,
+    "wave": 3.617920562919203,
+    "noise": 2.1886870032077987
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "wave": 0.4114688070812179,
+    "noise": 0.24892100714268525
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": -0.08285284934408743,
+    "wave": 1.9372202050831557,
+    "noise": -0.5687249454063679
+   },
+   "gax_music_volume_db": -12.861842277205733,
+   "chroma_psg_vs_original": 0.9231704291151505,
+   "envelope_corr": 0.4727410770450627,
+   "orig_db": -17.10347043734832,
+   "hybrid_db_on_hardware": -31.01614494432745,
+   "playback_gain_db": 13.91267450697913,
+   "solo_db": -20.01092560233453,
+   "psg_db": -24.37700324278715,
+   "stereo_side_db_psg": -27.62305019387214,
+   "stereo_side_db_orig": -168.9171294448172,
+   "ghx_instruments": 11,
+   "ghx_rows": 478,
+   "bank_bytes_free": 6109,
+   "wave_tables": 2,
+   "spill_notes": 16,
+   "chord_notes": 5,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {
+    "1": {
+     "sweep": 25,
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    },
+    "4": {
+     "pan": 0
+    },
+    "5": {
+     "pan": 0
+    },
+    "6": {
+     "pan": 0
+    },
+    "7": {
+     "pan": 0
+    },
+    "8": {
+     "pan": 1
+    },
+    "9": {
+     "pan": 1
+    },
+    "10": {
+     "pan": 1
+    },
+    "11": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Scooby-Doo! - Mystery Mayhem",
+   "song": "Newlibrary1",
+   "revision": "2.1",
+   "gax": "GAX 3.03",
+   "year": 2003,
+   "seconds": 60.0,
+   "moved": [
+    7,
+    12,
+    51
+   ],
+   "kinds": {
+    "7": "pulse",
+    "12": "pulse",
+    "51": "wave"
+   },
+   "groups": [
+    "pulse",
+    "wave"
+   ],
+   "tune": {
+    "7": -2.0,
+    "12": 7.4,
+    "51": -19.1
+   },
+   "detune_semitones": 0.0,
+   "lead": 7,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 6,
+   "engine_latency_frames": 1,
+   "align_frames": 2,
+   "pass1_gain": {
+    "pulse": 7.206894111051391,
+    "wave": 0.4087484897449809
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "wave": 0.05671631682754804
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": 0.03908034991957088,
+    "wave": 11.110522160580517
+   },
+   "gax_music_volume_db": -11.134362909416337,
+   "chroma_psg_vs_original": 0.8991036569657853,
+   "envelope_corr": 0.8562110171592915,
+   "orig_db": -16.815907763728863,
+   "hybrid_db_on_hardware": -31.85228488341925,
+   "playback_gain_db": 15.036377119690389,
+   "solo_db": -17.65300141559213,
+   "psg_db": -19.39023650803407,
+   "stereo_side_db_psg": -6.4266966498922775,
+   "stereo_side_db_orig": -169.20469211944982,
+   "ghx_instruments": 3,
+   "ghx_rows": 598,
+   "bank_bytes_free": 7053,
+   "wave_tables": 1,
+   "spill_notes": 33,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": null,
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 1
+    },
+    "3": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Cat in the Hat, The",
+   "song": "ingame1",
+   "revision": "2.2",
+   "gax": "GAX 3.05",
+   "year": 2004,
+   "seconds": 46.0,
+   "moved": [
+    4,
+    13,
+    14
+   ],
+   "kinds": {
+    "4": "noise",
+    "13": "pulse",
+    "14": "pulse"
+   },
+   "groups": [
+    "pulse",
+    "noise"
+   ],
+   "tune": {
+    "13": -1.8,
+    "14": -13.8
+   },
+   "detune_semitones": 0.2,
+   "lead": 13,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 7,
+   "engine_latency_frames": 1,
+   "align_frames": 2,
+   "pass1_gain": {
+    "pulse": 3.387344482694119,
+    "noise": 0.3366876302330956
+   },
+   "group_levels": {
+    "pulse": 1.0,
+    "noise": 0.09939574553259244
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": true,
+   "group_db_error": {
+    "pulse": 0.023768005300175865,
+    "noise": 1.2186609601100526
+   },
+   "gax_music_volume_db": -4.5765873932511445,
+   "chroma_psg_vs_original": 0.8181404160667752,
+   "envelope_corr": 0.6865456838434376,
+   "orig_db": -18.762023752698667,
+   "hybrid_db_on_hardware": -27.318143160636414,
+   "playback_gain_db": 8.556119407937747,
+   "solo_db": -19.050591505897227,
+   "psg_db": -21.066659869099954,
+   "stereo_side_db_psg": -6.440499191392397,
+   "stereo_side_db_orig": -167.2585761229205,
+   "ghx_instruments": 10,
+   "ghx_rows": 393,
+   "bank_bytes_free": 6727,
+   "wave_tables": 0,
+   "spill_notes": 1,
+   "chord_notes": 104,
+   "data_echo_notes": 0,
+   "engine_echo": [
+    0,
+    1,
+    21,
+    2
+   ],
+   "ext": {
+    "1": {
+     "pan": 1
+    },
+    "2": {
+     "pan": 2
+    },
+    "3": {
+     "pan": 0
+    },
+    "4": {
+     "pan": 0
+    },
+    "5": {
+     "pan": 0
+    },
+    "6": {
+     "pan": 0
+    },
+    "7": {
+     "pan": 0
+    },
+    "8": {
+     "pan": 0
+    },
+    "9": {
+     "pan": 0
+    },
+    "10": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Harry Potter and the Goblet of Fire",
+   "song": "CC_GBA_COMC_Wander_03",
+   "revision": "2.3",
+   "gax": "GAX 3.05A",
+   "year": 2005,
+   "seconds": 60.0,
+   "moved": [
+    3,
+    6,
+    7
+   ],
+   "kinds": {
+    "3": "wave",
+    "6": "wave",
+    "7": "pulse"
+   },
+   "groups": [
+    "pulse",
+    "wave"
+   ],
+   "tune": {
+    "3": 9.9,
+    "6": 10.0,
+    "7": -2.1
+   },
+   "detune_semitones": -0.067,
+   "lead": 7,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 8,
+   "engine_latency_frames": 4,
+   "align_frames": 5,
+   "pass1_gain": {
+    "pulse": 0.4660157892679189,
+    "wave": 0.8855356200635713
+   },
+   "group_levels": {
+    "pulse": 0.5262530142316176,
+    "wave": 1.0
+   },
+   "nr50": 102,
+   "psg_ratio": "100%",
+   "psg_master": 0.875,
+   "psg_short_db": 0.0,
+   "dma_half": false,
+   "group_db_error": {
+    "pulse": 0.09474337054150794,
+    "wave": -0.08074853704097507
+   },
+   "chroma_psg_vs_original": 0.8834688845001979,
+   "envelope_corr": 0.23959890974415482,
+   "orig_db": -27.617913500106532,
+   "hybrid_db_on_hardware": -27.702763287118746,
+   "playback_gain_db": 0.08484978701221291,
+   "solo_db": -30.0943878127401,
+   "psg_db": -30.088119564629373,
+   "stereo_side_db_psg": -155.93248020991388,
+   "stereo_side_db_orig": -158.40268630877802,
+   "ghx_instruments": 3,
+   "ghx_rows": 497,
+   "bank_bytes_free": 6014,
+   "wave_tables": 2,
+   "spill_notes": 43,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": [
+    0,
+    1,
+    24,
+    2
+   ],
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    }
+   }
+  },
+  {
+   "game": "Happy Feet",
+   "song": "Emperor Colony",
+   "revision": "2.4",
+   "gax": "GAX 3.05B",
+   "year": 2006,
+   "seconds": 29.93,
+   "moved": [
+    33,
+    35,
+    36,
+    68
+   ],
+   "kinds": {
+    "33": "noise",
+    "35": "noise",
+    "36": "noise",
+    "68": "pulse"
+   },
+   "groups": [
+    "pulse",
+    "noise"
+   ],
+   "tune": {
+    "68": 10.5
+   },
+   "detune_semitones": -0.5,
+   "lead": 68,
+   "lead_square": 1,
+   "kicks": [],
+   "row_frames": 6,
+   "engine_latency_frames": 1,
+   "align_frames": 2,
+   "pass1_gain": {
+    "pulse": 0.8819728314517459,
+    "noise": 1.3700074553756059
+   },
+   "group_levels": {
+    "pulse": 0.6437722860493057,
+    "noise": 1.0
+   },
+   "nr50": 119,
+   "psg_ratio": "100%",
+   "psg_master": 1.0,
+   "psg_short_db": 0.0,
+   "dma_half": false,
+   "group_db_error": {
+    "pulse": -0.2672160113336961,
+    "noise": 0.013607616336747341
+   },
+   "gax_music_volume_db": -2.734458610568664,
+   "chroma_psg_vs_original": 0.9493824392071906,
+   "envelope_corr": 0.8839029622333718,
+   "orig_db": -20.616647234790186,
+   "hybrid_db_on_hardware": -23.343539961398257,
+   "playback_gain_db": 2.726892726608071,
+   "solo_db": -27.38941246978849,
+   "psg_db": -27.618620528378006,
+   "stereo_side_db_psg": -25.72831407037617,
+   "stereo_side_db_orig": -165.40395263186468,
+   "ghx_instruments": 5,
+   "ghx_rows": 345,
+   "bank_bytes_free": 7041,
+   "wave_tables": 0,
+   "spill_notes": 0,
+   "chord_notes": 0,
+   "data_echo_notes": 0,
+   "engine_echo": [
+    0,
+    1,
+    18,
+    2
+   ],
+   "ext": {
+    "1": {
+     "pan": 0
+    },
+    "2": {
+     "pan": 0
+    },
+    "3": {
+     "pan": 0
+    },
+    "4": {
+     "pan": 0
+    },
+    "5": {
+     "pan": 0
+    }
+   }
+  }
+ ]
+}

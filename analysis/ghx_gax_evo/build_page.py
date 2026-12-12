@@ -58,11 +58,25 @@ for f in sorted(glob.glob(E + '/show/r*/*.json')):
     r = json.load(open(f))
     kinds = r['groups']
     parts = '%d instruments (%s)' % (len(r['moved']), ' + '.join(kinds))
-    feats = FEAT[r['revision']]
+    ex = {k for v in r['ext'].values() for k in v}; R = r['revision']; f = []
+    if 'pan' in ex and any(v.get('pan') for v in r['ext'].values()): f.append('pan per instrument')
+    if 'lfsr7' in ex: f.append('7-bit noise')
+    if 'sweep' in ex: f.append('square-1 hardware sweep kick')
+    if 'wave64' in ex: f.append('64-point sample waves')
+    if R >= '1.3': f.append('PSG master %s, ratio %s' % (hex(r['nr50']), r['psg_ratio']))
+    if R >= '1.3' and 'wave' in kinds: f.append('wave bank flip')
+    if r.get('engine_echo'): f.append('stereo echo' if R == '2.4' else 'engine echo')
+    if R == '1.0': f.append('Ver.01206t data as is')
+    unused = {'1.2': '7-bit noise', '2.1': '64-point waves'}.get(R)
+    f = f or ['all parts centred, no new feature needed']
+    feats = ', '.join(f) + ('; new in this revision but not needed here: ' + unused if unused and unused.split()[0] not in ', '.join(f) else '')
     if r.get('engine_echo'): feats += '' if 'echo' in feats else ', engine echo'
     if r.get('dma_half'): feats += '; DirectSound at 50 %'
+    if (r.get('gax_music_volume_db') or 0) < -0.1: feats += '; GAX music volume %.1f dB' % r['gax_music_volume_db']
+    if r.get('spill_notes', 0) > 20: feats += '; %d notes had no free channel' % r['spill_notes']
+    ge = r['group_db_error']; worst = max(ge.values(), key=abs)
     show.append(dict(rev=r['revision'], game=r['game'], song=r['song'], parts=parts, features=feats, chroma=r['chroma_psg_vs_original'],
-                     env=r['envelope_corr'], short=r['psg_short_db'], raw=r))
+                     env=r['envelope_corr'], short=worst, raw=r))
 a10, a21, old = S['all_r10'], S['all_r21'], S['old_pulse_noise']
 wave_games = sum(1 for x in games if x['wave'] > 0)
 D = dict(title='Kept inside GAX, GHX would have grown into a four-channel PSG engine by 2006',
