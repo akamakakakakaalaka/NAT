@@ -147,6 +147,40 @@ static uint32_t loadGame(const char *path) {
 	return romSize;
 }
 
+/* --hw: one 24 x u16 record per video frame describing how the sound hardware is being driven:
+ *  0-3  PSG 1-4 audible level: current envelope volume (wave: 0/4/8/16 from its volume code, 12 = 75%),
+ *       0 when the channel is stopped or routed to neither side
+ *  4-7  PSG 1-4 routing bits (1 = right, 2 = left)
+ *  8,9  square 1/2 duty (0-3);  10 sweep active (sq1)  11 noise 7-bit mode  12 noise clock (ratio<<4|shift)
+ *  13   wave RAM nibble-histogram hash (both banks)  14 SOUNDCNT_L  15 SOUNDCNT_H  16 SOUNDBIAS
+ *  17,18 TM0 reload, TM0CNT_H  19,20 TM1 reload, TM1CNT_H  21,22 FIFO A/B mean |sample| of the queued bytes (x16)
+ *  23   square 1/2 + wave 11-bit frequency registers are not kept (0) */
+static void hwRecord(struct mCore *core, FILE *f) {
+	struct GBA *gba = core->board; struct GBAudio *p = &gba->audio.psg;
+	uint16_t r[24] = { 0 };
+	int rt[4] = { p->ch1Right | p->ch1Left << 1, p->ch2Right | p->ch2Left << 1, p->ch3Right | p->ch3Left << 1, p->ch4Right | p->ch4Left << 1 };
+	int on[4] = { p->playingCh1, p->playingCh2, p->playingCh3, p->playingCh4 };
+	static const int wv[4] = { 0, 16, 8, 4 };
+	int lv[4] = { p->ch1.envelope.currentVolume, p->ch2.envelope.currentVolume, p->ch3.enable ? wv[p->ch3.volume & 3] : 0, p->ch4.envelope.currentVolume };
+	if (p->ch3.enable && p->ch3.volume > 3) lv[2] = 12;
+	for (int c = 0; c < 4; c++) { r[c] = (on[c] && rt[c]) ? lv[c] : 0; r[4 + c] = rt[c]; }
+	r[8] = p->ch1.envelope.duty; r[9] = p->ch2.envelope.duty; r[10] = p->ch1.sweep.enable && p->ch1.sweep.shift;
+	r[11] = p->ch4.power; r[12] = p->ch4.ratio << 4 | (p->ch4.frequency & 15);
+	{   /* wave RAM (both banks), as a nibble histogram so playback rotation doesn't count as a change */
+		int hist[16] = { 0 }; for (int i = 0; i < 32; i++) { uint8_t b = ((uint8_t *)p->ch3.wavedata32)[i]; hist[b >> 4]++; hist[b & 15]++; }
+		uint32_t ck = 0; for (int i = 0; i < 16; i++) ck = ck * 131 + hist[i]; r[13] = ck ^ (ck >> 16);
+	}
+	r[14] = core->busRead16(core, 0x04000080); r[15] = core->busRead16(core, 0x04000082); r[16] = core->busRead16(core, 0x04000088);
+	r[17] = gba->timers[0].reload; r[18] = core->busRead16(core, 0x04000102);
+	r[19] = gba->timers[1].reload; r[20] = core->busRead16(core, 0x04000106);
+	for (int k = 0; k < 2; k++) {
+		struct GBAAudioFIFO *q = k ? &gba->audio.chB : &gba->audio.chA; uint32_t s = 0;
+		for (int i = 0; i < GBA_AUDIO_FIFO_SIZE; i++) for (int b = 0; b < 4; b++) { int8_t v = q->fifo[i] >> (8 * b); s += v < 0 ? -v : v; }
+		r[21 + k] = s * 16 / (GBA_AUDIO_FIFO_SIZE * 4);
+	}
+	fwrite(r, 2, 24, f);
+}
+
 static int probe(int argc, char **argv) {
 	if (argc < 9) { fprintf(stderr, "usage: --probe in.minigsf out.bin frames ptr off stride count\n"); return 1; }
 	uint32_t romSize = loadGame(argv[2]);
@@ -175,7 +209,7 @@ static int probe(int argc, char **argv);
 
 int main(int argc, char **argv) {
 	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
-	FILE *iof = NULL, *tmf = NULL;
+	FILE *iof = NULL, *tmf = NULL, *hwf = NULL;
 	int only = 0;                                          /* 1 = PCM only, 2 = PSG only */
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--only")) {
 		only = !strcmp(argv[i + 1], "pcm") ? 1 : !strcmp(argv[i + 1], "psg") ? 2 : 0;
@@ -185,6 +219,11 @@ int main(int argc, char **argv) {
 	}
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--timers")) {
 		tmf = fopen(argv[i + 1], "wb"); if (!tmf) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--hw")) {
+		hwf = fopen(argv[i + 1], "wb"); if (!hwf) { perror(argv[i + 1]); return 1; }
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
 		argc -= 2; break;
 	}
@@ -253,6 +292,7 @@ int main(int argc, char **argv) {
 			}
 			uint16_t o[6] = { mn[0], mx[0], cnt[0], mn[1], mx[1], cnt[1] }; fwrite(o, 2, 6, tmf);
 		}
+		if (hwf) hwRecord(core, hwf);
 		if (iof) { uint16_t r[10]; for (int i = 0; i < 10; i++) r[i] = core->busRead16(core, ioRegs[i]); fwrite(r, 2, 10, iof); }
 		int n;
 		while ((n = blip_samples_avail(L)) > 0 && done < total) {
