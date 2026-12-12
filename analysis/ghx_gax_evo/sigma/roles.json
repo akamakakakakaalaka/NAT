@@ -1,0 +1,449 @@
+{
+ "roles": {
+  "01 BGM #01": {
+   "10": "wave",
+   "29": "pulse",
+   "31": "pulse"
+  },
+  "02 BGM #02": {
+   "38": "wave",
+   "18": "pulse",
+   "17": "pulse"
+  },
+  "03 BGM #03": {
+   "45": "wave",
+   "50": "pulse"
+  },
+  "04 BGM #04": {
+   "22": "noise",
+   "21": "noise",
+   "51": "wave"
+  },
+  "05 BGM #05": {
+   "57": "wave"
+  },
+  "06 BGM #06": {
+   "51": "wave",
+   "45": "pulse"
+  },
+  "07 BGM #07": {
+   "64": "pulse",
+   "63": "pulse"
+  },
+  "08 BGM #08": {
+   "63": "wave",
+   "66": "pulse"
+  },
+  "09 BGM #09": {
+   "22": "noise",
+   "63": "wave",
+   "69": "pulse"
+  },
+  "10 BGM #10": {
+   "22": "noise",
+   "21": "noise",
+   "63": "wave",
+   "79": "pulse"
+  },
+  "11 BGM #11": {
+   "22": "noise",
+   "87": "wave",
+   "86": "pulse",
+   "85": "pulse"
+  },
+  "12 BGM #12": {
+   "63": "wave",
+   "86": "pulse",
+   "96": "pulse"
+  },
+  "13 BGM #13": {},
+  "14 BGM #14": {
+   "120": "wave",
+   "115": "pulse",
+   "63": "pulse"
+  },
+  "15 BGM #15": {
+   "22": "noise",
+   "28": "noise",
+   "63": "wave",
+   "128": "pulse",
+   "124": "pulse"
+  },
+  "16 BGM #16": {
+   "22": "noise",
+   "21": "noise",
+   "131": "wave",
+   "16": "pulse",
+   "17": "pulse"
+  },
+  "17 BGM #17": {
+   "137": "pulse",
+   "22": "noise",
+   "21": "noise",
+   "138": "wave",
+   "135": "pulse"
+  },
+  "18 BGM #18": {
+   "137": "pulse",
+   "135": "wave"
+  },
+  "19 BGM #19": {
+   "22": "noise",
+   "21": "noise",
+   "87": "wave",
+   "223": "pulse",
+   "222": "pulse"
+  },
+  "20 BGM #20": {
+   "148": "pulse",
+   "22": "noise",
+   "21": "noise",
+   "150": "wave",
+   "151": "pulse"
+  },
+  "21 BGM #21": {
+   "22": "noise",
+   "28": "noise",
+   "57": "wave",
+   "157": "pulse"
+  },
+  "22 BGM #22": {
+   "162": "wave",
+   "166": "pulse",
+   "153": "pulse"
+  },
+  "23 BGM #23": {
+   "22": "noise",
+   "28": "noise",
+   "171": "wave",
+   "174": "pulse",
+   "50": "pulse"
+  },
+  "24 BGM #24": {
+   "22": "noise",
+   "21": "noise",
+   "184": "wave",
+   "182": "pulse",
+   "50": "pulse"
+  },
+  "25 BGM #25": {
+   "22": "noise",
+   "21": "noise",
+   "87": "wave",
+   "188": "pulse",
+   "27": "pulse"
+  },
+  "26 BGM #26": {},
+  "27 BGM #27": {
+   "194": "wave",
+   "201": "pulse"
+  },
+  "28 BGM #28": {
+   "22": "noise",
+   "204": "wave"
+  },
+  "29 BGM #29": {
+   "22": "noise",
+   "21": "noise",
+   "209": "wave",
+   "27": "pulse"
+  },
+  "30 BGM #30": {
+   "212": "pulse",
+   "22": "noise",
+   "21": "noise",
+   "135": "wave",
+   "27": "pulse"
+  },
+  "31 BGM #31": {
+   "22": "noise",
+   "21": "noise",
+   "171": "wave",
+   "12": "pulse",
+   "17": "pulse"
+  },
+  "32 BGM #32": {
+   "22": "noise",
+   "21": "noise",
+   "135": "wave",
+   "53": "pulse"
+  },
+  "33 BGM #33": {
+   "219": "pulse",
+   "212": "pulse",
+   "216": "noise",
+   "147": "noise",
+   "157": "wave"
+  },
+  "34 BGM #34": {
+   "132": "wave",
+   "4": "pulse",
+   "224": "pulse"
+  },
+  "35 BGM #35": {
+   "22": "noise",
+   "21": "noise",
+   "184": "wave",
+   "209": "pulse"
+  },
+  "36 BGM #36": {
+   "22": "noise",
+   "21": "noise",
+   "134": "wave",
+   "27": "pulse"
+  },
+  "37 BGM #37": {
+   "135": "wave",
+   "144": "pulse"
+  },
+  "38 BGM #38": {
+   "63": "wave",
+   "4": "pulse"
+  },
+  "39 BGM #39": {
+   "210": "wave",
+   "4": "pulse"
+  },
+  "40 BGM #40": {
+   "212": "pulse",
+   "22": "noise",
+   "21": "noise",
+   "27": "pulse"
+  },
+  "41 Jingle #01": {
+   "4": "pulse"
+  },
+  "42 Jingle #02": {},
+  "43 Jingle #03": {},
+  "44 Jingle #04": {
+   "22": "noise",
+   "21": "noise",
+   "106": "wave",
+   "99": "pulse"
+  },
+  "45 Jingle #05": {
+   "4": "pulse"
+  },
+  "46 Jingle #06": {}
+ },
+ "why": {
+  "01 BGM #01": [
+   "10 bass -> wave",
+   "29 line -> square",
+   "31 line -> square"
+  ],
+  "02 BGM #02": [
+   "38 bass -> wave",
+   "18 line -> square",
+   "17 line -> square"
+  ],
+  "03 BGM #03": [
+   "45 bass -> wave",
+   "50 line -> square"
+  ],
+  "04 BGM #04": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "51 bass -> wave"
+  ],
+  "05 BGM #05": [
+   "57 bass -> wave"
+  ],
+  "06 BGM #06": [
+   "51 bass -> wave",
+   "45 line -> square"
+  ],
+  "07 BGM #07": [
+   "64 line -> square",
+   "63 line -> square"
+  ],
+  "08 BGM #08": [
+   "63 bass -> wave",
+   "66 line -> square"
+  ],
+  "09 BGM #09": [
+   "22 hats/cymbal -> noise",
+   "63 bass -> wave",
+   "69 line -> square"
+  ],
+  "10 BGM #10": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "63 bass -> wave",
+   "79 line -> square"
+  ],
+  "11 BGM #11": [
+   "22 hats/cymbal -> noise",
+   "87 bass -> wave",
+   "86 line -> square",
+   "85 line -> square"
+  ],
+  "12 BGM #12": [
+   "63 bass -> wave",
+   "86 line -> square",
+   "96 line -> square"
+  ],
+  "13 BGM #13": [],
+  "14 BGM #14": [
+   "120 bass -> wave",
+   "115 line -> square",
+   "63 line -> square"
+  ],
+  "15 BGM #15": [
+   "22 hats/cymbal -> noise",
+   "28 hats/cymbal -> noise",
+   "63 bass -> wave",
+   "128 line -> square",
+   "124 line -> square"
+  ],
+  "16 BGM #16": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "131 bass -> wave",
+   "16 line -> square",
+   "17 line -> square"
+  ],
+  "17 BGM #17": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "138 bass -> wave",
+   "135 line -> square"
+  ],
+  "18 BGM #18": [
+   "135 bass -> wave"
+  ],
+  "19 BGM #19": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "87 bass -> wave",
+   "223 line -> square",
+   "222 line -> square"
+  ],
+  "20 BGM #20": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "150 bass -> wave",
+   "151 line -> square"
+  ],
+  "21 BGM #21": [
+   "22 hats/cymbal -> noise",
+   "28 hats/cymbal -> noise",
+   "57 bass -> wave",
+   "157 line -> square"
+  ],
+  "22 BGM #22": [
+   "162 bass -> wave",
+   "166 line -> square",
+   "153 line -> square"
+  ],
+  "23 BGM #23": [
+   "22 hats/cymbal -> noise",
+   "28 hats/cymbal -> noise",
+   "171 bass -> wave",
+   "174 line -> square",
+   "50 line -> square"
+  ],
+  "24 BGM #24": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "184 bass -> wave",
+   "182 line -> square",
+   "50 line -> square"
+  ],
+  "25 BGM #25": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "87 bass -> wave",
+   "188 line -> square",
+   "27 line -> square"
+  ],
+  "26 BGM #26": [],
+  "27 BGM #27": [
+   "194 bass -> wave",
+   "201 line -> square"
+  ],
+  "28 BGM #28": [
+   "22 hats/cymbal -> noise",
+   "204 bass -> wave"
+  ],
+  "29 BGM #29": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "209 bass -> wave",
+   "27 line -> square"
+  ],
+  "30 BGM #30": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "135 bass -> wave",
+   "27 line -> square"
+  ],
+  "31 BGM #31": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "171 bass -> wave",
+   "12 line -> square",
+   "17 line -> square"
+  ],
+  "32 BGM #32": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "135 bass -> wave",
+   "53 line -> square"
+  ],
+  "33 BGM #33": [
+   "216 hats/cymbal -> noise",
+   "147 hats/cymbal -> noise",
+   "157 bass -> wave"
+  ],
+  "34 BGM #34": [
+   "132 bass -> wave",
+   "4 line -> square",
+   "224 line -> square"
+  ],
+  "35 BGM #35": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "184 bass -> wave",
+   "209 line -> square"
+  ],
+  "36 BGM #36": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "134 bass -> wave",
+   "27 line -> square"
+  ],
+  "37 BGM #37": [
+   "135 bass -> wave",
+   "144 line -> square"
+  ],
+  "38 BGM #38": [
+   "63 bass -> wave",
+   "4 line -> square"
+  ],
+  "39 BGM #39": [
+   "210 bass -> wave",
+   "4 line -> square"
+  ],
+  "40 BGM #40": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "27 line -> square"
+  ],
+  "41 Jingle #01": [
+   "4 line -> square"
+  ],
+  "42 Jingle #02": [],
+  "43 Jingle #03": [],
+  "44 Jingle #04": [
+   "22 hats/cymbal -> noise",
+   "21 hats/cymbal -> noise",
+   "106 bass -> wave",
+   "99 line -> square"
+  ],
+  "45 Jingle #05": [
+   "4 line -> square"
+  ],
+  "46 Jingle #06": []
+ }
+}

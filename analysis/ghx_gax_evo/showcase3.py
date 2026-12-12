@@ -18,6 +18,7 @@ import showcase as S
 import showcase2 as S2
 import ghxbank as B
 import wclass as W
+import classify as C
 import ghxa, gba, verify_core as V
 
 ROOT = os.environ.get('NAT_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
@@ -70,7 +71,14 @@ def main():
         if kd == 'wave32' or (kd == 'wave64' and R >= 5): kd = 'wave'
         elif kd == 'wave64': kd = 'pcm'
         kinds[u] = kd; blobs[u] = (b, k, lp)
+    forced = set()
+    if os.environ.get('ROLES'):                       # an arrangement: these instruments go to the PSG whatever they sound like
+        for u, kd in json.load(open(os.environ['ROLES']))['roles'].get(name, {}).items():
+            if int(u) in blobs:
+                if kinds[int(u)] == 'pcm': forced.add(int(u))
+                kinds[int(u)] = kd
     moved = [u for u in kinds if kinds[u] != 'pcm']
+    if not moved: print(json.dumps(dict(song=name, moved=[]))); return
     keep = [u for u in kinds if kinds[u] == 'pcm' and u in blobs]
     moved_b = {bytes(blobs[u][0]) for u in moved}
     keep_b = [blobs[u][0] for u in keep if bytes(blobs[u][0]) not in moved_b]
@@ -148,6 +156,16 @@ def main():
             E.append(r / max(x['vol'] / max(vmax[x['kind']], 1e-3), 1e-3))
         c = np.nan_to_num(np.nanmedian(np.array(E), 0)) if E else np.zeros(Tn)
         curves[u] = c; amp[u] = c.max() + 1e-9
+    for u in moved:                                    # no clean note to measure: the sample's own envelope, at the group's scale
+        if amp[u] > 1e-6 and u not in forced: continue
+        a = pcm(blobs[u][0], signed); lp = blobs[u][2]; fr = 120
+        if lp: a = np.concatenate([a[:lp[1]]] + [a[lp[0]:lp[1]]] * (1 + 120 * 268 // max(1, lp[1] - lp[0])))
+        e = np.array([np.sqrt(np.mean(a[i * 268:(i + 1) * 268] ** 2)) if len(a[i * 268:(i + 1) * 268]) else 0 for i in range(fr)])
+        pts = (s['inst'][u].get('envelope') or {}).get('points') or [(0, 255)]
+        e = e * np.interp(np.arange(fr), [p[0] for p in pts], [p[1] / 255 for p in pts])
+        while len(e) > 1 and e[-1] < 1e-3 * (e.max() + 1e-9): e = e[:-1]
+        ref = [amp[v] for v in moved if kinds[v] == kinds[u] and amp[v] > 1e-6 and v not in forced] or [1.0]
+        curves[u] = e / (e.max() + 1e-9) * float(np.median(ref)); amp[u] = curves[u].max() + 1e-9
 
     # pitch per sample group (pulse and wave): CQT fit, as in showcase2
     BPO = 120; FMIN = librosa.midi_to_hz(24)
@@ -206,7 +224,13 @@ def main():
         def wtab(u):
             cyc, _ = W.cycle(blobs[u][0], blobs[u][2], signed)
             N = 64 if (R >= 5 and blobs[u][1].get('kind') == 'wave64') else 32
-            t = W.table(cyc, N)
+            if cyc is None or len(cyc) < 8:               # an arranged part from a sampled instrument: average its cycles
+                a = pcm(blobs[u][0], signed); lp = blobs[u][2]
+                seg = a[lp[0]:lp[1]] if lp else a[len(a) // 4:]
+                k, _c = C.period(seg[:4096])
+                cyc = seg[:k * (len(seg) // k)].reshape(-1, k).mean(0) if k and len(seg) >= 2 * k else None
+            t = W.table(cyc, N) if cyc is not None and len(cyc) >= 8 else None
+            if t is None: t = np.round(7.5 + 7.5 * np.sin(2 * np.pi * np.arange(N) / N)).astype(int); cyc = np.sin(2 * np.pi * np.arange(64) / 64)
             X = np.abs(np.fft.rfft(cyc)); c = next((h for h in range(1, len(X)) if X[h] > 0.1 * X[1:].max()), 1)
             return t, N, c
         winfo = {u: wtab(u) for u in moved if kinds[u] == 'wave'}
@@ -373,7 +397,7 @@ def main():
     def psg_render(fr, tag, lag, only_psg=True):
         inj = os.path.join(td, tag + '.inj')
         if lag >= 0: gba.stream(fr, inj, start=lag)
-        else: gba.stream(fr[-lag:], inj)
+        else: gba.stream([[w for f in fr[:-lag + 1] for w in f]] + list(fr[-lag + 1:]), inj)   # earlier: keep the skipped set-up writes
         return render_gsf(dirs['pcm'], secs, ['--inject', inj] + (['--only', 'psg'] if only_psg else []))
 
     rms = lambda y: float(np.sqrt(np.mean(y ** 2)) + 1e-12)
@@ -391,6 +415,9 @@ def main():
     lag = max(range(-20, 21), key=lambda l: np.corrcoef(es[20:-20], np.roll(ep, l)[20:-20])[0, 1])
     lag_frames = int(round(lag * h / spf))
     gain = {kd: rms(res['solo_' + kd][:L]) / rms(grp[kd][:L]) for kd in present}
+    if os.environ.get('DBG'):
+        for kd in present:
+            sf.write(os.path.join(outdir, 'dbg_solo_%s.flac' % kd), res['solo_' + kd][:L] / 1.01, SR); sf.write(os.path.join(outdir, 'dbg_grp_%s.flac' % kd), np.clip(grp[kd][:L], -1, 1), SR)
     G = max(gain.values())
     lv = {kd: gain[kd] / G for kd in present}
     opts = [(k << 4 | k, r, rf * (k + 1) / 8) for k in range(8) for r, rf in ((2, 1.0), (1, 0.5), (0, 0.25)) if R >= 3 or r == 2]
@@ -412,17 +439,19 @@ def main():
     else:
         hyb = psg_render(full, 'hyb', lag_frames, only_psg=False)
     grp2 = {kd: psg_render(run([c for c in range(4) if c not in CH[kd]]), 'g2_' + kd, lag_frames) for kd in present}
+    if os.environ.get('DBG'): print('GRP2', {kd: (len(y), float(np.abs(y).max())) for kd, y in grp2.items()}, 'PSG', len(psg), float(np.abs(psg).max()))
     L = min(len(hyb), len(psg), len(res['orig']), len(res['solo']))
     basep = os.path.join(outdir, '%s - %s' % (g['game'], name))
     # the files are level-matched as a whole (a playback volume, the same for the PCM and the PSG half)
     vol = 10 ** ((20 * np.log10(np.std(res['orig'][:L]) + 1e-9) - 20 * np.log10(np.std(hyb[:L]) + 1e-9)) / 20)
+    if os.environ.get('DBG'): pickle.dump(full, open(os.path.join(outdir, 'full.pkl'), 'wb'))
     hyb_db_raw = float(20 * np.log10(np.std(hyb[:L]) + 1e-9))
     hyb = hyb * vol; psg = psg * vol
     pk = max(1.0, np.abs(res['orig'][:L]).max(), np.abs(hyb[:L]).max()) / 0.99
-    sf.write(basep + ' (original).flac', res['orig'][:L] / pk, SR)
+    if not os.environ.get('NO_ORIG'): sf.write(basep + ' (original).flac', res['orig'][:L] / pk, SR)
     sf.write(basep + ' (GAX + GHX-A %s).flac' % rev, hyb[:L] / pk, SR)
     sf.write(basep + ' (GHX-A %s part only).flac' % rev, psg[:L] / pk, SR)
-    sf.write(os.path.join(outdir, '_solo.flac'), res['solo'][:L] / pk, SR)
+    if not os.environ.get('NO_ORIG'): sf.write(os.path.join(outdir, '_solo.flac'), res['solo'][:L] / pk, SR)
     hop = 2048
     c1 = librosa.feature.chroma_cqt(y=psg[:L].mean(1), sr=SR, hop_length=hop); c2 = librosa.feature.chroma_cqt(y=res['solo'][:L].mean(1), sr=SR, hop_length=hop)
     e1 = frame_rms(psg[:L].mean(1), hop)[:c1.shape[1]]; e2 = frame_rms(res['solo'][:L].mean(1), hop)[:c2.shape[1]]
