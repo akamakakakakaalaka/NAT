@@ -161,6 +161,33 @@ def count_songs(img, t):
     return last
 
 
+def assemble(himg, blob, blob_at, table, nsongs, delta, freq, max_chans, master_vol, reverb, da_bits):
+    """Hachiemon's image + the player (cfg filled in) + hooks + a block of MP2000 data at blob_at."""
+    with tempfile.TemporaryDirectory() as td:
+        drv, syms = build_driver(td)
+    assert len(drv) < 0x40000
+    cfg = bytearray(drv[:24])
+    assert cfg[:4] == b'MPK2'
+    struct.pack_into('<III', cfg, 4, table, nsongs, delta)
+    cfg[16:22] = bytes([freq, max_chans, master_vol, reverb, da_bits, 0])
+    struct.pack_into('<H', cfg, 22, FIRST)
+    drv = bytes(cfg) + drv[24:]
+    img = bytearray(himg)
+    if len(img) < DRV_AT - 0x08000000 + len(drv): img.extend(bytes(DRV_AT - 0x08000000 + len(drv) - len(img)))
+    assert not any(img[DRV_AT - 0x08000000:DRV_AT - 0x08000000 + len(drv)])
+    img[DRV_AT - 0x08000000:DRV_AT - 0x08000000 + len(drv)] = drv
+    # play-BGM: bx pc / nop / ldr r12,[pc] / bx r12 / .word hook_play|1
+    o = 0x08069E94 - 0x08000000
+    img[o:o + 16] = struct.pack('<HHIII', 0x4778, 0x46C0, 0xE59FC000, 0xE12FFF1C, syms['hook_play'] | 1)
+    o = 0x080007E8 - 0x08000000
+    assert img[o:o + 8] == thumb_bl(0x080007E8, 0x08069478) + thumb_bl(0x080007EC, 0x0806866C)
+    img[o:o + 8] = thumb_bl(0x080007E8, syms['hook_vblank']) + struct.pack('<HH', 0x46C0, 0x46C0)
+    o = blob_at - 0x08000000
+    if len(img) < o + len(blob): img.extend(bytes(o + len(blob) - len(img)))
+    img[o:o + len(blob)] = blob
+    return img, syms, len(drv)
+
+
 # ---------------------------------------------------------------- main
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
@@ -183,35 +210,12 @@ def main():
         table, nsongs, ok, tot = find_table(dimg, minis[:6])
         found = (ok, tot)
     si = sound_info(minis[0])
-    with tempfile.TemporaryDirectory() as td:
-        drv, syms = build_driver(td)
-    assert len(drv) < 0x40000
-    # cfg block
-    cfg = bytearray(drv[:24])
-    assert cfg[:4] == b'MPK2'
-    struct.pack_into('<III', cfg, 4, table, nsongs, DONOR_AT - 0x08000000)
-    cfg[16:22] = bytes([si['freq'] or 4, min(si['maxChans'] or 8, 12), si['masterVol'] & 15 or 15,
-                        si['reverb'] & 0x7F, si['daBits'], 0])
-    struct.pack_into('<H', cfg, 22, FIRST)
-    drv = bytes(cfg) + drv[24:]
-    img = bytearray(himg)
-    if len(img) < DRV_AT - 0x08000000 + len(drv): img.extend(bytes(DRV_AT - 0x08000000 + len(drv) - len(img)))
-    assert not any(img[DRV_AT - 0x08000000:DRV_AT - 0x08000000 + len(drv)])
-    img[DRV_AT - 0x08000000:DRV_AT - 0x08000000 + len(drv)] = drv
-    # play-BGM: bx pc / nop / ldr r12,[pc] / bx r12 / .word hook_play|1
-    o = 0x08069E94 - 0x08000000
-    img[o:o + 16] = struct.pack('<HHIII', 0x4778, 0x46C0, 0xE59FC000, 0xE12FFF1C, syms['hook_play'] | 1)
-    o = 0x080007E8 - 0x08000000
-    assert img[o:o + 8] == thumb_bl(0x080007E8, 0x08069478) + thumb_bl(0x080007EC, 0x0806866C)
-    img[o:o + 8] = thumb_bl(0x080007E8, syms['hook_vblank']) + struct.pack('<HH', 0x46C0, 0x46C0)
-    # the MP2000 game's image
-    o = DONOR_AT - 0x08000000
-    img.extend(bytes(o + len(dimg) - len(img)))
-    img[o:o + len(dimg)] = dimg
+    img, syms, drv_len = assemble(himg, dimg, DONOR_AT, table, nsongs, DONOR_AT - 0x08000000, si['freq'] or 4,
+                                  min(si['maxChans'] or 8, 12), si['masterVol'] & 15 or 15, si['reverb'] & 0x7F, si['daBits'])
     libname = 'hachiemon_mp2k.gsflib'
     write_psf(os.path.join(out, libname), struct.pack('<III', 0x08000000, 0x08000000, len(img)) + img, {})
     report = {'table': hex(table), 'songs': nsongs, 'table_check': found, 'soundinfo': si,
-              'driver_bytes': len(drv), 'hook_play': hex(syms['hook_play']), 'hook_vblank': hex(syms['hook_vblank']), 'tracks': []}
+              'driver_bytes': drv_len, 'hook_play': hex(syms['hook_play']), 'hook_vblank': hex(syms['hook_vblank']), 'tracks': []}
     for m in minis:
         n = song_number(m)[0]
         d, tags = read_psf(m)

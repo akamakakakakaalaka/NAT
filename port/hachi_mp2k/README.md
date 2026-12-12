@@ -22,6 +22,8 @@ Nothing here contains ROM data, samples or audio. The scripts work on GSF sets y
 | `hwprofile.py` | Records how a GSF uses the sound hardware frame by frame (`gsf2wav --hw`) and reduces it to features |
 | `rank.py` | Ranks MP2000 games by the distance of those features from a target game |
 | `compare.py` | Renders an MP2000 set and its port side by side and measures how closely they agree |
+| `nat2mp2k.py` | Converts Hachiemon's own Natsume songs into MP2000 song data (tracks, voicegroup, samples, waveforms) played by this player (see *Hachiemon's own songs in MP2000 form*) |
+| `verify_nat.py` | Frame-by-frame check of `nat2mp2k.py`'s output against the Natsume originals |
 
 `tools/gsf2wav.c` gained `--hw FILE`, which writes 24 u16 per frame:
 - the audible level and L/R routing of each PSG channel
@@ -30,6 +32,10 @@ Nothing here contains ROM data, samples or audio. The scripts work on GSF sets y
 - SOUNDCNT_L/H and SOUNDBIAS
 - timer 0/1 reloads and control
 - the mean level of each FIFO
+
+It also gained:
+- `--psg FILE`: 32 u16 per frame with the raw PSG state (frequency registers, envelope and current volume, wave volume and RAM, noise clock, playing bits, duty);
+- `--only a|b`: renders one DirectSound FIFO alone.
 
 ## How it hooks in
 
@@ -173,6 +179,66 @@ All 36 tracks (32,768 Hz renders, first 90 s, port shifted by its measured lag o
 * With that one-frame shift, the PSG register state over frames 200–1100 of the title theme matches the original 100% for levels, routing, duty, sweep and wave RAM, and 99.4% for the noise level.
 * The PSG writes land at a different point within the frame (about 1 ms), so square and noise waveforms are out of phase with the original. Their waveform correlation is lower than the PCM's even though the notes, levels and envelopes are the same.
 * Hardware profile of the port (`hwprofile.py`, same 4 songs) against the original game: distance **0.066**, no feature differing by more than 0.02. The port drives the GBA sound hardware the way Summon Night does, not the way Natsume's driver does.
+
+## Hachiemon's own songs in MP2000 form
+
+`nat2mp2k.py` converts all 17 Hachiemon songs into MP2000 song data. It places the data at `0x09000000`
+(1.0 MB: tracks, one voicegroup, 39 DirectSound samples, 4 wave-channel waveforms) and patches in the player.
+The minigsfs play songs `0x100`–`0x110`. The Natsume driver plays none of it: the music comes from the
+MP2000 sequencer and mixer. Engine settings are 42,048 Hz, 4 DirectSound channels, master volume 15 and no reverb.
+
+**How each part is converted**
+
+* **Timing.** One MP2000 tick per frame (TEMPO 75). Loop points come from the Natsume tracks; all parts loop together with GOTO.
+* **PSG.** The original runs in `gsf2wav --psg`, and its per-frame output is cut into notes at:
+  - each Natsume note start;
+  - each sounding/silent edge;
+  - each change of duty, waveform or noise clock;
+  - each pitch jump over 40 cents.
+
+  This also catches the driver's echoes: E9 *n* replays a note *n* frames later at level 3.
+* **PSG pitch.** Each note gets the key, TUNE and BEND that reproduce the frequency register.
+* **PSG envelopes.** An envelope that MP2000's attack/decay/sustain/release can reproduce exactly becomes one note with that ADSR (XCMD 04–07), gate and velocity. Natsume envelopes often step up on the second frame (10, 11, 11, 8 …), which MP2000's decay can't do. Those notes become one note per run of equal level; the Natsume driver retriggers the channel every frame anyway.
+* **Noise.** Noise settings missing from MP2000's table map to the entry with the same clock (`r·2^s`).
+* **PCM, pitch.** Each note plays its sample from the instrument (E3) or drum-kit table at `rate·2^((key−root)/12)`. Kit drums use the note's key against the sample's root too: measured against the timer reloads, every PCM note in all 17 songs agrees.
+* **PCM, length and volume.** The driver stops a sample at the note's end. A note's level sets the FIFO's volume bit: full from level 8 up, half below. Each note gets track volume 127 or 64 to match, and a TUNE that follows the driver's timer rounding.
+* **PCM, stereo.** Each FIFO part is a pair of hard-panned tracks, so both speakers get the full level, as with Natsume's centred FIFOs.
+
+**Results** (`verify_nat.py`: frames that agree with the original, over the whole song plus 60 frames; `compare.py` for the mix)
+
+| track | PSG level frames (sq1/sq2/wave/noise) | PSG pitch frames | PCM level orig/port dB | PCM envelope corr | mix orig/port dB | mix spectral corr |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 BGM #01 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -20.6 / -20.8 | 0.993 | -19.6 / -19.8 | 0.954 |
+| 02 BGM #02 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -28.4 / -28.2 | 0.982 | -22.3 / -22.2 | 0.937 |
+| 03 BGM #03 | 0.997/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -26.8 / -26.8 | 0.984 | -21.8 / -21.8 | 0.942 |
+| 04 BGM #04 | 1.000/1.000/1.000/1.000 | 1.000/0.999/1.000/1.000 | -22.9 / -23.1 | 0.990 | -20.8 / -21.0 | 0.946 |
+| 05 BGM #05 | 0.987/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -19.6 / -19.9 | 0.984 | -18.1 / -18.3 | 0.954 |
+| 06 BGM #06 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -25.5 / -25.7 | 0.982 | -20.5 / -20.5 | 0.933 |
+| 07 BGM #07 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -24.2 / -24.4 | 0.993 | -20.5 / -20.5 | 0.955 |
+| 08 BGM #08 | 0.998/1.000/0.998/1.000 | 1.000/1.000/1.000/1.000 | -27.9 / -28.0 | 0.990 | -21.2 / -21.1 | 0.959 |
+| 09 BGM #09 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -24.6 / -24.7 | 0.983 | -21.3 / -21.3 | 0.943 |
+| 10 BGM #10 | 0.999/1.000/1.000/1.000 | 0.995/0.999/1.000/1.000 | -24.7 / -24.9 | 0.981 | -21.1 / -21.6 | 0.914 |
+| 11 BGM #11 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -23.5 / -23.6 | 0.964 | -19.7 / -19.8 | 0.957 |
+| 12 BGM #12 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -29.7 / -29.7 | 0.985 | -24.0 / -23.9 | 0.945 |
+| 13 BGM #13 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -25.1 / -25.1 | 0.982 | -20.2 / -20.1 | 0.940 |
+| 14 BGM #14 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/1.000 | -23.0 / -23.3 | 0.992 | -21.0 / -21.1 | 0.959 |
+| 15 Jingle #01 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/– | -23.5 / -23.8 | 0.989 | -23.2 / -23.0 | 0.797 |
+| 16 Jingle #02 | 1.000/1.000/1.000/1.000 | –/–/–/– | -22.2 / -22.5 | 0.953 | -24.3 / -24.0 | 0.969 |
+| 17 Jingle #03 | 1.000/1.000/1.000/1.000 | 1.000/1.000/1.000/– | -27.3 / -27.6 | 0.976 | -21.8 / -21.9 | 0.968 |
+
+**What still differs**
+
+* *Second pass of a loop.* The port repeats the first pass after each loop. Song 05's square 1 plays one level louder on the Natsume driver's second pass; those are the 42 frames that miss.
+* *Square pitch.* Some square pitches are 1 register unit off (about 0.1 cent): MP2000 tunes in 1/64-semitone steps.
+* *PCM waveforms.* The two engines start a sample at different points inside the frame (±15 samples from note to note). MP2000 also resamples to 42 kHz with interpolation, where the original plays each sample straight from its own timer. So the PCM waveform correlation is 0.1–0.9, while envelopes and levels agree.
+* *PSG waveforms.* Square and noise retriggers fall at a different point in the frame, so PSG waveforms are out of phase even though every register matches.
+* *Jingle #01 in `compare.py`.* Its aligner locks onto the wrong onset for this track (lag −1729 samples), so the mix spectral correlation (0.80) understates it. `verify_nat.py` shows all its frames agree.
+
+```
+python3 nat2mp2k.py <Hachiemon GSF set> <out dir> [-j N]
+python3 verify_nat.py <Hachiemon GSF set> <out dir>
+python3 compare.py <Hachiemon GSF set> <out dir> <render dir>
+```
 
 ## Usage
 

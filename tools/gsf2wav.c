@@ -16,7 +16,7 @@
  *        add  --io FILE  anywhere to also log, after every frame, 10 u16 sound/timer/DMA
  *        registers: SOUNDCNT_L, SOUNDCNT_H, SOUNDCNT_X, SOUNDBIAS, TM0CNT_L/H, TM1CNT_L/H,
  *        DMA1CNT_H, DMA2CNT_H (used for driver statistics: mixing rate, PSG usage, ...)
- *        add  --only pcm|psg  to render only the DirectSound FIFOs or only the four PSG channels
+ *        add  --only pcm|psg|a|b  to render only the DirectSound FIFOs, only the four PSG channels, or one FIFO
  *        (mGBA's per-channel force-disable; the mix, clamp and output stage are unchanged)
  *        add  --timers FILE  to single-step 30000 instructions after frames 120, 600, 1200,
  *        1800 and 2400 and write, for each, u16 min/max of TM0CNT_L and TM1CNT_L seen while
@@ -155,6 +155,24 @@ static uint32_t loadGame(const char *path) {
  *  13   wave RAM nibble-histogram hash (both banks)  14 SOUNDCNT_L  15 SOUNDCNT_H  16 SOUNDBIAS
  *  17,18 TM0 reload, TM0CNT_H  19,20 TM1 reload, TM1CNT_H  21,22 FIFO A/B mean |sample| of the queued bytes (x16)
  *  23   square 1/2 + wave 11-bit frequency registers are not kept (0) */
+static void psgRecord(struct mCore *core, FILE *f) {
+	/* per frame: the PSG state a sequence-level port needs (frequencies, envelopes, wave RAM) */
+	struct GBA *gba = core->board; struct GBAudio *p = &gba->audio.psg;
+	uint16_t r[32] = { 0 };
+	#define ENV(e) ((e).initialVolume | (e).stepTime << 4 | (e).direction << 7)
+	r[0] = p->ch1.control.frequency; r[1] = ENV(p->ch1.envelope); r[2] = p->ch1.envelope.currentVolume;
+	r[3] = p->ch1.sweep.shift | p->ch1.sweep.time << 4 | p->ch1.sweep.direction << 7;
+	r[4] = p->ch2.control.frequency; r[5] = ENV(p->ch2.envelope); r[6] = p->ch2.envelope.currentVolume;
+	r[7] = p->ch3.rate; r[8] = p->ch3.volume; r[9] = p->ch3.enable | p->ch3.bank << 1 | p->ch3.size << 2;
+	r[10] = p->ch4.ratio | (p->ch4.frequency & 15) << 4 | p->ch4.power << 8; r[11] = ENV(p->ch4.envelope); r[12] = p->ch4.envelope.currentVolume;
+	r[13] = core->busRead16(core, 0x04000080);
+	for (int i = 0; i < 16; i++) r[14 + i] = ((uint16_t *)p->ch3.wavedata32)[i];
+	r[30] = p->playingCh1 | p->playingCh2 << 1 | p->playingCh3 << 2 | p->playingCh4 << 3;
+	r[31] = p->ch1.envelope.duty | p->ch2.envelope.duty << 2;
+	#undef ENV
+	fwrite(r, 2, 32, f);
+}
+
 static void hwRecord(struct mCore *core, FILE *f) {
 	struct GBA *gba = core->board; struct GBAudio *p = &gba->audio.psg;
 	uint16_t r[24] = { 0 };
@@ -209,16 +227,21 @@ static int probe(int argc, char **argv);
 
 int main(int argc, char **argv) {
 	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
-	FILE *iof = NULL, *tmf = NULL, *hwf = NULL;
+	FILE *iof = NULL, *tmf = NULL, *hwf = NULL, *psgf = NULL;
 	int only = 0;                                          /* 1 = PCM only, 2 = PSG only */
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--only")) {
-		only = !strcmp(argv[i + 1], "pcm") ? 1 : !strcmp(argv[i + 1], "psg") ? 2 : 0;
-		if (!only) { fprintf(stderr, "--only pcm|psg\n"); return 1; }
+		only = !strcmp(argv[i + 1], "pcm") ? 1 : !strcmp(argv[i + 1], "psg") ? 2 : !strcmp(argv[i + 1], "a") ? 3 : !strcmp(argv[i + 1], "b") ? 4 : 0;
+		if (!only) { fprintf(stderr, "--only pcm|psg|a|b\n"); return 1; }
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
 		argc -= 2; break;
 	}
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--timers")) {
 		tmf = fopen(argv[i + 1], "wb"); if (!tmf) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--psg")) {
+		psgf = fopen(argv[i + 1], "wb"); if (!psgf) { perror(argv[i + 1]); return 1; }
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
 		argc -= 2; break;
 	}
@@ -252,8 +275,9 @@ int main(int argc, char **argv) {
 	core->reset(core);
 	if (only) {
 		struct GBA *gba = core->board;
-		for (int c = 0; c < 4; c++) gba->audio.psg.forceDisableCh[c] = only == 1;
-		gba->audio.forceDisableChA = gba->audio.forceDisableChB = only == 2;
+		for (int c = 0; c < 4; c++) gba->audio.psg.forceDisableCh[c] = only != 2;
+		gba->audio.forceDisableChA = only == 2 || only == 4;
+		gba->audio.forceDisableChB = only == 2 || only == 3;
 	}
 
 	if (skip > len) skip = len;
@@ -293,6 +317,7 @@ int main(int argc, char **argv) {
 			uint16_t o[6] = { mn[0], mx[0], cnt[0], mn[1], mx[1], cnt[1] }; fwrite(o, 2, 6, tmf);
 		}
 		if (hwf) hwRecord(core, hwf);
+		if (psgf) psgRecord(core, psgf);
 		if (iof) { uint16_t r[10]; for (int i = 0; i < 10; i++) r[i] = core->busRead16(core, ioRegs[i]); fwrite(r, 2, 10, iof); }
 		int n;
 		while ((n = blip_samples_avail(L)) > 0 && done < total) {
