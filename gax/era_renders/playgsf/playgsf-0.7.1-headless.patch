@@ -1,0 +1,60 @@
+--- VBA/GBA.cpp	2006-02-03 17:57:16.000000000 +0000
++++ ../../pg/playgsf-0.7.1/VBA/GBA.cpp	2026-12-12 00:40:35.192414952 +0000
+@@ -1054,12 +1054,12 @@
+   {
+ 	  rom = (u8 *)malloc(0x200);
+ 	  loadedsize=0;
+-	  i = (int)utilLoad(szFile,utilIsGBAImage,whereToLoad,size);
++	  i = utilLoad(szFile,utilIsGBAImage,whereToLoad,size) != 0;
+   }
+   else
+   {
+ 	  rom = utilLoad(szFile,utilIsGBAImage,whereToLoad,size);
+-	  i = (int) rom;
++	  i = rom != 0;
+   }
+ 
+   //loadedsize = sizeof(*rom);
+--- VBA/Util.cpp	2006-02-03 17:57:16.000000000 +0000
++++ ../../pg/playgsf-0.7.1/VBA/Util.cpp	2026-12-12 00:42:22.374035829 +0000
+@@ -574,7 +574,7 @@
+ 
+ static int copy_int(unsigned int *dst, unsigned char *src)
+ {
+-	*dst = src[0] | (src[1]<<8) | (src[2]<<16) | (src[3]<<24);
++	*dst = src[0] | (src[1]<<8) | (src[2]<<16) | (src[3]<<24); return 0;
+ }
+ 
+ static int fread_int(unsigned int *dst, FILE *f)
+@@ -702,10 +702,10 @@
+ #endif
+ 				return gsffile;
+ 			}
+-			if(uncompress(uncompbuf,&decompsize,compbuf,program)!=Z_BUF_ERROR)
++			int zr0=uncompress(uncompbuf,&decompsize,compbuf,program); if(zr0!=Z_BUF_ERROR && zr0!=Z_OK)
+ 			{
+ #ifdef LINUX
+-			  printf("uncompression error\n");
++			  printf("uncompression error %d\n",zr0);
+ #endif
+ 				fclose(f);
+ 				free(compbuf);
+--- linuxmain.cpp	2006-02-03 17:57:16.000000000 +0000
++++ ../../pg/playgsf-0.7.1/linuxmain.cpp	2026-12-12 01:04:05.007090752 +0000
+@@ -67,6 +67,7 @@
+ 	ao_play(snd_ao, (char*)soundFinalWave, ret);
+ 
+ 	decode_pos_ms += (ret/(2*sndNumChannels) * 1000)/(float)sndSamplesPerSec;
++	if (decode_pos_ms >= DefaultLength) g_playing = 0; /* harness: hard stop */
+ }
+ 
+ extern "C" void signal_handler(int sig)
+@@ -127,7 +128,7 @@
+ 	soundEcho = 0;
+ 	soundQuality = 0;
+ 
+-	DetectSilence=1;
++	DetectSilence=0;
+ 	silencelength=5;	
+ 	IgnoreTrackLength=0;
+ 	DefaultLength=150000;

@@ -39,3 +39,5 @@ Each render comes from the game ROM. No audio or ROM data is in this repo.
 - foo_input_gsf on libmgba: [foobar2000 releases](https://foobar2000.org/components/view/foo_input_gsf/releases)
 - Mednafen GBA lineage (VBA-M fork): [libretro Beetle GBA docs](https://docs-test-retroa.readthedocs.io/en/latest/library/beetle_gba/)
 - mGBA releases: [mgba.io timeline](https://mgba.io/timeline.html)
+
+**Update:** superseded by [`gax/era_renders`](../era_renders/README.md). The period emulators are now built from source, with one method per year.
