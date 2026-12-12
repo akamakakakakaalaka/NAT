@@ -138,6 +138,7 @@ def main():
         if len(r) == 18 and r.max() > 0: prof.append(r / r.max())
     prof = np.mean(prof, 0) if prof else np.zeros(18)
     lat = max(0, int(np.argmax(np.diff(prof))) + 1 - 2) if prof.any() else 0
+    if os.environ.get('LAT'): lat = int(os.environ['LAT'])               # the game's GAX output delay, when it is known
 
     # level curves per instrument, measured on its own group's solo render
     curves, amp = {}, {}
@@ -412,8 +413,9 @@ def main():
     L = min(len(res['solo']), *(len(y) for y in grp.values()))
     allp = sum(y[:L] for y in grp.values())
     es, ep = env(res['solo'][:L]), env(allp)
-    lag = max(range(-20, 21), key=lambda l: np.corrcoef(es[20:-20], np.roll(ep, l)[20:-20])[0, 1])
+    lag = max(range(-100, 101), key=lambda l: np.corrcoef(es[100:-100], np.roll(ep, l)[100:-100])[0, 1])
     lag_frames = int(round(lag * h / spf))
+    if os.environ.get('ALIGN'): lag_frames = int(os.environ['ALIGN'])     # the GAX engine's own output delay, measured once per game
     gain = {kd: rms(res['solo_' + kd][:L]) / rms(grp[kd][:L]) for kd in present}
     if os.environ.get('DBG'):
         for kd in present:
