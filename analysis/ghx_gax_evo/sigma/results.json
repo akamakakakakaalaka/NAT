@@ -1,0 +1,3681 @@
+[
+ {
+  "game": "Sigma Star Saga",
+  "song": "01 BGM #01",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 69.58,
+  "moved": [
+   10,
+   29,
+   31
+  ],
+  "kinds": {
+   "10": "wave",
+   "29": "pulse",
+   "31": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "10": 22.2,
+   "29": 46.2,
+   "31": -1.7
+  },
+  "detune_semitones": 0.233,
+  "lead": 29,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 8,
+  "engine_latency_frames": 23,
+  "align_frames": 22,
+  "pass1_gain": {
+   "pulse": 1.3051396225229728,
+   "wave": 3.2228671234792983
+  },
+  "group_levels": {
+   "pulse": 0.4049622812602923,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.6515850101749248,
+   "wave": -0.0022100482728024673
+  },
+  "gax_music_volume_db": -4.144248091293351,
+  "chroma_psg_vs_original": 0.8828480816234083,
+  "envelope_corr": 0.7101463227514708,
+  "orig_db": -22.980347782950794,
+  "hybrid_db_on_hardware": -31.429489581650326,
+  "playback_gain_db": 8.449141798699532,
+  "solo_db": -23.746712143592823,
+  "psg_db": -25.731066754694147,
+  "stereo_side_db_psg": -11.508094206349144,
+  "stereo_side_db_orig": -163.04025206912175,
+  "ghx_instruments": 3,
+  "ghx_rows": 520,
+  "bank_bytes_free": 6849,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   24,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 1
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "02 BGM #02",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 58.86,
+  "moved": [
+   17,
+   18,
+   38
+  ],
+  "kinds": {
+   "17": "pulse",
+   "18": "pulse",
+   "38": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "17": -13.7,
+   "18": -13.7,
+   "38": -1.8
+  },
+  "detune_semitones": 0.25,
+  "lead": 18,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 9,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.369101686716269,
+   "wave": 1.8096259208329704
+  },
+  "group_levels": {
+   "pulse": 0.7565661338925074,
+   "wave": 1.0
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -1.2116090544398936,
+   "wave": -0.23797028876487403
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9631167223420714,
+  "envelope_corr": 0.15228578437704332,
+  "orig_db": -23.89291663807135,
+  "hybrid_db_on_hardware": -30.1115901043608,
+  "playback_gain_db": 6.218673466289451,
+  "solo_db": -25.102193109865834,
+  "psg_db": -25.23753675988027,
+  "stereo_side_db_psg": -18.581052835732766,
+  "stereo_side_db_orig": -162.1276832072206,
+  "ghx_instruments": 3,
+  "ghx_rows": 391,
+  "bank_bytes_free": 7247,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   27,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "03 BGM #03",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 39.58,
+  "moved": [
+   45,
+   50
+  ],
+  "kinds": {
+   "45": "wave",
+   "50": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "45": 22.1,
+   "50": 22.2
+  },
+  "detune_semitones": 0.15,
+  "lead": 50,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 1.800022280987853,
+   "wave": 2.837774904364095
+  },
+  "group_levels": {
+   "pulse": 0.6343076324410629,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.18027749642416424,
+   "wave": 0.020378662742139397
+  },
+  "gax_music_volume_db": -3.038958961513096,
+  "chroma_psg_vs_original": 0.9173311606251152,
+  "envelope_corr": 0.8517786776197107,
+  "orig_db": -18.43011692965373,
+  "hybrid_db_on_hardware": -24.90848499906276,
+  "playback_gain_db": 6.478368069409029,
+  "solo_db": -19.531636010196415,
+  "psg_db": -22.087414052008548,
+  "stereo_side_db_psg": -163.9331858060436,
+  "stereo_side_db_orig": -167.59048294737738,
+  "ghx_instruments": 2,
+  "ghx_rows": 394,
+  "bank_bytes_free": 7095,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "04 BGM #04",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 22.43,
+  "moved": [
+   21,
+   22,
+   51
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "51": "wave"
+  },
+  "groups": [
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "51": -1.6
+  },
+  "detune_semitones": 0.4,
+  "lead": null,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 5,
+  "engine_latency_frames": 23,
+  "align_frames": 19,
+  "pass1_gain": {
+   "wave": 1.6879135972988386,
+   "noise": 6.154573349264774
+  },
+  "group_levels": {
+   "wave": 0.274253551223088,
+   "noise": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "wave": 1.5346572726170535,
+   "noise": -0.485489422170545
+  },
+  "gax_music_volume_db": -9.763359124894635,
+  "chroma_psg_vs_original": 0.8838438037025652,
+  "envelope_corr": 0.08171958516457978,
+  "orig_db": -17.039913313155278,
+  "hybrid_db_on_hardware": -28.566475002267943,
+  "playback_gain_db": 11.526561689112665,
+  "solo_db": -19.197275996251317,
+  "psg_db": -22.76480124669209,
+  "stereo_side_db_psg": -163.25579860688066,
+  "stereo_side_db_orig": -168.98068656923704,
+  "ghx_instruments": 3,
+  "ghx_rows": 268,
+  "bank_bytes_free": 7495,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": null,
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0,
+    "lfsr7": true
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "05 BGM #05",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 31.0,
+  "moved": [
+   57
+  ],
+  "kinds": {
+   "57": "wave"
+  },
+  "groups": [
+   "wave"
+  ],
+  "tune": {
+   "57": 38.1
+  },
+  "detune_semitones": 0.1,
+  "lead": null,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "wave": 0.8854090240819747
+  },
+  "group_levels": {
+   "wave": 1.0
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": false,
+  "group_db_error": {
+   "wave": -0.09983153970411252
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.8882886448708921,
+  "envelope_corr": 0.8012755432331851,
+  "orig_db": -22.61041669595327,
+  "hybrid_db_on_hardware": -22.683883392911657,
+  "playback_gain_db": 0.07346669695838726,
+  "solo_db": -32.516796814397594,
+  "psg_db": -32.54316166027002,
+  "stereo_side_db_psg": -153.47743806895681,
+  "stereo_side_db_orig": -163.41018315867134,
+  "ghx_instruments": 1,
+  "ghx_rows": 265,
+  "bank_bytes_free": 7606,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": null,
+  "ext": {
+   "1": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "06 BGM #06",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 20.29,
+  "moved": [
+   45,
+   51
+  ],
+  "kinds": {
+   "45": "pulse",
+   "51": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "45": 22.2,
+   "51": -1.7
+  },
+  "detune_semitones": 0.25,
+  "lead": 45,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 1.663623787781967,
+   "wave": 1.550481158031946
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.9319902548995954
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.4235407717133697,
+   "wave": 0.9732513947675017
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9572442075853219,
+  "envelope_corr": 0.7722078662066308,
+  "orig_db": -21.20581159349744,
+  "hybrid_db_on_hardware": -26.694876969820584,
+  "playback_gain_db": 5.489065376323143,
+  "solo_db": -22.727942043386314,
+  "psg_db": -22.676886513005343,
+  "stereo_side_db_psg": -163.34371334116867,
+  "stereo_side_db_orig": -164.81478826988513,
+  "ghx_instruments": 3,
+  "ghx_rows": 202,
+  "bank_bytes_free": 7278,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "07 BGM #07",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 16.0,
+  "moved": [
+   63,
+   64
+  ],
+  "kinds": {
+   "63": "pulse",
+   "64": "pulse"
+  },
+  "groups": [
+   "pulse"
+  ],
+  "tune": {
+   "63": 22.2,
+   "64": -19.8
+  },
+  "detune_semitones": 0.2,
+  "lead": 64,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.973552151455925
+  },
+  "group_levels": {
+   "pulse": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.1808742704815245
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.8725234773078312,
+  "envelope_corr": 0.5803006473150998,
+  "orig_db": -22.30608897380324,
+  "hybrid_db_on_hardware": -28.19018171735921,
+  "playback_gain_db": 5.884092743555968,
+  "solo_db": -24.10271322769569,
+  "psg_db": -24.05774634791674,
+  "stereo_side_db_psg": -4.009443727518921,
+  "stereo_side_db_orig": -163.7145108828409,
+  "ghx_instruments": 3,
+  "ghx_rows": 137,
+  "bank_bytes_free": 7571,
+  "wave_tables": 0,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 1
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "08 BGM #08",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 17.07,
+  "moved": [
+   63,
+   66
+  ],
+  "kinds": {
+   "63": "wave",
+   "66": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "63": 22.2,
+   "66": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 66,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 10,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 1.0899508617593168,
+   "wave": 2.7143374348765548
+  },
+  "group_levels": {
+   "pulse": 0.40155319222824876,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -2.009735799309075,
+   "wave": 0.16445848466944035
+  },
+  "gax_music_volume_db": -2.6526768131469733,
+  "chroma_psg_vs_original": 0.8755660776928467,
+  "envelope_corr": 0.8372043282608146,
+  "orig_db": -23.81276598221488,
+  "hybrid_db_on_hardware": -30.66882733183742,
+  "playback_gain_db": 6.856061349622539,
+  "solo_db": -24.67394882433296,
+  "psg_db": -26.472240030526546,
+  "stereo_side_db_psg": -159.5483597912583,
+  "stereo_side_db_orig": -162.20783386370155,
+  "ghx_instruments": 3,
+  "ghx_rows": 102,
+  "bank_bytes_free": 7493,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   30,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "09 BGM #09",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 18.14,
+  "moved": [
+   22,
+   63,
+   69
+  ],
+  "kinds": {
+   "22": "noise",
+   "63": "wave",
+   "69": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "63": 22.1,
+   "69": -1.8
+  },
+  "detune_semitones": 0.15,
+  "lead": 69,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 4,
+  "engine_latency_frames": 23,
+  "align_frames": 26,
+  "pass1_gain": {
+   "pulse": 2.047214417023298,
+   "wave": 1.9643043021199744,
+   "noise": 0.2697169203806956
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.9595010106347936,
+   "noise": 0.13174825174046542
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.20266671284161586,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.1184558099926214,
+   "wave": 0.180310234133092,
+   "noise": -3.254603433727116
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9156223843060245,
+  "envelope_corr": 0.5724766219224966,
+  "orig_db": -20.73959388398383,
+  "hybrid_db_on_hardware": -26.52687808585313,
+  "playback_gain_db": 5.787284201869301,
+  "solo_db": -22.61560248847932,
+  "psg_db": -22.61990347164479,
+  "stereo_side_db_psg": -22.93160484335675,
+  "stereo_side_db_orig": -165.28100598200638,
+  "ghx_instruments": 3,
+  "ghx_rows": 271,
+  "bank_bytes_free": 7236,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   12,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "10 BGM #10",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 31.0,
+  "moved": [
+   21,
+   22,
+   63,
+   79
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "63": "wave",
+   "79": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "63": 22.2,
+   "79": -13.8
+  },
+  "detune_semitones": 0.2,
+  "lead": 79,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 0.5834607725142472,
+   "wave": 2.5676616674476347,
+   "noise": 2.31455797266269
+  },
+  "group_levels": {
+   "pulse": 0.22723428865697565,
+   "wave": 1.0,
+   "noise": 0.9014263841713459
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 1.4517541092371085,
+   "wave": 0.03668493428799824,
+   "noise": 0.6439187259086419
+  },
+  "gax_music_volume_db": -2.1701560382022054,
+  "chroma_psg_vs_original": 0.9190216068376982,
+  "envelope_corr": 0.8160949143280853,
+  "orig_db": -19.827769925728216,
+  "hybrid_db_on_hardware": -25.0989842932854,
+  "playback_gain_db": 5.271214367557185,
+  "solo_db": -21.4004859077061,
+  "psg_db": -24.179048266527698,
+  "stereo_side_db_psg": -11.15805322401333,
+  "stereo_side_db_orig": -166.19282994497465,
+  "ghx_instruments": 4,
+  "ghx_rows": 265,
+  "bank_bytes_free": 7417,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "11 BGM #11",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 19.75,
+  "moved": [
+   22,
+   85,
+   86,
+   87
+  ],
+  "kinds": {
+   "22": "noise",
+   "85": "pulse",
+   "86": "pulse",
+   "87": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "85": -1.6,
+   "86": -25.6,
+   "87": -13.6
+  },
+  "detune_semitones": 0.4,
+  "lead": 86,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.0160015156459903,
+   "wave": 1.6161747399985094,
+   "noise": 0.09389706065705157
+  },
+  "group_levels": {
+   "pulse": 0.6286458329666305,
+   "wave": 1.0,
+   "noise": 0.05809833450134122
+  },
+  "nr50": 85,
+  "psg_ratio": "100%",
+  "psg_master": 0.75,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.7234954943823162,
+   "wave": -0.6538555089071671,
+   "noise": 1.229819077579915
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9121744061750513,
+  "envelope_corr": 0.3394414978163109,
+  "orig_db": -20.1875554888193,
+  "hybrid_db_on_hardware": -26.758601095958152,
+  "playback_gain_db": 6.571045607138853,
+  "solo_db": -21.736287586598433,
+  "psg_db": -21.9009859399876,
+  "stereo_side_db_psg": -7.920803542377763,
+  "stereo_side_db_orig": -165.83304438008292,
+  "ghx_instruments": 5,
+  "ghx_rows": 169,
+  "bank_bytes_free": 7028,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "12 BGM #12",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 23.1,
+  "moved": [
+   63,
+   86,
+   96
+  ],
+  "kinds": {
+   "63": "wave",
+   "86": "pulse",
+   "96": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "63": 22.2,
+   "86": 34.2,
+   "96": 10.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 86,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 0.8654651896073609,
+   "wave": 2.6599319113395774
+  },
+  "group_levels": {
+   "pulse": 0.325371181840328,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.6911222615246633,
+   "wave": 0.05153297954745106
+  },
+  "gax_music_volume_db": -2.4768104816878047,
+  "chroma_psg_vs_original": 0.9215972346738661,
+  "envelope_corr": 0.8787695705550695,
+  "orig_db": -17.49341777181935,
+  "hybrid_db_on_hardware": -21.126238948808684,
+  "playback_gain_db": 3.632821176989334,
+  "solo_db": -21.56479464921982,
+  "psg_db": -26.19216275106404,
+  "stereo_side_db_psg": -11.263005050313508,
+  "stereo_side_db_orig": -168.52718210891743,
+  "ghx_instruments": 4,
+  "ghx_rows": 250,
+  "bank_bytes_free": 6758,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "14 BGM #14",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 20.89,
+  "moved": [
+   63,
+   115,
+   120
+  ],
+  "kinds": {
+   "63": "pulse",
+   "115": "pulse",
+   "120": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "63": 22.3,
+   "115": 10.2,
+   "120": -1.6
+  },
+  "detune_semitones": 0.3,
+  "lead": 63,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 2.951613712624943,
+   "wave": 3.1131179327223664
+  },
+  "group_levels": {
+   "pulse": 0.9481213935393091,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.09525357623853425,
+   "wave": -0.0006121366336730993
+  },
+  "gax_music_volume_db": -3.8433115499076114,
+  "chroma_psg_vs_original": 0.9238196663329513,
+  "envelope_corr": 0.7353979545116929,
+  "orig_db": -17.047390086593744,
+  "hybrid_db_on_hardware": -24.20869238653176,
+  "playback_gain_db": 7.161302299938015,
+  "solo_db": -18.30931968796652,
+  "psg_db": -20.923091625154754,
+  "stereo_side_db_psg": -8.754809171446409,
+  "stereo_side_db_orig": -168.973209795772,
+  "ghx_instruments": 4,
+  "ghx_rows": 225,
+  "bank_bytes_free": 6830,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "15 BGM #15",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 52.43,
+  "moved": [
+   22,
+   28,
+   63,
+   124,
+   128
+  ],
+  "kinds": {
+   "22": "noise",
+   "28": "noise",
+   "63": "wave",
+   "124": "pulse",
+   "128": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "63": 22.2,
+   "124": -15.6,
+   "128": 22.2
+  },
+  "detune_semitones": 0.262,
+  "lead": 128,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 0.9889666284111164,
+   "wave": 2.6284562937945637,
+   "noise": 1.9774844361156796
+  },
+  "group_levels": {
+   "pulse": 0.37625378468188164,
+   "wave": 1.0,
+   "noise": 0.7523368148765713
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 1.6584056353594234,
+   "wave": 0.013971591563689767,
+   "noise": -1.3786632310310574
+  },
+  "gax_music_volume_db": -2.3734152852632646,
+  "chroma_psg_vs_original": 0.9575483500493689,
+  "envelope_corr": 0.8265329969402359,
+  "orig_db": -17.855627550476672,
+  "hybrid_db_on_hardware": -22.8448269262385,
+  "playback_gain_db": 4.989199375761828,
+  "solo_db": -19.67593027213755,
+  "psg_db": -23.043343066306697,
+  "stereo_side_db_psg": -12.995233665318242,
+  "stereo_side_db_orig": -168.16497232887434,
+  "ghx_instruments": 6,
+  "ghx_rows": 522,
+  "bank_bytes_free": 6678,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   },
+   "6": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "16 BGM #16",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 46.0,
+  "moved": [
+   16,
+   17,
+   21,
+   22,
+   131
+  ],
+  "kinds": {
+   "16": "pulse",
+   "17": "pulse",
+   "21": "noise",
+   "22": "noise",
+   "131": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "16": -10.6,
+   "17": -10.6,
+   "131": 34.2
+  },
+  "detune_semitones": 0.3,
+  "lead": 16,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 2.0500502361239583,
+   "wave": 1.2715903006854865,
+   "noise": 1.2603607873516889
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.6202727515056848,
+   "noise": 0.6147950743561583
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.21469015665605623,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.1398768034650253,
+   "wave": 1.3283751811870523,
+   "noise": -0.5436811745672543
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9286018719543171,
+  "envelope_corr": 0.6540050913932711,
+  "orig_db": -19.23904693930683,
+  "hybrid_db_on_hardware": -24.959250789967847,
+  "playback_gain_db": 5.720203850661015,
+  "solo_db": -23.702498129639828,
+  "psg_db": -23.665965462821624,
+  "stereo_side_db_psg": -11.999621381480171,
+  "stereo_side_db_orig": -166.7815529341862,
+  "ghx_instruments": 5,
+  "ghx_rows": 458,
+  "bank_bytes_free": 7084,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 2,
+    "lfsr7": true
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "17 BGM #17",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 46.0,
+  "moved": [
+   21,
+   22,
+   135,
+   137,
+   138
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "135": "pulse",
+   "137": "pulse",
+   "138": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "135": 10.2,
+   "137": -6.8,
+   "138": 10.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 137,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 2.922880098326719,
+   "wave": 0.986535640761985,
+   "noise": 2.4016880770385183
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.33752176195210803,
+   "noise": 0.8216854596305299
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.055536639470516125,
+   "wave": -0.5966486114442895,
+   "noise": -0.013678676585718197
+  },
+  "gax_music_volume_db": -3.295620090734532,
+  "chroma_psg_vs_original": 0.9270858038503698,
+  "envelope_corr": 0.5194376746614122,
+  "orig_db": -13.399979974001626,
+  "hybrid_db_on_hardware": -20.6202017784165,
+  "playback_gain_db": 7.220221804414875,
+  "solo_db": -13.654371969418854,
+  "psg_db": -15.295300007930004,
+  "stereo_side_db_psg": -8.330589772969866,
+  "stereo_side_db_orig": -172.62061991896456,
+  "ghx_instruments": 6,
+  "ghx_rows": 458,
+  "bank_bytes_free": 6766,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   },
+   "6": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "18 BGM #18",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 49.22,
+  "moved": [
+   135,
+   137
+  ],
+  "kinds": {
+   "135": "wave",
+   "137": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "135": -1.8,
+   "137": -6.6
+  },
+  "detune_semitones": 0.3,
+  "lead": 137,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 2.1454712623223386,
+   "wave": 4.223890284438891
+  },
+  "group_levels": {
+   "pulse": 0.5079372611136245,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.15928165933762273,
+   "wave": 0.0794599038627517
+  },
+  "gax_music_volume_db": -6.493652664159722,
+  "chroma_psg_vs_original": 0.9305779796616591,
+  "envelope_corr": 0.6752020605413888,
+  "orig_db": -15.49772810648774,
+  "hybrid_db_on_hardware": -24.82923185551804,
+  "playback_gain_db": 9.331503749030299,
+  "solo_db": -16.822103000860956,
+  "psg_db": -19.90177047943018,
+  "stereo_side_db_psg": -166.11882939090836,
+  "stereo_side_db_orig": -170.52287178092936,
+  "ghx_instruments": 3,
+  "ghx_rows": 490,
+  "bank_bytes_free": 6968,
+  "wave_tables": 1,
+  "spill_notes": 1,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "19 BGM #19",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 58.86,
+  "moved": [
+   21,
+   22,
+   87,
+   222,
+   223
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "87": "wave",
+   "222": "pulse",
+   "223": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "87": 38.1,
+   "222": 46.2,
+   "223": -1.6
+  },
+  "detune_semitones": 0.227,
+  "lead": 223,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 27,
+  "pass1_gain": {
+   "pulse": 2.035369308923771,
+   "wave": 2.2478676862291582,
+   "noise": 2.620601123256463
+  },
+  "group_levels": {
+   "pulse": 0.7766803161537764,
+   "wave": 0.8577679625794667,
+   "noise": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.045929827078330376,
+   "wave": -0.8438121682563757,
+   "noise": -0.08937155091855153
+  },
+  "gax_music_volume_db": -2.347418543412692,
+  "chroma_psg_vs_original": 0.8760677672788189,
+  "envelope_corr": 0.3480312607853621,
+  "orig_db": -16.7853760603964,
+  "hybrid_db_on_hardware": -22.14533073373902,
+  "playback_gain_db": 5.359954673342621,
+  "solo_db": -18.17513438548624,
+  "psg_db": -21.230310337476105,
+  "stereo_side_db_psg": -4.549913813763492,
+  "stereo_side_db_orig": -169.23522382288795,
+  "ghx_instruments": 6,
+  "ghx_rows": 778,
+  "bank_bytes_free": 6581,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "4": {
+    "pan": 1
+   },
+   "5": {
+    "pan": 0
+   },
+   "6": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "20 BGM #20",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 91.01,
+  "moved": [
+   21,
+   22,
+   148,
+   150,
+   151
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "148": "pulse",
+   "150": "wave",
+   "151": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "148": 22.2,
+   "150": 38.1,
+   "151": 1.4
+  },
+  "detune_semitones": 0.227,
+  "lead": 151,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 0.733440600164327,
+   "wave": 1.3318596093033492,
+   "noise": 1.5086251985935417
+  },
+  "group_levels": {
+   "pulse": 0.48616488763948634,
+   "wave": 0.8828300167231814,
+   "noise": 1.0
+  },
+  "nr50": 85,
+  "psg_ratio": "100%",
+  "psg_master": 0.75,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -1.1475536693470296,
+   "wave": 1.1347122351904169,
+   "noise": -0.0597248569951212
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.912036872475571,
+  "envelope_corr": 0.42120451802242426,
+  "orig_db": -20.402237931267923,
+  "hybrid_db_on_hardware": -26.209660298817013,
+  "playback_gain_db": 5.807422367549091,
+  "solo_db": -24.335997917739995,
+  "psg_db": -24.33830487277808,
+  "stereo_side_db_psg": -6.628799398830315,
+  "stereo_side_db_orig": -165.61836193652374,
+  "ghx_instruments": 5,
+  "ghx_rows": 906,
+  "bank_bytes_free": 6502,
+  "wave_tables": 1,
+  "spill_notes": 52,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 1
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "21 BGM #21",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 79.76,
+  "moved": [
+   22,
+   28,
+   57,
+   157
+  ],
+  "kinds": {
+   "22": "noise",
+   "28": "noise",
+   "57": "wave",
+   "157": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "57": -13.9,
+   "157": -13.9
+  },
+  "detune_semitones": 0.1,
+  "lead": 157,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 2.4183082209291364,
+   "wave": 0.9670151391771594,
+   "noise": 2.0103877968923722
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.3998725765426308,
+   "noise": 0.8313199200555017
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.029848742915961513,
+   "wave": 1.7775835814878618,
+   "noise": 0.07720691164915783
+  },
+  "gax_music_volume_db": -1.6496331315083856,
+  "chroma_psg_vs_original": 0.9257981504027627,
+  "envelope_corr": 0.1191815621258231,
+  "orig_db": -16.37219698208821,
+  "hybrid_db_on_hardware": -21.584860066215935,
+  "playback_gain_db": 5.212663084127726,
+  "solo_db": -17.346014270230274,
+  "psg_db": -19.703988481455454,
+  "stereo_side_db_psg": -16.742196081157342,
+  "stereo_side_db_orig": -169.64840290258957,
+  "ghx_instruments": 4,
+  "ghx_rows": 681,
+  "bank_bytes_free": 6950,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "22 BGM #22",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 54.04,
+  "moved": [
+   153,
+   162,
+   166
+  ],
+  "kinds": {
+   "153": "pulse",
+   "162": "wave",
+   "166": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "153": -1.8,
+   "162": 22.2,
+   "166": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 166,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 1.672178730971953,
+   "wave": 2.8442559240928977
+  },
+  "group_levels": {
+   "pulse": 0.5879143001188444,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.09831850551794297,
+   "wave": 0.01872965372372981
+  },
+  "gax_music_volume_db": -3.0587735131122518,
+  "chroma_psg_vs_original": 0.93001082364615,
+  "envelope_corr": 0.8577722685598665,
+  "orig_db": -18.80568086275059,
+  "hybrid_db_on_hardware": -25.17895557476355,
+  "playback_gain_db": 6.373274712012957,
+  "solo_db": -20.108978562728183,
+  "psg_db": -22.791141029676176,
+  "stereo_side_db_psg": -18.702270200155052,
+  "stereo_side_db_orig": -167.21491901267882,
+  "ghx_instruments": 3,
+  "ghx_rows": 538,
+  "bank_bytes_free": 6660,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 1
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "23 BGM #23",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 49.22,
+  "moved": [
+   22,
+   28,
+   50,
+   171,
+   174
+  ],
+  "kinds": {
+   "22": "noise",
+   "28": "noise",
+   "50": "pulse",
+   "171": "wave",
+   "174": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "50": 22.2,
+   "171": -13.5,
+   "174": -25.5
+  },
+  "detune_semitones": 0.418,
+  "lead": 174,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 4,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.191453902634475,
+   "wave": 1.8557277724203722,
+   "noise": 2.112576380165738
+  },
+  "group_levels": {
+   "pulse": 0.563981455923029,
+   "wave": 0.8784192561476925,
+   "noise": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.47564848303513896,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.28934297794067376,
+   "wave": 0.08924477611089188,
+   "noise": -0.4662153128839037
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9307116006323286,
+  "envelope_corr": 0.5091617280552985,
+  "orig_db": -18.675280921643672,
+  "hybrid_db_on_hardware": -24.558422521309264,
+  "playback_gain_db": 5.883141599665592,
+  "solo_db": -19.91495829809741,
+  "psg_db": -20.078014535557944,
+  "stereo_side_db_psg": -14.8565111621552,
+  "stereo_side_db_orig": -167.34531895434972,
+  "ghx_instruments": 5,
+  "ghx_rows": 735,
+  "bank_bytes_free": 5926,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   12,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 1
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "24 BGM #24",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 52.43,
+  "moved": [
+   21,
+   22,
+   50,
+   182,
+   184
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "50": "pulse",
+   "182": "pulse",
+   "184": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "50": 22.2,
+   "182": -1.7,
+   "184": -1.7
+  },
+  "detune_semitones": 0.25,
+  "lead": 182,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 18,
+  "pass1_gain": {
+   "pulse": 5.0655790215522405,
+   "wave": 3.3577940814022016,
+   "noise": 2.608997587523286
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.6628648111333334,
+   "noise": 0.5150442972901869
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.035031723710647,
+   "wave": 2.287402147241691,
+   "noise": 0.030939382988703912
+  },
+  "gax_music_volume_db": -8.071981978938867,
+  "chroma_psg_vs_original": 0.8354544338405817,
+  "envelope_corr": 0.21426197194755223,
+  "orig_db": -18.05158440100519,
+  "hybrid_db_on_hardware": -28.381058878171977,
+  "playback_gain_db": 10.329474477166787,
+  "solo_db": -18.892524413281066,
+  "psg_db": -19.8103713604355,
+  "stereo_side_db_psg": -5.5519404017904685,
+  "stereo_side_db_orig": -167.96901547757173,
+  "ghx_instruments": 5,
+  "ghx_rows": 522,
+  "bank_bytes_free": 6908,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "4": {
+    "pan": 1
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "25 BGM #25",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 73.33,
+  "moved": [
+   21,
+   22,
+   27,
+   87,
+   188
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "27": "pulse",
+   "87": "wave",
+   "188": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "27": -13.6,
+   "87": 38.1,
+   "188": -35.1
+  },
+  "detune_semitones": 0.1,
+  "lead": 188,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 4.613217587293209,
+   "wave": 0.7729429206079592,
+   "noise": 1.4713891157294592
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.16754963449740098,
+   "noise": 0.31895072969944
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.005914825743842833,
+   "wave": 4.742136346489038,
+   "noise": 0.6478441829226691
+  },
+  "gax_music_volume_db": -7.259478867731205,
+  "chroma_psg_vs_original": 0.8793460038815046,
+  "envelope_corr": 0.7047577181121002,
+  "orig_db": -16.442502369178673,
+  "hybrid_db_on_hardware": -28.215205102486088,
+  "playback_gain_db": 11.772702733307415,
+  "solo_db": -16.788807426868097,
+  "psg_db": -18.035789367179273,
+  "stereo_side_db_psg": -2.964311807966762,
+  "stereo_side_db_orig": -169.57809751526665,
+  "ghx_instruments": 5,
+  "ghx_rows": 730,
+  "bank_bytes_free": 6850,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 1
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "27 BGM #27",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 48.62,
+  "moved": [
+   194,
+   201
+  ],
+  "kinds": {
+   "194": "wave",
+   "201": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "194": -1.7,
+   "201": -1.7
+  },
+  "detune_semitones": 0.3,
+  "lead": 201,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 22,
+  "pass1_gain": {
+   "pulse": 1.2473031658127243,
+   "wave": 1.6389690344614647
+  },
+  "group_levels": {
+   "pulse": 0.7610291223241843,
+   "wave": 1.0
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.0733237331484311,
+   "wave": 0.7689659231708958
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9623849117932202,
+  "envelope_corr": 0.6358918356051043,
+  "orig_db": -21.07866549329048,
+  "hybrid_db_on_hardware": -26.791471923922682,
+  "playback_gain_db": 5.712806430632202,
+  "solo_db": -22.47702755752591,
+  "psg_db": -22.378860668070118,
+  "stereo_side_db_psg": -163.64173918809752,
+  "stereo_side_db_orig": -164.94193437081717,
+  "ghx_instruments": 3,
+  "ghx_rows": 484,
+  "bank_bytes_free": 6839,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "28 BGM #28",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 35.82,
+  "moved": [
+   22,
+   204
+  ],
+  "kinds": {
+   "22": "noise",
+   "204": "wave"
+  },
+  "groups": [
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "204": -1.5
+  },
+  "detune_semitones": -0.5,
+  "lead": null,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 13,
+  "engine_latency_frames": 23,
+  "align_frames": 19,
+  "pass1_gain": {
+   "wave": 0.6251955098107684,
+   "noise": 0.15223475272543088
+  },
+  "group_levels": {
+   "wave": 1.0,
+   "noise": 0.24349943391549414
+  },
+  "nr50": 68,
+  "psg_ratio": "100%",
+  "psg_master": 0.625,
+  "psg_short_db": 0.0,
+  "dma_half": false,
+  "group_db_error": {
+   "wave": -0.0031960189722539667,
+   "noise": 1.1984683680380925
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9643963897220248,
+  "envelope_corr": 0.324995871027949,
+  "orig_db": -29.694500423015615,
+  "hybrid_db_on_hardware": -29.584379658673438,
+  "playback_gain_db": -0.11012076434217775,
+  "solo_db": -32.12375225969909,
+  "psg_db": -32.13112296986314,
+  "stereo_side_db_psg": -153.8894767678909,
+  "stereo_side_db_orig": -156.32609935767445,
+  "ghx_instruments": 2,
+  "ghx_rows": 165,
+  "bank_bytes_free": 7509,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": null,
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0,
+    "lfsr7": true
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "29 BGM #29",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 61.01,
+  "moved": [
+   21,
+   22,
+   27,
+   209
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "27": "pulse",
+   "209": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "27": -13.8,
+   "209": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 27,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 2.9524901370482346,
+   "wave": 2.1063851494532515,
+   "noise": 0.7943430357139647
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.7134266506167298,
+   "noise": 0.2690417237119419
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.04977088277825237,
+   "wave": 0.21826039564007127,
+   "noise": 0.6800141890173799
+  },
+  "gax_music_volume_db": -3.3831691967993742,
+  "chroma_psg_vs_original": 0.9215800656084998,
+  "envelope_corr": 0.8163662520971218,
+  "orig_db": -19.486695674099693,
+  "hybrid_db_on_hardware": -26.805940793698507,
+  "playback_gain_db": 7.319245119598815,
+  "solo_db": -20.396670896943235,
+  "psg_db": -22.37918650444119,
+  "stereo_side_db_psg": -17.586000140219433,
+  "stereo_side_db_orig": -166.53390419824262,
+  "ghx_instruments": 5,
+  "ghx_rows": 521,
+  "bank_bytes_free": 7112,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "30 BGM #30",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 69.58,
+  "moved": [
+   21,
+   22,
+   27,
+   135,
+   212
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "27": "pulse",
+   "135": "wave",
+   "212": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "27": -13.6,
+   "135": 5.2,
+   "212": -10.7
+  },
+  "detune_semitones": 0.3,
+  "lead": 27,
+  "lead_square": 2,
+  "kicks": [
+   212
+  ],
+  "row_frames": 4,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 3.0660827223917235,
+   "wave": 2.3049050349702793,
+   "noise": 0.9392642202779868
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.7517426122059482,
+   "noise": 0.3063401432122177
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.013557421647968138,
+   "wave": 0.703810849882275,
+   "noise": 0.5654442069859598
+  },
+  "gax_music_volume_db": -3.71107744407781,
+  "chroma_psg_vs_original": 0.9077277800829406,
+  "envelope_corr": 0.6770285771372403,
+  "orig_db": -17.635156470443004,
+  "hybrid_db_on_hardware": -25.411982426595102,
+  "playback_gain_db": 7.776825956152099,
+  "solo_db": -18.2785838775617,
+  "psg_db": -20.064248548477792,
+  "stereo_side_db_psg": -18.21938336576363,
+  "stereo_side_db_orig": -168.3854434097584,
+  "ghx_instruments": 6,
+  "ghx_rows": 1039,
+  "bank_bytes_free": 6739,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   1,
+   0,
+   12,
+   2
+  ],
+  "ext": {
+   "1": {
+    "sweep": 25,
+    "pan": 0
+   },
+   "2": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 0
+   },
+   "6": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "31 BGM #31",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 57.26,
+  "moved": [
+   12,
+   17,
+   21,
+   22,
+   171
+  ],
+  "kinds": {
+   "12": "pulse",
+   "17": "pulse",
+   "21": "noise",
+   "22": "noise",
+   "171": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "12": -13.3,
+   "17": -13.3,
+   "171": -1.3
+  },
+  "detune_semitones": -0.3,
+  "lead": 12,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 9.877712558140518,
+   "wave": 1.8148571079655602,
+   "noise": 1.8499887561771988
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.18373252889100142,
+   "noise": 0.18728918717649543
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.1989221454381127,
+   "wave": 5.783454031814069,
+   "noise": 0.7793891344455286
+  },
+  "gax_music_volume_db": -13.87252776714721,
+  "chroma_psg_vs_original": 0.9061670120543174,
+  "envelope_corr": 0.25496433611275215,
+  "orig_db": -19.64437099941538,
+  "hybrid_db_on_hardware": -35.008170573533555,
+  "playback_gain_db": 15.363799574118175,
+  "solo_db": -21.16807185225461,
+  "psg_db": -22.317213355234994,
+  "stereo_side_db_psg": -10.120536527377705,
+  "stereo_side_db_orig": -166.37622887217702,
+  "ghx_instruments": 5,
+  "ghx_rows": 489,
+  "bank_bytes_free": 6921,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "4": {
+    "pan": 1
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "32 BGM #32",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 39.58,
+  "moved": [
+   21,
+   22,
+   53,
+   135
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "53": "pulse",
+   "135": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "53": -17.6,
+   "135": -1.8
+  },
+  "detune_semitones": 0.3,
+  "lead": 53,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 9,
+  "engine_latency_frames": 23,
+  "align_frames": 27,
+  "pass1_gain": {
+   "pulse": 0.7057761089559439,
+   "wave": 1.738400065153431,
+   "noise": 0.9428173240437486
+  },
+  "group_levels": {
+   "pulse": 0.40599176398077974,
+   "wave": 1.0,
+   "noise": 0.5423477270524237
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 1.9165174940403666,
+   "wave": 0.13396119961969433,
+   "noise": -0.01538431472841495
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.91593827839568,
+  "envelope_corr": 0.47140632700288376,
+  "orig_db": -22.715589714667747,
+  "hybrid_db_on_hardware": -28.76091735369301,
+  "playback_gain_db": 6.045327639025263,
+  "solo_db": -23.865752855822535,
+  "psg_db": -23.889833646056395,
+  "stereo_side_db_psg": -5.88103998365882,
+  "stereo_side_db_orig": -163.3050101392423,
+  "ghx_instruments": 5,
+  "ghx_rows": 263,
+  "bank_bytes_free": 7278,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   27,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "33 BGM #33",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 108.15,
+  "moved": [
+   147,
+   157,
+   212,
+   216,
+   219
+  ],
+  "kinds": {
+   "147": "noise",
+   "157": "wave",
+   "212": "pulse",
+   "216": "noise",
+   "219": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "157": -13.8,
+   "212": 11.8,
+   "219": 22.2
+  },
+  "detune_semitones": 0.127,
+  "lead": 219,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 10,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.922438425683968,
+   "wave": 1.850770242211405,
+   "noise": 1.9033985051454976
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.9627201669946517,
+   "noise": 0.9900959529917343
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.3364698151202177,
+   "wave": 3.1665514026566832,
+   "noise": 0.34138906988964024
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.7334866716707953,
+  "envelope_corr": 0.3553396748032302,
+  "orig_db": -18.708674126231898,
+  "hybrid_db_on_hardware": -22.78602594647381,
+  "playback_gain_db": 4.077351820241912,
+  "solo_db": -19.284075615457496,
+  "psg_db": -19.068415150165166,
+  "stereo_side_db_psg": -15.904333416170518,
+  "stereo_side_db_orig": -167.3119257496179,
+  "ghx_instruments": 6,
+  "ghx_rows": 646,
+  "bank_bytes_free": 6535,
+  "wave_tables": 1,
+  "spill_notes": 157,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   30,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0,
+    "lfsr7": true
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 1
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 0
+   },
+   "6": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "34 BGM #34",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 78.69,
+  "moved": [
+   4,
+   132,
+   224
+  ],
+  "kinds": {
+   "4": "pulse",
+   "132": "wave",
+   "224": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "4": 22.2,
+   "132": -1.7,
+   "224": 22.2
+  },
+  "detune_semitones": 0.233,
+  "lead": 4,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 5,
+  "engine_latency_frames": 23,
+  "align_frames": 22,
+  "pass1_gain": {
+   "pulse": 2.444497489652929,
+   "wave": 1.6355628394545645
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.6690793696363265
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.026797277380863793,
+   "wave": -1.2295363283381895
+  },
+  "gax_music_volume_db": -1.7431919988529487,
+  "chroma_psg_vs_original": 0.879315235357637,
+  "envelope_corr": 0.6067925231661414,
+  "orig_db": -19.56814159340318,
+  "hybrid_db_on_hardware": -24.069040290145345,
+  "playback_gain_db": 4.500898696742165,
+  "solo_db": -21.526761250215614,
+  "psg_db": -25.19986407705546,
+  "stereo_side_db_psg": -8.680698732156984,
+  "stereo_side_db_orig": -166.45245827855348,
+  "ghx_instruments": 3,
+  "ghx_rows": 940,
+  "bank_bytes_free": 6350,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   15,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 1
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "35 BGM #35",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 33.15,
+  "moved": [
+   21,
+   22,
+   184,
+   209
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "184": "wave",
+   "209": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "184": 10.2,
+   "209": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 209,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 10,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 2.5052879777847776,
+   "wave": 1.3287166453390369,
+   "noise": 1.6744523991419467
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.5303648351491763,
+   "noise": 0.668367235220012
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.09545651281505663,
+   "wave": 3.5624979670379755,
+   "noise": 0.2900015673237437
+  },
+  "gax_music_volume_db": -1.9565531736156512,
+  "chroma_psg_vs_original": 0.9339491278678601,
+  "envelope_corr": 0.7668204422817417,
+  "orig_db": -19.705326044885116,
+  "hybrid_db_on_hardware": -24.943900420254298,
+  "playback_gain_db": 5.238574375369183,
+  "solo_db": -20.63485152827331,
+  "psg_db": -22.203387259470357,
+  "stereo_side_db_psg": -15.73935330713648,
+  "stereo_side_db_orig": -166.31527382641372,
+  "ghx_instruments": 5,
+  "ghx_rows": 198,
+  "bank_bytes_free": 7328,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   30,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "36 BGM #36",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 17.07,
+  "moved": [
+   21,
+   22,
+   27,
+   134
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "27": "pulse",
+   "134": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "27": -26.1,
+   "134": -2.1
+  },
+  "detune_semitones": -0.1,
+  "lead": 27,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 2.9740415603272927,
+   "wave": 1.4136226600564445,
+   "noise": 1.6465389881186683
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "wave": 0.47532041209971376,
+   "noise": 0.5536368455918508
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.0012500015502667772,
+   "wave": 1.5795087755256092,
+   "noise": 0.18056964388142172
+  },
+  "gax_music_volume_db": -3.446340751035548,
+  "chroma_psg_vs_original": 0.8971201612605166,
+  "envelope_corr": 0.6718796351277877,
+  "orig_db": -17.18409603764834,
+  "hybrid_db_on_hardware": -25.687284277930374,
+  "playback_gain_db": 8.503188240282032,
+  "solo_db": -17.404396355553583,
+  "psg_db": -18.221071883592582,
+  "stereo_side_db_psg": -15.383430313032989,
+  "stereo_side_db_orig": -168.83650384422697,
+  "ghx_instruments": 5,
+  "ghx_rows": 170,
+  "bank_bytes_free": 7315,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "37 BGM #37",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 24.57,
+  "moved": [
+   135,
+   144
+  ],
+  "kinds": {
+   "135": "wave",
+   "144": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "135": 10.2,
+   "144": -21.0
+  },
+  "detune_semitones": 0.1,
+  "lead": 144,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 11,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 2.4612816830565722,
+   "wave": 3.6287893748397866
+  },
+  "group_levels": {
+   "pulse": 0.6782652363683245,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.39978665850819883,
+   "wave": 0.2326960890455565
+  },
+  "gax_music_volume_db": -5.174635311853222,
+  "chroma_psg_vs_original": 0.9265261599633143,
+  "envelope_corr": 0.7467734092522753,
+  "orig_db": -19.09562440609519,
+  "hybrid_db_on_hardware": -27.88909338796274,
+  "playback_gain_db": 8.793468981867548,
+  "solo_db": -20.198319557963018,
+  "psg_db": -22.536505182258423,
+  "stereo_side_db_psg": -163.4840946728632,
+  "stereo_side_db_orig": -166.9249754680494,
+  "ghx_instruments": 3,
+  "ghx_rows": 134,
+  "bank_bytes_free": 7508,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   33,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "38 BGM #38",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 33.15,
+  "moved": [
+   4,
+   63
+  ],
+  "kinds": {
+   "4": "pulse",
+   "63": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "4": 22.2,
+   "63": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 4,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 10,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 0.8030001373943935,
+   "wave": 2.5031259885394817
+  },
+  "group_levels": {
+   "pulse": 0.3207989294469857,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.578601036815114,
+   "wave": 0.10501366162063741
+  },
+  "gax_music_volume_db": -1.9490542722564563,
+  "chroma_psg_vs_original": 0.9227813372399623,
+  "envelope_corr": 0.8538414256984591,
+  "orig_db": -22.80231833577082,
+  "hybrid_db_on_hardware": -28.332288267252196,
+  "playback_gain_db": 5.529969931481375,
+  "solo_db": -23.953688982678916,
+  "psg_db": -26.243314490337397,
+  "stereo_side_db_psg": -159.77728533382736,
+  "stereo_side_db_orig": -163.21828151754346,
+  "ghx_instruments": 3,
+  "ghx_rows": 198,
+  "bank_bytes_free": 7277,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   30,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "39 BGM #39",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 33.15,
+  "moved": [
+   4,
+   210
+  ],
+  "kinds": {
+   "4": "pulse",
+   "210": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave"
+  ],
+  "tune": {
+   "4": 22.2,
+   "210": -1.8
+  },
+  "detune_semitones": 0.2,
+  "lead": 4,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 4,
+  "engine_latency_frames": 23,
+  "align_frames": 24,
+  "pass1_gain": {
+   "pulse": 1.2286162200984578,
+   "wave": 4.136159811368291
+  },
+  "group_levels": {
+   "pulse": 0.29704273435508693,
+   "wave": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 2.0072002345198605,
+   "wave": 0.04990268363317796
+  },
+  "gax_music_volume_db": -6.311346297019099,
+  "chroma_psg_vs_original": 0.9144021227954605,
+  "envelope_corr": 0.8098610055215796,
+  "orig_db": -17.581164818180156,
+  "hybrid_db_on_hardware": -25.59047896198603,
+  "playback_gain_db": 8.009314143805874,
+  "solo_db": -20.330538748157345,
+  "psg_db": -24.332783901676265,
+  "stereo_side_db_psg": -161.68781594008402,
+  "stereo_side_db_orig": -168.4394350622262,
+  "ghx_instruments": 3,
+  "ghx_rows": 495,
+  "bank_bytes_free": 6857,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   12,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "40 BGM #40",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 37.43,
+  "moved": [
+   21,
+   22,
+   27,
+   212
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "27": "pulse",
+   "212": "pulse"
+  },
+  "groups": [
+   "pulse",
+   "noise"
+  ],
+  "tune": {
+   "27": -13.5,
+   "212": -10.7
+  },
+  "detune_semitones": 0.4,
+  "lead": 27,
+  "lead_square": 2,
+  "kicks": [
+   212
+  ],
+  "row_frames": 4,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 3.490823671328575,
+   "noise": 0.8210901452103406
+  },
+  "group_levels": {
+   "pulse": 1.0,
+   "noise": 0.2352138699970031
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": 0.028094069618104456,
+   "noise": -2.98154365329483
+  },
+  "gax_music_volume_db": -4.837958331963913,
+  "chroma_psg_vs_original": 0.8964277140208143,
+  "envelope_corr": 0.6327761764243747,
+  "orig_db": -17.429738467448633,
+  "hybrid_db_on_hardware": -27.323246383058688,
+  "playback_gain_db": 9.893507915610055,
+  "solo_db": -17.740245965045084,
+  "psg_db": -18.75198005883986,
+  "stereo_side_db_psg": -21.86463512460692,
+  "stereo_side_db_orig": -168.5908614135259,
+  "ghx_instruments": 5,
+  "ghx_rows": 559,
+  "bank_bytes_free": 7118,
+  "wave_tables": 0,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   1,
+   0,
+   12,
+   2
+  ],
+  "ext": {
+   "1": {
+    "sweep": 25,
+    "pan": 0
+   },
+   "2": {
+    "pan": 2,
+    "lfsr7": true
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 0
+   },
+   "5": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "41 Jingle #01",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 6.86,
+  "moved": [
+   4
+  ],
+  "kinds": {
+   "4": "pulse"
+  },
+  "groups": [
+   "pulse"
+  ],
+  "tune": {
+   "4": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 4,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 5,
+  "engine_latency_frames": 23,
+  "align_frames": 21,
+  "pass1_gain": {
+   "pulse": 0.8547324520185561
+  },
+  "group_levels": {
+   "pulse": 1.0
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": false,
+  "group_db_error": {
+   "pulse": 0.2170132089621859
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9137012572919122,
+  "envelope_corr": 0.9416582819455676,
+  "orig_db": -19.463698119143256,
+  "hybrid_db_on_hardware": -19.579705054222657,
+  "playback_gain_db": 0.11600693507940066,
+  "solo_db": -32.3236452112931,
+  "psg_db": -31.99062507189579,
+  "stereo_side_db_psg": -154.02997466867458,
+  "stereo_side_db_orig": -166.55690175330733,
+  "ghx_instruments": 2,
+  "ghx_rows": 82,
+  "bank_bytes_free": 7694,
+  "wave_tables": 0,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   15,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "44 Jingle #04",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 10.64,
+  "moved": [
+   21,
+   22,
+   99,
+   106
+  ],
+  "kinds": {
+   "21": "noise",
+   "22": "noise",
+   "99": "pulse",
+   "106": "wave"
+  },
+  "groups": [
+   "pulse",
+   "wave",
+   "noise"
+  ],
+  "tune": {
+   "99": -13.7,
+   "106": -1.7
+  },
+  "detune_semitones": 0.3,
+  "lead": 99,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 6,
+  "engine_latency_frames": 23,
+  "align_frames": 23,
+  "pass1_gain": {
+   "pulse": 1.7128837782423203,
+   "wave": 1.7288606272507667,
+   "noise": 1.0123444457214004
+  },
+  "group_levels": {
+   "pulse": 0.9907587408975512,
+   "wave": 1.0,
+   "noise": 0.5855558451413345
+  },
+  "nr50": 102,
+  "psg_ratio": "100%",
+  "psg_master": 0.875,
+  "psg_short_db": 0.0,
+  "dma_half": true,
+  "group_db_error": {
+   "pulse": -0.02301800897118156,
+   "wave": 0.19317557848129496,
+   "noise": -0.04793803625116766
+  },
+  "gax_music_volume_db": 0.0,
+  "chroma_psg_vs_original": 0.9349708754131674,
+  "envelope_corr": 0.16010049812493296,
+  "orig_db": -19.453847623957756,
+  "hybrid_db_on_hardware": -25.227817319715392,
+  "playback_gain_db": 5.773969695757636,
+  "solo_db": -21.475112116393106,
+  "psg_db": -21.476700275680844,
+  "stereo_side_db_psg": -19.41841438637712,
+  "stereo_side_db_orig": -166.5667522485391,
+  "ghx_instruments": 4,
+  "ghx_rows": 129,
+  "bank_bytes_free": 7173,
+  "wave_tables": 1,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   18,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   },
+   "3": {
+    "pan": 0
+   },
+   "4": {
+    "pan": 2,
+    "lfsr7": true
+   }
+  }
+ },
+ {
+  "game": "Sigma Star Saga",
+  "song": "45 Jingle #05",
+  "revision": "2.3",
+  "gax": "GAX 3.05A",
+  "year": 2005,
+  "seconds": 4.75,
+  "moved": [
+   4
+  ],
+  "kinds": {
+   "4": "pulse"
+  },
+  "groups": [
+   "pulse"
+  ],
+  "tune": {
+   "4": 22.2
+  },
+  "detune_semitones": 0.2,
+  "lead": 4,
+  "lead_square": 1,
+  "kicks": [],
+  "row_frames": 7,
+  "engine_latency_frames": 23,
+  "align_frames": 21,
+  "pass1_gain": {
+   "pulse": 1.3001862053640894
+  },
+  "group_levels": {
+   "pulse": 1.0
+  },
+  "nr50": 119,
+  "psg_ratio": "100%",
+  "psg_master": 1.0,
+  "psg_short_db": 0.0,
+  "dma_half": false,
+  "group_db_error": {
+   "pulse": -0.1645307203143247
+  },
+  "gax_music_volume_db": -2.2801110795385924,
+  "chroma_psg_vs_original": 0.8835120077952195,
+  "envelope_corr": 0.8559180923183757,
+  "orig_db": -18.832988053379353,
+  "hybrid_db_on_hardware": -21.107915127621148,
+  "playback_gain_db": 2.274927074241795,
+  "solo_db": -30.99736975491834,
+  "psg_db": -31.16708457459607,
+  "stereo_side_db_psg": -154.85351518159717,
+  "stereo_side_db_orig": -167.1876118219309,
+  "ghx_instruments": 2,
+  "ghx_rows": 41,
+  "bank_bytes_free": 7783,
+  "wave_tables": 0,
+  "spill_notes": 0,
+  "chord_notes": 0,
+  "data_echo_notes": 0,
+  "engine_echo": [
+   0,
+   1,
+   21,
+   2
+  ],
+  "ext": {
+   "1": {
+    "pan": 0
+   },
+   "2": {
+    "pan": 0
+   }
+  }
+ }
+]

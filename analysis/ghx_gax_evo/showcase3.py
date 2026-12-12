@@ -220,6 +220,8 @@ def main():
             return ids[key]
         top = {kd: max([amp[u] for u in moved if kinds[u] == kd] or [1]) for kd in present}
         cv = {u: 15 * curves[u] / top[kinds[u]] * lv[kinds[u]] for u in moved}
+        for u in moved:                                  # below the quietest step a part would vanish: play it at the quietest audible step
+            if kinds[u] != 'wave' and 0 < cv[u].max() < 1.5: cv[u] = cv[u] * (1.5 / cv[u].max())
         wlevels = [1.0, 0.5, 0.25, 0.0] + ([0.75] if R >= 3 else [])
         mlevels = [1.0, 0.5, 0.25, 0.0] + ([0.75] if R >= 7 else [])
         def wtab(u):
