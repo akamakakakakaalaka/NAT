@@ -402,8 +402,8 @@ def main():
     full = run()
     psg = psg_render(full, 'psg', lag_frames)
     if pcm_gain < 1.0:
-        pcm = render_gsf(dirs['pcm'], secs, ['--only', 'pcm'])
-        n = min(len(pcm), len(psg)); hyb = pcm[:n] * pcm_gain + psg[:n]
+        pcm_y = render_gsf(dirs['pcm'], secs, ['--only', 'pcm'])
+        n = min(len(pcm_y), len(psg)); hyb = pcm_y[:n] * pcm_gain + psg[:n]
     else:
         hyb = psg_render(full, 'hyb', lag_frames, only_psg=False)
     grp2 = {kd: psg_render(run([c for c in range(4) if c not in CH[kd]]), 'g2_' + kd, lag_frames) for kd in present}
