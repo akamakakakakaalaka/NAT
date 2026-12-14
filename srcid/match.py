@@ -31,7 +31,7 @@ def centroid_cps(x):
 class Target:
     def __init__(s,i):
         o=INFO[i]; s.i=i; s.name=o['name']
-        f=sorted(glob.glob(f''+__import__('os').environ.get('SRCID_DIR','.')+'/sbm/{i:02d}_*.wav'))[0]
+        f=sorted(glob.glob(__import__('os').environ.get('SRCID_DIR','.')+f'/sbm/{i:02d}_*.wav'))[0]
         x,s.rate=sf.read(f); s.x=x-x.mean(); s.n=len(x)
         s.p=f0_cps(s.x) if o['voiced']>0.5 else None
         s.cent=centroid_cps(s.x); s.e=np.sqrt((s.x**2).sum())
