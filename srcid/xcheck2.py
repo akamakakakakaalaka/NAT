@@ -60,7 +60,9 @@ if __name__ == '__main__':
     rate = T.rate * K; p = (T.p / K) if voiced and T.p else None
     pairs = []
     keys = list(C)
-    for a in keys:
+    _pi, _pn = map(int, os.environ.get('XC_PART', '0/1').split('/'))
+    for _ai, a in enumerate(keys):
+        if _ai % _pn != _pi: continue
         ca = C[a]; N = T.n * K
         y = deep.stretch(ca['x'], ca['s'] * K) * ca['sign']
         lo = ca['off'] * K; w = np.zeros(N)

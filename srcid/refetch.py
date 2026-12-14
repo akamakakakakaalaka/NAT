@@ -11,8 +11,8 @@ def cat(name):
 def fetch(href):
     p = C + '/' + hashlib.md5(href.encode()).hexdigest()
     if not os.path.exists(p):
-        if not scanlib.fetch(href, p + '.part'): return None
-        os.replace(p + '.part', p)
+        if not scanlib.fetch(href, p + '.%d.part' % os.getpid()): return None
+        os.replace(p + '.%d.part' % os.getpid(), p)
     return p
 _mem = {}
 def samples_of(src, path, sample=None):
