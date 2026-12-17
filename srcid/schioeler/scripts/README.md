@@ -19,6 +19,7 @@ downloaded to a scratch folder and only sample names and scores are kept.
 | `group_consistency.py` | every distinct member recording of each group against the group's longest member |
 | `subgroups.py`, `recheck_pairs.py` | all member pairs inside the mixed groups; the recheck starts the deep comparator at octave stretches, which the high-passed search misses for low sounds |
 | `bank_fast.py` | fast scan of every product-bank sample for chosen targets, then the deep check |
+| `name_check.py` | deep check of every sample in a local SoundFont whose name matches a pattern, at octave stretches from the pitch ratio, without the fast matcher (used to test the Choir Organ lead against the reference fonts' organs) |
 | `build_sources.py` | write `../SOURCES.json` and `../SOURCES.md` from all of the above plus the curated readings |
 
 `srcid/match.py` drops targets 15 and 19 (`DUP`), which were duplicates in the SpongeBob study. For these groups

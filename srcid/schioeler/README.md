@@ -106,4 +106,6 @@ or synthetic waves that may have been made for these games.
   each mixed group and what each one is.
 - **synthbass1 (G0015) and Choir Organ (G0019) were not in this scan.** A duplicate rule carried over from the
   SpongeBob study removed them. Choir Organ was scanned there (SpongeBob Movie sample #7); synthbass1 had only
-  the later SoundFont and credited-bank passes.
+  the later SoundFont and credited-bank passes. Both were later scanned against every SoundFont the other
+  groups were (the two GS reference fonts included); that found Choir Organ in a *Paper Mario* font and nothing
+  for synthbass1.
