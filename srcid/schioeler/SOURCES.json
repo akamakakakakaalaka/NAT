@@ -293,6 +293,14 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Plants_vs._Zombies_Soundfont__V2_.sf2",
+     "sample": "bongos - Eb5 1",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:35 bongos - Eb5 / bongos - Eb5 12-107"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Airfont_340.sf2",
      "sample": "D#31",
      "verdict": "probably same recording, altered",
@@ -303,16 +311,6 @@
     },
     {
      "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
-     "sample": "D#4 Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
-     "presets": [
-      "120:8 GM2 Room / GS_Stand_000 B C B 63-63",
-      "120:8 GM2 Room / GS_Stand_000 B C B 64-64",
-      "120:0 GM2 Standard / GS_Stand_000 B C D 63-63"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D#4 Open High Conga",
      "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
@@ -356,7 +354,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical) and 48 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: Internet Archive smt-midi-and-soundfont-bullshit / bgm02.sf2 “Sample 14” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical) and 54 more"
     },
     {
      "recordings": 2,
@@ -475,6 +473,16 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / bgm17.sf2",
+     "sample": "Sample 11",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64",
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 65-65",
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 66-66"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2",
      "sample": "LOWCONGA",
      "verdict": "identical",
@@ -516,15 +524,6 @@
       "128:7 Drum [Room] / Drum [Room] -SC88P 64-64",
       "128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 64-64",
       "128:48 Drum [Orch] -SC88P / Drum [Orchestra] 64-64"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/Timbres Of Heaven GM_GS_XG_SFX V 3.4 Final.sf2",
-     "sample": "Low Conga",
-     "verdict": "identical",
-     "presets": [
-      "128:26 TR-909 Elec. Kit / TR-909 SC-88P 64-64",
-      "128:26 TR-909 Elec. Kit / TR-909 SC-88P 64-64"
      ]
     }
    ],
@@ -1106,6 +1105,14 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / bgm17.sf2",
+     "sample": "Sample 9",
+     "verdict": "same recording, with differences (candidate covers 82% of the sample)",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
+     ]
+    },
+    {
      "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
      "sample": "D4 Mute High Conga",
      "verdict": "same recording, with differences (candidate covers 81% of the sample)",
@@ -1134,19 +1141,17 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Tomodachi_Collection_Mii_Edit_Soundfont.sf2",
+     "sample": "Sample 194",
+     "verdict": "same recording, with differences",
+     "presets": []
+    },
+    {
      "font": "Internet Archive smt-midi-and-soundfont-bullshit / Onegai_Monsters.sf2",
      "sample": "Instr_54_Smp_00",
      "verdict": "same recording, with differences",
      "presets": [
       "0:84 drumkit 4 / drumkit 4 28-28"
-     ]
-    },
-    {
-     "font": "musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”",
-     "sample": "Sample 0",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62"
      ]
     },
     {
@@ -1413,19 +1418,17 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Tomodachi_Collection_Mii_Edit_Soundfont.sf2",
+     "sample": "Sample 115",
+     "verdict": "identical",
+     "presets": []
+    },
+    {
      "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
      "sample": "Sample 2",
      "verdict": "identical",
      "presets": [
       "0:0 Instrument 0 / layer 1 57-58"
-     ]
-    },
-    {
-     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
-     "sample": "Sample 3",
-     "verdict": "identical",
-     "presets": [
-      "0:1 Instrument 1 / layer 1 58-58"
      ]
     }
    ]
@@ -2683,6 +2686,14 @@
      ]
     },
     {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / bgm17.sf2",
+     "sample": "Sample 9",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
+     ]
+    },
+    {
      "font": "musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”",
      "sample": "Sample 2",
      "verdict": "same recording, with differences",
@@ -2735,16 +2746,6 @@
       "127:48 Orchestra[PART3] / Standard22 62-62",
       "127:48 Orchestra[PART3] / Standard22 62-62",
       "127:48 Orchestra[PART3] / Standard22 62-62"
-     ]
-    },
-    {
-     "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
-     "sample": "62_conga1",
-     "verdict": "same recording, with differences (candidate covers 72% of the sample)",
-     "presets": [
-      "128:34 Conga 1 / d62_conga1 0-127",
-      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
-      "128:1 Power Drum Kit / Drum Kit Global 62-62"
      ]
     }
    ]
