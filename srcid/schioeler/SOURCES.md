@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical) and 44 more |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical) and 48 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -216,7 +216,7 @@ SoundFont matches of the group’s longest member:
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 5”, identical (used in 0:0 Instrument 0 / layer 1 77-127)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 11”, identical (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64; 0:0 Instr bnk0 num0 / Instr bnk0 num0 65-65)
 - Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2: “LOWCONGA”, identical (used in 128:0 Standard / Low Conga 64-64)
-- Internet Archive rkhive / Chaos Bank V1.9 (12Mb).sf2: “Low Conga”, identical (used in 128:7 Drum [Room] / Drum [Room] -SC88P 64-64; 128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 64-64)
+- Internet Archive smt-midi-and-soundfont-bullshit / Onegai_Monsters.sf2: “Instr_1A_Smp_0C”, identical (used in 0:26 drumkit / drumkit 64-64)
 
 ### G0012 Side Stick
 
@@ -226,6 +226,8 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Side Stick”, same recording, with differences (used in 126:2 GS Standard SC55 / DK-StanSC55 37-37; 128:2 Standard SC55 / DK-StanSC55 37-37)
 - Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “BANK_03_INSTR_000C_S”, same recording, with differences (used in 128:1 General Percussion / General Percussion 37-37; 128:2 Powerful Percussion / Powerful Percussion 37-37)
 - Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “Side Stick”, same recording, with differences (used in 127:10 Jungle_127 / 35-50 Jungle_s 37-37; 127:10 Jungle_127 / 35-50 Jungle_s 37-37)
+- musical-artifacts #3225 “Classroom Of The Elite Intruments”: “{S} Metronome Click”, same recording, with differences (candidate covers 79% of the sample) (used in 128:8 Room Drum Kit / Room Drum Kit0 33-33)
+- musical-artifacts #4147 “Falcosoft soundfonts”: “Met Click 1”, same recording, with differences (candidate covers 79% of the sample) (used in 128:48 Orchestra / Standard7 33-33; 128:48 Orchestra / Standard7 33-33)
 - Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2: “-Met Click”, same recording, with differences (candidate covers 73% of the sample) (used in 128:0 Drums / -A 33-33)
 - Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2: “SIDE_60”, same recording, with differences (candidate covers 75% of the sample) (used in 128:0 Power / Power 33-33; 128:0 Power / Power 37-37)
 - Internet Archive scc1t2 / Scc1t2.sf2: “SIDE_60”, same recording, with differences (candidate covers 79% of the sample) (used in 128:0 Standard / Standard 33-33; 128:0 Standard / Standard 37-37)
@@ -348,6 +350,7 @@ SoundFont matches:
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”: “Sample 2”, same recording, with differences (used in 0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62)
+- Internet Archive smt-midi-and-soundfont-bullshit / Onegai_Monsters.sf2: “Instr_54_Smp_00”, same recording, with differences (used in 0:84 drumkit 4 / drumkit 4 28-28)
 - musical-artifacts #850 “TrianGMGS Soundfont”: “Conga High Muted”, same recording, with differences (used in 128:57 Rhythm FX (SC-88) / *Standard Drums 62-62; 128:57 Rhythm FX (SC-88) / *Standard Drums 62-62)
 - Internet Archive dope-soundfonts / Drumset - Orchestra.sf2: “Conga High Muted”, same recording, with differences (used in 0:0 *Orchestra Drums / *Standart Drums 62-62; 0:0 *Orchestra Drums / *Standart Drums 62-62)
 
