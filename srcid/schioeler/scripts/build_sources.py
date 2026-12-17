@@ -111,6 +111,14 @@ GAXSIB = {54: 'American Dragon: Jake Long DS prototype (2005), identical', 55: "
           56: "Tony Hawk's Underground (GBA, 2003), identical", 73: 'Monster House (DS, 2006), identical', 74: 'Monster House (DS, 2006), identical'}
 for g, t in GAXSIB.items(): CUR[g] = dict(status='gax-only', summary=f'Only copy: {t}. A game by another GAX studio, so it shares the bank rather than being a source.')
 
+def short_list(sfm, reading, n=10):
+    """the first n matches, plus any font sample the reading names in quotes that falls further down"""
+    top = sfm[:n]; have = {m['sample'] for m in top}
+    named = lambda m: os.path.splitext(m['font'].split('/')[-1])[0][:10] in reading   # the reading names this font too
+    for m in sorted(sfm[n:], key=lambda m: not named(m)):
+        if m['sample'] in set(re.findall(r'"([^"]+)"', reading)) - have: top.append(m); have.add(m['sample'])
+    return top
+
 rows = {}
 for g in range(81):
     k = f'G{g:04d}'; c = C.get(k, {}); cps = c.get('copies', [])
@@ -129,7 +137,7 @@ for g in range(81):
                    earliest_copy=dict(date=e['date'], game=game_of(e['archive']), verdict=e['verdict']) if e else cur.get('early'),
                    earliest_firm_copy=dict(date=f['date'], game=game_of(f['archive']), verdict=f['verdict']) if f else cur.get('early'),
                    copies=len(val), dropped_copies=[dict(date=x['date'], archive=x['archive'], reason=dropped(x)) for x in cps if dropped(x)],
-                   soundfont_matches=sfm[:10])
+                   soundfont_matches=short_list(sfm, cur['summary']))
 
 # ---------- groups that hold more than one recording ----------
 # every distinct member recording was compared with every other (deep comparator, started at octave stretches as well,
@@ -266,7 +274,9 @@ for k, r in sorted(rows.items(), key=lambda kv: (order[kv[1]['status']], kv[0]))
     L.append(''); L.append(r['reading'])
     if r['soundfont_matches']:
         L.append(''); L.append('SoundFont matches of the group\u2019s longest member:' if k in MIX else 'SoundFont matches:')
-        for m in r['soundfont_matches'][:6]:
+        cited = set(re.findall(r'"([^"]+)"', r['reading']))
+        for i, m in enumerate(r['soundfont_matches']):
+            if i >= 6 and m['sample'] not in cited: continue   # six, plus any sample the reading names
             pr = '; '.join(m['presets'][:2])
             L.append(f"- {m['font']}: \u201c{m['sample']}\u201d, {m['verdict']}" + (f" (used in {pr})" if pr else ''))
     L.append('')

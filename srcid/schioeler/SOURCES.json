@@ -249,7 +249,7 @@
     {
      "font": "Bill90's SoundFont",
      "sample": "D#4 Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
       "128:0 STANDARD(GS) / GM_GS-0 A 63-63",
       "128:0 STANDARD(GS) / GM_GS-0 A 64-64",
@@ -259,7 +259,7 @@
     {
      "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
      "sample": "Sample 12",
-     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
       "0:4 Instrument 4 / layer 1 0-63"
      ]
@@ -267,7 +267,7 @@
     {
      "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
      "sample": "zzBongo2",
-     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "verdict": "probably same recording, altered (candidate covers 77% of the sample)",
      "presets": [
       "0:26 Bongo 2 / zzBongo2 0-127"
      ]
@@ -275,7 +275,7 @@
     {
      "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
      "sample": "zzBongo2",
-     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "verdict": "probably same recording, altered (candidate covers 77% of the sample)",
      "presets": [
       "0:26 Bongo 2 / zzBongo2 0-127"
      ]
@@ -283,7 +283,7 @@
     {
      "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
      "sample": "Sample @0x4c985c",
-     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "verdict": "probably same recording, altered (candidate covers 77% of the sample)",
      "presets": []
     },
     {
@@ -306,7 +306,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D#4 Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
       "120:8 GM2 Room / GS_Stand_000 B C B 63-63",
       "120:8 GM2 Room / GS_Stand_000 B C B 64-64",
@@ -316,11 +316,19 @@
     {
      "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
      "sample": "Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 72% of th",
+     "verdict": "probably same recording, altered (candidate covers 72% of the sample)",
      "presets": [
       "127:48 Orchestra_127 / 54-64 orch_s 63-63",
       "127:48 Orchestra_127 / 54-64 orch_s 63-63",
       "127:48 Orchestra_127 / 54-64 orch_s 63-63"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2",
+     "sample": "OHICONGA",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:0 Standard / Open High Conga 63-63"
      ]
     }
    ],
@@ -443,7 +451,7 @@
     {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Open Low Conga",
-     "verdict": "same recording, with differences (candidate covers 89% of th",
+     "verdict": "same recording, with differences (candidate covers 89% of the sample)",
      "presets": [
       "126:2 GS Standard SC55 / DK-StanSC55 64-64",
       "128:2 Standard SC55 / DK-StanSC55 64-64",
@@ -647,7 +655,7 @@
     {
      "font": "Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2",
      "sample": "-Met Click",
-     "verdict": "same recording, with differences (candidate covers 73% of th",
+     "verdict": "same recording, with differences (candidate covers 73% of the sample)",
      "presets": [
       "128:0 Drums / -A 33-33"
      ]
@@ -655,7 +663,7 @@
     {
      "font": "Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2",
      "sample": "SIDE_60",
-     "verdict": "same recording, with differences (candidate covers 75% of th",
+     "verdict": "same recording, with differences (candidate covers 75% of the sample)",
      "presets": [
       "128:0 Power / Power 33-33",
       "128:0 Power / Power 37-37"
@@ -664,7 +672,7 @@
     {
      "font": "Internet Archive scc1t2 / Scc1t2.sf2",
      "sample": "SIDE_60",
-     "verdict": "same recording, with differences (candidate covers 79% of th",
+     "verdict": "same recording, with differences (candidate covers 79% of the sample)",
      "presets": [
       "128:0 Standard / Standard 33-33",
       "128:0 Standard / Standard 37-37",
@@ -674,7 +682,7 @@
     {
      "font": "Internet Archive midimusicbackup04132023file / Game Boy Advance.sf2",
      "sample": "-Met Click",
-     "verdict": "same recording, with differences (candidate covers 73% of th",
+     "verdict": "same recording, with differences (candidate covers 73% of the sample)",
      "presets": [
       "128:0 Standard / -A 33-33",
       "128:8 Room / -A 33-33",
@@ -684,7 +692,7 @@
     {
      "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
      "sample": "{S} Metronome Click",
-     "verdict": "same recording, with differences (candidate covers 79% of th",
+     "verdict": "same recording, with differences (candidate covers 79% of the sample)",
      "presets": [
       "128:0 Standard Drum Kit / Standard Drum Kit0 33-33",
       "128:8 Room Drum Kit / Room Drum Kit0 33-33",
@@ -694,13 +702,19 @@
     {
      "font": "Hugging Face NewTab/soundfonts/Game Boy Advance.sf2",
      "sample": "-Met Click",
-     "verdict": "same recording, with differences (candidate covers 73% of th",
+     "verdict": "same recording, with differences (candidate covers 73% of the sample)",
      "presets": []
     },
     {
      "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
      "sample": "Met Click 1",
-     "verdict": "same recording, with differences (candidate covers 79% of th",
+     "verdict": "same recording, with differences (candidate covers 79% of the sample)",
+     "presets": []
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
+     "sample": "Rim Shot [St1] -SC88",
+     "verdict": "probably same recording, altered",
      "presets": []
     }
    ]
@@ -1052,7 +1066,7 @@
     {
      "font": "Bill90's SoundFont",
      "sample": "D4 Mute High Conga",
-     "verdict": "same recording, with differences (candidate covers 81% of th",
+     "verdict": "same recording, with differences (candidate covers 81% of the sample)",
      "presets": [
       "128:0 STANDARD(GS) / GM_GS-0 A 62-62",
       "128:8 ROOM(GS) / GM_GS-8 62-62",
@@ -1062,7 +1076,7 @@
     {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Conga High Muted",
-     "verdict": "same recording, with differences (candidate covers 86% of th",
+     "verdict": "same recording, with differences (candidate covers 86% of the sample)",
      "presets": [
       "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
       "128:3 Standard MT-32 / DK-StanMT32 62-62",
@@ -1072,7 +1086,7 @@
     {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Mute High Conga",
-     "verdict": "same recording, with differences (candidate covers 34% of th",
+     "verdict": "same recording, with differences (candidate covers 34% of the sample)",
      "presets": [
       "126:2 GS Standard SC55 / DK-StanSC55 62-62",
       "128:2 Standard SC55 / DK-StanSC55 62-62",
@@ -1082,7 +1096,7 @@
     {
      "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
      "sample": "Sample 9",
-     "verdict": "same recording, with differences (candidate covers 82% of th",
+     "verdict": "same recording, with differences (candidate covers 82% of the sample)",
      "presets": [
       "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
      ]
@@ -1090,7 +1104,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D4 Mute High Conga",
-     "verdict": "same recording, with differences (candidate covers 81% of th",
+     "verdict": "same recording, with differences (candidate covers 81% of the sample)",
      "presets": [
       "120:8 GM2 Room / GS_Stand_000 B C B 62-62",
       "120:0 GM2 Standard / GS_Stand_000 B C D 62-62",
@@ -1116,7 +1130,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
      "sample": "CONGA1",
-     "verdict": "same recording, with differences (candidate covers 74% of th",
+     "verdict": "same recording, with differences (candidate covers 74% of the sample)",
      "presets": [
       "128:0 Standard / CONGA1 62-62"
      ]
@@ -1124,7 +1138,7 @@
     {
      "font": "Internet Archive soundfonts-collection / Mario & Luigi - Partners in Time.sf2",
      "sample": "Sample 71",
-     "verdict": "same recording, with differences (candidate covers 76% of th",
+     "verdict": "same recording, with differences (candidate covers 76% of the sample)",
      "presets": [
       "128:0 Standard Drums / Standard Drums 2 62-62"
      ]
@@ -1132,7 +1146,7 @@
     {
      "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
      "sample": "62_conga1",
-     "verdict": "same recording, with differences (candidate covers 55% of th",
+     "verdict": "same recording, with differences (candidate covers 55% of the sample)",
      "presets": [
       "128:34 Conga 1 / d62_conga1 0-127",
       "128:0 Standard Drum Kit / Drum Kit Global 62-62",
@@ -1209,6 +1223,15 @@
      "verdict": "identical",
      "presets": [
       "1:1 000:007 Clav. / 000312 63-66"
+     ]
+    },
+    {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "007 Clav. 63e",
+     "verdict": "identical",
+     "presets": [
+      "8:104 Tambra / 007 Clav. A A A A 58-68",
+      "16:104 Tamboura / 007 Clav. A A 58-68"
      ]
     },
     {
@@ -1332,6 +1355,16 @@
      ]
     },
     {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "Tabla Na",
+     "verdict": "identical",
+     "presets": [
+      "128:49 Ethnic / Ethnic 58-58",
+      "128:49 Ethnic / Ethnic 58-58",
+      "128:49 Ethnic / Ethnic 58-58"
+     ]
+    },
+    {
      "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
      "sample": "Tabla Na",
      "verdict": "identical",
@@ -1369,14 +1402,6 @@
      "verdict": "identical",
      "presets": [
       "0:1 Instrument 1 / layer 1 58-58"
-     ]
-    },
-    {
-     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
-     "sample": "zzAgogo",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:22 Agogo 1 / zzAgogo1 0-127"
      ]
     }
    ]
@@ -1705,7 +1730,7 @@
     {
      "font": "Bill90's SoundFont",
      "sample": "VIBE_64A",
-     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
      "presets": [
       "9:11 Vibraphones / Vibraphone A A A 58-70",
       "9:11 Vibraphones / Vibraphone A A A B 58-70",
@@ -1715,7 +1740,7 @@
     {
      "font": "Internet Archive scc1t2 / Scc1t2.sf2",
      "sample": "VIBE_64A",
-     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
      "presets": [
       "0:11 Vibraphone / Vibraphone 58-70",
       "8:11 Wibraphone / Wibraphone 58-70"
@@ -1724,7 +1749,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/Bank48.sf2",
      "sample": "VIBE_64A",
-     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
      "presets": [
       "0:11 Vibraphone / Vibraphone 58-70",
       "0:11 Vibraphone / Vibraphone 58-70",
@@ -1732,9 +1757,25 @@
      ]
     },
     {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
+     "presets": [
+      "5:98 GlockenChime / Vibraphone A A 58-70"
+     ]
+    },
+    {
+     "font": "Internet Archive strawberry-shortcake-soundfont-collection / Strawberry Shortcake (2003 TV Show) GM Soundfont .sf2",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
+     "presets": [
+      "0:11 Vibraphone / Vibraphone 58-70"
+     ]
+    },
+    {
      "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
      "sample": "VIBE_64A",
-     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "verdict": "probably same recording, altered (candidate covers 73% of the sample)",
      "presets": [
       "0:11 Vibraphone / Vibraphone 58-70",
       "1:11 Vibraphone / Vibraphone 58-70"
@@ -1831,7 +1872,7 @@
     {
      "font": "Bill90's SoundFont",
      "sample": "XYLO_72",
-     "verdict": "same recording, with differences (candidate covers 42% of th",
+     "verdict": "same recording, with differences (candidate covers 42% of the sample)",
      "presets": [
       "1:11 Hard Vibe / Xylophone A A 0-88",
       "1:106 Tsugaru / Xylophone A A A A 0-88"
@@ -1846,9 +1887,15 @@
      ]
     },
     {
+     "font": "Internet Archive strawberry-shortcake-soundfont-collection / Strawberry Shortcake (2003 TV Show) GM Soundfont .sf2",
+     "sample": "XYLO_72",
+     "verdict": "same recording, with differences (candidate covers 42% of the sample)",
+     "presets": []
+    },
+    {
      "font": "Internet Archive scc1t2 / Scc1t2.sf2",
      "sample": "XYLO_72",
-     "verdict": "same recording, with differences (candidate covers 43% of th",
+     "verdict": "same recording, with differences (candidate covers 43% of the sample)",
      "presets": [
       "0:13 Xylophone / Xylophone 0-88"
      ]
@@ -1856,7 +1903,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/Moss Alpha.sf2",
      "sample": "XYLO_72",
-     "verdict": "same recording, with differences (candidate covers 43% of th",
+     "verdict": "same recording, with differences (candidate covers 43% of the sample)",
      "presets": [
       "0:13 Xylophone / Xylophone 0-88"
      ]
@@ -1864,7 +1911,7 @@
     {
      "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
      "sample": "XYLO_72",
-     "verdict": "same recording, with differences (candidate covers 42% of th",
+     "verdict": "same recording, with differences (candidate covers 42% of the sample)",
      "presets": [
       "0:13 Xylophone / Xylophone 0-88"
      ]
@@ -1901,6 +1948,16 @@
       "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75",
       "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75",
       "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75"
+     ]
+    },
+    {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "Mute Low Conga",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 Ethnic / Ethnic 75-75",
+      "128:49 Ethnic / Ethnic 75-75",
+      "128:49 Ethnic / Ethnic 75-75"
      ]
     },
     {
@@ -2047,7 +2104,7 @@
     {
      "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
      "sample": "[88] Brush Slap1",
-     "verdict": "same recording, with differences (candidate covers 86% of th",
+     "verdict": "same recording, with differences (candidate covers 86% of the sample)",
      "presets": [
       "127:40 Brush_127 / 35-50 Brush_s 39-39",
       "127:40 Brush_127 / 35-50 Brush_s 39-39",
@@ -2196,6 +2253,16 @@
      "presets": [
       "128:52 ASIA(88pro) / ASIA D 57-57",
       "128:49 ETHNIC(88) / ETHNIC A 42-42"
+     ]
+    },
+    {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "128:49 Ethnic / Ethnic 42-42",
+      "128:49 Ethnic / Ethnic 42-42",
+      "128:49 Ethnic / Ethnic 42-42"
      ]
     },
     {
@@ -2581,6 +2648,16 @@
      ]
     },
     {
+     "font": "musical-artifacts #850 “TrianGMGS Soundfont”",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:57 Rhythm FX (SC-88) / *Standard Drums 62-62",
+      "128:57 Rhythm FX (SC-88) / *Standard Drums 62-62",
+      "128:57 Rhythm FX (SC-88) / *Standard Drums 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
      "sample": "Conga High muted2",
      "verdict": "same recording, with differences",
@@ -2593,7 +2670,7 @@
     {
      "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
      "sample": "62_conga1",
-     "verdict": "same recording, with differences (candidate covers 72% of th",
+     "verdict": "same recording, with differences (candidate covers 72% of the sample)",
      "presets": [
       "128:34 Conga 1 / d62_conga1 0-127",
       "128:0 Standard Drum Kit / Drum Kit Global 62-62",
@@ -2603,7 +2680,7 @@
     {
      "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
      "sample": "62_conga1",
-     "verdict": "same recording, with differences (candidate covers 72% of th",
+     "verdict": "same recording, with differences (candidate covers 72% of the sample)",
      "presets": [
       "128:34 Conga 1 / d62_conga1 0-127",
       "128:0 Standard Drum Kit / Drum Kit Global 62-62",
@@ -2613,7 +2690,7 @@
     {
      "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
      "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "verdict": "same recording, with differences (candidate covers 78% of the sample)",
      "presets": [
       "0:25 Bongo 1 / zzBongo1 0-127"
      ]
@@ -2621,16 +2698,10 @@
     {
      "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
      "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "verdict": "same recording, with differences (candidate covers 78% of the sample)",
      "presets": [
       "0:25 Bongo 1 / zzBongo1 0-127"
      ]
-    },
-    {
-     "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
-     "sample": "Sample @0x4c91a4",
-     "verdict": "same recording, with differences (candidate covers 78% of th",
-     "presets": []
     }
    ]
   },

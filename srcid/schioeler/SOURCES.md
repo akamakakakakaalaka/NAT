@@ -197,11 +197,13 @@ bongo3 holds two recordings (see *Groups that hold more than one recording*). Th
 
 SoundFont matches of the group’s longest member:
 - Internet Archive soundfonts-collection / DOOM (MS-DOS).sf2: “D#4”, same recording, with differences (used in 128:48 Orchestra / Orchestra 63-63; 128:0 Standard / Standard 63-63)
-- Bill90's SoundFont: “D#4 Open High Conga”, probably same recording, altered (candidate covers 76% of th (used in 128:0 STANDARD(GS) / GM_GS-0 A 63-63; 128:0 STANDARD(GS) / GM_GS-0 A 64-64)
-- musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 12”, probably same recording, altered (candidate covers 76% of th (used in 0:4 Instrument 4 / layer 1 0-63)
-- musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo2”, probably same recording, altered (candidate covers 77% of th (used in 0:26 Bongo 2 / zzBongo2 0-127)
-- Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo2”, probably same recording, altered (candidate covers 77% of th (used in 0:26 Bongo 2 / zzBongo2 0-127)
-- Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2: “Sample @0x4c985c”, probably same recording, altered (candidate covers 77% of th
+- Bill90's SoundFont: “D#4 Open High Conga”, probably same recording, altered (candidate covers 76% of the sample) (used in 128:0 STANDARD(GS) / GM_GS-0 A 63-63; 128:0 STANDARD(GS) / GM_GS-0 A 64-64)
+- musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 12”, probably same recording, altered (candidate covers 76% of the sample) (used in 0:4 Instrument 4 / layer 1 0-63)
+- musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo2”, probably same recording, altered (candidate covers 77% of the sample) (used in 0:26 Bongo 2 / zzBongo2 0-127)
+- Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo2”, probably same recording, altered (candidate covers 77% of the sample) (used in 0:26 Bongo 2 / zzBongo2 0-127)
+- Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2: “Sample @0x4c985c”, probably same recording, altered (candidate covers 77% of the sample)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D#4 Open High Conga”, probably same recording, altered (candidate covers 76% of the sample) (used in 120:8 GM2 Room / GS_Stand_000 B C B 63-63; 120:8 GM2 Room / GS_Stand_000 B C B 64-64)
+- Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2: “OHICONGA”, probably same recording, altered (used in 128:0 Standard / Open High Conga 63-63)
 
 ### G0010 bongo1
 
@@ -209,7 +211,7 @@ Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank
 
 SoundFont matches of the group’s longest member:
 - Bill90's SoundFont: “77=Open Low Conga”, identical (used in 128:49 ETHNIC(88) / ETHNIC A 77-77)
-- ColomboGMGS2 v11.6: “Open Low Conga”, same recording, with differences (candidate covers 89% of th (used in 126:2 GS Standard SC55 / DK-StanSC55 64-64; 128:2 Standard SC55 / DK-StanSC55 64-64)
+- ColomboGMGS2 v11.6: “Open Low Conga”, same recording, with differences (candidate covers 89% of the sample) (used in 126:2 GS Standard SC55 / DK-StanSC55 64-64; 128:2 Standard SC55 / DK-StanSC55 64-64)
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 5”, identical (used in 0:0 Instrument 0 / layer 1 77-127)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 11”, identical (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64; 0:0 Instr bnk0 num0 / Instr bnk0 num0 65-65)
 - Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2: “LOWCONGA”, identical (used in 128:0 Standard / Low Conga 64-64)
@@ -223,21 +225,24 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Side Stick”, same recording, with differences (used in 126:2 GS Standard SC55 / DK-StanSC55 37-37; 128:2 Standard SC55 / DK-StanSC55 37-37)
 - Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “BANK_03_INSTR_000C_S”, same recording, with differences (used in 128:1 General Percussion / General Percussion 37-37; 128:2 Powerful Percussion / Powerful Percussion 37-37)
 - Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “Side Stick”, same recording, with differences (used in 127:10 Jungle_127 / 35-50 Jungle_s 37-37; 127:10 Jungle_127 / 35-50 Jungle_s 37-37)
-- Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2: “-Met Click”, same recording, with differences (candidate covers 73% of th (used in 128:0 Drums / -A 33-33)
-- Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2: “SIDE_60”, same recording, with differences (candidate covers 75% of th (used in 128:0 Power / Power 33-33; 128:0 Power / Power 37-37)
-- Internet Archive scc1t2 / Scc1t2.sf2: “SIDE_60”, same recording, with differences (candidate covers 79% of th (used in 128:0 Standard / Standard 33-33; 128:0 Standard / Standard 37-37)
+- Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2: “-Met Click”, same recording, with differences (candidate covers 73% of the sample) (used in 128:0 Drums / -A 33-33)
+- Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2: “SIDE_60”, same recording, with differences (candidate covers 75% of the sample) (used in 128:0 Power / Power 33-33; 128:0 Power / Power 37-37)
+- Internet Archive scc1t2 / Scc1t2.sf2: “SIDE_60”, same recording, with differences (candidate covers 79% of the sample) (used in 128:0 Standard / Standard 33-33; 128:0 Standard / Standard 37-37)
+- Hugging Face NewTab/soundfonts/DooM.sf2: “Rim Shot [St1] -SC88”, probably same recording, altered
 
 ### G0028 Bongo
 
 The same recording as Bill90's Mute High Conga (GS STANDARD and ROOM kits, note 62), ColomboGMGS2's "Mute High Conga" (SC-55 Standard) and "Conga High Muted" (its MT-32 kit), Chaos Bank, Advent GM 7 "CONGA1" and 16bit_Soundfont "62_conga1". The *Mother 3* and *Metal Slug* rips hold it too. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18).
 
 SoundFont matches:
-- Bill90's SoundFont: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of th (used in 128:0 STANDARD(GS) / GM_GS-0 A 62-62; 128:8 ROOM(GS) / GM_GS-8 62-62)
-- ColomboGMGS2 v11.6: “Conga High Muted”, same recording, with differences (candidate covers 86% of th (used in 126:3 GS Standard MT-32 / DK-StanMT32 62-62; 128:3 Standard MT-32 / DK-StanMT32 62-62)
-- ColomboGMGS2 v11.6: “Mute High Conga”, same recording, with differences (candidate covers 34% of th (used in 126:2 GS Standard SC55 / DK-StanSC55 62-62; 128:2 Standard SC55 / DK-StanSC55 62-62)
-- musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (candidate covers 82% of th (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
-- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of th (used in 120:8 GM2 Room / GS_Stand_000 B C B 62-62; 120:0 GM2 Standard / GS_Stand_000 B C D 62-62)
+- Bill90's SoundFont: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of the sample) (used in 128:0 STANDARD(GS) / GM_GS-0 A 62-62; 128:8 ROOM(GS) / GM_GS-8 62-62)
+- ColomboGMGS2 v11.6: “Conga High Muted”, same recording, with differences (candidate covers 86% of the sample) (used in 126:3 GS Standard MT-32 / DK-StanMT32 62-62; 128:3 Standard MT-32 / DK-StanMT32 62-62)
+- ColomboGMGS2 v11.6: “Mute High Conga”, same recording, with differences (candidate covers 34% of the sample) (used in 126:2 GS Standard SC55 / DK-StanSC55 62-62; 128:2 Standard SC55 / DK-StanSC55 62-62)
+- musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (candidate covers 82% of the sample) (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of the sample) (used in 120:8 GM2 Room / GS_Stand_000 B C B 62-62; 120:0 GM2 Standard / GS_Stand_000 B C D 62-62)
 - musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”: “Sample 2”, same recording, with differences (used in 0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62)
+- Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, same recording, with differences (candidate covers 74% of the sample) (used in 128:0 Standard / CONGA1 62-62)
+- Internet Archive retro-game-soundfonts / SNES (Accurate).sf2: “62_conga1”, same recording, with differences (candidate covers 55% of the sample) (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 
 ### G0034 tabla3
 
@@ -248,6 +253,7 @@ SoundFont matches:
 - Bill90's SoundFont: “58=Tabla Na”, same recording, with differences (used in 128:49 ETHNIC(88) / ETHNIC A 58-58)
 - musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”: “SMT1_Dream2”, identical (used in 128:49 Ethnic Drumkit / 128 Ethnic 39-39; 128:49 Ethnic Drumkit / 128 Ethnic 54-54)
 - Internet Archive soundfont_202105 / Glover_64.sf2: “BANK_00_INSTR_0051_S”, identical (used in 0:18 Kalimba / Kalimba 0-127)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “Tabla Na”, identical (used in 128:49 Ethnic / Ethnic 58-58; 128:49 Ethnic / Ethnic 58-58)
 - Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2: “Tabla Na”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 58-58)
 - Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2: “Tabla Na”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 58-58)
 
@@ -264,10 +270,12 @@ SoundFont matches:
 Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set (fine detail 0.62). The recording is a vibraphone, not a glockenspiel. A control check compared the group with all 176 bell, chime, vibraphone, celesta, glockenspiel, xylophone and marimba samples in Bill90's and ColomboGMGS2's fonts: VIBE_64A came first, but only just ahead of ColomboGMGS2's celesta (0.51) and the same set's other vibraphone sample, "VIBE_A0A" (0.44), so the match is weak. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.
 
 SoundFont matches:
-- Bill90's SoundFont: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 9:11 Vibraphones / Vibraphone A A A 58-70; 9:11 Vibraphones / Vibraphone A A A B 58-70)
-- Internet Archive scc1t2 / Scc1t2.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 8:11 Wibraphone / Wibraphone 58-70)
-- Hugging Face NewTab/soundfonts/Bank48.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 0:11 Vibraphone / Vibraphone 58-70)
-- Hugging Face Mechai1230/Soundfont-Pack/gm.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 1:11 Vibraphone / Vibraphone 58-70)
+- Bill90's SoundFont: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 9:11 Vibraphones / Vibraphone A A A 58-70; 9:11 Vibraphones / Vibraphone A A A B 58-70)
+- Internet Archive scc1t2 / Scc1t2.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 0:11 Vibraphone / Vibraphone 58-70; 8:11 Wibraphone / Wibraphone 58-70)
+- Hugging Face NewTab/soundfonts/Bank48.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 0:11 Vibraphone / Vibraphone 58-70; 0:11 Vibraphone / Vibraphone 58-70)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 5:98 GlockenChime / Vibraphone A A 58-70)
+- Internet Archive strawberry-shortcake-soundfont-collection / Strawberry Shortcake (2003 TV Show) GM Soundfont .sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 0:11 Vibraphone / Vibraphone 58-70)
+- Hugging Face Mechai1230/Soundfont-Pack/gm.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of the sample) (used in 0:11 Vibraphone / Vibraphone 58-70; 1:11 Vibraphone / Vibraphone 58-70)
 
 ### G0048 Flute
 
@@ -278,11 +286,12 @@ The 2,644-sample version (*SpongeBob: Revenge of the Flying Dutchman*, *The Sims
 A xylophone. It is the same recording as "XYLO_72" in Bill90's SoundFont, Moss Alpha and the gm.sf2 GS set, and as a game font's Xylophone. Credit enrichment favours SC-55 "014 Xylophone": the copy games *RoboTrek* (1994-07-08) and *Bonkers* (1994-10) are both credited with it, p = 1.1e-4. Earliest dated copy: *DragonGun* (1992), probably same. The 1992 *Monkey Island 2* .xm is a later fan-made module.
 
 SoundFont matches:
-- Bill90's SoundFont: “XYLO_72”, same recording, with differences (candidate covers 42% of th (used in 1:11 Hard Vibe / Xylophone A A 0-88; 1:106 Tsugaru / Xylophone A A A A 0-88)
+- Bill90's SoundFont: “XYLO_72”, same recording, with differences (candidate covers 42% of the sample) (used in 1:11 Hard Vibe / Xylophone A A 0-88; 1:106 Tsugaru / Xylophone A A A A 0-88)
 - musical-artifacts #544 “Every Video Game Soundfont i made!”: “046”, same recording, with differences (used in 0:13 Xylophone / Xylophone 0-127)
-- Internet Archive scc1t2 / Scc1t2.sf2: “XYLO_72”, same recording, with differences (candidate covers 43% of th (used in 0:13 Xylophone / Xylophone 0-88)
-- Hugging Face NewTab/soundfonts/Moss Alpha.sf2: “XYLO_72”, same recording, with differences (candidate covers 43% of th (used in 0:13 Xylophone / Xylophone 0-88)
-- Hugging Face Mechai1230/Soundfont-Pack/gm.sf2: “XYLO_72”, same recording, with differences (candidate covers 42% of th (used in 0:13 Xylophone / Xylophone 0-88)
+- Internet Archive strawberry-shortcake-soundfont-collection / Strawberry Shortcake (2003 TV Show) GM Soundfont .sf2: “XYLO_72”, same recording, with differences (candidate covers 42% of the sample)
+- Internet Archive scc1t2 / Scc1t2.sf2: “XYLO_72”, same recording, with differences (candidate covers 43% of the sample) (used in 0:13 Xylophone / Xylophone 0-88)
+- Hugging Face NewTab/soundfonts/Moss Alpha.sf2: “XYLO_72”, same recording, with differences (candidate covers 43% of the sample) (used in 0:13 Xylophone / Xylophone 0-88)
+- Hugging Face Mechai1230/Soundfont-Pack/gm.sf2: “XYLO_72”, same recording, with differences (candidate covers 42% of the sample) (used in 0:13 Xylophone / Xylophone 0-88)
 
 ### G0050 bongo2
 
@@ -290,11 +299,11 @@ The same recording as "Mute Low Conga" in ColomboGMGS2's Ethnic kit (labelled SC
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Mute Low Conga”, same recording, with differences (used in 126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75; 127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “Mute Low Conga”, same recording, with differences (used in 128:49 Ethnic / Ethnic 75-75; 128:49 Ethnic / Ethnic 75-75)
 - Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2: “Mute Low Conga”, same recording, with differences (used in 128:49 ETHNIC / ETHNIC by ThomashLe 75-75)
 - Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2: “Mute Low Conga”, same recording, with differences (used in 128:49 ETHNIC / ETHNIC by ThomashLe 75-75)
 - musical-artifacts #6004 “Mario Artist: Paint Studio SoundFonts”: “Instr_24_Smp_00”, probably same recording, altered (used in 0:36 Instr_24 / Instr_24 0-127)
 - musical-artifacts #1525 “102 Dalmatians: Puppies to the Rescue (PS1/DC/PC) Soundfonts”: “Sample 39”, probably same recording, altered (used in 0:2 Instr bnk0 num2 / Instr bnk0 num2 64-64)
-- musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 10”, probably same recording, altered (used in 0:2 Instrument 2 / layer 1 66-75)
 
 ### G0053 Snare
 
@@ -306,7 +315,7 @@ SoundFont matches:
 - Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D6 Brush Slap1”, identical (used in 120:40 GM2 Brush / GS_Stand_000 B C G 39-39; 128:40 GS Brush / GS_Stand_000 B 39-39)
 - Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2: “Brush Slap”, identical (used in 128:40 Drum [Brush] -SC88P / Drum [Brush] -SC88P 39-39)
 - Hugging Face NewTab/soundfonts/Aspirin 160 GM GS Bank.sf2: “Brush Slap-Asp”, identical (used in 127:40 BrushXG / Brush 39-39; 127:40 BrushXG / Brush 39-39)
-- Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “[88] Brush Slap1”, same recording, with differences (candidate covers 86% of th (used in 127:40 Brush_127 / 35-50 Brush_s 39-39; 127:40 Brush_127 / 35-50 Brush_s 39-39)
+- Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “[88] Brush Slap1”, same recording, with differences (candidate covers 86% of the sample) (used in 127:40 Brush_127 / 35-50 Brush_s 39-39; 127:40 Brush_127 / 35-50 Brush_s 39-39)
 
 ### G0057 chinesedrum4
 
@@ -315,6 +324,7 @@ Identical to "High Kotsuzumi" in ColomboGMGS2 (Ethnic kit, SC-88 Pro), Touhou.sf
 SoundFont matches:
 - ColomboGMGS2 v11.6: “High Kotsuzumi”, identical (used in 126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 42-42; 127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 42-42)
 - Bill90's SoundFont: “57=High Kotsuzumi”, identical (used in 128:52 ASIA(88pro) / ASIA D 57-57; 128:49 ETHNIC(88) / ETHNIC A 42-42)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “High Kotsuzumi”, identical (used in 128:49 Ethnic / Ethnic 42-42; 128:49 Ethnic / Ethnic 42-42)
 - Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2: “High Kotsuzumi”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 42-42)
 - Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2: “High Kotsuzumi”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 42-42)
 - Hugging Face NewTab/soundfonts/BBP.sf2: “6-36”, same recording, with differences (used in 128:49 Kit: Jpn Perc / Kit: Jpn Perc 42-42)
@@ -336,8 +346,8 @@ SoundFont matches:
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”: “Sample 2”, same recording, with differences (used in 0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “Conga High Muted”, same recording, with differences (used in 128:57 Rhythm FX (SC-88) / *Standard Drums 62-62; 128:57 Rhythm FX (SC-88) / *Standard Drums 62-62)
 - Hugging Face NewTab/soundfonts/JClive21.sf2: “Conga High muted2”, same recording, with differences (used in 127:48 Orchestra[PART3] / Standard22 62-62; 127:48 Orchestra[PART3] / Standard22 62-62)
-- Internet Archive retro-game-soundfonts / SNES (Accurate).sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 
 ### G0079 Accordion
 
@@ -362,6 +372,7 @@ Identical to Bill90's "007 Clav." (used by its "Phase Clav" variation), to the c
 SoundFont matches:
 - Bill90's SoundFont: “007 Clav. 63e”, identical (used in 19:84 5th DecaSync / 007 Clav. A A A A AD 58-68; 17:7 Phase Clav / 007 Clav. A A A A AA 58-68)
 - musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”: “003137”, identical (used in 1:1 000:007 Clav. / 000312 63-66)
+- musical-artifacts #850 “TrianGMGS Soundfont”: “007 Clav. 63e”, identical (used in 8:104 Tambra / 007 Clav. A A A A 58-68; 16:104 Tamboura / 007 Clav. A A 58-68)
 - Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “007 Clav. 63e”, identical (used in 3:38 Clav.Bass / 007 Clav. A A A A 58-68; 1:7 Phase Clav. / 007 Clav. A A A 58-68)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “picked bass”, identical (used in 0:34 Picked Bass / picked bass 0-127)
 - musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”: “003136”, identical (used in 1:1 000:007 Clav. / 000312 60-62)

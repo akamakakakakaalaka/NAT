@@ -47,7 +47,7 @@ for f in glob.glob('deep/sf2_*.jsonl'):
         aid = r.get('aid'); font = (aid or os.path.basename(LOCAL.get(f, f))); fname = font.split('/')[-1]
         u = lu.get(r['sample'], []) if lu is not None else uses.get((aid, r['file'], r['sample']), [])
         c = [x for k, v in cred.items() if k in (fname, re.sub(r'\.sf[23]$', '', fname)) for x in v]
-        E[r['target']].append(dict(font=font, sample=r['sample'], verdict=r['verdict'][:60], scan=r.get('scan_score'), presets=u,
+        E[r['target']].append(dict(font=font, sample=r['sample'], verdict=r['verdict'], scan=r.get('scan_score'), presets=u,
                                    hints=hints([r['sample']] + u), sheet_credits=[(p, pr[:6], g) for p, pr, g in c][:20]))
 out = {}
 for t in sorted(E):
