@@ -22,7 +22,7 @@ KIT = collections.defaultdict(list)
 if os.path.exists('deep/kit_gs.jsonl'):
     for l in open('deep/kit_gs.jsonl'):
         r = json.loads(l)
-        if r['verdict'].startswith(POS):
+        if r['verdict'].startswith(POS) and not (r['verdict'].startswith('probably') and (r.get('detail') or 0) < 0.75):   # weak 'probably' kit hits are look-alikes
             KIT[r['target']].append(dict(font=font_name(r['font']), sample=r['cand'], verdict=r['verdict'], presets=r['uses'][:3], via='kit pass'))
 
 OKMOD = re.compile(r'\((PC∕DOS|Amiga|Windows|Mac|Windows∕Mac∕etc\.|Atari ST|Acorn|PC|DOS|Pocket PC)')
@@ -53,14 +53,14 @@ CUR = {
  3: dict(status='synthetic', summary='A plain sine wave. Its only copy is in a later DS game. A sine has no source product.'),
  4: dict(status='product', product='Roland SR-JV80-02 Orchestral (1993)', preset='186 Harp 1', confidence='probable',
     summary='A Roland harp. The Barbie study found identical copies in *Sonic Advance* and *Vagrant Story*, both credited with SR-JV80-02 "186 Harp 1" at the copy. SoundFonts agree that it is a Roland harp: ColomboGMGS2 names the sample "Roland Cel Harp". The *Paper Mario* and *Rhythm Heaven* (DS) game fonts hold the same recording, and the sheet credits those games with "SC-88 Map 047 Harp" (SC-88 Pro / SC-8850). So Roland used the same harp recording in the SC-88 map, and the earliest credited product is the SR-JV80-02. Earliest copy: *TwinBee Yahho!* (Konami GX, 1995-04-19).'),
- 6: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Open High Conga (note 63)', confidence='strong',
-    summary='Bill90\'s SoundFont maps it to Open High Conga in its GS STANDARD kit, and the GM Bank 8.22 font calls it "OHICONGA". The *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it as well. Every match is *probably same (altered)*, but the credit on his own games names this kit. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
+ 6: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Open High Conga (note 63), main recording', confidence='strong',
+    summary='bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group\'s games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to "D#4 Open High Conga" in Bill90\'s SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it "OHICONGA", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group\'s longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster\'s Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler\'s own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA).'),
  8: dict(status='none', summary='No copy in any game rip, SoundFont or GS kit.'),
  9: dict(status='none', summary='The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy.'),
  10: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Low Conga (note 64)', confidence='strong',
-    summary='Identical to the low conga in Bill90\'s SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB ("LOWCONGA", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2\'s "Open Low Conga" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
+    summary='Identical to the low conga in Bill90\'s SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB ("LOWCONGA", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2\'s "Open Low Conga" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets, but those games (and *Tak*, *That\'s So Raven 2*, *everGirl*) hold a **different** low conga under this group: its closest GS kit sample is the Open Low Conga, and the fine detail does not line up (0.07-0.11). Two more recordings sit in the group (*Brother Bear* / *Lion King 1½*, and *The Cat in the Hat*). The SC-55 Low Conga trace holds for the main recording (7 games: *Madagascar*, *Over the Hedge*, *The Ant Bully*, *Bruce Lee* and others).'),
  12: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Side Stick (note 37)', confidence='strong',
-    summary='The same recording as ColomboGMGS2\'s Side Stick (SC-55 Standard kit, note 37), "SIDE_60" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank\'s Side Stick. DooM.sf2 names a copy "Rim Shot [St1] -SC88". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
+    summary='The same recording as ColomboGMGS2\'s Side Stick (SC-55 Standard kit, note 37), "SIDE_60" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank\'s Side Stick. DooM.sf2 names a copy "Rim Shot [St1] -SC88". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
  16: dict(status='gax-only', summary='Only copy: *Jimmy Neutron: Attack of the Twonkies* (GBA, GAX, 2002), probably same.'),
  17: dict(status='earliest-copy', confidence='weak', summary='Copies mostly disagree with each other (25%), so they are look-alikes of a near-pure tone. No product.'),
  19: dict(status='earliest-copy', early=dict(date='1998-02-26', game="''Butagee'' de Iin Janai (PS1)", verdict='same recording, with differences (SpongeBob study)'), summary='SpongeBob Movie sample #7. Earliest firm copy: *Butagee de Iin Janai* (PS1, 1998-02-26). A partial copy is in *Puyo Puyo Sun 64* (1997), and *Seireiki Rayblade* (PS1, 2000) is ear-to-ear identical. syn Sophia\'s DS bank, which also holds the SC-88 kick, snare and flute, has it, so it probably comes from the same SC-88-derived set. No credit names it.'),
@@ -72,7 +72,7 @@ CUR = {
  59: dict(status='earliest-copy', confidence='weak', summary='One copy: *Summon Night* (PS1, 2000-01-06), probably same. The Barbie study called it weak. No credit.'),
  72: dict(status='earliest-copy', confidence='weak', summary='Two copies: *Toys Dream* (PS1, 1998-11-26), probably same, and *Kira Kira Pop Princess* (DS, 2006), same recording. No credit.'),
  34: dict(status='product', product='Roland SOUND Canvas SC-88 (1994), ETHNIC drum set', preset='Tabla Na (note 58)', confidence='strong',
-    summary='Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90\'s ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
+    summary='Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90\'s ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
  43: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='SC-88 Map, Drum Set 001 STANDARD 1, kick', confidence='probable',
     summary='SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2\'s "JazzK1" in its GS kick set. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".'),
  45: dict(status='product', product='Roland GS sound set (SOUND Canvas line)', preset='Vibraphone', confidence='probable',
@@ -82,7 +82,7 @@ CUR = {
  49: dict(status='product', product='Roland SOUND Canvas SC-55 (1991)', preset='014 Xylophone', confidence='probable',
     summary='A xylophone. It is the same recording as "XYLO_72" in Bill90\'s SoundFont, Moss Alpha and the gm.sf2 GS set, and as a game font\'s Xylophone. Credit enrichment favours SC-55 "014 Xylophone": the copy games *RoboTrek* (1994-07-08) and *Bonkers* (1994-10) are both credited with it, p = 1.1e-4. Earliest dated copy: *DragonGun* (1992), probably same. The 1992 *Monkey Island 2* .xm is a later fan-made module.'),
  50: dict(status='product', product='Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set', preset='Mute Low Conga (note 75)', confidence='probable',
-    summary='The same recording as "Mute Low Conga" in ColomboGMGS2\'s Ethnic kit (labelled SC-88 Pro) and Touhou.sf2\'s ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
+    summary='The same recording as "Mute Low Conga" in ColomboGMGS2\'s Ethnic kit (labelled SC-88 Pro) and Touhou.sf2\'s ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
  53: dict(status='product', product='Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set', preset='Brush Slap (note 39)', confidence='strong',
     summary='All four recordings in this group are the GS Brush Slap: both Frogger samples and the SpongeBob snares, including SpongeBob Movie sample #17. They are identical or the same recording as Bill90\'s "D6 Brush Slap1" (BRUSH kit, note 39), Chaos Bank\'s Brush kit note 39, Aspirin 160 and ColomboGMGS2\'s Brush kit. They match none of the GS STANDARD snares. **This corrects the SpongeBob study**, which named the SC-88 STANDARD 1 snare (note 38) from a kit-level credit on *Ganbaru Watashi no Kakei Diary*; that game\'s copy is the brush slap. Earliest firm copy: *Turf Hero* (SNES, 1995-03-21).'),
  57: dict(status='product', product='Roland SOUND Canvas SC-88 (1994), ETHNIC drum set', preset='High Kotsuzumi (note 42; ASIA set note 57 on the SC-88 Pro)', confidence='strong',
@@ -93,8 +93,10 @@ CUR = {
  66: dict(status='earliest-copy', summary='Earliest copy: *Earthworm Jim 2* (SNES, 1995-11), probably same. No credit. The Game Boy Advance.sf2 "Banjo 1" match is uncertain.'),
  67: dict(status='earliest-copy', summary='SpongeBob Movie sample #3 (Choir Organ 2). Earliest copy: *Seireiki Rayblade* (PS1, 2000-03-23), probably same; that game also holds the Choir Organ (G0019). No credit.'),
  70: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Mute High Conga (note 62)', confidence='strong',
-    summary='The same source sample as G0028, edited differently. It is identical to Advent GM 7 "CONGA1" (note 62) and the same recording as ColomboGMGS2\'s "Conga High Muted" and the *Mother 3* bongo. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.'),
- 71: dict(status='none', summary='Includes SpongeBob Movie sample #22 (Banjo). No copy anywhere. The home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments "Banjo 1S", but that version is not in the rips.'),
+    summary='The same source sample as G0028, edited differently. It is identical to Advent GM 7 "CONGA1" (note 62) and the same recording as ColomboGMGS2\'s "Conga High Muted" and the *Mother 3* bongo. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
+ 71: dict(status='none', summary='Three different recordings share this group. The main one, in the three SpongeBob games, is SpongeBob Movie sample #22 (Banjo), with no copy anywhere; the home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments "Banjo 1S", but that version is not in the rips. The longest member, *Disney\'s Extreme Skate Adventure* "?Noise Percuss", is the GS **Brush Slap** (BRUSH set, note 39): the same recording as G0053\'s snares (fine detail 0.84-0.94) and as Bill90\'s "D6 Brush Slap1" and ColomboGMGS2\'s "Brush Slap" (0.87-0.91). The *Crash Nitro Kart* member is a third sound, untraced.'),
+ 22: dict(status='none', summary='Four recordings share this group. The main one, Barbie\'s "ice1" (in *Barbie as the Princess and the Pauper*, *Barbie and the Magic of Pegasus*, *Barbie in the 12 Dancing Princesses*, *The Polar Express* and two *Scooby-Doo! Unmasked* samples), had no copy in the Barbie study either (its nine fast-scan hits and two credited hits, best *Live A Live*, were all different recordings). The longest member (*Mighty Beanz*) and the *Kong* / *Ant Bully* and *Jimmy Neutron* samples are three other pads. No copy of any of them.'),
+ 36: dict(status='none', summary='Not a shared recording: eleven different sounds from seven games (a *Jazz Jackrabbit* tone, synth tones and noise hits in *Brother Bear*, *Lion King 1½*, *X2*, *Codename: Kids Next Door*, *Madagascar*, *Shrek the Third*) were put in one group by the first clustering. Checked pairwise, no two are the same recording. No copy of any of them.'),
  78: dict(status='earliest-copy', early=dict(date='1994-11', game='Newman Haas IndyCar featuring Nigel Mansell (SNES)', verdict='same recording (SpongeBob study)'), summary='SpongeBob Movie sample #14, a vibraphone. Earliest copy: *Newman Haas IndyCar* (SNES, 1994-11). It is not a Roland SOUND Canvas, JV or XV vibraphone (checked). The only credit on a copy is IK Multimedia SampleTank 2 XL "Vibes 2" (2003), which is younger than the 1994 copy, so SampleTank carried an older recording.'),
  79: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='SC-88 Map 022 Accordion Fr', confidence='strong', early=dict(date='1998-08-27', game='The King of Fighters Kyo (PS1)', verdict='same recording (SpongeBob study)'),
     summary='SpongeBob Movie sample #8. The sheet credits *nintendogs* with "SC-88 Map 022 Accordion Fr", and its accordion is the same recording. Hi-fi copies in *King of Fighters Kyo* (PS1, 1998) and *Thousand Arms* confirm it; the SC-88 Pro\'s own accordion is a different recording.'),
@@ -122,6 +124,46 @@ for g in range(81):
                    earliest_firm_copy=dict(date=f['date'], game=game_of(f['archive']), verdict=f['verdict']) if f else cur.get('early'),
                    copies=len(val), dropped_copies=[dict(date=x['date'], archive=x['archive'], reason=dropped(x)) for x in cps if dropped(x)],
                    soundfont_matches=sfm[:10])
+
+# ---------- groups that hold more than one recording ----------
+# every distinct member recording was compared with every other (deep comparator, started at octave stretches as well,
+# because the high-passed alignment misses low, thumpy sounds); only identical / same-recording links join recordings
+PAIRS = {}
+for f in ('deep/subgroups.jsonl', 'deep/subgroups_recheck.jsonl'):
+    if os.path.exists(f):
+        for l in open(f):
+            r = json.loads(l); PAIRS[(r['g'], frozenset((r['a'], r['b'])))] = r
+MIXNOTE = {(6, '506c68'): 'GS Open High Conga (note 63), identical (Bill90\u2019s "D#4 Open High Conga", fine detail 0.961-0.967)',
+           (6, '25e963'): 'a different drum, untraced (fine detail 0.41 against the GS Open High Conga)',
+           (10, '35e24a'): 'GS Low Conga (note 64), identical (the group\u2019s trace)',
+           (10, 'd7abaf'): 'a different low conga, untraced: closest GS kit sample is the Open Low Conga, fine detail 0.07-0.11',
+           (22, 'cebe84'): 'Barbie\u2019s "ice1": no copy (Barbie study)',
+           (43, 'a0bf5f'): 'SpongeBob Movie kick (#16): SC-88 Map STANDARD 1 kick',
+           (71, 'a7c0d7'): 'SpongeBob Movie banjo (#22): no copy',
+           (71, 'ec383d'): 'GS Brush Slap (note 39), same recording as G0053 (fine detail 0.84-0.94)'}
+MIX = {}
+for g in sorted({k[0] for k in PAIRS}):
+    M = {}
+    for game, name, h, n in CL[g]['members']: M.setdefault(h, dict(games=[], n=n))['games'].append(game)
+    par = {h: h for h in M}
+    def root(h):
+        while par[h] != h: h = par[h]
+        return h
+    for (gg, pr), r in PAIRS.items():
+        if gg == g and r['verdict'].startswith(('identical', 'same')):
+            a, b = tuple(pr); par[root(b)] = root(a)
+    sub = collections.defaultdict(list)
+    for h in M: sub[root(h)].append(h)
+    if len(sub) < 2: continue
+    rep = max(M, key=lambda h: M[h]['n'])
+    subs = []
+    for hs in sorted(sub.values(), key=lambda v: -sum(len(M[h]['games']) for h in v)):
+        note = next((MIXNOTE[(g, h[:6])] for h in hs if (g, h[:6]) in MIXNOTE), None)
+        subs.append(dict(recordings=len(hs), uses=sum(len(M[h]['games']) for h in hs), longest_member=rep in hs,
+                         games=sorted({x for h in hs for x in M[h]['games']}), trace=note))
+    MIX[f'G{g:04d}'] = subs
+for k, v in MIX.items():
+    if k in rows: rows[k]['recordings'] = v
 json.dump(dict(_note='Source products for the 81 most-shared sample groups of Martin Schiøler\'s GAX games. No audio, samples or SoundFonts are stored here; '
                      'SoundFont matches name the public font and its sample/preset labels only.', groups=rows),
           open(os.path.join(OUT, 'SOURCES.json'), 'w'), ensure_ascii=False, indent=1)
@@ -171,20 +213,35 @@ for k, r in sorted(rows.items(), key=lambda kv: (order[kv[1]['status']], kv[0]))
 L += ['', '## Credits on Schiøler\u2019s own games', '',
       'The VGM Sound Sources sheet credits two of his GBA games directly: *Crash Bandicoot Purple: Ripto\u2019s Rampage* and '
       '*Spyro Orange: The Cortex Conspiracy* (2004), both with the Roland SOUND Canvas SC-8850, "SC-88 Map -> Drum Set" '
-      '001 STANDARD 1 and 049 ORCHESTRA. Of the 81 groups, those two games use exactly six, all GS '
-      'percussion: bongo3 (G0006, Open High Conga), bongo1 (G0010, Low Conga), Side Stick (G0012), tabla3 (G0034, Tabla Na), '
-      'bongo2 (G0050, Mute Low Conga) and bongo4 (G0070, Mute High Conga). The recordings are older than the SC-8850 (copies '
+      '001 STANDARD 1 and 049 ORCHESTRA. Of the 81 groups, those two games use exactly six, all percussion. Five are GS kit '
+      'recordings: bongo3 (G0006, Open High Conga, identical), Side Stick (G0012), tabla3 (G0034, Tabla Na), '
+      'bongo2 (G0050, Mute Low Conga) and bongo4 (G0070, Mute High Conga). The sixth, their bongo1 (G0010), is not the GS Low Conga '
+      'that the rest of that group is: it is a different low-conga recording that neither GS font holds. The recordings are older than the SC-8850 (copies '
       'from 1994), so the module that carried them into his games and the product that first had them are not the same; '
       'the table names the first. The sheet\u2019s other matches by name are the home-console versions of *Crash Nitro Kart* '
       'and *Kill Switch*; their credits (E-MU Proteus/1, PrimeSounds) did not match the GBA samples where checked '
       '(marimba1, snaredrum7).']
+L += ['', '## Groups that hold more than one recording', '',
+      'The 81 groups come from a first clustering of the 1,433 recordings. Every distinct recording inside each group was '
+      'later compared with every other one; only *identical* and *same recording* links join them here. Eleven groups were '
+      'flagged. G0003 (Sine Wave) is sixteen plain sine waves of different lengths, which is expected for a synthetic tone. '
+      'A second pass that also starts the comparison at octave steps (the first one high-passed the sound and missed low '
+      'thumps) showed that the kick (G0043) and bongo2 (G0050) are single recordings after all. The eight below hold more '
+      'than one. In G0066 and G0068 some parts are linked only by *probably same* verdicts, so they may be edits of one take. Each group\u2019s fast scan used its longest member, so a trace from the scan covers only the '
+      'sub-group marked *longest*.', '']
+for k, subs in MIX.items():
+    L.append(f"### {k} {rows[k]['label']}"); L.append('')
+    L.append('| recordings | uses | games | longest member | what it is |'); L.append('|---|---|---|---|---|')
+    for x in subs:
+        L.append(f"| {x['recordings']} | {x['uses']} | {esc('; '.join(x['games']))} | {'yes' if x['longest_member'] else ''} | {esc(x['trace']) or 'untraced'} |")
+    L.append('')
 L += ['', '## Reading per group', '']
 for k, r in sorted(rows.items(), key=lambda kv: (order[kv[1]['status']], kv[0])):
     if r['status'] == 'none' and not r['soundfont_matches'] and r['reading'].startswith('No copy in any'): continue
     L.append(f"### {k} {r['label']}")
     L.append(''); L.append(r['reading'])
     if r['soundfont_matches']:
-        L.append(''); L.append('SoundFont matches:')
+        L.append(''); L.append('SoundFont matches of the group\u2019s longest member:' if k in MIX else 'SoundFont matches:')
         for m in r['soundfont_matches'][:6]:
             pr = '; '.join(m['presets'][:2])
             L.append(f"- {m['font']}: \u201c{m['sample']}\u201d, {m['verdict']}" + (f" (used in {pr})" if pr else ''))
@@ -202,6 +259,16 @@ L += ['## Groups with no copy', '',
       '(1988); that entry was a fan-made `.it` module.',
       '- **Wave 7 (G0049)**: the 1992 *Monkey Island 2* `.xm` is a later fan module; the earliest dated copy is *DragonGun* (1992).',
       '- **Flute (G0048)** is the SpongeBob Movie flute (SBM #18, Roland SC-88 Map "074 000 Flute"); the clustering kept the two apart because the SBM version is a separate edit.',
-      '- **marimba1 (G0009)** is the SpongeBob Movie marimba (SBM #20), untraced in both studies.', '']
+      '- **marimba1 (G0009)** is the SpongeBob Movie marimba (SBM #20), untraced in both studies.',
+      '- **Groups with more than one recording** (section above): the first version traced each group\u2019s longest member. '
+      'For bongo3 (G0006) that member is the odd one out; the recording in 13 of the group\u2019s games, including *Crash Bandicoot Purple*, '
+      'is identical to the GS Open High Conga, so the product stands and is now firm. bongo1 (G0010) in *Crash Bandicoot Purple* and '
+      '*Spyro Orange* is a different low conga from the GS one. Clean Guitar (G0071) is three sounds; its longest member is the GS Brush Slap.',
+      '- **synthbass1 (G0015) and Choir Organ (G0019)** were left out of the first fast scan and SoundFont passes by a duplicate rule '
+      'carried over from the SpongeBob study, where those two numbers were duplicate SBM samples. They are now in the SoundFont scans and '
+      'in a scan of the credited-game bank; the full 14,181-archive game-rip scan has not been rerun for them. G0019\u2019s reading comes '
+      'from the SpongeBob study, which did scan it (SBM #7).',
+      '- **Weak kit matches dropped**: drum-kit samples that scored only *probably same* with fine detail under 0.75 (for example a Hand '
+      'Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed.', '']
 open(os.path.join(OUT, 'SOURCES.md'), 'w').write('\n'.join(L) + '\n')
 print('wrote SOURCES.md', len(L), 'lines')

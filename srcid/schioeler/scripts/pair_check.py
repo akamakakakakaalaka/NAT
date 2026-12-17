@@ -18,7 +18,8 @@ for ha, T in A.items():
     t = deep.highpass(T.x[:min(len(T.x), 4096)], 0.15)
     for hb, U in B.items():
         base = T.rate / U.rate; best = (-1, base)
-        for c in range(-1200, 1201, 25):
+        R = int(__import__("os").environ.get("RANGE", "1200"))
+        for c in range(-R, R + 1, 25):
             s = base * 2 ** (c / 1200); y = match.stretch(U.x[:int((len(t) + 2048) / s) + 64], s)
             if len(y) < 64: continue
             v = ncc_abs(t, deep.highpass(y, 0.15), min(len(y), 2048))

@@ -4,6 +4,7 @@ Each member (hash in ../ms/wav) becomes its own target; candidates are the font 
 import os, sys, re, json, glob, types, numpy as np, warnings
 warnings.filterwarnings('ignore'); sys.path.insert(0, '.'); sys.path.insert(0, '../ms')
 import match, deep, sf2
+from kit_check_lib import ncc_abs
 C = json.load(open('../ms/clusters.json'))
 g = int(sys.argv[1]); G = C[g]
 rates = {}
@@ -38,15 +39,19 @@ for fp, rx in zip(a[::2], a[1::2]):
 print(len(mem), 'members x', len(cands), 'candidates', flush=True)
 for h, T in mem.items():
     for font, nm, r, x in cands:
-        best = (-1, 1.0)
+        best = (-1, 1.0, 0)
         base = T.rate / r                      # candidate resampled to the target's rate at the same pitch
-        for c in np.arange(-1200, 1201, 25):   # +/- one octave around the rate ratio
-            s = base * 2 ** (c / 1200)
-            y = match.stretch(x, s)
-            if len(y) < 32: continue
-            v = match.ncc(T.x[:min(len(T.x), 4096)], y, max(1, len(y)))
-            v = v[0]
-            if v > best[0]: best = (v, s)
+        t = deep.highpass(T.x[:min(len(T.x), 4096)], 0.15)
+        def at(c):
+            s = base * 2 ** (c / 1200); y = match.stretch(x[:int((len(t) + 2048) / s) + 64], s)
+            if len(y) < 64: return -1, s
+            return ncc_abs(t, deep.highpass(y, 0.15), min(len(y), 2048)), s
+        for c in range(-2400, 2401, 100):      # +/- two octaves, either polarity (GAX often plays far above the stored rate)
+            v, s = at(c)
+            if v > best[0]: best = (v, s, c)
+        for c in range(best[2] - 75, best[2] + 76, 25):
+            v, s = at(c)
+            if v > best[0]: best = (v, s, c)
         try:
             o, _ = deep.compare(T, x, best[1], None)
         except Exception as e:

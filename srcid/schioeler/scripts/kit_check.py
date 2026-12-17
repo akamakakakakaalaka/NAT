@@ -9,7 +9,15 @@ INFO = json.load(open('sbm/info.json'))
 out = sys.argv[1]; fonts = sys.argv[2:]
 G = [T for T in match.TARGETS if T.i <= 80 and INFO[T.i]['voiced'] <= 0.5]
 if os.environ.get('KIT_T'): G = [T for T in match.TARGETS if str(T.i) in os.environ['KIT_T'].split(',')]
-print(len(G), 'unpitched groups:', [T.i for T in G], flush=True)
+if os.environ.get('KIT_M'):                      # other recordings inside a group: "g:hash,g:hash"
+    import types
+    from member_check_lib import rate_of
+    CL = json.load(open('../ms/clusters.json')); G = []
+    for gh in os.environ['KIT_M'].split(','):
+        g, h = gh.split(':'); m = next(m for m in CL[int(g)]['members'] if m[2] == h)
+        x = np.load(f'../ms/wav/{h}.npy').astype(float) / 32768
+        G.append(types.SimpleNamespace(i=gh, name=f'G{int(g):04d} {m[0][:30]} {m[1]}', x=x - x.mean(), rate=rate_of(m[0], m[1]) or 8363, n=len(x), p=None))
+print(len(G), 'targets:', [T.i for T in G], flush=True)
 cands = []
 for fp in fonts:
     d = sf2.read(fp); S = d['shdr']; use = {}

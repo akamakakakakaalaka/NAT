@@ -15,7 +15,7 @@ This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together
 | group | label | his games | first use | status | source product | preset / kit note | confidence | earliest firm copy (identical or same recording) |
 |---|---|---|---|---|---|---|---|---|
 | G0004 | harp1 | 23 | 2002 | Product identified | Roland SR-JV80-02 Orchestral (1993) | 186 Harp 1 | probable | *TwinBee Yahho! - Fushigi no Kuni de Ooabare!! (Konami GX)* (1995-04-19) |
-| G0006 | bongo3 | 22 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Open High Conga (note 63) | strong | *Tower Dream 2 (PS1)* (1998-12-23) |
+| G0006 | bongo3 | 22 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Open High Conga (note 63), main recording | strong | *Tower Dream 2 (PS1)* (1998-12-23) |
 | G0010 | bongo1 | 15 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Low Conga (note 64) | strong | *V Goal Soccer* (1994) |
 | G0012 | Side Stick | 13 | 2004 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Side Stick (note 37) | strong | *Yuujin no Furi Furi Girls (SNES)* (1994-07-01) |
 | G0028 | Bongo | 9 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Mute High Conga (note 62) | strong | *Virtual Soccer [J.League Super Soccer] (SNES)* (1994-03-18) |
@@ -98,7 +98,84 @@ This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together
 
 ## Credits on Schiøler’s own games
 
-The VGM Sound Sources sheet credits two of his GBA games directly: *Crash Bandicoot Purple: Ripto’s Rampage* and *Spyro Orange: The Cortex Conspiracy* (2004), both with the Roland SOUND Canvas SC-8850, "SC-88 Map -> Drum Set" 001 STANDARD 1 and 049 ORCHESTRA. Of the 81 groups, those two games use exactly six, all GS percussion: bongo3 (G0006, Open High Conga), bongo1 (G0010, Low Conga), Side Stick (G0012), tabla3 (G0034, Tabla Na), bongo2 (G0050, Mute Low Conga) and bongo4 (G0070, Mute High Conga). The recordings are older than the SC-8850 (copies from 1994), so the module that carried them into his games and the product that first had them are not the same; the table names the first. The sheet’s other matches by name are the home-console versions of *Crash Nitro Kart* and *Kill Switch*; their credits (E-MU Proteus/1, PrimeSounds) did not match the GBA samples where checked (marimba1, snaredrum7).
+The VGM Sound Sources sheet credits two of his GBA games directly: *Crash Bandicoot Purple: Ripto’s Rampage* and *Spyro Orange: The Cortex Conspiracy* (2004), both with the Roland SOUND Canvas SC-8850, "SC-88 Map -> Drum Set" 001 STANDARD 1 and 049 ORCHESTRA. Of the 81 groups, those two games use exactly six, all percussion. Five are GS kit recordings: bongo3 (G0006, Open High Conga, identical), Side Stick (G0012), tabla3 (G0034, Tabla Na), bongo2 (G0050, Mute Low Conga) and bongo4 (G0070, Mute High Conga). The sixth, their bongo1 (G0010), is not the GS Low Conga that the rest of that group is: it is a different low-conga recording that neither GS font holds. The recordings are older than the SC-8850 (copies from 1994), so the module that carried them into his games and the product that first had them are not the same; the table names the first. The sheet’s other matches by name are the home-console versions of *Crash Nitro Kart* and *Kill Switch*; their credits (E-MU Proteus/1, PrimeSounds) did not match the GBA samples where checked (marimba1, snaredrum7).
+
+## Groups that hold more than one recording
+
+The 81 groups come from a first clustering of the 1,433 recordings. Every distinct recording inside each group was later compared with every other one; only *identical* and *same recording* links join them here. Eleven groups were flagged. G0003 (Sine Wave) is sixteen plain sine waves of different lengths, which is expected for a synthetic tone. A second pass that also starts the comparison at octave steps (the first one high-passed the sound and missed low thumps) showed that the kick (G0043) and bongo2 (G0050) are single recordings after all. The eight below hold more than one. In G0066 and G0068 some parts are linked only by *probably same* verdicts, so they may be edits of one take. Each group’s fast scan used its longest member, so a trace from the scan covers only the sub-group marked *longest*.
+
+### G0006 bongo3
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967) |
+| 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
+
+### G0010 bongo1
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 3 | 7 | Bruce Lee- Return of the Legend; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; The Ant Bully | yes | GS Low Conga (note 64), identical (the group’s trace) |
+| 1 | 5 | Crash Bandicoot Purple- Ripto's Rampage; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; everGirl |  | a different low conga, untraced: closest GS kit sample is the Open Low Conga, fine detail 0.07-0.11 |
+| 1 | 2 | Disney's Brother Bear; Disney's The Lion King 1½ |  | untraced |
+| 1 | 1 | Dr. Seuss' The Cat in the Hat |  | untraced |
+
+### G0022 ice1
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 3 | 6 | Barbie and the Magic of Pegasus; Barbie as The Princess and The Pauper; Barbie in the 12 Dancing Princesses; Scooby-Doo! Unmasked; The Polar Express |  | Barbie’s "ice1": no copy (Barbie study) |
+| 1 | 2 | Kong- King of Atlantis; The Ant Bully |  | untraced |
+| 1 | 1 | Mighty Beanz- Pocket Puzzles | yes | untraced |
+| 1 | 1 | The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies |  | untraced |
+
+### G0036 Wave 3
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 1 | 1 | Jazz Jackrabbit | yes | untraced |
+| 1 | 1 | Disney's Brother Bear |  | untraced |
+| 1 | 1 | Disney's The Lion King 1½ |  | untraced |
+| 1 | 1 | X2- Wolverine's Revenge |  | untraced |
+| 1 | 1 | X2- Wolverine's Revenge |  | untraced |
+| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
+| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
+| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
+| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
+| 1 | 1 | Madagascar |  | untraced |
+| 1 | 1 | Shrek the Third |  | untraced |
+
+### G0040 Wave 4
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 2 | 6 | Barbie in the 12 Dancing Princesses; Bibi Blocksberg- Der magische Hexenkreis; Scooby-Doo! Unmasked; Teen Titans; Teen Titans 2- The Brotherhood's Revenge; X-Men- The Official Game |  | untraced |
+| 1 | 1 | Lizzie McGuire 2- Lizzie Diaries | yes | untraced |
+
+### G0066 Banjo
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 2 | 3 | Camp Lazlo- Leaky Lake Games; Foster's Home for Imaginary Friends; Home on the Range | yes | untraced |
+| 2 | 2 | Ed, Edd n Eddy- The Mis-Edventures; Frogger Advance- The Great Quest |  | untraced |
+
+### G0068 Wave 13
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 1 | 2 | Die Wilden Fussball Kerle- Entscheidung im Teufelstopf; Die Wilden Fussball Kerle- Gefahr im Wilde Kerle Land | yes | untraced |
+| 1 | 1 | Frogger Advance- The Great Quest |  | untraced |
+| 1 | 1 | Home on the Range |  | untraced |
+| 1 | 1 | Camp Lazlo- Leaky Lake Games |  | untraced |
+
+### G0071 Clean Guitar
+
+| recordings | uses | games | longest member | what it is |
+|---|---|---|---|---|
+| 1 | 3 | SpongeBob SquarePants- Battle for Bikini Bottom; SpongeBob SquarePants- Lights, Camera, Pants!; The SpongeBob SquarePants Movie |  | SpongeBob Movie banjo (#22): no copy |
+| 1 | 1 | Crash Nitro Kart |  | untraced |
+| 1 | 1 | Disney's Extreme Skate Adventure | yes | GS Brush Slap (note 39), same recording as G0053 (fine detail 0.84-0.94) |
+
 
 ## Reading per group
 
@@ -116,9 +193,9 @@ SoundFont matches:
 
 ### G0006 bongo3
 
-Bill90's SoundFont maps it to Open High Conga in its GS STANDARD kit, and the GM Bank 8.22 font calls it "OHICONGA". The *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it as well. Every match is *probably same (altered)*, but the credit on his own games names this kit. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group's games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to "D#4 Open High Conga" in Bill90's SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it "OHICONGA", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group's longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster's Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler's own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA).
 
-SoundFont matches:
+SoundFont matches of the group’s longest member:
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 12”, probably same recording, altered (candidate covers 76% of th (used in 0:4 Instrument 4 / layer 1 0-63)
 - musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo2”, probably same recording, altered (candidate covers 77% of th (used in 0:26 Bongo 2 / zzBongo2 0-127)
 - Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo2”, probably same recording, altered (candidate covers 77% of th (used in 0:26 Bongo 2 / zzBongo2 0-127)
@@ -128,9 +205,9 @@ SoundFont matches:
 
 ### G0010 bongo1
 
-Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB ("LOWCONGA", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's "Open Low Conga" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB ("LOWCONGA", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's "Open Low Conga" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets, but those games (and *Tak*, *That's So Raven 2*, *everGirl*) hold a **different** low conga under this group: its closest GS kit sample is the Open Low Conga, and the fine detail does not line up (0.07-0.11). Two more recordings sit in the group (*Brother Bear* / *Lion King 1½*, and *The Cat in the Hat*). The SC-55 Low Conga trace holds for the main recording (7 games: *Madagascar*, *Over the Hedge*, *The Ant Bully*, *Bruce Lee* and others).
 
-SoundFont matches:
+SoundFont matches of the group’s longest member:
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 5”, identical (used in 0:0 Instrument 0 / layer 1 77-127)
 - Bill90's SoundFont: “77=Open Low Conga”, identical (used in 128:49 ETHNIC(88) / ETHNIC A 77-77)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 11”, identical (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64; 0:0 Instr bnk0 num0 / Instr bnk0 num0 65-65)
@@ -140,7 +217,7 @@ SoundFont matches:
 
 ### G0012 Side Stick
 
-The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), "SIDE_60" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy "Rim Shot [St1] -SC88". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), "SIDE_60" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy "Rim Shot [St1] -SC88". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Side Stick”, same recording, with differences (used in 126:2 GS Standard SC55 / DK-StanSC55 37-37; 128:2 Standard SC55 / DK-StanSC55 37-37)
@@ -164,7 +241,7 @@ SoundFont matches:
 
 ### G0034 tabla3
 
-Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.
 
 SoundFont matches:
 - musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”: “SMT1_Dream2”, identical
@@ -208,7 +285,7 @@ SoundFont matches:
 
 ### G0050 bongo2
 
-The same recording as "Mute Low Conga" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only "probably same" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+The same recording as "Mute Low Conga" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only "probably same" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Mute Low Conga”, same recording, with differences (used in 126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75; 127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75)
@@ -249,7 +326,7 @@ SoundFont matches:
 
 ### G0070 bongo4
 
-The same source sample as G0028, edited differently. It is identical to Advent GM 7 "CONGA1" (note 62) and the same recording as ColomboGMGS2's "Conga High Muted" and the *Mother 3* bongo. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.
+The same source sample as G0028, edited differently. It is identical to Advent GM 7 "CONGA1" (note 62) and the same recording as ColomboGMGS2's "Conga High Muted" and the *Mother 3* bongo. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.
 
 SoundFont matches:
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
@@ -271,6 +348,9 @@ SoundFont matches:
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 1”, same recording, with differences (used in 0:0 Instrument 0 / layer 1 37-38)
 - musical-artifacts #6004 “Mario Artist: Paint Studio SoundFonts”: “Instr_00_Smp_00”, same recording, with differences (used in 0:0 Instr_00 / Instr_00 0-127)
 - Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2: “G_BRUSHTAP”, same recording, with differences (used in 128:40 BRUSH / BRUSH 38-38)
+- ColomboGMGS2 v11.6: “Brush Tab(R)”, same recording, with differences (used in 128:32 Jazz 1 / DK-GSSnarePB 101-101; 128:33 Jazz 2 / DK-GSSnarePB 101-101)
+- ColomboGMGS2 v11.6: “Brush Tab(L)”, same recording, with differences (used in 128:32 Jazz 1 / DK-GSSnarePB 100-100; 128:33 Jazz 2 / DK-GSSnarePB 100-100)
+- Bill90's SoundFont: “C6 Brush Tap1”, identical (used in 128:32 JAZZ(GS) / Full Drm GS3 A A B A 100-100; 128:40 BRUSH(GS) / Full Drm GS3 A 100-100)
 
 ### G0031 clav1
 
@@ -369,9 +449,23 @@ A plain sine wave. Its only copy is in a later DS game. A sine has no source pro
 
 The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy.
 
+### G0022 ice1
+
+Four recordings share this group. The main one, Barbie's "ice1" (in *Barbie as the Princess and the Pauper*, *Barbie and the Magic of Pegasus*, *Barbie in the 12 Dancing Princesses*, *The Polar Express* and two *Scooby-Doo! Unmasked* samples), had no copy in the Barbie study either (its nine fast-scan hits and two credited hits, best *Live A Live*, were all different recordings). The longest member (*Mighty Beanz*) and the *Kong* / *Ant Bully* and *Jimmy Neutron* samples are three other pads. No copy of any of them.
+
+### G0036 Wave 3
+
+Not a shared recording: eleven different sounds from seven games (a *Jazz Jackrabbit* tone, synth tones and noise hits in *Brother Bear*, *Lion King 1½*, *X2*, *Codename: Kids Next Door*, *Madagascar*, *Shrek the Third*) were put in one group by the first clustering. Checked pairwise, no two are the same recording. No copy of any of them.
+
 ### G0071 Clean Guitar
 
-Includes SpongeBob Movie sample #22 (Banjo). No copy anywhere. The home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments "Banjo 1S", but that version is not in the rips.
+Three different recordings share this group. The main one, in the three SpongeBob games, is SpongeBob Movie sample #22 (Banjo), with no copy anywhere; the home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments "Banjo 1S", but that version is not in the rips. The longest member, *Disney's Extreme Skate Adventure* "?Noise Percuss", is the GS **Brush Slap** (BRUSH set, note 39): the same recording as G0053's snares (fine detail 0.84-0.94) and as Bill90's "D6 Brush Slap1" and ColomboGMGS2's "Brush Slap" (0.87-0.91). The *Crash Nitro Kart* member is a third sound, untraced.
+
+SoundFont matches of the group’s longest member:
+- Bill90's SoundFont: “D6 Brush Slap1”, same recording, with differences (used in 128:32 JAZZ(GS) / Full Drm GS3 A A B A 102-102; 128:40 BRUSH(GS) / Full Drm GS3 A 102-102)
+- Bill90's SoundFont: “E6 Brush Slap3”, probably same recording, altered (candidate covers 46% of the sample) (used in 128:32 JAZZ(GS) / Full Drm GS3 A A B A 104-104; 128:40 BRUSH(GS) / Full Drm GS3 A 104-104)
+- ColomboGMGS2 v11.6: “Brush Slap(R)”, same recording, with differences (used in 128:40 Brush / DK-Brush01 39-39; 128:41 Swirls / DK-Brush10 39-39)
+- ColomboGMGS2 v11.6: “Brush Slap(L)”, same recording, with differences (used in 128:32 Jazz 1 / DK-GSSnarePB 102-102; 128:32 Jazz 1 / DK-GSSnarePB 103-103)
 
 ## Groups with no copy
 
@@ -386,4 +480,7 @@ No game rip, SoundFont or GS drum-kit sample holds these. Most are synth basses,
 - **Wave 7 (G0049)**: the 1992 *Monkey Island 2* `.xm` is a later fan module; the earliest dated copy is *DragonGun* (1992).
 - **Flute (G0048)** is the SpongeBob Movie flute (SBM #18, Roland SC-88 Map "074 000 Flute"); the clustering kept the two apart because the SBM version is a separate edit.
 - **marimba1 (G0009)** is the SpongeBob Movie marimba (SBM #20), untraced in both studies.
+- **Groups with more than one recording** (section above): the first version traced each group’s longest member. For bongo3 (G0006) that member is the odd one out; the recording in 13 of the group’s games, including *Crash Bandicoot Purple*, is identical to the GS Open High Conga, so the product stands and is now firm. bongo1 (G0010) in *Crash Bandicoot Purple* and *Spyro Orange* is a different low conga from the GS one. Clean Guitar (G0071) is three sounds; its longest member is the GS Brush Slap.
+- **synthbass1 (G0015) and Choir Organ (G0019)** were left out of the first fast scan and SoundFont passes by a duplicate rule carried over from the SpongeBob study, where those two numbers were duplicate SBM samples. They are now in the SoundFont scans and in a scan of the credited-game bank; the full 14,181-archive game-rip scan has not been rerun for them. G0019’s reading comes from the SpongeBob study, which did scan it (SBM #7).
+- **Weak kit matches dropped**: drum-kit samples that scored only *probably same* with fine detail under 0.75 (for example a Hand Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed.
 

@@ -16,4 +16,11 @@ downloaded to a scratch folder and only sample names and scores are kept.
 | `bank_check.py` | groups against samples of credited game rips in the product bank |
 | `mod_check.py`, `deep_mod_hits.py` | groups against tracker-module samples (Modland scans) |
 | `modnames.py` | print sample and instrument names of MOD/XM/IT files |
+| `group_consistency.py` | every distinct member recording of each group against the group's longest member |
+| `subgroups.py`, `recheck_pairs.py` | all member pairs inside the mixed groups; the recheck starts the deep comparator at octave stretches, which the high-passed search misses for low sounds |
+| `bank_fast.py` | fast scan of every product-bank sample for chosen targets, then the deep check |
 | `build_sources.py` | write `../SOURCES.json` and `../SOURCES.md` from all of the above plus the curated readings |
+
+`srcid/match.py` drops targets 15 and 19 (`DUP`), which were duplicates in the SpongeBob study. For these groups
+`DUP` has to be empty, or groups G0015 and G0019 are skipped. Extra targets for the main recording of a mixed group
+are added as entries 1433 and up in `sbm/info.json`, with their own `sbm/NNNN_*.wav`.

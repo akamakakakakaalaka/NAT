@@ -99,3 +99,11 @@ or synthetic waves that may have been made for these games.
   they agree with SoundFont labels and dates.
 - The 0.80 gate and 3 samples per archive found far more candidates than before. The deep check rejected
   about 95% of them.
+- **Some groups mix recordings.** The scan used each group's longest member. A later member-by-member check
+  found that eight groups hold more than one recording: bongo3, bongo1, ice1, Wave 3, Wave 4, Banjo, Wave 13
+  and Clean Guitar. In bongo3, ice1, Wave 3, Wave 4 and Clean Guitar the longest member is not the main recording.
+  The copies and dates above belong to the longest member. [`SOURCES.md`](SOURCES.md) lists the recordings in
+  each mixed group and what each one is.
+- **synthbass1 (G0015) and Choir Organ (G0019) were not in this scan.** A duplicate rule carried over from the
+  SpongeBob study removed them. Choir Organ was scanned there (SpongeBob Movie sample #7); synthbass1 had only
+  the later SoundFont and credited-bank passes.

@@ -207,9 +207,9 @@
    "first_use": 2003,
    "status": "product",
    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
-   "preset": "Open High Conga (note 63)",
+   "preset": "Open High Conga (note 63), main recording",
    "confidence": "strong",
-   "reading": "Bill90's SoundFont maps it to Open High Conga in its GS STANDARD kit, and the GM Bank 8.22 font calls it \"OHICONGA\". The *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it as well. Every match is *probably same (altered)*, but the credit on his own games names this kit. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group's games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to \"D#4 Open High Conga\" in Bill90's SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it \"OHICONGA\", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group's longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster's Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler's own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA).",
    "earliest_copy": {
     "date": "1994-03-18",
     "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
@@ -306,6 +306,46 @@
       "0:0 PNS Acoustic DryKit / AcPercusUpper 63-63"
      ]
     }
+   ],
+   "recordings": [
+    {
+     "recordings": 9,
+     "uses": 19,
+     "longest_member": false,
+     "games": [
+      "Bruce Lee- Return of the Legend",
+      "CT Special Forces 2- Back in the Trenches",
+      "Crash Bandicoot Purple- Ripto's Rampage",
+      "Crash Nitro Kart",
+      "Disney's Brother Bear",
+      "Disney's The Lion King 1½",
+      "Dr. Seuss' The Cat in the Hat",
+      "Looney Tunes- Double Pack",
+      "Madagascar",
+      "Madagascar- Operation Penguin",
+      "Over the Hedge",
+      "Over the Hedge- Hammy Goes Nuts",
+      "Scooby-Doo! Mystery Mayhem",
+      "SpongeBob SquarePants- Creature from the Krusty Krab",
+      "Spyro Orange- The Cortex Conspiracy",
+      "Tak- The Great Juju Challenge",
+      "That's So Raven 2- Supernatural Style",
+      "The Ant Bully",
+      "everGirl"
+     ],
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967)"
+    },
+    {
+     "recordings": 2,
+     "uses": 3,
+     "longest_member": true,
+     "games": [
+      "Foster's Home for Imaginary Friends",
+      "Mighty Beanz- Pocket Puzzles",
+      "The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies"
+     ],
+     "trace": "a different drum, untraced (fine detail 0.41 against the GS Open High Conga)"
+    }
    ]
   },
   "G0007": {
@@ -361,7 +401,7 @@
    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
    "preset": "Low Conga (note 64)",
    "confidence": "strong",
-   "reading": "Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB (\"LOWCONGA\", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's \"Open Low Conga\" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB (\"LOWCONGA\", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's \"Open Low Conga\" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets, but those games (and *Tak*, *That's So Raven 2*, *everGirl*) hold a **different** low conga under this group: its closest GS kit sample is the Open Low Conga, and the fine detail does not line up (0.07-0.11). Two more recordings sit in the group (*Brother Bear* / *Lion King 1½*, and *The Cat in the Hat*). The SC-55 Low Conga trace holds for the main recording (7 games: *Madagascar*, *Over the Hedge*, *The Ant Bully*, *Bruce Lee* and others).",
    "earliest_copy": {
     "date": "1994",
     "game": "V Goal Soccer",
@@ -464,6 +504,55 @@
       "127:2 XG Standard SC55 / DK-StanSC55 64-64"
      ]
     }
+   ],
+   "recordings": [
+    {
+     "recordings": 3,
+     "uses": 7,
+     "longest_member": true,
+     "games": [
+      "Bruce Lee- Return of the Legend",
+      "Looney Tunes- Double Pack",
+      "Madagascar",
+      "Madagascar- Operation Penguin",
+      "Over the Hedge- Hammy Goes Nuts",
+      "Scooby-Doo! Mystery Mayhem",
+      "The Ant Bully"
+     ],
+     "trace": "GS Low Conga (note 64), identical (the group’s trace)"
+    },
+    {
+     "recordings": 1,
+     "uses": 5,
+     "longest_member": false,
+     "games": [
+      "Crash Bandicoot Purple- Ripto's Rampage",
+      "Spyro Orange- The Cortex Conspiracy",
+      "Tak- The Great Juju Challenge",
+      "That's So Raven 2- Supernatural Style",
+      "everGirl"
+     ],
+     "trace": "a different low conga, untraced: closest GS kit sample is the Open Low Conga, fine detail 0.07-0.11"
+    },
+    {
+     "recordings": 1,
+     "uses": 2,
+     "longest_member": false,
+     "games": [
+      "Disney's Brother Bear",
+      "Disney's The Lion King 1½"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Dr. Seuss' The Cat in the Hat"
+     ],
+     "trace": null
+    }
    ]
   },
   "G0011": {
@@ -489,7 +578,7 @@
    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
    "preset": "Side Stick (note 37)",
    "confidence": "strong",
-   "reading": "The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), \"SIDE_60\" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy \"Rim Shot [St1] -SC88\". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), \"SIDE_60\" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy \"Rim Shot [St1] -SC88\". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1994-07-01",
     "game": "Yuujin no Furi Furi Girls (SNES)",
@@ -759,12 +848,55 @@
    "product": null,
    "preset": null,
    "confidence": null,
-   "reading": "No copy in any game rip or SoundFont.",
+   "reading": "Four recordings share this group. The main one, Barbie's \"ice1\" (in *Barbie as the Princess and the Pauper*, *Barbie and the Magic of Pegasus*, *Barbie in the 12 Dancing Princesses*, *The Polar Express* and two *Scooby-Doo! Unmasked* samples), had no copy in the Barbie study either (its nine fast-scan hits and two credited hits, best *Live A Live*, were all different recordings). The longest member (*Mighty Beanz*) and the *Kong* / *Ant Bully* and *Jimmy Neutron* samples are three other pads. No copy of any of them.",
    "earliest_copy": null,
    "earliest_firm_copy": null,
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "recordings": [
+    {
+     "recordings": 3,
+     "uses": 6,
+     "longest_member": false,
+     "games": [
+      "Barbie and the Magic of Pegasus",
+      "Barbie as The Princess and The Pauper",
+      "Barbie in the 12 Dancing Princesses",
+      "Scooby-Doo! Unmasked",
+      "The Polar Express"
+     ],
+     "trace": "Barbie’s \"ice1\": no copy (Barbie study)"
+    },
+    {
+     "recordings": 1,
+     "uses": 2,
+     "longest_member": false,
+     "games": [
+      "Kong- King of Atlantis",
+      "The Ant Bully"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": true,
+     "games": [
+      "Mighty Beanz- Pocket Puzzles"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies"
+     ],
+     "trace": null
+    }
+   ]
   },
   "G0023": {
    "label": "Rock Saw",
@@ -1088,7 +1220,7 @@
    "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
    "preset": "Tabla Na (note 58)",
    "confidence": "strong",
-   "reading": "Identical to \"Tabla Na\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with \"SC-8820 Drum Set 050 ETHNIC: Tablas\", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "Identical to \"Tabla Na\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with \"SC-8820 Drum Set 050 ETHNIC: Tablas\", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1992-04",
     "game": "Street Fighter II - Champion Edition (CP System)",
@@ -1207,12 +1339,113 @@
    "product": null,
    "preset": null,
    "confidence": null,
-   "reading": "No copy in any game rip or SoundFont.",
+   "reading": "Not a shared recording: eleven different sounds from seven games (a *Jazz Jackrabbit* tone, synth tones and noise hits in *Brother Bear*, *Lion King 1½*, *X2*, *Codename: Kids Next Door*, *Madagascar*, *Shrek the Third*) were put in one group by the first clustering. Checked pairwise, no two are the same recording. No copy of any of them.",
    "earliest_copy": null,
    "earliest_firm_copy": null,
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "recordings": [
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": true,
+     "games": [
+      "Jazz Jackrabbit"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Disney's Brother Bear"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Disney's The Lion King 1½"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "X2- Wolverine's Revenge"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "X2- Wolverine's Revenge"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Codename- Kids Next Door – Operation- S.O.D.A."
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Codename- Kids Next Door – Operation- S.O.D.A."
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Codename- Kids Next Door – Operation- S.O.D.A."
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Codename- Kids Next Door – Operation- S.O.D.A."
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Madagascar"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Shrek the Third"
+     ],
+     "trace": null
+    }
+   ]
   },
   "G0037": {
    "label": "crashbass1",
@@ -1272,7 +1505,32 @@
    "earliest_firm_copy": null,
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "recordings": [
+    {
+     "recordings": 2,
+     "uses": 6,
+     "longest_member": false,
+     "games": [
+      "Barbie in the 12 Dancing Princesses",
+      "Bibi Blocksberg- Der magische Hexenkreis",
+      "Scooby-Doo! Unmasked",
+      "Teen Titans",
+      "Teen Titans 2- The Brotherhood's Revenge",
+      "X-Men- The Official Game"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": true,
+     "games": [
+      "Lizzie McGuire 2- Lizzie Diaries"
+     ],
+     "trace": null
+    }
+   ]
   },
   "G0041": {
    "label": "Harp",
@@ -1546,7 +1804,7 @@
    "product": "Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set",
    "preset": "Mute Low Conga (note 75)",
    "confidence": "probable",
-   "reading": "The same recording as \"Mute Low Conga\" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "The same recording as \"Mute Low Conga\" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1993-06",
     "game": "SegaSonic the Hedgehog (Sega System 32)",
@@ -2091,7 +2349,30 @@
    "earliest_firm_copy": null,
    "copies": 7,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "recordings": [
+    {
+     "recordings": 2,
+     "uses": 3,
+     "longest_member": true,
+     "games": [
+      "Camp Lazlo- Leaky Lake Games",
+      "Foster's Home for Imaginary Friends",
+      "Home on the Range"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 2,
+     "uses": 2,
+     "longest_member": false,
+     "games": [
+      "Ed, Edd n Eddy- The Mis-Edventures",
+      "Frogger Advance- The Great Quest"
+     ],
+     "trace": null
+    }
+   ]
   },
   "G0067": {
    "label": "Wave 12",
@@ -2125,7 +2406,46 @@
    "earliest_firm_copy": null,
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "recordings": [
+    {
+     "recordings": 1,
+     "uses": 2,
+     "longest_member": true,
+     "games": [
+      "Die Wilden Fussball Kerle- Entscheidung im Teufelstopf",
+      "Die Wilden Fussball Kerle- Gefahr im Wilde Kerle Land"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Frogger Advance- The Great Quest"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Home on the Range"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Camp Lazlo- Leaky Lake Games"
+     ],
+     "trace": null
+    }
+   ]
   },
   "G0069": {
    "label": "Clean Guitar",
@@ -2150,7 +2470,7 @@
    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
    "preset": "Mute High Conga (note 62)",
    "confidence": "strong",
-   "reading": "The same source sample as G0028, edited differently. It is identical to Advent GM 7 \"CONGA1\" (note 62) and the same recording as ColomboGMGS2's \"Conga High Muted\" and the *Mother 3* bongo. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Of the 81 groups, those two games use only six, all of them GS conga, side-stick and tabla hits.",
+   "reading": "The same source sample as G0028, edited differently. It is identical to Advent GM 7 \"CONGA1\" (note 62) and the same recording as ColomboGMGS2's \"Conga High Muted\" and the *Mother 3* bongo. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1994-03-18",
     "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
@@ -2252,12 +2572,87 @@
    "product": null,
    "preset": null,
    "confidence": null,
-   "reading": "Includes SpongeBob Movie sample #22 (Banjo). No copy anywhere. The home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments \"Banjo 1S\", but that version is not in the rips.",
+   "reading": "Three different recordings share this group. The main one, in the three SpongeBob games, is SpongeBob Movie sample #22 (Banjo), with no copy anywhere; the home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments \"Banjo 1S\", but that version is not in the rips. The longest member, *Disney's Extreme Skate Adventure* \"?Noise Percuss\", is the GS **Brush Slap** (BRUSH set, note 39): the same recording as G0053's snares (fine detail 0.84-0.94) and as Bill90's \"D6 Brush Slap1\" and ColomboGMGS2's \"Brush Slap\" (0.87-0.91). The *Crash Nitro Kart* member is a third sound, untraced.",
    "earliest_copy": null,
    "earliest_firm_copy": null,
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "D6 Brush Slap1",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 102-102",
+      "128:40 BRUSH(GS) / Full Drm GS3 A 102-102",
+      "128:40 BRUSH(GS) / GM_GS-40 A 39-39"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "E6 Brush Slap3",
+     "verdict": "probably same recording, altered (candidate covers 46% of the sample)",
+     "presets": [
+      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 104-104",
+      "128:40 BRUSH(GS) / Full Drm GS3 A 104-104"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Slap(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 Brush / DK-Brush01 39-39",
+      "128:41 Swirls / DK-Brush10 39-39",
+      "128:53 Dholki / DK-XGTech 25-25"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Slap(L)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:32 Jazz 1 / DK-GSSnarePB 102-102",
+      "128:32 Jazz 1 / DK-GSSnarePB 103-103",
+      "128:33 Jazz 2 / DK-GSSnarePB 102-102"
+     ],
+     "via": "kit pass"
+    }
+   ],
+   "recordings": [
+    {
+     "recordings": 1,
+     "uses": 3,
+     "longest_member": false,
+     "games": [
+      "SpongeBob SquarePants- Battle for Bikini Bottom",
+      "SpongeBob SquarePants- Lights, Camera, Pants!",
+      "The SpongeBob SquarePants Movie"
+     ],
+     "trace": "SpongeBob Movie banjo (#22): no copy"
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": false,
+     "games": [
+      "Crash Nitro Kart"
+     ],
+     "trace": null
+    },
+    {
+     "recordings": 1,
+     "uses": 1,
+     "longest_member": true,
+     "games": [
+      "Disney's Extreme Skate Adventure"
+     ],
+     "trace": "GS Brush Slap (note 39), same recording as G0053 (fine detail 0.84-0.94)"
+    }
+   ]
   },
   "G0072": {
    "label": "Wave 14",
@@ -2464,6 +2859,39 @@
      "presets": [
       "128:40 BRUSH / BRUSH 38-38"
      ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Tab(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:32 Jazz 1 / DK-GSSnarePB 101-101",
+      "128:33 Jazz 2 / DK-GSSnarePB 101-101",
+      "128:34 Jazz 3 / DK-GSSnarePB 101-101"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Tab(L)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:32 Jazz 1 / DK-GSSnarePB 100-100",
+      "128:33 Jazz 2 / DK-GSSnarePB 100-100",
+      "128:34 Jazz 3 / DK-GSSnarePB 100-100"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "C6 Brush Tap1",
+     "verdict": "identical",
+     "presets": [
+      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 100-100",
+      "128:40 BRUSH(GS) / Full Drm GS3 A 100-100",
+      "128:40 BRUSH(GS) / GM_GS-40 A 38-38"
+     ],
+     "via": "kit pass"
     }
    ]
   }
