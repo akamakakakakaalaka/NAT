@@ -131,6 +131,9 @@ print('wrote', len(rows), 'groups;', collections.Counter(r['status'] for r in ro
 ST = {'product': 'Product identified', 'family': 'Product family identified', 'earliest-copy': 'Older copies, no product',
       'gax-only': 'Only in other GAX games', 'synthetic': 'Synthetic', 'none': 'No copy found'}
 def esc(s): return (s or '').replace('|', '/')
+PINK = (' The same check on the 199 ProTracker and FastTracker 2 modules of Manfred Linzner (Pink) of Shin\u2019en, '
+        'the studio behind the GAX engine, for the 45 untraced and 7 GAX-only groups found nothing either (33 deep checks, '
+        'best fine detail 0.50).')
 L = ['# Source products for the 81 shared sample groups', '',
      'This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together with a SoundFont pass and earlier '
      'per-game studies, and names a source product wherever the evidence allows. Machine-readable version: '
@@ -148,7 +151,12 @@ L = ['# Source products for the 81 shared sample groups', '',
      'groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate).',
      '3. **Sheet credits**: where a game whose rip holds the same recording is credited in the VGM Sound Sources sheet with '
      'a fitting preset, that preset is named, and the credit has to agree with the SoundFont labels and with the dates.',
-     '4. **Confidence**: *strong* means identical or same-recording copies under the product\u2019s own preset name in '
+     '4. **Scene music**: ExoticA lists Martin Schiøler as the Amiga musician Julius (earlier Mad Freak), '
+     'and Modland\u2019s Julius folder also holds *Jazz Jackrabbit Advance*, one of his GBA games. Its 53 ProTracker, '
+     'FastTracker 2 and Impulse Tracker modules (1990\u20132001) were scanned for all 81 groups at gate 0.60 and the hits '
+     'deep-checked (114 checks): none holds any of the groups (best fine detail 0.54). His GAX samples did not come from his '
+     'own earlier tracker music.' + PINK,
+     '5. **Confidence**: *strong* means identical or same-recording copies under the product\u2019s own preset name in '
      'several independent fonts or credits; *probable* means one firm line of evidence, or several *probably same* '
      'matches; *weak* means one font, or copies that disagree with each other.', '',
      '## Results', '',
