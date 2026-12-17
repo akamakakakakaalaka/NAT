@@ -348,7 +348,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical); Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2 “A_HIGHCONG” (identical); Hugging Face projectlosangeles/soundfonts4u/PNS Drum Kit.SF2 “63-Cga_OpnHi(L)” (same recording) and 7 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 17 more"
     },
     {
      "recordings": 2,
@@ -510,11 +510,11 @@
      ]
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/Bank48.sf2",
-     "sample": "64112(L)",
+     "font": "Internet Archive soundfont_202105 / MickeysSpeedway.sf2",
+     "sample": "Instr_04_Smp_13",
      "verdict": "identical",
      "presets": [
-      "128:1 Standart NHB2 / Standard1112 64-64"
+      "0:4 Drum Kit 2 / Instr_04 64-64"
      ]
     }
    ],
@@ -784,6 +784,15 @@
    "copies": 4,
    "dropped_copies": [],
    "soundfont_matches": [
+    {
+     "font": "Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2",
+     "sample": "SoftEPHigh",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "presets": [
+      "127:3 Elec Piano1 / ST.SoftEP 89-110",
+      "0:4 FM-EP 1 / ST.SoftEP 89-110"
+     ]
+    },
     {
      "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
      "sample": "000318",
@@ -1240,6 +1249,14 @@
      "presets": [
       "0:60 French Horn / French Horn 0-70"
      ]
+    },
+    {
+     "font": "musical-artifacts #6767 “Rhythm Heaven Fever (Nintendo Wii) Soundfonts”",
+     "sample": "Sample_0017",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:7 Instr bnk0 num7 / Instr bnk0 num7 58-127"
+     ]
     }
    ]
   },
@@ -1284,7 +1301,19 @@
      "font": "musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”",
      "sample": "SMT1_Dream2",
      "verdict": "identical",
-     "presets": []
+     "presets": [
+      "128:49 Ethnic Drumkit / 128 Ethnic 39-39",
+      "128:49 Ethnic Drumkit / 128 Ethnic 54-54",
+      "128:49 Ethnic Drumkit / 128 Ethnic 49-49"
+     ]
+    },
+    {
+     "font": "Internet Archive soundfont_202105 / Glover_64.sf2",
+     "sample": "BANK_00_INSTR_0051_S",
+     "verdict": "identical",
+     "presets": [
+      "0:18 Kalimba / Kalimba 0-127"
+     ]
     },
     {
      "font": "ColomboGMGS2 v11.6",
@@ -1346,14 +1375,6 @@
     },
     {
      "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
-     "sample": "zzAgogo",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:22 Agogo 1 / zzAgogo1 0-127"
-     ]
-    },
-    {
-     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
      "sample": "zzAgogo",
      "verdict": "same recording, with differences",
      "presets": [
@@ -2269,6 +2290,14 @@
      "verdict": "same recording, with differences [pure-tone evidence only]",
      "presets": [
       "0:82 Sine Wave / Sine Wave 0-127"
+     ]
+    },
+    {
+     "font": "Hugging Face 1qh/soundfonts4u-clean/Flute.sf2",
+     "sample": "074 Recorder 086L",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "11:31 RecorderOpen / 074 Recorder 97-127"
      ]
     },
     {

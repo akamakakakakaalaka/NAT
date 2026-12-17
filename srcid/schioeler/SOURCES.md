@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical); Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2 “A_HIGHCONG” (identical); Hugging Face projectlosangeles/soundfonts4u/PNS Drum Kit.SF2 “63-Cga_OpnHi(L)” (same recording) and 7 more |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 17 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -244,12 +244,12 @@ SoundFont matches:
 Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.
 
 SoundFont matches:
-- musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”: “SMT1_Dream2”, identical
+- musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”: “SMT1_Dream2”, identical (used in 128:49 Ethnic Drumkit / 128 Ethnic 39-39; 128:49 Ethnic Drumkit / 128 Ethnic 54-54)
+- Internet Archive soundfont_202105 / Glover_64.sf2: “BANK_00_INSTR_0051_S”, identical (used in 0:18 Kalimba / Kalimba 0-127)
 - ColomboGMGS2 v11.6: “Tabla Na”, identical (used in 126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58; 127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58)
 - Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2: “Tabla Na”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 58-58)
 - Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2: “Tabla Na”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 58-58)
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 5”, identical (used in 0:0 Instrument 0 / layer 1 58-58)
-- musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 2”, identical (used in 0:0 Instrument 0 / layer 1 57-58)
 
 ### G0043 Kick Drum
 
@@ -375,6 +375,7 @@ No product. Four copies predate Schiøler (earliest *Fire Emblem: Seisen no Keif
 Copies mostly disagree with each other (25%), so they are look-alikes of a near-pure tone. No product.
 
 SoundFont matches:
+- Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2: “SoftEPHigh”, same recording, with differences [pure-tone evidence only] (used in 127:3 Elec Piano1 / ST.SoftEP 89-110; 0:4 FM-EP 1 / ST.SoftEP 89-110)
 - Hugging Face NewTab/soundfonts/GraceGM2.sf2: “000318”, probably same recording, altered [pure-tone evidence only] (used in 8:19 church organa / pipe organ #3 0-60; 8:19 church organa / pipe organ #3 42-48)
 - musical-artifacts #15 “OPL-3 FM 128M Soundfont”: “070_15”, probably same recording, altered [pure-tone evidence only] (used in 0:70 070 / 070 106-127)
 
@@ -388,6 +389,7 @@ Earliest copy: *Pokémon Stadium 2* (N64, 2000-12-14), probably same. Copies agr
 
 SoundFont matches:
 - Internet Archive midimusicbackup04132023file / Pokemon_Stadium_2.sf2: “FrenchHornLow”, probably same recording, altered (used in 0:60 French Horn / French Horn 0-70)
+- musical-artifacts #6767 “Rhythm Heaven Fever (Nintendo Wii) Soundfonts”: “Sample_0017”, probably same recording, altered (used in 0:7 Instr bnk0 num7 / Instr bnk0 num7 58-127)
 
 ### G0059 harpsichord1
 
@@ -400,10 +402,10 @@ A near-pure tone. Matches (ColomboGMGS2 "Recorder98", DooM.sf2 "Piccol-7") rest 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Recorder98L”, same recording, with differences [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “Sine Wave”, same recording, with differences [pure-tone evidence only] (used in 0:82 Sine Wave / Sine Wave 0-127)
+- Hugging Face 1qh/soundfonts4u-clean/Flute.sf2: “074 Recorder 086L”, probably same recording, altered [pure-tone evidence only] (used in 11:31 RecorderOpen / 074 Recorder 97-127)
 - ColomboGMGS2 v11.6: “Recorder98R”, probably same recording, altered [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
 - Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2: “Piccolo 7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / Piccolo 99-127)
 - Hugging Face NewTab/soundfonts/DooM.sf2: “Piccol-7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / PICCOLO 99-127)
-- Hugging Face NewTab/soundfonts/Jnsgm2.sf2: “Piccolo 6”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / Piccolo 99-127)
 
 ### G0066 Banjo
 
