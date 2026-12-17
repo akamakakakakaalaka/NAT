@@ -117,6 +117,8 @@ for g in range(81):
     sfm = [dict(font=font_name(m['font']), sample=m['sample'], verdict=m['verdict'], presets=m.get('presets', [])[:3]) for m in E.get(k, {}).get('matches', [])]
     seen = {(m['font'], m['sample']) for m in sfm}
     sfm += [m for m in KIT.get(g, []) if (m['font'], m['sample']) not in seen]
+    REF = ("Bill90's SoundFont", 'ColomboGMGS2 v11.6')   # the two GS reference fonts stay in the short list
+    sfm.sort(key=lambda m: (not m['verdict'].startswith(FIRM), m['font'] not in REF))   # firm matches first, the reference fonts first among equals
     rows[k] = dict(label=CL[g]['label'], schioeler_games=len(CL[g]['games']), first_use=c.get('first_use'),
                    status=cur['status'], product=cur.get('product'), preset=cur.get('preset'), confidence=cur.get('confidence'),
                    reading=cur['summary'],

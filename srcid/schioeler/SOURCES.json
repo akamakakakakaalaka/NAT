@@ -108,6 +108,15 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Roland Cel Harp C#6",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Orchestral Harp / Orchestral Harp8 72-75",
+      "0:46 Orchestral Harp / Orchestral Harp9 72-75"
+     ]
+    },
+    {
      "font": "musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”",
      "sample": "222R",
      "verdict": "same recording, with differences",
@@ -134,6 +143,15 @@
      ]
     },
     {
+     "font": "musical-artifacts #6799 “MySims (Nintendo DS) Soundfonts and MIDIs”",
+     "sample": "Sample 3",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:2 Instr bnk 0 num 2 / Instr bnk 0 num 2 49-127",
+      "0:4 Instr bnk 0 num 4 / Instr bnk 0 num 4 49-127"
+     ]
+    },
+    {
      "font": "Internet Archive winamp-plugins / FluidR3_GM.sf2",
      "sample": "Harp C#5(R)",
      "verdict": "same recording, with differences",
@@ -151,15 +169,6 @@
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75"
-     ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Roland Cel Harp C#6",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:46 Orchestral Harp / Orchestral Harp8 72-75",
-      "0:46 Orchestral Harp / Orchestral Harp9 72-75"
      ]
     },
     {
@@ -185,16 +194,6 @@
      "verdict": "same recording, with differences",
      "presets": [
       "0:46 Orchestral Harp / Orchestral Harp 71-74"
-     ]
-    },
-    {
-     "font": "Internet Archive winamp-plugins / FluidR3_GM.sf2",
-     "sample": "Harp C#5(L)",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:46 Harp / Orchestral Harp 72-75",
-      "0:46 Harp / Orchestral Harp 72-75",
-      "0:46 Harp / Orchestral Harp 72-75"
      ]
     }
    ]
@@ -236,6 +235,16 @@
    "copies": 114,
    "dropped_copies": [],
    "soundfont_matches": [
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "D#4 Open High Conga",
+     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "presets": [
+      "128:0 STANDARD(GS) / GM_GS-0 A 63-63",
+      "128:0 STANDARD(GS) / GM_GS-0 A 64-64",
+      "128:8 ROOM(GS) / GM_GS-8 63-63"
+     ]
+    },
     {
      "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
      "sample": "Sample 12",
@@ -281,16 +290,6 @@
      "presets": [
       "128:8 Hyper Room / Hiper KIT 63-63",
       "128:0 Hyper Kit / Hiper KIT 63-63"
-     ]
-    },
-    {
-     "font": "Bill90's SoundFont",
-     "sample": "D#4 Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 76% of th",
-     "presets": [
-      "128:0 STANDARD(GS) / GM_GS-0 A 63-63",
-      "128:0 STANDARD(GS) / GM_GS-0 A 64-64",
-      "128:8 ROOM(GS) / GM_GS-8 63-63"
      ]
     },
     {
@@ -348,7 +347,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 17 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 21 more"
     },
     {
      "recordings": 2,
@@ -431,19 +430,29 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
-     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
-     "sample": "Sample 5",
-     "verdict": "identical",
-     "presets": [
-      "0:0 Instrument 0 / layer 1 77-127"
-     ]
-    },
-    {
      "font": "Bill90's SoundFont",
      "sample": "77=Open Low Conga",
      "verdict": "identical",
      "presets": [
       "128:49 ETHNIC(88) / ETHNIC A 77-77"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Open Low Conga",
+     "verdict": "same recording, with differences (candidate covers 89% of th",
+     "presets": [
+      "126:2 GS Standard SC55 / DK-StanSC55 64-64",
+      "128:2 Standard SC55 / DK-StanSC55 64-64",
+      "127:2 XG Standard SC55 / DK-StanSC55 64-64"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 5",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 77-127"
      ]
     },
     {
@@ -507,14 +516,6 @@
      "presets": [
       "128:0 Standard 1 / NrmBtl-DRUM 63-63",
       "128:0 Standard 1 / NrmBtl-DRUM 64-64"
-     ]
-    },
-    {
-     "font": "Internet Archive soundfont_202105 / MickeysSpeedway.sf2",
-     "sample": "Instr_04_Smp_13",
-     "verdict": "identical",
-     "presets": [
-      "0:4 Drum Kit 2 / Instr_04 64-64"
      ]
     }
    ],
@@ -1037,14 +1038,6 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
-     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
-     "sample": "Sample 9",
-     "verdict": "same recording, with differences (candidate covers 82% of th",
-     "presets": [
-      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
-     ]
-    },
-    {
      "font": "Bill90's SoundFont",
      "sample": "D4 Mute High Conga",
      "verdict": "same recording, with differences (candidate covers 81% of th",
@@ -1052,6 +1045,34 @@
       "128:0 STANDARD(GS) / GM_GS-0 A 62-62",
       "128:8 ROOM(GS) / GM_GS-8 62-62",
       "128:1 STANDARD2(88) / GM_GS-1 62-62"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences (candidate covers 86% of th",
+     "presets": [
+      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
+      "128:3 Standard MT-32 / DK-StanMT32 62-62",
+      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Mute High Conga",
+     "verdict": "same recording, with differences (candidate covers 34% of th",
+     "presets": [
+      "126:2 GS Standard SC55 / DK-StanSC55 62-62",
+      "128:2 Standard SC55 / DK-StanSC55 62-62",
+      "127:2 XG Standard SC55 / DK-StanSC55 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 9",
+     "verdict": "same recording, with differences (candidate covers 82% of th",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
      ]
     },
     {
@@ -1083,16 +1104,6 @@
      ]
     },
     {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Conga High Muted",
-     "verdict": "same recording, with differences (candidate covers 86% of th",
-     "presets": [
-      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
-      "128:3 Standard MT-32 / DK-StanMT32 62-62",
-      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
-     ]
-    },
-    {
      "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
      "sample": "Conga High muted2",
      "verdict": "same recording, with differences (candidate covers 85% of th",
@@ -1115,14 +1126,6 @@
      "sample": "Conga Mute",
      "verdict": "same recording, with differences",
      "presets": []
-    },
-    {
-     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
-     "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 59% of th",
-     "presets": [
-      "0:25 Bongo 1 / zzBongo1 0-127"
-     ]
     }
    ]
   },
@@ -1179,14 +1182,6 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
-     "font": "musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”",
-     "sample": "003137",
-     "verdict": "identical",
-     "presets": [
-      "1:1 000:007 Clav. / 000312 63-66"
-     ]
-    },
-    {
      "font": "Bill90's SoundFont",
      "sample": "007 Clav. 63e",
      "verdict": "identical",
@@ -1194,6 +1189,14 @@
       "19:84 5th DecaSync / 007 Clav. A A A A AD 58-68",
       "17:7 Phase Clav / 007 Clav. A A A A AA 58-68",
       "17:7 Phase Clav / 007 Clav. A A A A AB 58-68"
+     ]
+    },
+    {
+     "font": "musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”",
+     "sample": "003137",
+     "verdict": "identical",
+     "presets": [
+      "1:1 000:007 Clav. / 000312 63-66"
      ]
     },
     {
@@ -1298,6 +1301,24 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Tabla Na",
+     "verdict": "identical",
+     "presets": [
+      "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
+      "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
+      "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "58=Tabla Na",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 ETHNIC(88) / ETHNIC A 58-58"
+     ]
+    },
+    {
      "font": "musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”",
      "sample": "SMT1_Dream2",
      "verdict": "identical",
@@ -1313,16 +1334,6 @@
      "verdict": "identical",
      "presets": [
       "0:18 Kalimba / Kalimba 0-127"
-     ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Tabla Na",
-     "verdict": "identical",
-     "presets": [
-      "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
-      "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
-      "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58"
      ]
     },
     {
@@ -1363,14 +1374,6 @@
      "verdict": "identical",
      "presets": [
       "0:1 Instrument 1 / layer 1 58-58"
-     ]
-    },
-    {
-     "font": "Bill90's SoundFont",
-     "sample": "58=Tabla Na",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:49 ETHNIC(88) / ETHNIC A 58-58"
      ]
     },
     {
@@ -1705,6 +1708,16 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
+     "font": "Bill90's SoundFont",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "presets": [
+      "9:11 Vibraphones / Vibraphone A A A 58-70",
+      "9:11 Vibraphones / Vibraphone A A A B 58-70",
+      "9:98 Digi Bells / Vibraphone A B 58-70"
+     ]
+    },
+    {
      "font": "Internet Archive scc1t2 / Scc1t2.sf2",
      "sample": "VIBE_64A",
      "verdict": "probably same recording, altered (candidate covers 73% of th",
@@ -1721,16 +1734,6 @@
       "0:11 Vibraphone / Vibraphone 58-70",
       "0:11 Vibraphone / Vibraphone 58-70",
       "8:11 Wibraphone / Wibraphone 58-70"
-     ]
-    },
-    {
-     "font": "Bill90's SoundFont",
-     "sample": "VIBE_64A",
-     "verdict": "probably same recording, altered (candidate covers 73% of th",
-     "presets": [
-      "9:11 Vibraphones / Vibraphone A A A 58-70",
-      "9:11 Vibraphones / Vibraphone A A A B 58-70",
-      "9:98 Digi Bells / Vibraphone A B 58-70"
      ]
     },
     {
@@ -1831,20 +1834,20 @@
    ],
    "soundfont_matches": [
     {
-     "font": "musical-artifacts #544 “Every Video Game Soundfont i made!”",
-     "sample": "046",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:13 Xylophone / Xylophone 0-127"
-     ]
-    },
-    {
      "font": "Bill90's SoundFont",
      "sample": "XYLO_72",
      "verdict": "same recording, with differences (candidate covers 42% of th",
      "presets": [
       "1:11 Hard Vibe / Xylophone A A 0-88",
       "1:106 Tsugaru / Xylophone A A A A 0-88"
+     ]
+    },
+    {
+     "font": "musical-artifacts #544 “Every Video Game Soundfont i made!”",
+     "sample": "046",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:13 Xylophone / Xylophone 0-127"
      ]
     },
     {
@@ -2010,6 +2013,16 @@
      ]
     },
     {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Slap(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:53 Dholki 126 / DK-XGTech 25-25",
+      "127:53 Dholki 127 / DK-XGTech 25-25",
+      "127:61 Garage Drums 127 / DK-XGRock 25-25"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D6 Brush Slap1",
      "verdict": "identical",
@@ -2072,14 +2085,6 @@
     },
     {
      "font": "Internet Archive winamp-plugins / Musica_Theoria_v2_(GM).sf2",
-     "sample": "BrushSlap [Br] -SC88",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:40 Brush [SC-55] / Brush 39-39"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/Musica Theoria.sf2",
      "sample": "BrushSlap [Br] -SC88",
      "verdict": "same recording, with differences",
      "presets": [
@@ -2190,6 +2195,15 @@
      ]
     },
     {
+     "font": "Bill90's SoundFont",
+     "sample": "57=High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "128:52 ASIA(88pro) / ASIA D 57-57",
+      "128:49 ETHNIC(88) / ETHNIC A 42-42"
+     ]
+    },
+    {
      "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
      "sample": "High Kotsuzumi",
      "verdict": "identical",
@@ -2203,15 +2217,6 @@
      "verdict": "identical",
      "presets": [
       "128:49 ETHNIC / ETHNIC by ThomashLe 42-42"
-     ]
-    },
-    {
-     "font": "Bill90's SoundFont",
-     "sample": "57=High Kotsuzumi",
-     "verdict": "identical",
-     "presets": [
-      "128:52 ASIA(88pro) / ASIA D 57-57",
-      "128:49 ETHNIC(88) / ETHNIC A 42-42"
      ]
     },
     {
@@ -2293,19 +2298,19 @@
      ]
     },
     {
-     "font": "Hugging Face 1qh/soundfonts4u-clean/Flute.sf2",
-     "sample": "074 Recorder 086L",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "11:31 RecorderOpen / 074 Recorder 97-127"
-     ]
-    },
-    {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Recorder98R",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
       "0:74 Recorder / RecorderOrpheus1 97-127"
+     ]
+    },
+    {
+     "font": "Hugging Face 1qh/soundfonts4u-clean/Flute.sf2",
+     "sample": "074 Recorder 086L",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "11:31 RecorderOpen / 074 Recorder 97-127"
      ]
     },
     {
@@ -2341,20 +2346,19 @@
      ]
     },
     {
-     "font": "musical-artifacts #6674 “Animal Crossing City Folk (Nintendo Wii) Soundfonts”",
-     "sample": "Sample_0001",
+     "font": "Hugging Face NewTab/soundfonts/OPL-3_FM_128M.sf2",
+     "sample": "044_15",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
-      "0:0 Instr bnk0 num0 / Instr bnk0 num0 74-80",
-      "0:13 Instr bnk0 num13 / Instr bnk0 num13 74-80"
+      "0:44 044 / 044 106-127"
      ]
     },
     {
-     "font": "Internet Archive winamp-plugins / tgsf21x.sf2",
-     "sample": "OBOE D5       10",
+     "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
+     "sample": "000356",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
-      "0:68 OBOE W/VIBRATO / OBOE W/VIBRATO 84-88"
+      "0:68 oboe / oboe1 84-88"
      ]
     }
    ]
@@ -2612,6 +2616,16 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
+      "128:3 Standard MT-32 / DK-StanMT32 62-62",
+      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
      "sample": "CONGA1",
      "verdict": "identical",
@@ -2625,16 +2639,6 @@
      "verdict": "same recording, with differences",
      "presets": [
       "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
-     ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Conga High Muted",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
-      "128:3 Standard MT-32 / DK-StanMT32 62-62",
-      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
      ]
     },
     {
@@ -2686,11 +2690,13 @@
      "presets": []
     },
     {
-     "font": "musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”",
-     "sample": "Sample @0x1ad0e4",
-     "verdict": "probably same recording, altered (candidate covers 84% of th",
+     "font": "musical-artifacts #6802 “WarioWare - Touched! (Nintendo DS) Soundfonts and MIDIs”",
+     "sample": "Sample 7",
+     "verdict": "probably same recording, altered",
      "presets": [
-      "128:0 Drum Kit / 0xf3a9c EveryKeySpli 62-62"
+      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 51-51",
+      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 52-52",
+      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 53-53"
      ]
     }
    ]
@@ -2721,16 +2727,6 @@
      "via": "kit pass"
     },
     {
-     "font": "Bill90's SoundFont",
-     "sample": "E6 Brush Slap3",
-     "verdict": "probably same recording, altered (candidate covers 46% of the sample)",
-     "presets": [
-      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 104-104",
-      "128:40 BRUSH(GS) / Full Drm GS3 A 104-104"
-     ],
-     "via": "kit pass"
-    },
-    {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Brush Slap(R)",
      "verdict": "same recording, with differences",
@@ -2749,6 +2745,16 @@
       "128:32 Jazz 1 / DK-GSSnarePB 102-102",
       "128:32 Jazz 1 / DK-GSSnarePB 103-103",
       "128:33 Jazz 2 / DK-GSSnarePB 102-102"
+     ],
+     "via": "kit pass"
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "E6 Brush Slap3",
+     "verdict": "probably same recording, altered (candidate covers 46% of the sample)",
+     "presets": [
+      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 104-104",
+      "128:40 BRUSH(GS) / Full Drm GS3 A 104-104"
      ],
      "via": "kit pass"
     }
@@ -2968,30 +2974,6 @@
    "dropped_copies": [],
    "soundfont_matches": [
     {
-     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
-     "sample": "Sample 1",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:0 Instrument 0 / layer 1 37-38"
-     ]
-    },
-    {
-     "font": "musical-artifacts #6004 “Mario Artist: Paint Studio SoundFonts”",
-     "sample": "Instr_00_Smp_00",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:0 Instr_00 / Instr_00 0-127"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2",
-     "sample": "G_BRUSHTAP",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:40 BRUSH / BRUSH 38-38"
-     ]
-    },
-    {
      "font": "ColomboGMGS2 v11.6",
      "sample": "Brush Tab(R)",
      "verdict": "same recording, with differences",
@@ -3023,6 +3005,30 @@
       "128:40 BRUSH(GS) / GM_GS-40 A 38-38"
      ],
      "via": "kit pass"
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 1",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 37-38"
+     ]
+    },
+    {
+     "font": "musical-artifacts #6004 “Mario Artist: Paint Studio SoundFonts”",
+     "sample": "Instr_00_Smp_00",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instr_00 / Instr_00 0-127"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2",
+     "sample": "G_BRUSHTAP",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 BRUSH / BRUSH 38-38"
+     ]
     }
    ]
   }
