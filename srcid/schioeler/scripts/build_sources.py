@@ -17,6 +17,10 @@ def font_name(f):
         p = f[3:].split('/'); return f"Internet Archive {p[0]} / {p[-1]}"
     return {"Bill90's SoundFont.sf2": "Bill90's SoundFont", 'ColomboGMGS2.sf2': 'ColomboGMGS2 v11.6'}.get(f, f)
 
+# SoundFonts ripped from Schiøler's own games hold his samples, so they are not sources (Crash Fusion is Crash Purple's European title)
+OWN = ('/[GBA] Crash Bandicoot Fusion/', '/[GBA] Crash Nitro Kart/')
+def own(f): return any(x in f for x in OWN)
+
 # kit pass (every drum-kit sample of the two GS reference fonts)
 KIT = collections.defaultdict(list)
 if os.path.exists('deep/kit_gs.jsonl'):
@@ -56,7 +60,7 @@ CUR = {
  6: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Open High Conga (note 63), main recording', confidence='strong',
     summary='bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group\'s games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to "D#4 Open High Conga" in Bill90\'s SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it "OHICONGA", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group\'s longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster\'s Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23); *The King of Fighters \'97* (Neo Geo, 1997) also holds the main recording (fine detail 0.93). The sheet credits two of Schiøler\'s own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA).'),
  8: dict(status='none', summary='No copy in any game rip, SoundFont or GS kit.'),
- 9: dict(status='none', summary='The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy.'),
+ 9: dict(status='none', summary='The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy: the only SoundFont that holds it (an edit with a shorter tail) is ripped from Schiøler\'s own *Crash Bandicoot Fusion* (*Crash Purple*, 2004).'),
  10: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Low Conga (note 64)', confidence='strong',
     summary='Identical to the low conga in Bill90\'s SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB ("LOWCONGA", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2\'s "Open Low Conga" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets, but those games (and *Tak*, *That\'s So Raven 2*, *everGirl*) hold a **different** low conga under this group: its closest GS kit sample is the Open Low Conga, and the fine detail does not line up (0.07-0.11). Two more recordings sit in the group (*Brother Bear* / *Lion King 1½*, and *The Cat in the Hat*). The SC-55 Low Conga trace holds for the main recording (7 games: *Madagascar*, *Over the Hedge*, *The Ant Bully*, *Bruce Lee* and others).'),
  12: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Side Stick (note 37)', confidence='strong',
@@ -114,7 +118,7 @@ for g in range(81):
     e = val[0] if val else None
     f = next((x for x in val if x['verdict'].startswith(FIRM)), None)
     cur = CUR.get(g) or dict(status='none', summary='No copy in any game rip or SoundFont.')
-    sfm = [dict(font=font_name(m['font']), sample=m['sample'], verdict=m['verdict'], presets=m.get('presets', [])[:3]) for m in E.get(k, {}).get('matches', [])]
+    sfm = [dict(font=font_name(m['font']), sample=m['sample'], verdict=m['verdict'], presets=m.get('presets', [])[:3]) for m in E.get(k, {}).get('matches', []) if not own(m['font'])]
     seen = {(m['font'], m['sample']) for m in sfm}
     sfm += [m for m in KIT.get(g, []) if (m['font'], m['sample']) not in seen]
     REF = ("Bill90's SoundFont", 'ColomboGMGS2 v11.6')   # the two GS reference fonts stay in the short list
@@ -167,7 +171,7 @@ for g in sorted({k[0] for k in PAIRS}):
     for hs in sorted(sub.values(), key=lambda v: -sum(len(M[h]['games']) for h in v)):
         note = next((MIXNOTE[(g, h[:6])] for h in hs if (g, h[:6]) in MIXNOTE), None)
         sfx = [m for h in hs for i in NEWT.get(h, []) for m in E.get(f'G{i}', {}).get('matches', [])
-               if m['verdict'].startswith(('identical', 'same'))]
+               if m['verdict'].startswith(('identical', 'same')) and not own(m['font'])]
         if sfx:
             seen_s = set(); lab = []
             for m in sfx:
@@ -206,7 +210,8 @@ L = ['# Source products for the 81 shared sample groups', '',
      'or more against a group went through the same deep same-recording check as the game copies. Fonts checked: '
      "Bill90's SoundFont and ColomboGMGS2 (both built from GS sound sets), then freely distributed fonts from Hugging "
      'Face, musical-artifacts.com and the Internet Archive (game rips and free banks; dumps of commercial instruments and '
-     'sample libraries were left out). A second pass compared every drum-kit sample of the two GS fonts with the drum '
+     'sample libraries were left out). Fonts ripped from Schiøler\u2019s own games (*Crash Bandicoot Fusion*, which is '
+     '*Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed. A second pass compared every drum-kit sample of the two GS fonts with the drum '
      'groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate).',
      '3. **Sheet credits**: where a game whose rip holds the same recording is credited in the VGM Sound Sources sheet with '
      'a fitting preset, that preset is named, and the credit has to agree with the SoundFont labels and with the dates.',

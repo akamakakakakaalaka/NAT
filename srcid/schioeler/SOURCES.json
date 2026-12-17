@@ -170,6 +170,16 @@
      ]
     },
     {
+     "font": "Internet Archive fluid-r-3-gm-gs-balanced-v-9 / FluidR3_GM_GS_Balanced_v10.sf2",
+     "sample": "Harp C#5(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GalaxyStars GM-GS-88-MT.sf2",
      "sample": "Harp C#5(R)",
      "verdict": "same recording, with differences",
@@ -186,14 +196,6 @@
      "presets": [
       "0:46 Orchestral Harp / Orchestral Harp8 72-75",
       "0:46 Orchestral Harp / Orchestral Harp9 72-75"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/Unison.SF2",
-     "sample": "charpc#51",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:46 HARP / HARP 72-75"
      ]
     }
    ]
@@ -349,7 +351,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 33 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 37 more"
     },
     {
      "recordings": 2,
@@ -402,7 +404,7 @@
    "product": null,
    "preset": null,
    "confidence": null,
-   "reading": "The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy.",
+   "reading": "The same recording as the SpongeBob Movie marimba (SBM #20; fine detail 0.87-0.92), which the SpongeBob study could not trace either: a hard-mallet bar with 3:1 partials, a xylophone-like tone. It is not the E-MU Proteus/1 marimba that the sheet credits on the home-console *Crash Nitro Kart* (2003), whose GBA version uses this group: the Proteus marimba in the *Super Mario Kart* rips is a different recording. No other copy: the only SoundFont that holds it (an edit with a shorter tail) is ripped from Schiøler's own *Crash Bandicoot Fusion* (*Crash Purple*, 2004).",
    "earliest_copy": null,
    "earliest_firm_copy": null,
    "copies": 0,
@@ -494,6 +496,15 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/Timbres Of Heaven GM_GS_XG_SFX V 3.4 Final.sf2",
+     "sample": "Low Conga",
+     "verdict": "identical",
+     "presets": [
+      "128:26 TR-909 Elec. Kit / TR-909 SC-88P 64-64",
+      "128:26 TR-909 Elec. Kit / TR-909 SC-88P 64-64"
+     ]
+    },
+    {
      "font": "Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2",
      "sample": "Instr_0D_Smp_0E",
      "verdict": "identical",
@@ -509,15 +520,6 @@
      "verdict": "identical",
      "presets": [
       "0:4 Instr bnk0 num4 / Instr bnk0 num4 65-65"
-     ]
-    },
-    {
-     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
-     "sample": "Instr_17_Smp_06",
-     "verdict": "identical",
-     "presets": [
-      "128:0 Standard 1 / NrmBtl-DRUM 63-63",
-      "128:0 Standard 1 / NrmBtl-DRUM 64-64"
      ]
     }
    ],
@@ -1704,6 +1706,14 @@
       "126:4 GS Standard 1 / DK-GSKickSet-ACO 6-6",
       "126:6 GS Ambient / DK-GSKickSet-ACO 6-6",
       "126:2 GS Standard SC55 / DK-GSKickSet-ACO 6-6"
+     ]
+    },
+    {
+     "font": "musical-artifacts #7671 “Dora Puppy DS SoundFonts Collection (Including Prototype)”",
+     "sample": "Sample 6",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:127 Instr bnk 0 num 127 / Instr bnk 0 num 127 48-48"
      ]
     },
     {
