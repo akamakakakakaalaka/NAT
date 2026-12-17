@@ -137,11 +137,11 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 | 1 | 1 | Disney's Brother Bear |  | untraced |
 | 1 | 1 | Disney's The Lion King 1½ |  | untraced |
 | 1 | 1 | X2- Wolverine's Revenge |  | untraced |
-| 1 | 1 | X2- Wolverine's Revenge |  | untraced |
+| 1 | 1 | X2- Wolverine's Revenge |  | SC-88 ETHNIC kit Wadaiko Rim (note 37; SC-88 Pro ASIA kit note 51): same recording as Bill90’s "51=Wadaiko Rim", fine detail 0.97 |
 | 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
 | 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
 | 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
-| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | untraced |
+| 1 | 1 | Codename- Kids Next Door – Operation- S.O.D.A. |  | GS Mute High Conga (note 62), the recording of G0028 / G0070: same recording as Bill90’s and ColomboGMGS2’s, fine detail 0.88-0.91 |
 | 1 | 1 | Madagascar |  | untraced |
 | 1 | 1 | Shrek the Third |  | untraced |
 
@@ -193,7 +193,7 @@ SoundFont matches:
 
 ### G0006 bongo3
 
-bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group's games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to "D#4 Open High Conga" in Bill90's SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it "OHICONGA", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group's longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster's Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23). The sheet credits two of Schiøler's own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA).
+bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group's games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to "D#4 Open High Conga" in Bill90's SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it "OHICONGA", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group's longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster's Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23); *The King of Fighters '97* (Neo Geo, 1997) also holds the main recording (fine detail 0.93). The sheet credits two of Schiøler's own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA).
 
 SoundFont matches of the group’s longest member:
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 12”, probably same recording, altered (candidate covers 76% of th (used in 0:4 Instrument 4 / layer 1 0-63)
@@ -455,7 +455,7 @@ Four recordings share this group. The main one, Barbie's "ice1" (in *Barbie as t
 
 ### G0036 Wave 3
 
-Not a shared recording: eleven different sounds from seven games (a *Jazz Jackrabbit* tone, synth tones and noise hits in *Brother Bear*, *Lion King 1½*, *X2*, *Codename: Kids Next Door*, *Madagascar*, *Shrek the Third*) were put in one group by the first clustering. Checked pairwise, no two are the same recording. No copy of any of them.
+Not a shared recording: eleven different sounds from seven games (a *Jazz Jackrabbit* tone, synth tones and noise hits in *Brother Bear*, *Lion King 1½*, *X2*, *Codename: Kids Next Door*, *Madagascar*, *Shrek the Third*) were put in one group by the first clustering. Checked pairwise, no two are the same recording. Two of the noise hits are Roland kit sounds: the *X2* one is the SC-88 ETHNIC Wadaiko Rim (same recording as Bill90's "51=Wadaiko Rim", fine detail 0.97) and the *Kids Next Door* one is the GS Mute High Conga of G0028 / G0070 (0.88-0.91). The rest have no copy.
 
 ### G0071 Clean Guitar
 
