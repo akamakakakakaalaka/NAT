@@ -1,7 +1,7 @@
 """Merge SoundFont deep-check positives per target group, with the presets/kits that use each matching sample, product hints
 read from sample/preset names, and (for game-rip fonts) the products the VGM Sound Sources sheet credits that game with.
 usage: python3 sf_evidence.py  -> sf_evidence.json"""
-import json, glob, re, os, sys, collections, numpy as np
+import json, glob, re, os, sys, collections, urllib.parse, numpy as np
 sys.path.insert(0, '.'); sys.path.insert(0, '../ms')
 POS = ('identical', 'same', 'probably')
 # weak matches kept because a control check (name_check.py against every sample of that instrument family in the two GS fonts) put them first
@@ -10,6 +10,12 @@ CONTROLLED = {(45, 'VIBE_64A'), (65, 'SC88 FrHorns F#2m')}
 # the same Doom.sf2 (choir, bass) scored as high or higher (control_1436.jsonl). FM-PCM GM's "Organ1" scored 0.81, below those
 # sines, and its odd harmonics are 20-39 dB stronger than the target's, so it is one too
 REJECTED = {(1436, 'MUS082_6'), (1436, 'Organ1')}
+# fonts built from FM (synth) renders count only through their PCM samples: fm_check.py measures each sample, and a match
+# is kept only if its sample is a 'recording' or 'aperiodic' (drum, noise); synthetic, borderline and unmeasurably short ones are left out
+FM = json.load(open('fm_fonts.json')) if os.path.exists('fm_fonts.json') else {}
+def fm_render(fname, smp):
+    f = FM.get(urllib.parse.unquote(fname))
+    return f is not None and f['samples'].get(smp, {}).get('cls') not in ('recording', 'aperiodic')
 LABELS = {int(os.path.basename(f).split('_')[0]): os.path.basename(f).split('_', 1)[1][:-4] for f in glob.glob('sbm/[0-7][0-9]_*.wav') + glob.glob('sbm/80_*.wav') + glob.glob('sbm/143[3-9]_*.wav')}
 HINT = [(r'(?i)sc-?8850|8850', 'Roland SC-8850'), (r'(?i)sc-?8820|8820', 'Roland SC-8820'), (r'(?i)sc-?88 ?pro|88 ?pro', 'Roland SC-88 Pro'),
         (r'(?i)sc-?88(?!\d)|\(88\)', 'Roland SC-88'), (r'(?i)sc-?55|\bgs\b', 'Roland SC-55 / GS'), (r'(?i)mt-?32|cm-?32|cm-?64', 'Roland MT-32/CM-32L'),
@@ -50,6 +56,7 @@ for f in glob.glob('deep/sf2_*.jsonl'):
         if (r['target'], r['sample']) in REJECTED: continue
         if r['verdict'].startswith('probably') and (r.get('detail') or 0) < 0.75 and (r['target'], r['sample']) not in CONTROLLED: continue   # weak 'probably' matches are look-alikes (same rule as the kit pass)
         aid = r.get('aid'); font = (aid or os.path.basename(LOCAL.get(f, f))); fname = font.split('/')[-1]
+        if fm_render(fname, r['sample']) or fm_render(os.path.basename(r.get('file') or ''), r['sample']): continue
         u = lu.get(r['sample'], []) if lu is not None else uses.get((aid, r['file'], r['sample']), [])
         c = [x for k, v in cred.items() if k in (fname, re.sub(r'\.sf[23]$', '', fname)) for x in v]
         E[r['target']].append(dict(font=font, sample=r['sample'], verdict=r['verdict'], scan=r.get('scan_score'), presets=u,
