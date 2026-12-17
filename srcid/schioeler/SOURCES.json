@@ -135,6 +135,14 @@
      ]
     },
     {
+     "font": "Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2",
+     "sample": "Instr_09_Smp_00",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "17:46 Mario's Harp / MarioHome-Harp 0-127"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Fairy Tale.sf2",
      "sample": "Harp A4L",
      "verdict": "same recording, with differences",
@@ -187,15 +195,6 @@
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75"
-     ]
-    },
-    {
-     "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
-     "sample": "Roland Cel Harp C#6",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:46 Orchestral Harp / Orchestral Harp8 72-75",
-      "0:46 Orchestral Harp / Orchestral Harp9 72-75"
      ]
     }
    ]
@@ -351,7 +350,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 37 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 40 more"
     },
     {
      "recordings": 2,
@@ -627,6 +626,15 @@
      ]
     },
     {
+     "font": "Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2",
+     "sample": "BANK_03_INSTR_000C_S",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:1 General Percussion / General Percussion 37-37",
+      "128:2 Powerful Percussion / Powerful Percussion 37-37"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
      "sample": "Side Stick",
      "verdict": "same recording, with differences",
@@ -694,16 +702,6 @@
      "sample": "Met Click 1",
      "verdict": "same recording, with differences (candidate covers 79% of th",
      "presets": []
-    },
-    {
-     "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
-     "sample": "SIDE_60",
-     "verdict": "same recording, with differences (candidate covers 75% of th",
-     "presets": [
-      "128:0 Standard / Standard 33-33",
-      "128:0 Standard / Standard 37-37",
-      "128:8 Room / Room 33-33"
-     ]
     }
    ]
   },
@@ -806,40 +804,6 @@
       "127:3 Elec Piano1 / ST.SoftEP 66-88",
       "0:4 FM-EP 1 / ST.SoftEP 66-88"
      ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
-     "sample": "000318",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "8:19 church organa / pipe organ #3 0-60",
-      "8:19 church organa / pipe organ #3 42-48",
-      "8:19 church organa / pipe organ #3 61-72"
-     ]
-    },
-    {
-     "font": "musical-artifacts #6830 “Wii Music (Nintendo Wii) Soundfonts ripped from BRSAR”",
-     "sample": "Sample_0014",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:5 Instr bnk0 num5 / Instr bnk0 num5 76-81"
-     ]
-    },
-    {
-     "font": "musical-artifacts #15 “OPL-3 FM 128M Soundfont”",
-     "sample": "070_15",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:70 070 / 070 106-127"
-     ]
-    },
-    {
-     "font": "Internet Archive retro-game-soundfonts / SNK Neo Geo (OPL3 FM).sf2",
-     "sample": "070_15",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:70 070 / 070 106-127"
-     ]
     }
    ]
   },
@@ -880,6 +844,14 @@
    "copies": 0,
    "dropped_copies": [],
    "soundfont_matches": [
+    {
+     "font": "Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2",
+     "sample": "Instr_06_Smp_04",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "19:18 Goomba Rock Organ / GmbVilg-RkOrg 0-127"
+     ]
+    },
     {
      "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
      "sample": "Instr_06_Smp_04",
@@ -1126,6 +1098,22 @@
      ]
     },
     {
+     "font": "musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”",
+     "sample": "Sample 2",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”",
+     "sample": "Sample 0",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
      "sample": "CONGA1",
      "verdict": "same recording, with differences (candidate covers 74% of th",
@@ -1149,26 +1137,6 @@
       "128:34 Conga 1 / d62_conga1 0-127",
       "128:0 Standard Drum Kit / Drum Kit Global 62-62",
       "128:1 Power Drum Kit / Drum Kit Global 62-62"
-     ]
-    },
-    {
-     "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
-     "sample": "62_conga1",
-     "verdict": "same recording, with differences (candidate covers 55% of th",
-     "presets": [
-      "128:34 Conga 1 / d62_conga1 0-127",
-      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
-      "128:1 Power Drum Kit / Drum Kit Global 62-62"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
-     "sample": "Conga High muted2",
-     "verdict": "same recording, with differences (candidate covers 85% of th",
-     "presets": [
-      "127:48 Orchestra[PART3] / Standard22 62-62",
-      "127:48 Orchestra[PART3] / Standard22 62-62",
-      "127:48 Orchestra[PART3] / Standard22 62-62"
      ]
     }
    ]
@@ -1288,24 +1256,7 @@
    "earliest_firm_copy": null,
    "copies": 4,
    "dropped_copies": [],
-   "soundfont_matches": [
-    {
-     "font": "Internet Archive midimusicbackup04132023file / Pokemon_Stadium_2.sf2",
-     "sample": "FrenchHornLow",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "0:60 French Horn / French Horn 0-70"
-     ]
-    },
-    {
-     "font": "musical-artifacts #6767 “Rhythm Heaven Fever (Nintendo Wii) Soundfonts”",
-     "sample": "Sample_0017",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "0:7 Instr bnk0 num7 / Instr bnk0 num7 58-127"
-     ]
-    }
-   ]
+   "soundfont_matches": []
   },
   "G0033": {
    "label": "Synth Strings",
@@ -1715,22 +1666,6 @@
      "presets": [
       "0:127 Instr bnk 0 num 127 / Instr bnk 0 num 127 48-48"
      ]
-    },
-    {
-     "font": "musical-artifacts #6838 “Wii Fit (Nintendo Wii) Soundfonts ripped from BRSAR”",
-     "sample": "Sample_0011",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "0:8 Instr bnk0 num8 / Instr bnk0 num8 60-60"
-     ]
-    },
-    {
-     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Wii_Fit_Plus_SF_2.0.sf2",
-     "sample": "Sample_0068",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "0:80 Drums 2 / Drums 2 51-62"
-     ]
     }
    ]
   },
@@ -1756,8 +1691,8 @@
    "status": "product",
    "product": "Roland GS sound set (SOUND Canvas line)",
    "preset": "Vibraphone",
-   "confidence": "probable",
-   "reading": "Probably the same recording as \"VIBE_64A\", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set. The recording is a vibraphone, not a glockenspiel. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.",
+   "confidence": "weak",
+   "reading": "Probably the same recording as \"VIBE_64A\", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set (fine detail 0.62). The recording is a vibraphone, not a glockenspiel. A control check compared the group with all 176 bell, chime, vibraphone, celesta, glockenspiel, xylophone and marimba samples in Bill90's and ColomboGMGS2's fonts: VIBE_64A came first, but only just ahead of ColomboGMGS2's celesta (0.51) and the same set's other vibraphone sample, \"VIBE_A0A\" (0.44), so the match is weak. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.",
    "earliest_copy": {
     "date": "1998-02-26",
     "game": "''Butagee'' de Iin Janai (PS1)",
@@ -2356,70 +2291,6 @@
      "presets": [
       "0:82 Sine Wave / Sine Wave 0-127"
      ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Recorder98R",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:74 Recorder / RecorderOrpheus1 97-127"
-     ]
-    },
-    {
-     "font": "Hugging Face 1qh/soundfonts4u-clean/Flute.sf2",
-     "sample": "074 Recorder 086L",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "11:31 RecorderOpen / 074 Recorder 97-127"
-     ]
-    },
-    {
-     "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
-     "sample": "Piccolo 7",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:72 Piccolo / Piccolo 99-127"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
-     "sample": "Piccol-7",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:72 Piccolo / PICCOLO 99-127"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/Jnsgm2.sf2",
-     "sample": "Piccolo 6",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:72 Piccolo / Piccolo 99-127"
-     ]
-    },
-    {
-     "font": "musical-artifacts #15 “OPL-3 FM 128M Soundfont”",
-     "sample": "044_15",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:44 044 / 044 106-127"
-     ]
-    },
-    {
-     "font": "Internet Archive retro-game-soundfonts / SNK Neo Geo (OPL3 FM).sf2",
-     "sample": "044_15",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:44 044 / 044 106-127"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/OPL-3_FM_128M.sf2",
-     "sample": "044_15",
-     "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": [
-      "0:44 044 / 044 106-127"
-     ]
     }
    ]
   },
@@ -2491,7 +2362,7 @@
    "product": "Roland SOUND Canvas SC-88 (1994)",
    "preset": "French Horns",
    "confidence": "weak",
-   "reading": "Probably the same recording as Bill90's \"SC88 FrHorns\" (French Horns, note range 53–58). Game copies agree only 27%, so this rests on that one font.",
+   "reading": "Probably the same recording as Bill90's \"SC88 FrHorns\" (French Horns, note range 53–58; fine detail 0.67). A control check compared the group with all 156 horn, brass, tuba, trombone and trumpet samples in Bill90's and ColomboGMGS2's fonts: this sample stands far above every other one (alignment 0.94; every other sample has fine detail 0.06 or less, the font's other SC-88 horn sample included), so the font match is specific. Game copies agree only 27%, so this still rests on that one font.",
    "earliest_copy": {
     "date": "1999-10-21",
     "game": "Light Fantasy Gaiden - Nyanyan ga Nyan (PS1)",
@@ -2702,6 +2573,14 @@
      ]
     },
     {
+     "font": "musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”",
+     "sample": "Sample 2",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
      "sample": "Conga High muted2",
      "verdict": "same recording, with differences",
@@ -2751,12 +2630,6 @@
      "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
      "sample": "Sample @0x4c91a4",
      "verdict": "same recording, with differences (candidate covers 78% of th",
-     "presets": []
-    },
-    {
-     "font": "musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”",
-     "sample": "Conga Mute",
-     "verdict": "probably same recording, altered",
      "presets": []
     }
    ]

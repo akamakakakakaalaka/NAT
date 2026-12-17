@@ -4,6 +4,8 @@ usage: python3 sf_evidence.py  -> sf_evidence.json"""
 import json, glob, re, os, sys, collections, numpy as np
 sys.path.insert(0, '.'); sys.path.insert(0, '../ms')
 POS = ('identical', 'same', 'probably')
+# weak matches kept because a control check (name_check.py against every sample of that instrument family in the two GS fonts) put them first
+CONTROLLED = {(45, 'VIBE_64A'), (65, 'SC88 FrHorns F#2m')}
 LABELS = {int(os.path.basename(f).split('_')[0]): os.path.basename(f).split('_', 1)[1][:-4] for f in glob.glob('sbm/[0-7][0-9]_*.wav') + glob.glob('sbm/80_*.wav') + glob.glob('sbm/143[3-9]_*.wav')}
 HINT = [(r'(?i)sc-?8850|8850', 'Roland SC-8850'), (r'(?i)sc-?8820|8820', 'Roland SC-8820'), (r'(?i)sc-?88 ?pro|88 ?pro', 'Roland SC-88 Pro'),
         (r'(?i)sc-?88(?!\d)|\(88\)', 'Roland SC-88'), (r'(?i)sc-?55|\bgs\b', 'Roland SC-55 / GS'), (r'(?i)mt-?32|cm-?32|cm-?64', 'Roland MT-32/CM-32L'),
@@ -41,6 +43,7 @@ for f in glob.glob('deep/sf2_*.jsonl'):
     for l in open(f):
         r = json.loads(l)
         if r['verdict'].split()[0] not in POS: continue
+        if r['verdict'].startswith('probably') and (r.get('detail') or 0) < 0.75 and (r['target'], r['sample']) not in CONTROLLED: continue   # weak 'probably' matches are look-alikes (same rule as the kit pass)
         aid = r.get('aid'); font = (aid or os.path.basename(LOCAL.get(f, f))); fname = font.split('/')[-1]
         u = lu.get(r['sample'], []) if lu is not None else uses.get((aid, r['file'], r['sample']), [])
         c = [x for k, v in cred.items() if k in (fname, re.sub(r'\.sf[23]$', '', fname)) for x in v]

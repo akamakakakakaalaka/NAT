@@ -79,8 +79,8 @@ CUR = {
     summary='Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90\'s ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
  43: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='Jazz Kick 1 (GS JAZZ drum set, note 36)', confidence='probable',
     summary='SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2\'s "JazzK1" in its GS kick set and as "B2 Jazz Kick1" in the GM2 Map SoundFont, and ChoriumRevA holds it identical (fine detail 0.93) as "[88] Jazz Kick1", the tag that font gives its SC-88 kit samples (its "[88] Brush Slap1" is G0053\'s brush slap; its "[88] Standard2 Kick1" is a different kick). The GM2 Map font plays it at note 36 of its GS JAZZ kit. So the fonts agree it is the SC-88\'s Jazz Kick 1. The SpongeBob study named the SC-88 map\'s STANDARD 1 kick from the DS game\'s kit-level credit; the sample itself is the JAZZ kit kick. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M\'s Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".'),
- 45: dict(status='product', product='Roland GS sound set (SOUND Canvas line)', preset='Vibraphone', confidence='probable',
-    summary='Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90\'s SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set. The recording is a vibraphone, not a glockenspiel. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.'),
+ 45: dict(status='product', product='Roland GS sound set (SOUND Canvas line)', preset='Vibraphone', confidence='weak',
+    summary='Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90\'s SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set (fine detail 0.62). The recording is a vibraphone, not a glockenspiel. A control check compared the group with all 176 bell, chime, vibraphone, celesta, glockenspiel, xylophone and marimba samples in Bill90\'s and ColomboGMGS2\'s fonts: VIBE_64A came first, but only just ahead of ColomboGMGS2\'s celesta (0.51) and the same set\'s other vibraphone sample, "VIBE_A0A" (0.44), so the match is weak. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.'),
  48: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='SC-88 Map 074 000 Flute', confidence='probable',
     summary='The 2,644-sample version (*SpongeBob: Revenge of the Flying Dutchman*, *The Sims 2 Pets*) is the same recording as the SpongeBob Movie flute (fine detail 0.988 and 0.992), which the SpongeBob study traced to the SC-88 Map flute: *Summon Night X* (DS), credited with SC-8850 "SC-88 Map 000 074 Flute", holds it identical, and the study ruled out the SC-55 and SC-88 Pro flutes. This group\'s copies are the games that study used (*Kabuki Klash* 1995, *Wizardry Gaiden IV* 1996 identical, *Hot Shots Golf 2* identical). The longer 6,112-sample version (*Madagascar*, *Bibi Blocksberg*, *Enchanted*) is only probably the same take, so the group as a whole is *probable*.'),
  49: dict(status='product', product='Roland SOUND Canvas SC-55 (1991)', preset='014 Xylophone', confidence='probable',
@@ -93,7 +93,7 @@ CUR = {
     summary='Identical to "High Kotsuzumi" in ColomboGMGS2 (Ethnic kit, SC-88 Pro), Touhou.sf2 (ETHNIC) and Bill90\'s SoundFont (ETHNIC(88) note 42, ASIA(88pro) note 57). Earliest copy: *Samurai Shodown II* (1994-10-28).'),
  60: dict(status='earliest-copy', confidence='weak', summary='A near-pure tone. Matches (ColomboGMGS2 "Recorder98", DooM.sf2 "Piccol-7") rest on pure-tone evidence only, and copies agree only 17%. No product.'),
  65: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='French Horns', confidence='weak',
-    summary='Probably the same recording as Bill90\'s "SC88 FrHorns" (French Horns, note range 53–58). Game copies agree only 27%, so this rests on that one font.'),
+    summary='Probably the same recording as Bill90\'s "SC88 FrHorns" (French Horns, note range 53–58; fine detail 0.67). A control check compared the group with all 156 horn, brass, tuba, trombone and trumpet samples in Bill90\'s and ColomboGMGS2\'s fonts: this sample stands far above every other one (alignment 0.94; every other sample has fine detail 0.06 or less, the font\'s other SC-88 horn sample included), so the font match is specific. Game copies agree only 27%, so this still rests on that one font.'),
  66: dict(status='earliest-copy', summary='Earliest copy: *Earthworm Jim 2* (SNES, 1995-11), probably same. No credit. The Game Boy Advance.sf2 "Banjo 1" match is uncertain.'),
  67: dict(status='earliest-copy', summary='SpongeBob Movie sample #3 (Choir Organ 2). Earliest copy: *Seireiki Rayblade* (PS1, 2000-03-23), probably same; that game also holds the Choir Organ (G0019). No credit.'),
  70: dict(status='product', product='Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)', preset='Mute High Conga (note 62)', confidence='strong',
@@ -212,7 +212,9 @@ L = ['# Source products for the 81 shared sample groups', '',
      'Face, musical-artifacts.com and the Internet Archive (game rips and free banks; dumps of commercial instruments and '
      'sample libraries were left out). Fonts ripped from Schiøler\u2019s own games (*Crash Bandicoot Fusion*, which is '
      '*Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed. A second pass compared every drum-kit sample of the two GS fonts with the drum '
-     'groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate).',
+     'groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate). '
+     'Font samples that scored only *probably same* with fine detail under 0.75 are look-alikes and are not listed, except the two '
+     'that a control check singled out (G0045 and G0065, see their readings).',
      '3. **Sheet credits**: where a game whose rip holds the same recording is credited in the VGM Sound Sources sheet with '
      'a fitting preset, that preset is named, and the credit has to agree with the SoundFont labels and with the dates.',
      '4. **Scene music**: ExoticA lists Martin Schiøler as the Amiga musician Julius (earlier Mad Freak), '
@@ -291,6 +293,10 @@ L += ['## Groups with no copy', '',
       'in a scan of the credited-game bank; the full 14,181-archive game-rip scan has not been rerun for them. G0019\u2019s reading comes '
       'from the SpongeBob study, which did scan it (SBM #7).',
       '- **Weak kit matches dropped**: drum-kit samples that scored only *probably same* with fine detail under 0.75 (for example a Hand '
-      'Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed.', '']
+      'Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed. The same rule now applies to all '
+      'SoundFont matches; the two weak font matches that readings rest on were checked against every sample of that instrument '
+      'family in the two GS fonts. The French Horn (G0065) match is specific. The Glockenspiel (G0045) match is only just ahead of a celesta, '
+      'so it is now *weak*, not *probable*.',
+      '- **Fonts ripped from Schiøler\u2019s own games** (*Crash Bandicoot Fusion*, *Crash Nitro Kart*) are not listed as matches.', '']
 open(os.path.join(OUT, 'SOURCES.md'), 'w').write('\n'.join(L) + '\n')
 print('wrote SOURCES.md', len(L), 'lines')

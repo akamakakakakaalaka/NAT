@@ -5,7 +5,7 @@ This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together
 ## How a product is named
 
 1. **Dated copies** in game rips ([`README.md`](README.md)) set how old a recording is. Two kinds of copy are dropped here: modules made by fans for console games (for example the "1988" *Super Mario Bros. 3* `.it`), and modules whose tracker format is younger than the date given to them.
-2. **SoundFonts** carry the sample and preset names their makers gave each sound. Every font sample that scored 0.70 or more against a group went through the same deep same-recording check as the game copies. Fonts checked: Bill90's SoundFont and ColomboGMGS2 (both built from GS sound sets), then freely distributed fonts from Hugging Face, musical-artifacts.com and the Internet Archive (game rips and free banks; dumps of commercial instruments and sample libraries were left out). Fonts ripped from Schiøler’s own games (*Crash Bandicoot Fusion*, which is *Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed. A second pass compared every drum-kit sample of the two GS fonts with the drum groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate).
+2. **SoundFonts** carry the sample and preset names their makers gave each sound. Every font sample that scored 0.70 or more against a group went through the same deep same-recording check as the game copies. Fonts checked: Bill90's SoundFont and ColomboGMGS2 (both built from GS sound sets), then freely distributed fonts from Hugging Face, musical-artifacts.com and the Internet Archive (game rips and free banks; dumps of commercial instruments and sample libraries were left out). Fonts ripped from Schiøler’s own games (*Crash Bandicoot Fusion*, which is *Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed. A second pass compared every drum-kit sample of the two GS fonts with the drum groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate). Font samples that scored only *probably same* with fine detail under 0.75 are look-alikes and are not listed, except the two that a control check singled out (G0045 and G0065, see their readings).
 3. **Sheet credits**: where a game whose rip holds the same recording is credited in the VGM Sound Sources sheet with a fitting preset, that preset is named, and the credit has to agree with the SoundFont labels and with the dates.
 4. **Scene music**: ExoticA lists Martin Schiøler as the Amiga musician Julius (earlier Mad Freak), and Modland’s Julius folder also holds *Jazz Jackrabbit Advance*, one of his GBA games. Its 53 ProTracker, FastTracker 2 and Impulse Tracker modules (1990–2001) were scanned for all 81 groups at gate 0.60 and the hits deep-checked (114 checks): none holds any of the groups (best fine detail 0.54). His GAX samples did not come from his own earlier tracker music. The same check on the 199 ProTracker and FastTracker 2 modules of Manfred Linzner (Pink) of Shin’en, the studio behind the GAX engine, for the 45 untraced and 7 GAX-only groups found nothing either (33 deep checks, best fine detail 0.50).
 5. **Confidence**: *strong* means identical or same-recording copies under the product’s own preset name in several independent fonts or credits; *probable* means one firm line of evidence, or several *probably same* matches; *weak* means one font, or copies that disagree with each other.
@@ -21,7 +21,7 @@ This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together
 | G0028 | Bongo | 9 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Mute High Conga (note 62) | strong | *Virtual Soccer [J.League Super Soccer] (SNES)* (1994-03-18) |
 | G0034 | tabla3 | 8 | 2002 | Product identified | Roland SOUND Canvas SC-88 (1994), ETHNIC drum set | Tabla Na (note 58) | strong | *Pikiinya! (SNES)* (1997-01-31) |
 | G0043 | Kick Drum | 7 | 2001 | Product identified | Roland SOUND Canvas SC-88 (1994) | Jazz Kick 1 (GS JAZZ drum set, note 36) | probable | *Tokimeki Memorial - Forever With You (PS1)* (1995-10-13) |
-| G0045 | Glockenspiel | 7 | 2002 | Product identified | Roland GS sound set (SOUND Canvas line) | Vibraphone | probable | — |
+| G0045 | Glockenspiel | 7 | 2002 | Product identified | Roland GS sound set (SOUND Canvas line) | Vibraphone | weak | — |
 | G0048 | Flute | 6 | 2002 | Product identified | Roland SOUND Canvas SC-88 (1994) | SC-88 Map 074 000 Flute | probable | *Wizardry Gaiden IV - Throb of the Demon's Heart (SNES)* (1996-09-20) |
 | G0049 | Wave 7 | 6 | 2003 | Product identified | Roland SOUND Canvas SC-55 (1991) | 014 Xylophone | probable | *RoboTrek [SlapStick] (SNES)* (1994-07-08) |
 | G0050 | bongo2 | 6 | 2003 | Product identified | Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set | Mute Low Conga (note 75) | probable | *Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (PS1)* (1998-12-23) |
@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 37 more |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 40 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -187,9 +187,9 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Roland Cel Harp C#6”, same recording, with differences (used in 0:46 Orchestral Harp / Orchestral Harp8 72-75; 0:46 Orchestral Harp / Orchestral Harp9 72-75)
 - musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”: “222R”, same recording, with differences (used in 0:5 Harp / Harp 0-127)
 - Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2: “Instr_09_Smp_00”, same recording, with differences (used in 17:46 Orchestral Harp / MarioHome-Harp 0-127; 36:46 Orchestral Harp / MarioHome-Harp 0-127)
+- Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “Instr_09_Smp_00”, same recording, with differences (used in 17:46 Mario's Harp / MarioHome-Harp 0-127)
 - Hugging Face NewTab/soundfonts/Fairy Tale.sf2: “Harp A4L”, same recording, with differences (used in 0:46 Orchestral Harp / Orchestral Harp 68-73)
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 2”, same recording, with differences (used in 0:0 Instrument 0 / layer 1 65-76)
-- musical-artifacts #6799 “MySims (Nintendo DS) Soundfonts and MIDIs”: “Sample 3”, same recording, with differences (used in 0:2 Instr bnk 0 num 2 / Instr bnk 0 num 2 49-127; 0:4 Instr bnk 0 num 4 / Instr bnk 0 num 4 49-127)
 
 ### G0006 bongo3
 
@@ -221,11 +221,11 @@ The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), "
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Side Stick”, same recording, with differences (used in 126:2 GS Standard SC55 / DK-StanSC55 37-37; 128:2 Standard SC55 / DK-StanSC55 37-37)
+- Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “BANK_03_INSTR_000C_S”, same recording, with differences (used in 128:1 General Percussion / General Percussion 37-37; 128:2 Powerful Percussion / Powerful Percussion 37-37)
 - Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “Side Stick”, same recording, with differences (used in 127:10 Jungle_127 / 35-50 Jungle_s 37-37; 127:10 Jungle_127 / 35-50 Jungle_s 37-37)
 - Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2: “-Met Click”, same recording, with differences (candidate covers 73% of th (used in 128:0 Drums / -A 33-33)
 - Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2: “SIDE_60”, same recording, with differences (candidate covers 75% of th (used in 128:0 Power / Power 33-33; 128:0 Power / Power 37-37)
 - Internet Archive scc1t2 / Scc1t2.sf2: “SIDE_60”, same recording, with differences (candidate covers 79% of th (used in 128:0 Standard / Standard 33-33; 128:0 Standard / Standard 37-37)
-- Internet Archive midimusicbackup04132023file / Game Boy Advance.sf2: “-Met Click”, same recording, with differences (candidate covers 73% of th (used in 128:0 Standard / -A 33-33; 128:8 Room / -A 33-33)
 
 ### G0028 Bongo
 
@@ -237,7 +237,7 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Mute High Conga”, same recording, with differences (candidate covers 34% of th (used in 126:2 GS Standard SC55 / DK-StanSC55 62-62; 128:2 Standard SC55 / DK-StanSC55 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (candidate covers 82% of th (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of th (used in 120:8 GM2 Room / GS_Stand_000 B C B 62-62; 120:0 GM2 Standard / GS_Stand_000 B C D 62-62)
-- Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, same recording, with differences (candidate covers 74% of th (used in 128:0 Standard / CONGA1 62-62)
+- musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”: “Sample 2”, same recording, with differences (used in 0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62)
 
 ### G0034 tabla3
 
@@ -258,12 +258,10 @@ SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru W
 SoundFont matches:
 - ColomboGMGS2 v11.6: “JazzK1”, same recording, with differences (used in 126:4 GS Standard 1 / DK-GSKickSet-ACO 6-6; 126:6 GS Ambient / DK-GSKickSet-ACO 6-6)
 - musical-artifacts #7671 “Dora Puppy DS SoundFonts Collection (Including Prototype)”: “Sample 6”, same recording, with differences (used in 0:127 Instr bnk 0 num 127 / Instr bnk 0 num 127 48-48)
-- musical-artifacts #6838 “Wii Fit (Nintendo Wii) Soundfonts ripped from BRSAR”: “Sample_0011”, probably same recording, altered (used in 0:8 Instr bnk0 num8 / Instr bnk0 num8 60-60)
-- Internet Archive smt-midi-and-soundfont-bullshit / Wii_Fit_Plus_SF_2.0.sf2: “Sample_0068”, probably same recording, altered (used in 0:80 Drums 2 / Drums 2 51-62)
 
 ### G0045 Glockenspiel
 
-Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set. The recording is a vibraphone, not a glockenspiel. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.
+Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set (fine detail 0.62). The recording is a vibraphone, not a glockenspiel. A control check compared the group with all 176 bell, chime, vibraphone, celesta, glockenspiel, xylophone and marimba samples in Bill90's and ColomboGMGS2's fonts: VIBE_64A came first, but only just ahead of ColomboGMGS2's celesta (0.51) and the same set's other vibraphone sample, "VIBE_A0A" (0.44), so the match is weak. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.
 
 SoundFont matches:
 - Bill90's SoundFont: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 9:11 Vibraphones / Vibraphone A A A 58-70; 9:11 Vibraphones / Vibraphone A A A B 58-70)
@@ -323,7 +321,7 @@ SoundFont matches:
 
 ### G0065 French Horn
 
-Probably the same recording as Bill90's "SC88 FrHorns" (French Horns, note range 53–58). Game copies agree only 27%, so this rests on that one font.
+Probably the same recording as Bill90's "SC88 FrHorns" (French Horns, note range 53–58; fine detail 0.67). A control check compared the group with all 156 horn, brass, tuba, trombone and trumpet samples in Bill90's and ColomboGMGS2's fonts: this sample stands far above every other one (alignment 0.94; every other sample has fine detail 0.06 or less, the font's other SC-88 horn sample included), so the font match is specific. Game copies agree only 27%, so this still rests on that one font.
 
 SoundFont matches:
 - Bill90's SoundFont: “SC88 FrHorns F#2m”, probably same recording, altered (used in 0:60 French Horns / SC88 FrHorns 1 A A A 53-58)
@@ -337,9 +335,9 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Conga High Muted”, same recording, with differences (used in 126:3 GS Standard MT-32 / DK-StanMT32 62-62; 128:3 Standard MT-32 / DK-StanMT32 62-62)
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
+- musical-artifacts #8245 “Nicktoons: Battle for Volcano Island DS Soundfont”: “Sample 2”, same recording, with differences (used in 0:127 Instr bnk0 num127 / Instr bnk0 num127 62-62)
 - Hugging Face NewTab/soundfonts/JClive21.sf2: “Conga High muted2”, same recording, with differences (used in 127:48 Orchestra[PART3] / Standard22 62-62; 127:48 Orchestra[PART3] / Standard22 62-62)
 - Internet Archive retro-game-soundfonts / SNES (Accurate).sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
-- Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 
 ### G0079 Accordion
 
@@ -379,25 +377,18 @@ Copies mostly disagree with each other (25%), so they are look-alikes of a near-
 SoundFont matches:
 - Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2: “SoftEPHigh”, same recording, with differences [pure-tone evidence only] (used in 127:3 Elec Piano1 / ST.SoftEP 89-110; 0:4 FM-EP 1 / ST.SoftEP 89-110)
 - Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2: “SoftEPMH”, same recording, with differences [pure-tone evidence only] (used in 127:3 Elec Piano1 / ST.SoftEP 66-88; 0:4 FM-EP 1 / ST.SoftEP 66-88)
-- Hugging Face NewTab/soundfonts/GraceGM2.sf2: “000318”, probably same recording, altered [pure-tone evidence only] (used in 8:19 church organa / pipe organ #3 0-60; 8:19 church organa / pipe organ #3 42-48)
-- musical-artifacts #6830 “Wii Music (Nintendo Wii) Soundfonts ripped from BRSAR”: “Sample_0014”, probably same recording, altered [pure-tone evidence only] (used in 0:5 Instr bnk0 num5 / Instr bnk0 num5 76-81)
-- musical-artifacts #15 “OPL-3 FM 128M Soundfont”: “070_15”, probably same recording, altered [pure-tone evidence only] (used in 0:70 070 / 070 106-127)
-- Internet Archive retro-game-soundfonts / SNK Neo Geo (OPL3 FM).sf2: “070_15”, probably same recording, altered [pure-tone evidence only] (used in 0:70 070 / 070 106-127)
 
 ### G0019 Choir Organ
 
 SpongeBob Movie sample #7. Earliest firm copy: *Butagee de Iin Janai* (PS1, 1998-02-26). A partial copy is in *Puyo Puyo Sun 64* (1997), and *Seireiki Rayblade* (PS1, 2000) is ear-to-ear identical. syn Sophia's DS bank, which also holds the SC-88 kick, snare and flute, has it, so it probably comes from the same SC-88-derived set. A SoundFont of *Paper Mario*'s (N64, 2000) instruments holds it too (same recording, fine detail 0.95), in the presets the font names Rock Organ (GM program 19). The sheet credits *Paper Mario* with three SC-88 Pro organs, among them "SC-88 Map 019 008 Rotary Org.", a variation on that same program. That is the only credit that comes near it, and it is a lead rather than a product: the rotary and rock organ samples in Bill90's font (including "Rotary Org -SC88P") and in ColomboGMGS2 are different recordings.
 
 SoundFont matches:
+- Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “Instr_06_Smp_04”, same recording, with differences (used in 19:18 Goomba Rock Organ / GmbVilg-RkOrg 0-127)
 - Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2: “Instr_06_Smp_04”, same recording, with differences (used in 19:18 Rock Organ / GmbVilg-RkOrg 0-127; 25:19 Rock Organ 2 / GmbVilg-RkOrg 0-127)
 
 ### G0032 Pad Strings
 
 Earliest copy: *Pokémon Stadium 2* (N64, 2000-12-14), probably same. Copies agree only 50%. No credit.
-
-SoundFont matches:
-- Internet Archive midimusicbackup04132023file / Pokemon_Stadium_2.sf2: “FrenchHornLow”, probably same recording, altered (used in 0:60 French Horn / French Horn 0-70)
-- musical-artifacts #6767 “Rhythm Heaven Fever (Nintendo Wii) Soundfonts”: “Sample_0017”, probably same recording, altered (used in 0:7 Instr bnk0 num7 / Instr bnk0 num7 58-127)
 
 ### G0059 harpsichord1
 
@@ -410,10 +401,6 @@ A near-pure tone. Matches (ColomboGMGS2 "Recorder98", DooM.sf2 "Piccol-7") rest 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Recorder98L”, same recording, with differences [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “Sine Wave”, same recording, with differences [pure-tone evidence only] (used in 0:82 Sine Wave / Sine Wave 0-127)
-- ColomboGMGS2 v11.6: “Recorder98R”, probably same recording, altered [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
-- Hugging Face 1qh/soundfonts4u-clean/Flute.sf2: “074 Recorder 086L”, probably same recording, altered [pure-tone evidence only] (used in 11:31 RecorderOpen / 074 Recorder 97-127)
-- Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2: “Piccolo 7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / Piccolo 99-127)
-- Hugging Face NewTab/soundfonts/DooM.sf2: “Piccol-7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / PICCOLO 99-127)
 
 ### G0066 Banjo
 
@@ -500,5 +487,6 @@ No game rip, SoundFont or GS drum-kit sample holds these. Most are synth basses,
 - **marimba1 (G0009)** is the SpongeBob Movie marimba (SBM #20), untraced in both studies.
 - **Groups with more than one recording** (section above): the first version traced each group’s longest member. For bongo3 (G0006) that member is the odd one out; the recording in 13 of the group’s games, including *Crash Bandicoot Purple*, is identical to the GS Open High Conga, so the product stands and is now firm. bongo1 (G0010) in *Crash Bandicoot Purple* and *Spyro Orange* is a different low conga from the GS one. Clean Guitar (G0071) is three sounds; its longest member is the GS Brush Slap.
 - **synthbass1 (G0015) and Choir Organ (G0019)** were left out of the first fast scan and SoundFont passes by a duplicate rule carried over from the SpongeBob study, where those two numbers were duplicate SBM samples. They are now in the SoundFont scans and in a scan of the credited-game bank; the full 14,181-archive game-rip scan has not been rerun for them. G0019’s reading comes from the SpongeBob study, which did scan it (SBM #7).
-- **Weak kit matches dropped**: drum-kit samples that scored only *probably same* with fine detail under 0.75 (for example a Hand Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed.
+- **Weak kit matches dropped**: drum-kit samples that scored only *probably same* with fine detail under 0.75 (for example a Hand Clap and an 808 snare against the Kick Drum) are look-alikes and are no longer listed. The same rule now applies to all SoundFont matches; the two weak font matches that readings rest on were checked against every sample of that instrument family in the two GS fonts. The French Horn (G0065) match is specific. The Glockenspiel (G0045) match is only just ahead of a celesta, so it is now *weak*, not *probable*.
+- **Fonts ripped from Schiøler’s own games** (*Crash Bandicoot Fusion*, *Crash Nitro Kart*) are not listed as matches.
 
