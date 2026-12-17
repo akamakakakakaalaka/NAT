@@ -4,7 +4,7 @@ usage: python3 sf_evidence.py  -> sf_evidence.json"""
 import json, glob, re, os, sys, collections, numpy as np
 sys.path.insert(0, '.'); sys.path.insert(0, '../ms')
 POS = ('identical', 'same', 'probably')
-LABELS = {int(os.path.basename(f).split('_')[0]): os.path.basename(f)[3:-4] for f in glob.glob('sbm/[0-7][0-9]_*.wav') + glob.glob('sbm/80_*.wav')}
+LABELS = {int(os.path.basename(f).split('_')[0]): os.path.basename(f).split('_', 1)[1][:-4] for f in glob.glob('sbm/[0-7][0-9]_*.wav') + glob.glob('sbm/80_*.wav') + glob.glob('sbm/143[3-9]_*.wav')}
 HINT = [(r'(?i)sc-?8850|8850', 'Roland SC-8850'), (r'(?i)sc-?8820|8820', 'Roland SC-8820'), (r'(?i)sc-?88 ?pro|88 ?pro', 'Roland SC-88 Pro'),
         (r'(?i)sc-?88(?!\d)|\(88\)', 'Roland SC-88'), (r'(?i)sc-?55|\bgs\b', 'Roland SC-55 / GS'), (r'(?i)mt-?32|cm-?32|cm-?64', 'Roland MT-32/CM-32L'),
         (r'(?i)jv-?\d+|sr-?jv', 'Roland JV/SR-JV'), (r'(?i)xv-?\d+', 'Roland XV'), (r'(?i)roland', 'Roland (unspecified)'),

@@ -74,7 +74,7 @@ CUR = {
  34: dict(status='product', product='Roland SOUND Canvas SC-88 (1994), ETHNIC drum set', preset='Tabla Na (note 58)', confidence='strong',
     summary='Identical to "Tabla Na" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90\'s ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with "SC-8820 Drum Set 050 ETHNIC: Tablas", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only "probably same" and stands alone. The sheet credits two of Schiøler\'s own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850\'s "SC-88 Map" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.'),
  43: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='SC-88 Map, Drum Set 001 STANDARD 1, kick', confidence='probable',
-    summary='SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2\'s "JazzK1" in its GS kick set. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".'),
+    summary='SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2\'s "JazzK1" in its GS kick set and as "B2 Jazz Kick1" in the GM2 Map SoundFont, so the fonts file it as the GS Jazz Kick 1; the SC-88 STANDARD 1 attribution rests on a kit-level credit. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M\'s Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".'),
  45: dict(status='product', product='Roland GS sound set (SOUND Canvas line)', preset='Vibraphone', confidence='probable',
     summary='Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90\'s SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set. The recording is a vibraphone, not a glockenspiel. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.'),
  48: dict(status='product', product='Roland SOUND Canvas SC-88 (1994)', preset='SC-88 Map 074 000 Flute', confidence='probable',
@@ -144,6 +144,9 @@ MIXNOTE = {(6, '506c68'): 'GS Open High Conga (note 63), identical (Bill90\u2019
            (36, 'a13371'): 'SC-88 ETHNIC kit Wadaiko Rim (note 37; SC-88 Pro ASIA kit note 51): same recording as Bill90\u2019s "51=Wadaiko Rim", fine detail 0.97',
            (36, 'a74ad2'): 'GS Mute High Conga (note 62), the recording of G0028 / G0070: same recording as Bill90\u2019s and ColomboGMGS2\u2019s, fine detail 0.88-0.91'}
 MIX = {}
+NEWT = collections.defaultdict(list)
+for _x in json.load(open('sbm/info.json'))[1433:]:
+    NEWT[_x['hash']].append(_x['i'])
 for g in sorted({k[0] for k in PAIRS}):
     M = {}
     for game, name, h, n in CL[g]['members']: M.setdefault(h, dict(games=[], n=n))['games'].append(game)
@@ -161,6 +164,16 @@ for g in sorted({k[0] for k in PAIRS}):
     subs = []
     for hs in sorted(sub.values(), key=lambda v: -sum(len(M[h]['games']) for h in v)):
         note = next((MIXNOTE[(g, h[:6])] for h in hs if (g, h[:6]) in MIXNOTE), None)
+        sfx = [m for h in hs for i in NEWT.get(h, []) for m in E.get(f'G{i}', {}).get('matches', [])
+               if m['verdict'].startswith(('identical', 'same'))]
+        if sfx:
+            seen_s = set(); lab = []
+            for m in sfx:
+                kk = (font_name(m['font']), m['sample'])
+                if kk in seen_s: continue
+                seen_s.add(kk); lab.append(f"{kk[0]} \u201c{kk[1]}\u201d ({m['verdict'].split(',')[0]})")
+            extra = f"SoundFonts: {'; '.join(lab[:4])}" + (f" and {len(lab) - 4} more" if len(lab) > 4 else '')
+            note = f"{note}. {extra}" if note else extra
         subs.append(dict(recordings=len(hs), uses=sum(len(M[h]['games']) for h in hs), longest_member=rep in hs,
                          games=sorted({x for h in hs for x in M[h]['games']}), trace=note))
     MIX[f'G{g:04d}'] = subs

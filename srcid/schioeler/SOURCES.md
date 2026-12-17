@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967) |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical); Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2 “A_HIGHCONG” (identical); Hugging Face projectlosangeles/soundfonts4u/PNS Drum Kit.SF2 “63-Cga_OpnHi(L)” (same recording) and 7 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -187,9 +187,9 @@ SoundFont matches:
 - musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”: “222R”, same recording, with differences (used in 0:5 Harp / Harp 0-127)
 - Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2: “Instr_09_Smp_00”, same recording, with differences (used in 17:46 Orchestral Harp / MarioHome-Harp 0-127; 36:46 Orchestral Harp / MarioHome-Harp 0-127)
 - musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”: “Sample 2”, same recording, with differences (used in 0:0 Instrument 0 / layer 1 65-76)
+- Internet Archive winamp-plugins / FluidR3_GM.sf2: “Harp C#5(R)”, same recording, with differences (used in 0:46 Harp / Orchestral Harp 72-75; 0:46 Harp / Orchestral Harp 72-75)
+- Hugging Face NewTab/soundfonts/GalaxyStars GM-GS-88-MT.sf2: “Harp C#5(R)”, same recording, with differences (used in 0:46 Harp / Orchestral Harp 72-75; 0:46 Harp / Orchestral Harp 72-75)
 - ColomboGMGS2 v11.6: “Roland Cel Harp C#6”, same recording, with differences (used in 0:46 Orchestral Harp / Orchestral Harp8 72-75; 0:46 Orchestral Harp / Orchestral Harp9 72-75)
-- Hugging Face NewTab/soundfonts/Unison.SF2: “charpc#51”, same recording, with differences (used in 0:46 HARP / HARP 72-75)
-- Hugging Face NewTab/soundfonts/EAWpats.sf2: “EHARPC#”, same recording, with differences (used in 0:46 Orchestral Harp / Orchestral Harp 71-74)
 
 ### G0006 bongo3
 
@@ -201,7 +201,7 @@ SoundFont matches of the group’s longest member:
 - Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo2”, probably same recording, altered (candidate covers 77% of th (used in 0:26 Bongo 2 / zzBongo2 0-127)
 - Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2: “Sample @0x4c985c”, probably same recording, altered (candidate covers 77% of th
 - musical-artifacts #3412 “OnuteFont”: “JazzBongo1”, probably same recording, altered (used in 128:32 Jazz / JazzDrum 60-60)
-- Bill90's SoundFont: “D#4 Open High Conga”, probably same recording, altered (candidate covers 76% of th (used in 128:0 STANDARD(GS) / GM_GS-0 A 63-63; 128:0 STANDARD(GS) / GM_GS-0 A 64-64)
+- Hugging Face NewTab/soundfonts/Airfont_340.sf2: “D#31”, probably same recording, altered (used in 128:8 Hyper Room / Hiper KIT 63-63; 128:0 Hyper Kit / Hiper KIT 63-63)
 
 ### G0010 bongo1
 
@@ -234,10 +234,10 @@ The same recording as Bill90's Mute High Conga (GS STANDARD and ROOM kits, note 
 SoundFont matches:
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (candidate covers 82% of th (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - Bill90's SoundFont: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of th (used in 128:0 STANDARD(GS) / GM_GS-0 A 62-62; 128:8 ROOM(GS) / GM_GS-8 62-62)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D4 Mute High Conga”, same recording, with differences (candidate covers 81% of th (used in 120:8 GM2 Room / GS_Stand_000 B C B 62-62; 120:0 GM2 Standard / GS_Stand_000 B C D 62-62)
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, same recording, with differences (candidate covers 74% of th (used in 128:0 Standard / CONGA1 62-62)
 - Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2: “62_conga1”, same recording, with differences (candidate covers 55% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 - ColomboGMGS2 v11.6: “Conga High Muted”, same recording, with differences (candidate covers 86% of th (used in 126:3 GS Standard MT-32 / DK-StanMT32 62-62; 128:3 Standard MT-32 / DK-StanMT32 62-62)
-- musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”: “Conga Mute”, same recording, with differences
 
 ### G0034 tabla3
 
@@ -253,7 +253,7 @@ SoundFont matches:
 
 ### G0043 Kick Drum
 
-SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's "JazzK1" in its GS kick set. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".
+SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's "JazzK1" in its GS kick set and as "B2 Jazz Kick1" in the GM2 Map SoundFont, so the fonts file it as the GS Jazz Kick 1; the SC-88 STANDARD 1 attribution rests on a kit-level credit. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “JazzK1”, same recording, with differences (used in 126:4 GS Standard 1 / DK-GSKickSet-ACO 6-6; 126:6 GS Ambient / DK-GSKickSet-ACO 6-6)
@@ -265,6 +265,7 @@ Probably the same recording as "VIBE_64A", the vibraphone sample in Bill90's Sou
 
 SoundFont matches:
 - Internet Archive scc1t2 / Scc1t2.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 8:11 Wibraphone / Wibraphone 58-70)
+- Hugging Face NewTab/soundfonts/Bank48.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 0:11 Vibraphone / Vibraphone 58-70)
 - Bill90's SoundFont: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 9:11 Vibraphones / Vibraphone A A A 58-70; 9:11 Vibraphones / Vibraphone A A A B 58-70)
 - Hugging Face Mechai1230/Soundfont-Pack/gm.sf2: “VIBE_64A”, probably same recording, altered (candidate covers 73% of th (used in 0:11 Vibraphone / Vibraphone 58-70; 1:11 Vibraphone / Vibraphone 58-70)
 
@@ -301,11 +302,11 @@ All four recordings in this group are the GS Brush Slap: both Frogger samples an
 
 SoundFont matches:
 - Bill90's SoundFont: “D6 Brush Slap1”, identical (used in 128:32 JAZZ(GS) / Full Drm GS3 A A B A 102-102; 128:40 BRUSH(GS) / GM_GS-40 A 39-39)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “D6 Brush Slap1”, identical (used in 120:40 GM2 Brush / GS_Stand_000 B C G 39-39; 128:40 GS Brush / GS_Stand_000 B 39-39)
 - Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2: “Brush Slap”, identical (used in 128:40 Drum [Brush] -SC88P / Drum [Brush] -SC88P 39-39)
 - Hugging Face NewTab/soundfonts/Aspirin 160 GM GS Bank.sf2: “Brush Slap-Asp”, identical (used in 127:40 BrushXG / Brush 39-39; 127:40 BrushXG / Brush 39-39)
 - Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “[88] Brush Slap1”, same recording, with differences (candidate covers 86% of th (used in 127:40 Brush_127 / 35-50 Brush_s 39-39; 127:40 Brush_127 / 35-50 Brush_s 39-39)
 - musical-artifacts #6004 “Mario Artist: Paint Studio SoundFonts”: “Instr_01_Smp_00”, same recording, with differences (used in 0:1 Instr_01 / Instr_01 0-127)
-- Internet Archive midimusicbackup04132023file / Nintendo 64.sf2: “AC_11”, same recording, with differences (used in 128:0 Standard / Main Percussion 40-40; 128:25 TR-808 / TR-808 40-40)
 
 ### G0057 chinesedrum4
 
@@ -316,6 +317,7 @@ SoundFont matches:
 - Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2: “High Kotsuzumi”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 42-42)
 - Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2: “High Kotsuzumi”, identical (used in 128:49 ETHNIC / ETHNIC by ThomashLe 42-42)
 - Bill90's SoundFont: “57=High Kotsuzumi”, identical (used in 128:52 ASIA(88pro) / ASIA D 57-57; 128:49 ETHNIC(88) / ETHNIC A 42-42)
+- Hugging Face NewTab/soundfonts/BBP.sf2: “6-36”, same recording, with differences (used in 128:49 Kit: Jpn Perc / Kit: Jpn Perc 42-42)
 
 ### G0065 French Horn
 
@@ -323,6 +325,7 @@ Probably the same recording as Bill90's "SC88 FrHorns" (French Horns, note range
 
 SoundFont matches:
 - Bill90's SoundFont: “SC88 FrHorns F#2m”, probably same recording, altered (used in 0:60 French Horns / SC88 FrHorns 1 A A A 53-58)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “SC88 FrHorns F#2m”, probably same recording, altered (used in 0:60 French Horns / SC88 FrHorns 1 A A B 53-58)
 
 ### G0070 bongo4
 
@@ -332,9 +335,9 @@ SoundFont matches:
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - ColomboGMGS2 v11.6: “Conga High Muted”, same recording, with differences (used in 126:3 GS Standard MT-32 / DK-StanMT32 62-62; 128:3 Standard MT-32 / DK-StanMT32 62-62)
+- Hugging Face NewTab/soundfonts/JClive21.sf2: “Conga High muted2”, same recording, with differences (used in 127:48 Orchestra[PART3] / Standard22 62-62; 127:48 Orchestra[PART3] / Standard22 62-62)
 - Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 - musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo”, same recording, with differences (candidate covers 78% of th (used in 0:25 Bongo 1 / zzBongo1 0-127)
-- Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo”, same recording, with differences (candidate covers 78% of th (used in 0:25 Bongo 1 / zzBongo1 0-127)
 
 ### G0079 Accordion
 
@@ -359,6 +362,7 @@ Identical to Bill90's "007 Clav." (used by its "Phase Clav" variation), to the c
 SoundFont matches:
 - musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”: “003137”, identical (used in 1:1 000:007 Clav. / 000312 63-66)
 - Bill90's SoundFont: “007 Clav. 63e”, identical (used in 19:84 5th DecaSync / 007 Clav. A A A A AD 58-68; 17:7 Phase Clav / 007 Clav. A A A A AA 58-68)
+- Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2: “007 Clav. 63e”, identical (used in 3:38 Clav.Bass / 007 Clav. A A A A 58-68; 1:7 Phase Clav. / 007 Clav. A A A 58-68)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “picked bass”, identical (used in 0:34 Picked Bass / picked bass 0-127)
 - musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”: “003136”, identical (used in 1:1 000:007 Clav. / 000312 60-62)
 
@@ -369,6 +373,10 @@ No product. Four copies predate Schiøler (earliest *Fire Emblem: Seisen no Keif
 ### G0017 oboe1
 
 Copies mostly disagree with each other (25%), so they are look-alikes of a near-pure tone. No product.
+
+SoundFont matches:
+- Hugging Face NewTab/soundfonts/GraceGM2.sf2: “000318”, probably same recording, altered [pure-tone evidence only] (used in 8:19 church organa / pipe organ #3 0-60; 8:19 church organa / pipe organ #3 42-48)
+- musical-artifacts #15 “OPL-3 FM 128M Soundfont”: “070_15”, probably same recording, altered [pure-tone evidence only] (used in 0:70 070 / 070 106-127)
 
 ### G0019 Choir Organ
 
@@ -393,9 +401,9 @@ SoundFont matches:
 - ColomboGMGS2 v11.6: “Recorder98L”, same recording, with differences [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “Sine Wave”, same recording, with differences [pure-tone evidence only] (used in 0:82 Sine Wave / Sine Wave 0-127)
 - ColomboGMGS2 v11.6: “Recorder98R”, probably same recording, altered [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
-- Hugging Face NewTab/soundfonts/DooM.sf2: “Piccol-7”, probably same recording, altered [pure-tone evidence only]
+- Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2: “Piccolo 7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / Piccolo 99-127)
+- Hugging Face NewTab/soundfonts/DooM.sf2: “Piccol-7”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / PICCOLO 99-127)
 - Hugging Face NewTab/soundfonts/Jnsgm2.sf2: “Piccolo 6”, probably same recording, altered [pure-tone evidence only] (used in 0:72 Piccolo / Piccolo 99-127)
-- musical-artifacts #15 “OPL-3 FM 128M Soundfont”: “044_15”, probably same recording, altered [pure-tone evidence only] (used in 0:44 044 / 044 106-127)
 
 ### G0066 Banjo
 

@@ -134,7 +134,36 @@
      ]
     },
     {
+     "font": "Internet Archive winamp-plugins / FluidR3_GM.sf2",
+     "sample": "Harp C#5(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GalaxyStars GM-GS-88-MT.sf2",
+     "sample": "Harp C#5(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75"
+     ]
+    },
+    {
      "font": "ColomboGMGS2 v11.6",
+     "sample": "Roland Cel Harp C#6",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Orchestral Harp / Orchestral Harp8 72-75",
+      "0:46 Orchestral Harp / Orchestral Harp9 72-75"
+     ]
+    },
+    {
+     "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
      "sample": "Roland Cel Harp C#6",
      "verdict": "same recording, with differences",
      "presets": [
@@ -159,29 +188,13 @@
      ]
     },
     {
-     "font": "Hugging Face scragnog/HOT-Step-SoundFonts/FluidR3Mono_GM.sf3",
+     "font": "Internet Archive winamp-plugins / FluidR3_GM.sf2",
      "sample": "Harp C#5(L)",
      "verdict": "same recording, with differences",
      "presets": [
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75",
       "0:46 Harp / Orchestral Harp 72-75"
-     ]
-    },
-    {
-     "font": "musical-artifacts #4294 “Rhythm Heaven Soundfont”",
-     "sample": "Harp 1",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:49 Harp 1 / Harp 1 0-127"
-     ]
-    },
-    {
-     "font": "musical-artifacts #574 “Bomberman 64 The Second Attack soundfont”",
-     "sample": "Instr_02_Smp_02",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:2 Instr_02 / Instr_02 61-127"
      ]
     }
    ]
@@ -262,6 +275,15 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/Airfont_340.sf2",
+     "sample": "D#31",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:8 Hyper Room / Hiper KIT 63-63",
+      "128:0 Hyper Kit / Hiper KIT 63-63"
+     ]
+    },
+    {
      "font": "Bill90's SoundFont",
      "sample": "D#4 Open High Conga",
      "verdict": "probably same recording, altered (candidate covers 76% of th",
@@ -269,6 +291,16 @@
       "128:0 STANDARD(GS) / GM_GS-0 A 63-63",
       "128:0 STANDARD(GS) / GM_GS-0 A 64-64",
       "128:8 ROOM(GS) / GM_GS-8 63-63"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "D#4 Open High Conga",
+     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "presets": [
+      "120:8 GM2 Room / GS_Stand_000 B C B 63-63",
+      "120:8 GM2 Room / GS_Stand_000 B C B 64-64",
+      "120:0 GM2 Standard / GS_Stand_000 B C D 63-63"
      ]
     },
     {
@@ -287,23 +319,6 @@
      "verdict": "probably same recording, altered (candidate covers 83% of th",
      "presets": [
       "0:0 Instr bnk0 num0 / Instr bnk0 num0 63-63"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2",
-     "sample": "OHICONGA",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "128:0 Standard / Open High Conga 63-63"
-     ]
-    },
-    {
-     "font": "Hugging Face projectlosangeles/soundfonts4u/PNS Drum Kit.SF2",
-     "sample": "63-Cga_OpnHi(R)",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "128:0 PNS Acoustic_DryKit / AcPercusUpper 63-63",
-      "0:0 PNS Acoustic DryKit / AcPercusUpper 63-63"
      ]
     }
    ],
@@ -333,7 +348,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967)"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical); Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2 “A_HIGHCONG” (identical); Hugging Face projectlosangeles/soundfonts4u/PNS Drum Kit.SF2 “63-Cga_OpnHi(L)” (same recording) and 7 more"
     },
     {
      "recordings": 2,
@@ -468,6 +483,24 @@
      ]
     },
     {
+     "font": "Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2",
+     "sample": "Instr_0D_Smp_0E",
+     "verdict": "identical",
+     "presets": [
+      "128:0 64 Trump Kit / Instr_06 64-64",
+      "128:25 TR-808 Kit / Instr_0D 64-64",
+      "128:16 SC-88 Kit / SC88DRUMS 64-64"
+     ]
+    },
+    {
+     "font": "musical-artifacts #6674 “Animal Crossing City Folk (Nintendo Wii) Soundfonts”",
+     "sample": "Sample_0007",
+     "verdict": "identical",
+     "presets": [
+      "0:4 Instr bnk0 num4 / Instr bnk0 num4 65-65"
+     ]
+    },
+    {
      "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
      "sample": "Instr_17_Smp_06",
      "verdict": "identical",
@@ -477,31 +510,11 @@
      ]
     },
     {
-     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
-     "sample": "Sample 15",
-     "verdict": "same recording, with differences (candidate covers 82% of th",
+     "font": "Hugging Face NewTab/soundfonts/Bank48.sf2",
+     "sample": "64112(L)",
+     "verdict": "identical",
      "presets": [
-      "0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
-     "sample": "Open Low Conga",
-     "verdict": "same recording, with differences (candidate covers 89% of th",
-     "presets": [
-      "127:48 Orchestra_127 / 54-64 orch_s 64-64",
-      "127:48 Orchestra_127 / 54-64 orch_s 64-64",
-      "127:48 Orchestra_127 / 54-64 orch_s 64-64"
-     ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Open Low Conga",
-     "verdict": "same recording, with differences (candidate covers 89% of th",
-     "presets": [
-      "126:2 GS Standard SC55 / DK-StanSC55 64-64",
-      "128:2 Standard SC55 / DK-StanSC55 64-64",
-      "127:2 XG Standard SC55 / DK-StanSC55 64-64"
+      "128:1 Standart NHB2 / Standard1112 64-64"
      ]
     }
    ],
@@ -656,6 +669,16 @@
      ]
     },
     {
+     "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
+     "sample": "{S} Metronome Click",
+     "verdict": "same recording, with differences (candidate covers 79% of th",
+     "presets": [
+      "128:0 Standard Drum Kit / Standard Drum Kit0 33-33",
+      "128:8 Room Drum Kit / Room Drum Kit0 33-33",
+      "128:32 Jazz Drum Kit / Jazz Drum Kit0 33-33"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Game Boy Advance.sf2",
      "sample": "-Met Click",
      "verdict": "same recording, with differences (candidate covers 73% of th",
@@ -675,16 +698,6 @@
       "128:0 Standard / Standard 33-33",
       "128:0 Standard / Standard 37-37",
       "128:8 Room / Room 33-33"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
-     "sample": "Side Stick",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:7 Drum [Room] / Drum [Room] -SC88P 37-37",
-      "128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 37-37",
-      "128:48 Drum [Orch] -SC88P / Drum [Orchestra] 37-37"
      ]
     }
    ]
@@ -770,7 +783,26 @@
    "earliest_firm_copy": null,
    "copies": 4,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [
+    {
+     "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
+     "sample": "000318",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "8:19 church organa / pipe organ #3 0-60",
+      "8:19 church organa / pipe organ #3 42-48",
+      "8:19 church organa / pipe organ #3 61-72"
+     ]
+    },
+    {
+     "font": "musical-artifacts #15 “OPL-3 FM 128M Soundfont”",
+     "sample": "070_15",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:70 070 / 070 106-127"
+     ]
+    }
+   ]
   },
   "G0018": {
    "label": "Timpani",
@@ -1014,6 +1046,16 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "D4 Mute High Conga",
+     "verdict": "same recording, with differences (candidate covers 81% of th",
+     "presets": [
+      "120:8 GM2 Room / GS_Stand_000 B C B 62-62",
+      "120:0 GM2 Standard / GS_Stand_000 B C D 62-62",
+      "120:24 GM2 Electric / GS_Stand_000 B A A 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
      "sample": "CONGA1",
      "verdict": "same recording, with differences (candidate covers 74% of th",
@@ -1042,6 +1084,24 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
+     "sample": "Conga High muted2",
+     "verdict": "same recording, with differences (candidate covers 85% of th",
+     "presets": [
+      "127:48 Orchestra[PART3] / Standard22 62-62",
+      "127:48 Orchestra[PART3] / Standard22 62-62",
+      "127:48 Orchestra[PART3] / Standard22 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #6674 “Animal Crossing City Folk (Nintendo Wii) Soundfonts”",
+     "sample": "Sample_0005",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:4 Instr bnk0 num4 / Instr bnk0 num4 0-63"
+     ]
+    },
+    {
      "font": "musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”",
      "sample": "Conga Mute",
      "verdict": "same recording, with differences",
@@ -1053,30 +1113,6 @@
      "verdict": "same recording, with differences (candidate covers 59% of th",
      "presets": [
       "0:25 Bongo 1 / zzBongo1 0-127"
-     ]
-    },
-    {
-     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
-     "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 59% of th",
-     "presets": [
-      "0:25 Bongo 1 / zzBongo1 0-127"
-     ]
-    },
-    {
-     "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
-     "sample": "Sample @0x4c91a4",
-     "verdict": "same recording, with differences (candidate covers 59% of th",
-     "presets": []
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
-     "sample": "Mute High Conga",
-     "verdict": "same recording, with differences (candidate covers 34% of th",
-     "presets": [
-      "127:48 Orchestra_127 / 54-64 orch_s 62-62",
-      "127:48 Orchestra_127 / 54-64 orch_s 62-62",
-      "127:48 Orchestra_127 / 54-64 orch_s 62-62"
      ]
     }
    ]
@@ -1149,6 +1185,16 @@
       "19:84 5th DecaSync / 007 Clav. A A A A AD 58-68",
       "17:7 Phase Clav / 007 Clav. A A A A AA 58-68",
       "17:7 Phase Clav / 007 Clav. A A A A AB 58-68"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "007 Clav. 63e",
+     "verdict": "identical",
+     "presets": [
+      "3:38 Clav.Bass / 007 Clav. A A A A 58-68",
+      "1:7 Phase Clav. / 007 Clav. A A A 58-68",
+      "0:7 Clav. / 007 Clav. A A A B A 58-68"
      ]
     },
     {
@@ -1570,7 +1616,7 @@
    "product": "Roland SOUND Canvas SC-88 (1994)",
    "preset": "SC-88 Map, Drum Set 001 STANDARD 1, kick",
    "confidence": "probable",
-   "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
+   "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set and as \"B2 Jazz Kick1\" in the GM2 Map SoundFont, so the fonts file it as the GS Jazz Kick 1; the SC-88 STANDARD 1 attribution rests on a kit-level credit. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
    "earliest_copy": {
     "date": "1990",
     "game": "Dynamite League (Taito H System)",
@@ -1642,6 +1688,16 @@
      "sample": "VIBE_64A",
      "verdict": "probably same recording, altered (candidate covers 73% of th",
      "presets": [
+      "0:11 Vibraphone / Vibraphone 58-70",
+      "8:11 Wibraphone / Wibraphone 58-70"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Bank48.sf2",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "presets": [
+      "0:11 Vibraphone / Vibraphone 58-70",
       "0:11 Vibraphone / Vibraphone 58-70",
       "8:11 Wibraphone / Wibraphone 58-70"
      ]
@@ -1933,6 +1989,15 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "D6 Brush Slap1",
+     "verdict": "identical",
+     "presets": [
+      "120:40 GM2 Brush / GS_Stand_000 B C G 39-39",
+      "128:40 GS Brush / GS_Stand_000 B 39-39"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
      "sample": "Brush Slap",
      "verdict": "identical",
@@ -1985,7 +2050,7 @@
      "presets": []
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/Musica Theoria.sf2",
+     "font": "Internet Archive winamp-plugins / Musica_Theoria_v2_(GM).sf2",
      "sample": "BrushSlap [Br] -SC88",
      "verdict": "same recording, with differences",
      "presets": [
@@ -1993,21 +2058,11 @@
      ]
     },
     {
-     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
-     "sample": "Sample 2",
+     "font": "Hugging Face NewTab/soundfonts/Musica Theoria.sf2",
+     "sample": "BrushSlap [Br] -SC88",
      "verdict": "same recording, with differences",
      "presets": [
-      "0:0 Instrument 0 / layer 1 39-39"
-     ]
-    },
-    {
-     "font": "ColomboGMGS2 v11.6",
-     "sample": "Brush Slap(R)",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "126:53 Dholki 126 / DK-XGTech 25-25",
-      "127:53 Dholki 127 / DK-XGTech 25-25",
-      "127:61 Garage Drums 127 / DK-XGRock 25-25"
+      "128:40 Brush [SC-55] / Brush 39-39"
      ]
     }
    ]
@@ -2137,6 +2192,14 @@
       "128:52 ASIA(88pro) / ASIA D 57-57",
       "128:49 ETHNIC(88) / ETHNIC A 42-42"
      ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/BBP.sf2",
+     "sample": "6-36",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 Kit: Jpn Perc / Kit: Jpn Perc 42-42"
+     ]
     }
    ]
   },
@@ -2217,10 +2280,20 @@
      ]
     },
     {
+     "font": "Internet Archive super-mario-cd-soundfonts-v2 / Super Mario CD JP.sf2",
+     "sample": "Piccolo 7",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:72 Piccolo / Piccolo 99-127"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
      "sample": "Piccol-7",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
-     "presets": []
+     "presets": [
+      "0:72 Piccolo / PICCOLO 99-127"
+     ]
     },
     {
      "font": "Hugging Face NewTab/soundfonts/Jnsgm2.sf2",
@@ -2236,6 +2309,23 @@
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
       "0:44 044 / 044 106-127"
+     ]
+    },
+    {
+     "font": "musical-artifacts #6674 “Animal Crossing City Folk (Nintendo Wii) Soundfonts”",
+     "sample": "Sample_0001",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 74-80",
+      "0:13 Instr bnk0 num13 / Instr bnk0 num13 74-80"
+     ]
+    },
+    {
+     "font": "Internet Archive winamp-plugins / tgsf21x.sf2",
+     "sample": "OBOE D5       10",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:68 OBOE W/VIBRATO / OBOE W/VIBRATO 84-88"
      ]
     }
    ]
@@ -2328,6 +2418,14 @@
      "verdict": "probably same recording, altered",
      "presets": [
       "0:60 French Horns / SC88 FrHorns 1 A A A 53-58"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "SC88 FrHorns F#2m",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:60 French Horns / SC88 FrHorns 1 A A B 53-58"
      ]
     }
    ]
@@ -2511,6 +2609,16 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
+     "sample": "Conga High muted2",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "127:48 Orchestra[PART3] / Standard22 62-62",
+      "127:48 Orchestra[PART3] / Standard22 62-62",
+      "127:48 Orchestra[PART3] / Standard22 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
      "sample": "62_conga1",
      "verdict": "same recording, with differences (candidate covers 72% of th",
@@ -2555,12 +2663,6 @@
      "presets": [
       "128:0 Drum Kit / 0xf3a9c EveryKeySpli 62-62"
      ]
-    },
-    {
-     "font": "Internet Archive sega-genesis_20260918 / Classic_Mario_Kart_Soundfont.sf2",
-     "sample": "Sample @0x1ad0e4",
-     "verdict": "probably same recording, altered (candidate covers 84% of th",
-     "presets": []
     }
    ]
   },
