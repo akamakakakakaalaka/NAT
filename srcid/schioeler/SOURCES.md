@@ -20,7 +20,7 @@ This report reads the evidence gathered in [`COPIES.json`](COPIES.json) together
 | G0012 | Side Stick | 13 | 2004 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Side Stick (note 37) | strong | *Yuujin no Furi Furi Girls (SNES)* (1994-07-01) |
 | G0028 | Bongo | 9 | 2003 | Product identified | Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules) | Mute High Conga (note 62) | strong | *Virtual Soccer [J.League Super Soccer] (SNES)* (1994-03-18) |
 | G0034 | tabla3 | 8 | 2002 | Product identified | Roland SOUND Canvas SC-88 (1994), ETHNIC drum set | Tabla Na (note 58) | strong | *Pikiinya! (SNES)* (1997-01-31) |
-| G0043 | Kick Drum | 7 | 2001 | Product identified | Roland SOUND Canvas SC-88 (1994) | SC-88 Map, Drum Set 001 STANDARD 1, kick | probable | *Tokimeki Memorial - Forever With You (PS1)* (1995-10-13) |
+| G0043 | Kick Drum | 7 | 2001 | Product identified | Roland SOUND Canvas SC-88 (1994) | Jazz Kick 1 (GS JAZZ drum set, note 36) | probable | *Tokimeki Memorial - Forever With You (PS1)* (1995-10-13) |
 | G0045 | Glockenspiel | 7 | 2002 | Product identified | Roland GS sound set (SOUND Canvas line) | Vibraphone | probable | — |
 | G0048 | Flute | 6 | 2002 | Product identified | Roland SOUND Canvas SC-88 (1994) | SC-88 Map 074 000 Flute | probable | *Wizardry Gaiden IV - Throb of the Demon's Heart (SNES)* (1996-09-20) |
 | G0049 | Wave 7 | 6 | 2003 | Product identified | Roland SOUND Canvas SC-55 (1991) | 014 Xylophone | probable | *RoboTrek [SlapStick] (SNES)* (1994-07-08) |
@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 21 more |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 26 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -253,7 +253,7 @@ SoundFont matches:
 
 ### G0043 Kick Drum
 
-SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's "JazzK1" in its GS kick set and as "B2 Jazz Kick1" in the GM2 Map SoundFont, so the fonts file it as the GS Jazz Kick 1; the SC-88 STANDARD 1 attribution rests on a kit-level credit. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".
+SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's "JazzK1" in its GS kick set and as "B2 Jazz Kick1" in the GM2 Map SoundFont, and ChoriumRevA holds it identical (fine detail 0.93) as "[88] Jazz Kick1", the tag that font gives its SC-88 kit samples (its "[88] Brush Slap1" is G0053's brush slap; its "[88] Standard2 Kick1" is a different kick). The GM2 Map font plays it at note 36 of its GS JAZZ kit. So the fonts agree it is the SC-88's Jazz Kick 1. The SpongeBob study named the SC-88 map's STANDARD 1 kick from the DS game's kit-level credit; the sample itself is the JAZZ kit kick. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only "probably same".
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “JazzK1”, same recording, with differences (used in 126:4 GS Standard 1 / DK-GSKickSet-ACO 6-6; 126:6 GS Ambient / DK-GSKickSet-ACO 6-6)
@@ -336,8 +336,8 @@ SoundFont matches:
 - Hugging Face NewTab/soundfonts/Advent GM 7.sf2: “CONGA1”, identical (used in 128:0 Standard / CONGA1 62-62)
 - musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”: “Sample 9”, same recording, with differences (used in 0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62)
 - Hugging Face NewTab/soundfonts/JClive21.sf2: “Conga High muted2”, same recording, with differences (used in 127:48 Orchestra[PART3] / Standard22 62-62; 127:48 Orchestra[PART3] / Standard22 62-62)
+- Internet Archive retro-game-soundfonts / SNES (Accurate).sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
 - Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2: “62_conga1”, same recording, with differences (candidate covers 72% of th (used in 128:34 Conga 1 / d62_conga1 0-127; 128:0 Standard Drum Kit / Drum Kit Global 62-62)
-- musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo”, same recording, with differences (candidate covers 78% of th (used in 0:25 Bongo 1 / zzBongo1 0-127)
 
 ### G0079 Accordion
 
@@ -376,7 +376,9 @@ Copies mostly disagree with each other (25%), so they are look-alikes of a near-
 
 SoundFont matches:
 - Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2: “SoftEPHigh”, same recording, with differences [pure-tone evidence only] (used in 127:3 Elec Piano1 / ST.SoftEP 89-110; 0:4 FM-EP 1 / ST.SoftEP 89-110)
+- Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2: “SoftEPMH”, same recording, with differences [pure-tone evidence only] (used in 127:3 Elec Piano1 / ST.SoftEP 66-88; 0:4 FM-EP 1 / ST.SoftEP 66-88)
 - Hugging Face NewTab/soundfonts/GraceGM2.sf2: “000318”, probably same recording, altered [pure-tone evidence only] (used in 8:19 church organa / pipe organ #3 0-60; 8:19 church organa / pipe organ #3 42-48)
+- musical-artifacts #6830 “Wii Music (Nintendo Wii) Soundfonts ripped from BRSAR”: “Sample_0014”, probably same recording, altered [pure-tone evidence only] (used in 0:5 Instr bnk0 num5 / Instr bnk0 num5 76-81)
 - musical-artifacts #15 “OPL-3 FM 128M Soundfont”: “070_15”, probably same recording, altered [pure-tone evidence only] (used in 0:70 070 / 070 106-127)
 
 ### G0019 Choir Organ

@@ -347,7 +347,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 21 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical); Internet Archive soundfont_202105 / 64_Trump_Collection_Soundfont.sf2 “Instr_0D_Smp_0D” (identical) and 26 more"
     },
     {
      "recordings": 2,
@@ -795,6 +795,15 @@
      ]
     },
     {
+     "font": "Hugging Face NewTab/soundfonts/FM-PCM GM 0.74r102.sf2",
+     "sample": "SoftEPMH",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "presets": [
+      "127:3 Elec Piano1 / ST.SoftEP 66-88",
+      "0:4 FM-EP 1 / ST.SoftEP 66-88"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
      "sample": "000318",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
@@ -802,6 +811,14 @@
       "8:19 church organa / pipe organ #3 0-60",
       "8:19 church organa / pipe organ #3 42-48",
       "8:19 church organa / pipe organ #3 61-72"
+     ]
+    },
+    {
+     "font": "musical-artifacts #6830 “Wii Music (Nintendo Wii) Soundfonts ripped from BRSAR”",
+     "sample": "Sample_0014",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:5 Instr bnk0 num5 / Instr bnk0 num5 76-81"
      ]
     },
     {
@@ -1094,6 +1111,16 @@
      ]
     },
     {
+     "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
+     "sample": "62_conga1",
+     "verdict": "same recording, with differences (candidate covers 55% of th",
+     "presets": [
+      "128:34 Conga 1 / d62_conga1 0-127",
+      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
+      "128:1 Power Drum Kit / Drum Kit Global 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
      "sample": "62_conga1",
      "verdict": "same recording, with differences (candidate covers 55% of th",
@@ -1120,12 +1147,6 @@
      "presets": [
       "0:4 Instr bnk0 num4 / Instr bnk0 num4 0-63"
      ]
-    },
-    {
-     "font": "musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”",
-     "sample": "Conga Mute",
-     "verdict": "same recording, with differences",
-     "presets": []
     }
    ]
   },
@@ -1638,9 +1659,9 @@
    "first_use": 2001,
    "status": "product",
    "product": "Roland SOUND Canvas SC-88 (1994)",
-   "preset": "SC-88 Map, Drum Set 001 STANDARD 1, kick",
+   "preset": "Jazz Kick 1 (GS JAZZ drum set, note 36)",
    "confidence": "probable",
-   "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set and as \"B2 Jazz Kick1\" in the GM2 Map SoundFont, so the fonts file it as the GS Jazz Kick 1; the SC-88 STANDARD 1 attribution rests on a kit-level credit. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
+   "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set and as \"B2 Jazz Kick1\" in the GM2 Map SoundFont, and ChoriumRevA holds it identical (fine detail 0.93) as \"[88] Jazz Kick1\", the tag that font gives its SC-88 kit samples (its \"[88] Brush Slap1\" is G0053's brush slap; its \"[88] Standard2 Kick1\" is a different kick). The GM2 Map font plays it at note 36 of its GS JAZZ kit. So the fonts agree it is the SC-88's Jazz Kick 1. The SpongeBob study named the SC-88 map's STANDARD 1 kick from the DS game's kit-level credit; the sample itself is the JAZZ kit kick. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
    "earliest_copy": {
     "date": "1990",
     "game": "Dynamite League (Taito H System)",
@@ -2346,7 +2367,7 @@
      ]
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/OPL-3_FM_128M.sf2",
+     "font": "Internet Archive retro-game-soundfonts / SNK Neo Geo (OPL3 FM).sf2",
      "sample": "044_15",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
@@ -2354,11 +2375,11 @@
      ]
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/GraceGM2.sf2",
-     "sample": "000356",
+     "font": "Hugging Face NewTab/soundfonts/OPL-3_FM_128M.sf2",
+     "sample": "044_15",
      "verdict": "probably same recording, altered [pure-tone evidence only]",
      "presets": [
-      "0:68 oboe / oboe1 84-88"
+      "0:44 044 / 044 106-127"
      ]
     }
    ]
@@ -2652,6 +2673,16 @@
      ]
     },
     {
+     "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
+     "sample": "62_conga1",
+     "verdict": "same recording, with differences (candidate covers 72% of th",
+     "presets": [
+      "128:34 Conga 1 / d62_conga1 0-127",
+      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
+      "128:1 Power Drum Kit / Drum Kit Global 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
      "sample": "62_conga1",
      "verdict": "same recording, with differences (candidate covers 72% of th",
@@ -2688,16 +2719,6 @@
      "sample": "Conga Mute",
      "verdict": "probably same recording, altered",
      "presets": []
-    },
-    {
-     "font": "musical-artifacts #6802 “WarioWare - Touched! (Nintendo DS) Soundfonts and MIDIs”",
-     "sample": "Sample 7",
-     "verdict": "probably same recording, altered",
-     "presets": [
-      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 51-51",
-      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 52-52",
-      "0:126 Instr bnk 0 num 126 / Instr bnk 0 num 126 53-53"
-     ]
     }
    ]
   },
