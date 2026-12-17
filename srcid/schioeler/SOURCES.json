@@ -1,0 +1,2376 @@
+{
+ "_note": "Source products for the 81 most-shared sample groups of Martin Schiøler's GAX games. No audio, samples or SoundFonts are stored here; SoundFont matches name the public font and its sample/preset labels only.",
+ "groups": {
+  "G0000": {
+   "label": "snaredrum7",
+   "schioeler_games": 28,
+   "first_use": 2003,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No product. Four copies predate Schiøler (earliest *Fire Emblem: Seisen no Keifu*, SNES, 1996-05-14) and all agree with each other, but no copy game is credited with a snare, and no SoundFont or GS kit sample matched.",
+   "earliest_copy": {
+    "date": "1996-05-14",
+    "game": "Fire Emblem - Seisen no Keifu (SNES)",
+    "verdict": "same recording, with differences (candidate covers 86% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1996-05-14",
+    "game": "Fire Emblem - Seisen no Keifu (SNES)",
+    "verdict": "same recording, with differences (candidate covers 86% of the sample)"
+   },
+   "copies": 5,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0001": {
+   "label": "bassdrum1",
+   "schioeler_games": 26,
+   "first_use": 2003,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: *Jimmy Neutron: Attack of the Twonkies* (GBA, GAX, 2002), identical. No GS kit kick matched (best fine detail 0.12).",
+   "earliest_copy": {
+    "date": "2002-09-13",
+    "game": "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (GBA)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2002-09-13",
+    "game": "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (GBA)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0002": {
+   "label": "string1",
+   "schioeler_games": 26,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0003": {
+   "label": "Sine Wave",
+   "schioeler_games": 24,
+   "first_use": 2001,
+   "status": "synthetic",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "A plain sine wave. Its only copy is in a later DS game. A sine has no source product.",
+   "earliest_copy": {
+    "date": "2006-12-24",
+    "game": "My Animal Centre in Africa (NDS)",
+    "verdict": "same recording, with differences"
+   },
+   "earliest_firm_copy": {
+    "date": "2006-12-24",
+    "game": "My Animal Centre in Africa (NDS)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0004": {
+   "label": "harp1",
+   "schioeler_games": 23,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland SR-JV80-02 Orchestral (1993)",
+   "preset": "186 Harp 1",
+   "confidence": "probable",
+   "reading": "A Roland harp. The Barbie study found identical copies in *Sonic Advance* and *Vagrant Story*, both credited with SR-JV80-02 \"186 Harp 1\" at the copy. SoundFonts agree that it is a Roland harp: ColomboGMGS2 names the sample \"Roland Cel Harp\". The *Paper Mario* and *Rhythm Heaven* (DS) game fonts hold the same recording, and the sheet credits those games with \"SC-88 Map 047 Harp\" (SC-88 Pro / SC-8850). So Roland used the same harp recording in the SC-88 map, and the earliest credited product is the SR-JV80-02. Earliest copy: *TwinBee Yahho!* (Konami GX, 1995-04-19).",
+   "earliest_copy": {
+    "date": "1995-04-19",
+    "game": "TwinBee Yahho! - Fushigi no Kuni de Ooabare!! (Konami GX)",
+    "verdict": "same recording, with differences"
+   },
+   "earliest_firm_copy": {
+    "date": "1995-04-19",
+    "game": "TwinBee Yahho! - Fushigi no Kuni de Ooabare!! (Konami GX)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 69,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”",
+     "sample": "222R",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:5 Harp / Harp 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
+     "sample": "Instr_09_Smp_00",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "17:46 Orchestral Harp / MarioHome-Harp 0-127",
+      "36:46 Orchestral Harp / MarioHome-Harp 0-127",
+      "37:46 Orchestral Harp / MarioHome-Harp 0-127"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 2",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 65-76"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Roland Cel Harp C#6",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Orchestral Harp / Orchestral Harp8 72-75",
+      "0:46 Orchestral Harp / Orchestral Harp9 72-75"
+     ]
+    },
+    {
+     "font": "Hugging Face scragnog/HOT-Step-SoundFonts/FluidR3Mono_GM.sf3",
+     "sample": "Harp C#5(L)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75"
+     ]
+    },
+    {
+     "font": "musical-artifacts #4294 “Rhythm Heaven Soundfont”",
+     "sample": "Harp 1",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:49 Harp 1 / Harp 1 0-127"
+     ]
+    },
+    {
+     "font": "musical-artifacts #574 “Bomberman 64 The Second Attack soundfont”",
+     "sample": "Instr_02_Smp_02",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:2 Instr_02 / Instr_02 61-127"
+     ]
+    }
+   ]
+  },
+  "G0005": {
+   "label": "orch1",
+   "schioeler_games": 22,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0006": {
+   "label": "bongo3",
+   "schioeler_games": 22,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "preset": "Open High Conga (note 63)",
+   "confidence": "probable",
+   "reading": "Bill90's SoundFont maps it to Open High Conga in its GS STANDARD kit, and the GM Bank 8.22 font calls it \"OHICONGA\". The *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it as well. Every match is *probably same (altered)*, so this is one step weaker than the other congas. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18).",
+   "earliest_copy": {
+    "date": "1994-03-18",
+    "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "1998-12-23",
+    "game": "Tower Dream 2 (PS1)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 114,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 12",
+     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "presets": [
+      "0:4 Instrument 4 / layer 1 0-63"
+     ]
+    },
+    {
+     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
+     "sample": "zzBongo2",
+     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "presets": [
+      "0:26 Bongo 2 / zzBongo2 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
+     "sample": "zzBongo2",
+     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "presets": [
+      "0:26 Bongo 2 / zzBongo2 0-127"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
+     "sample": "Sample @0x4c985c",
+     "verdict": "probably same recording, altered (candidate covers 77% of th",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #3412 “OnuteFont”",
+     "sample": "JazzBongo1",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:32 Jazz / JazzDrum 60-60"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "D#4 Open High Conga",
+     "verdict": "probably same recording, altered (candidate covers 76% of th",
+     "presets": [
+      "128:0 STANDARD(GS) / GM_GS-0 A 63-63",
+      "128:0 STANDARD(GS) / GM_GS-0 A 64-64",
+      "128:8 ROOM(GS) / GM_GS-8 63-63"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 10",
+     "verdict": "probably same recording, altered (candidate covers 83% of th",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 63-63"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2",
+     "sample": "OHICONGA",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:0 Standard / Open High Conga 63-63"
+     ]
+    }
+   ]
+  },
+  "G0007": {
+   "label": "Phew Bass",
+   "schioeler_games": 19,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0008": {
+   "label": "Hi-Hat",
+   "schioeler_games": 16,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip, SoundFont or GS kit.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0009": {
+   "label": "marimba1",
+   "schioeler_games": 15,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0010": {
+   "label": "bongo1",
+   "schioeler_games": 15,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "preset": "Low Conga (note 64)",
+   "confidence": "strong",
+   "reading": "Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB (\"LOWCONGA\", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's \"Open Low Conga\" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies.",
+   "earliest_copy": {
+    "date": "1994",
+    "game": "V Goal Soccer",
+    "verdict": "same recording, with differences"
+   },
+   "earliest_firm_copy": {
+    "date": "1994",
+    "game": "V Goal Soccer",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 211,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 5",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 77-127"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "77=Open Low Conga",
+     "verdict": "identical",
+     "presets": [
+      "128:49 ETHNIC(88) / ETHNIC A 77-77"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 11",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64",
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 65-65",
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 66-66"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2",
+     "sample": "LOWCONGA",
+     "verdict": "identical",
+     "presets": [
+      "128:0 Standard / Low Conga 64-64"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
+     "sample": "CONGA3",
+     "verdict": "identical",
+     "presets": [
+      "128:0 Standard / CONGA3 64-64"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
+     "sample": "Low Conga",
+     "verdict": "identical",
+     "presets": [
+      "128:7 Drum [Room] / Drum [Room] -SC88P 64-64",
+      "128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 64-64",
+      "128:48 Drum [Orch] -SC88P / Drum [Orchestra] 64-64"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
+     "sample": "Instr_17_Smp_06",
+     "verdict": "identical",
+     "presets": [
+      "128:0 Standard 1 / NrmBtl-DRUM 63-63",
+      "128:0 Standard 1 / NrmBtl-DRUM 64-64"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 15",
+     "verdict": "same recording, with differences (candidate covers 82% of th",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 64-64"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Open Low Conga",
+     "verdict": "same recording, with differences (candidate covers 89% of th",
+     "presets": [
+      "126:2 GS Standard SC55 / DK-StanSC55 64-64",
+      "128:2 Standard SC55 / DK-StanSC55 64-64",
+      "127:2 XG Standard SC55 / DK-StanSC55 64-64"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1525 “102 Dalmatians: Puppies to the Rescue (PS1/DC/PC) Soundfonts”",
+     "sample": "Sample 43",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:2 Instr bnk0 num2 / Instr bnk0 num2 63-63"
+     ]
+    }
+   ]
+  },
+  "G0011": {
+   "label": "syguitar5",
+   "schioeler_games": 13,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0012": {
+   "label": "Side Stick",
+   "schioeler_games": 13,
+   "first_use": 2004,
+   "status": "product",
+   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "preset": "Side Stick (note 37)",
+   "confidence": "probable",
+   "reading": "The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), \"SIDE_60\" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy \"Rim Shot [St1] -SC88\". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy.",
+   "earliest_copy": {
+    "date": "1994-07-01",
+    "game": "Yuujin no Furi Furi Girls (SNES)",
+    "verdict": "same recording, with differences (candidate covers 56% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-07-01",
+    "game": "Yuujin no Furi Furi Girls (SNES)",
+    "verdict": "same recording, with differences (candidate covers 56% of the sample)"
+   },
+   "copies": 129,
+   "dropped_copies": [
+    {
+     "date": "1988",
+     "archive": "Game Mods/Super Mario Bros 3 (NES, 1988)/smb3-map3.it",
+     "reason": "fan remake of a console game"
+    }
+   ],
+   "soundfont_matches": [
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Side Stick",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:2 GS Standard SC55 / DK-StanSC55 37-37",
+      "128:2 Standard SC55 / DK-StanSC55 37-37",
+      "127:2 XG Standard SC55 / DK-StanSC55 37-37"
+     ]
+    },
+    {
+     "font": "Internet Archive fanon-park-magical-mayhem-soundfont-demos / Mario_and_Sonic_At_The_Olympic_Winter_Games__10_UPDATED.sf2",
+     "sample": "-Met Click",
+     "verdict": "same recording, with differences (candidate covers 73% of th",
+     "presets": [
+      "128:0 Drums / -A 33-33"
+     ]
+    },
+    {
+     "font": "Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2",
+     "sample": "SIDE_60",
+     "verdict": "same recording, with differences (candidate covers 75% of th",
+     "presets": [
+      "128:0 Power / Power 33-33",
+      "128:0 Power / Power 37-37"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Game Boy Advance.sf2",
+     "sample": "-Met Click",
+     "verdict": "same recording, with differences (candidate covers 73% of th",
+     "presets": []
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
+     "sample": "Met Click 1",
+     "verdict": "same recording, with differences (candidate covers 79% of th",
+     "presets": []
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
+     "sample": "SIDE_60",
+     "verdict": "same recording, with differences (candidate covers 75% of th",
+     "presets": [
+      "128:0 Standard / Standard 33-33",
+      "128:0 Standard / Standard 37-37",
+      "128:8 Room / Room 33-33"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
+     "sample": "Side Stick",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:7 Drum [Room] / Drum [Room] -SC88P 37-37",
+      "128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 37-37",
+      "128:48 Drum [Orch] -SC88P / Drum [Orchestra] 37-37"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/General808.sf2",
+     "sample": "SIDE_60",
+     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "presets": [
+      "128:0 808 Drumkit / 808 Drums 37-37"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 1",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 37-37"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "C#2 Side Stick",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:0 STANDARD(GS) / GM_GS-0 A 37-37",
+      "128:8 ROOM(GS) / GM_GS-8 37-37",
+      "128:1 STANDARD2(88) / GM_GS-1 37-37"
+     ]
+    }
+   ]
+  },
+  "G0013": {
+   "label": "hiphophihat1",
+   "schioeler_games": 11,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0014": {
+   "label": "pizz1",
+   "schioeler_games": 11,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0015": {
+   "label": "synthbass1",
+   "schioeler_games": 11,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0016": {
+   "label": "crash1",
+   "schioeler_games": 11,
+   "first_use": 2005,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: *Jimmy Neutron: Attack of the Twonkies* (GBA, GAX, 2002), probably same.",
+   "earliest_copy": {
+    "date": "2002-09-13",
+    "game": "Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (GBA)",
+    "verdict": "probably same recording, altered (candidate covers 67% of the sample)"
+   },
+   "earliest_firm_copy": null,
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0017": {
+   "label": "oboe1",
+   "schioeler_games": 11,
+   "first_use": 2004,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": "weak",
+   "reading": "Copies mostly disagree with each other (25%), so they are look-alikes of a near-pure tone. No product.",
+   "earliest_copy": {
+    "date": "1998-02-26",
+    "game": "Neo Atlas (PS1)",
+    "verdict": "probably same recording, altered [pure-tone evidence only]"
+   },
+   "earliest_firm_copy": null,
+   "copies": 4,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0018": {
+   "label": "Timpani",
+   "schioeler_games": 11,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0019": {
+   "label": "Choir Organ",
+   "schioeler_games": 11,
+   "first_use": 2002,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "SpongeBob Movie sample #7. Earliest firm copy: *Butagee de Iin Janai* (PS1, 1998-02-26). A partial copy is in *Puyo Puyo Sun 64* (1997), and *Seireiki Rayblade* (PS1, 2000) is ear-to-ear identical. syn Sophia's DS bank, which also holds the SC-88 kick, snare and flute, has it, so it probably comes from the same SC-88-derived set. No credit names it.",
+   "earliest_copy": {
+    "date": "1998-02-26",
+    "game": "''Butagee'' de Iin Janai (PS1)",
+    "verdict": "same recording, with differences (SpongeBob study)"
+   },
+   "earliest_firm_copy": {
+    "date": "1998-02-26",
+    "game": "''Butagee'' de Iin Janai (PS1)",
+    "verdict": "same recording, with differences (SpongeBob study)"
+   },
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0020": {
+   "label": "Wave 1",
+   "schioeler_games": 10,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0021": {
+   "label": "Synth Kick",
+   "schioeler_games": 10,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0022": {
+   "label": "ice1",
+   "schioeler_games": 9,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0023": {
+   "label": "Rock Saw",
+   "schioeler_games": 9,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0024": {
+   "label": "bd01",
+   "schioeler_games": 9,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0025": {
+   "label": "disty1",
+   "schioeler_games": 9,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0026": {
+   "label": "hiphopsnare1",
+   "schioeler_games": 9,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0027": {
+   "label": "Female Choir",
+   "schioeler_games": 9,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0028": {
+   "label": "Bongo",
+   "schioeler_games": 9,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "preset": "Mute High Conga (note 62)",
+   "confidence": "strong",
+   "reading": "The same recording as Bill90's Mute High Conga (GS STANDARD and ROOM kits, note 62), ColomboGMGS2's \"Mute High Conga\" (SC-55 Standard) and \"Conga High Muted\" (its MT-32 kit), Chaos Bank, Advent GM 7 \"CONGA1\" and 16bit_Soundfont \"62_conga1\". The *Mother 3* and *Metal Slug* rips hold it too. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18).",
+   "earliest_copy": {
+    "date": "1994-03-18",
+    "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
+    "verdict": "same recording, with differences"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-03-18",
+    "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 215,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 9",
+     "verdict": "same recording, with differences (candidate covers 82% of th",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "D4 Mute High Conga",
+     "verdict": "same recording, with differences (candidate covers 81% of th",
+     "presets": [
+      "128:0 STANDARD(GS) / GM_GS-0 A 62-62",
+      "128:8 ROOM(GS) / GM_GS-8 62-62",
+      "128:1 STANDARD2(88) / GM_GS-1 62-62"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
+     "sample": "CONGA1",
+     "verdict": "same recording, with differences (candidate covers 74% of th",
+     "presets": [
+      "128:0 Standard / CONGA1 62-62"
+     ]
+    },
+    {
+     "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
+     "sample": "62_conga1",
+     "verdict": "same recording, with differences (candidate covers 55% of th",
+     "presets": [
+      "128:34 Conga 1 / d62_conga1 0-127",
+      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
+      "128:1 Power Drum Kit / Drum Kit Global 62-62"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences (candidate covers 86% of th",
+     "presets": [
+      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
+      "128:3 Standard MT-32 / DK-StanMT32 62-62",
+      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”",
+     "sample": "Conga Mute",
+     "verdict": "same recording, with differences",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
+     "sample": "zzBongo",
+     "verdict": "same recording, with differences (candidate covers 59% of th",
+     "presets": [
+      "0:25 Bongo 1 / zzBongo1 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
+     "sample": "zzBongo",
+     "verdict": "same recording, with differences (candidate covers 59% of th",
+     "presets": [
+      "0:25 Bongo 1 / zzBongo1 0-127"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
+     "sample": "Sample @0x4c91a4",
+     "verdict": "same recording, with differences (candidate covers 59% of th",
+     "presets": []
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Paper_Mario_SF_1_1.sf2",
+     "sample": "Instr_17_Smp_08",
+     "verdict": "same recording, with differences (candidate covers 69% of th",
+     "presets": [
+      "128:0 Standard 1 / NrmBtl-DRUM 62-62"
+     ]
+    }
+   ]
+  },
+  "G0029": {
+   "label": "Snare",
+   "schioeler_games": 9,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0030": {
+   "label": "Wave 2",
+   "schioeler_games": 9,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0031": {
+   "label": "clav1",
+   "schioeler_games": 8,
+   "first_use": 2004,
+   "status": "family",
+   "product": "Roland clavinet wave (pre-1996 Roland ROM; later in the Fantom-X)",
+   "preset": "Clav.",
+   "confidence": "probable",
+   "reading": "Identical to Bill90's \"007 Clav.\" (used by its \"Phase Clav\" variation), to the clav in the *New Super Mario Bros. Wii* rip, and to the bass in a *Chocobo Racing* rip. The sheet credits *New Super Mario Bros. Wii* with Roland Fantom-X \"040 FS Clavi\" and \"042 Phase Clavi\". But *Chocobo Racing* (PS1, 1999-03-18) holds it identical, and *probably same* copies go back to *Mahou Shoujo Fancy CoCo* (PS1, 1996-09-13). So the recording is older than the Fantom-X (2004). It is an older Roland ROM clav: the SC-55 or SC-88 \"008 Clav.\" or the JV-1080 clavs. Which one first carried it is not settled.",
+   "earliest_copy": {
+    "date": "1996-09-13",
+    "game": "Mahou Shoujo Fancy CoCo (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "1999-03-18",
+    "game": "Chocobo Racing [Chocobo Racing - Genkai he no Road] (PS1)",
+    "verdict": "identical"
+   },
+   "copies": 11,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”",
+     "sample": "003137",
+     "verdict": "identical",
+     "presets": [
+      "1:1 000:007 Clav. / 000312 63-66"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "007 Clav. 63e",
+     "verdict": "identical",
+     "presets": [
+      "19:84 5th DecaSync / 007 Clav. A A A A AD 58-68",
+      "17:7 Phase Clav / 007 Clav. A A A A AA 58-68",
+      "17:7 Phase Clav / 007 Clav. A A A A AB 58-68"
+     ]
+    },
+    {
+     "font": "musical-artifacts #4027 “My Scrapped Soundfonts”",
+     "sample": "picked bass",
+     "verdict": "identical",
+     "presets": [
+      "0:34 Picked Bass / picked bass 0-127"
+     ]
+    },
+    {
+     "font": "musical-artifacts #2882 “New Super Mario Bros. Wii - Athletic & Overworld SoundFont”",
+     "sample": "003136",
+     "verdict": "identical",
+     "presets": [
+      "1:1 000:007 Clav. / 000312 60-62"
+     ]
+    }
+   ]
+  },
+  "G0032": {
+   "label": "Pad Strings",
+   "schioeler_games": 8,
+   "first_use": 2005,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": "weak",
+   "reading": "Earliest copy: *Pokémon Stadium 2* (N64, 2000-12-14), probably same. Copies agree only 50%. No credit.",
+   "earliest_copy": {
+    "date": "2000-12-14",
+    "game": "Pokemon Stadium 2 [Pocket Monsters Stadium Kin Gin] (N64)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": null,
+   "copies": 4,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0033": {
+   "label": "Synth Strings",
+   "schioeler_games": 8,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0034": {
+   "label": "tabla3",
+   "schioeler_games": 8,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+   "preset": "Tabla Na (note 58)",
+   "confidence": "strong",
+   "reading": "Identical to \"Tabla Na\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with \"SC-8820 Drum Set 050 ETHNIC: Tablas\", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only \"probably same\" and stands alone.",
+   "earliest_copy": {
+    "date": "1992-04",
+    "game": "Street Fighter II - Champion Edition (CP System)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "1997-01-31",
+    "game": "Pikiinya! (SNES)",
+    "verdict": "same recording, with differences (candidate covers 64% of the sample)"
+   },
+   "copies": 33,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #10297 “Shin Megami Tensei (I, II, If...) Soundfont (PS1) (WIP)”",
+     "sample": "SMT1_Dream2",
+     "verdict": "identical",
+     "presets": []
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Tabla Na",
+     "verdict": "identical",
+     "presets": [
+      "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
+      "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58",
+      "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 58-58"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
+     "sample": "Tabla Na",
+     "verdict": "identical",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 58-58"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2",
+     "sample": "Tabla Na",
+     "verdict": "identical",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 58-58"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 5",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 58-58"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 2",
+     "verdict": "identical",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 57-58"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 3",
+     "verdict": "identical",
+     "presets": [
+      "0:1 Instrument 1 / layer 1 58-58"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "58=Tabla Na",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 ETHNIC(88) / ETHNIC A 58-58"
+     ]
+    },
+    {
+     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
+     "sample": "zzAgogo",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:22 Agogo 1 / zzAgogo1 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
+     "sample": "zzAgogo",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:22 Agogo 1 / zzAgogo1 0-127"
+     ]
+    }
+   ]
+  },
+  "G0035": {
+   "label": "Low Strings",
+   "schioeler_games": 8,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0036": {
+   "label": "Wave 3",
+   "schioeler_games": 7,
+   "first_use": 2002,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0037": {
+   "label": "crashbass1",
+   "schioeler_games": 7,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0038": {
+   "label": "synth3",
+   "schioeler_games": 7,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0039": {
+   "label": "trumpet1",
+   "schioeler_games": 7,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0040": {
+   "label": "Wave 4",
+   "schioeler_games": 7,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0041": {
+   "label": "Harp",
+   "schioeler_games": 7,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0042": {
+   "label": "Wave 5",
+   "schioeler_games": 7,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0043": {
+   "label": "Kick Drum",
+   "schioeler_games": 7,
+   "first_use": 2001,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "preset": "SC-88 Map, Drum Set 001 STANDARD 1, kick",
+   "confidence": "probable",
+   "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
+   "earliest_copy": {
+    "date": "1990",
+    "game": "Dynamite League (Taito H System)",
+    "verdict": "probably same recording, altered (candidate covers 80% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1995-10-13",
+    "game": "Tokimeki Memorial - Forever With You (PS1)",
+    "verdict": "same recording, with differences (candidate covers 38% of the sample)"
+   },
+   "copies": 11,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "JazzK1",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:4 GS Standard 1 / DK-GSKickSet-ACO 6-6",
+      "126:6 GS Ambient / DK-GSKickSet-ACO 6-6",
+      "126:2 GS Standard SC55 / DK-GSKickSet-ACO 6-6"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Wii_Fit_Plus_SF_2.0.sf2",
+     "sample": "Sample_0068",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:80 Drums 2 / Drums 2 51-62"
+     ]
+    }
+   ]
+  },
+  "G0044": {
+   "label": "Wave 6",
+   "schioeler_games": 7,
+   "first_use": 2006,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0045": {
+   "label": "Glockenspiel",
+   "schioeler_games": 7,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland GS sound set (SOUND Canvas line)",
+   "preset": "Vibraphone",
+   "confidence": "probable",
+   "reading": "Probably the same recording as \"VIBE_64A\", the vibraphone sample in Bill90's SoundFont and in the gm.sf2 conversion of the Roland-made GS Wavetable set. The recording is a vibraphone, not a glockenspiel. Earliest copy: *Butagee de Iin Janai* (PS1, 1998-02-26), probably same.",
+   "earliest_copy": {
+    "date": "1998-02-26",
+    "game": "''Butagee'' de Iin Janai (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": null,
+   "copies": 10,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "presets": [
+      "9:11 Vibraphones / Vibraphone A A A 58-70",
+      "9:11 Vibraphones / Vibraphone A A A B 58-70",
+      "9:98 Digi Bells / Vibraphone A B 58-70"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
+     "sample": "VIBE_64A",
+     "verdict": "probably same recording, altered (candidate covers 73% of th",
+     "presets": [
+      "0:11 Vibraphone / Vibraphone 58-70",
+      "1:11 Vibraphone / Vibraphone 58-70"
+     ]
+    }
+   ]
+  },
+  "G0046": {
+   "label": "suspence1",
+   "schioeler_games": 6,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0047": {
+   "label": "Brass",
+   "schioeler_games": 6,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0048": {
+   "label": "Flute",
+   "schioeler_games": 6,
+   "first_use": 2002,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Earliest copy: *Far East of Eden: Kabuki Klash* (1995-07-28), probably same. Copies agree only 68%. No credit.",
+   "earliest_copy": {
+    "date": "1995-07-28",
+    "game": "Far East Of Eden - Kabuki Klash",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "1996-09-20",
+    "game": "Wizardry Gaiden IV - Throb of the Demon's Heart (SNES)",
+    "verdict": "identical"
+   },
+   "copies": 16,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0049": {
+   "label": "Wave 7",
+   "schioeler_games": 6,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-55 (1991)",
+   "preset": "014 Xylophone",
+   "confidence": "probable",
+   "reading": "A xylophone. It is the same recording as \"XYLO_72\" in Bill90's SoundFont, Moss Alpha and the gm.sf2 GS set, and as a game font's Xylophone. Credit enrichment favours SC-55 \"014 Xylophone\": the copy games *RoboTrek* (1994-07-08) and *Bonkers* (1994-10) are both credited with it, p = 1.1e-4. Earliest dated copy: *DragonGun* (1992), probably same. The 1992 *Monkey Island 2* .xm is a later fan-made module.",
+   "earliest_copy": {
+    "date": "1992",
+    "game": "DragonGun",
+    "verdict": "probably same recording, altered (candidate covers 64% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-07-08",
+    "game": "RoboTrek [SlapStick] (SNES)",
+    "verdict": "same recording, with differences (candidate covers 47% of the sample)"
+   },
+   "copies": 24,
+   "dropped_copies": [
+    {
+     "date": "1992",
+     "archive": "Game Mods/Monkey Island 2 (Amiga, 1992)/monkeyisland2.xm",
+     "reason": ".xm module dated before its format existed"
+    },
+    {
+     "date": "1995",
+     "archive": "Game Mods/- Soundtrack -/Super Mario World 2 (SNES, 1995)/03. Yoshi Gathering.it",
+     "reason": "fan remake of a console game"
+    }
+   ],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #544 “Every Video Game Soundfont i made!”",
+     "sample": "046",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:13 Xylophone / Xylophone 0-127"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "XYLO_72",
+     "verdict": "same recording, with differences (candidate covers 42% of th",
+     "presets": [
+      "1:11 Hard Vibe / Xylophone A A 0-88",
+      "1:106 Tsugaru / Xylophone A A A A 0-88"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Moss Alpha.sf2",
+     "sample": "XYLO_72",
+     "verdict": "same recording, with differences (candidate covers 43% of th",
+     "presets": [
+      "0:13 Xylophone / Xylophone 0-88"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/gm.sf2",
+     "sample": "XYLO_72",
+     "verdict": "same recording, with differences (candidate covers 42% of th",
+     "presets": [
+      "0:13 Xylophone / Xylophone 0-88"
+     ]
+    }
+   ]
+  },
+  "G0050": {
+   "label": "bongo2",
+   "schioeler_games": 6,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set",
+   "preset": "Mute Low Conga (note 75)",
+   "confidence": "probable",
+   "reading": "The same recording as \"Mute Low Conga\" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only \"probably same\" and stands alone.",
+   "earliest_copy": {
+    "date": "1993-06",
+    "game": "SegaSonic the Hedgehog (Sega System 32)",
+    "verdict": "probably same recording, altered (candidate covers 28% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1998-12-23",
+    "game": "Chocobo's Dungeon 2 [Chocobo no Fushigi na Dungeon 2] (PS1)",
+    "verdict": "same recording, with differences (candidate covers 81% of the sample)"
+   },
+   "copies": 20,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Mute Low Conga",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75",
+      "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75",
+      "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 75-75"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
+     "sample": "Mute Low Conga",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 75-75"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2",
+     "sample": "Mute Low Conga",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 75-75"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1525 “102 Dalmatians: Puppies to the Rescue (PS1/DC/PC) Soundfonts”",
+     "sample": "Sample 39",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:2 Instr bnk0 num2 / Instr bnk0 num2 64-64"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 10",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:2 Instrument 2 / layer 1 66-75"
+     ]
+    }
+   ]
+  },
+  "G0051": {
+   "label": "string1",
+   "schioeler_games": 6,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0052": {
+   "label": "Wave 8",
+   "schioeler_games": 6,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0053": {
+   "label": "Snare",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+   "preset": "Brush Slap (note 39)",
+   "confidence": "strong",
+   "reading": "All four recordings in this group are the GS Brush Slap: both Frogger samples and the SpongeBob snares, including SpongeBob Movie sample #17. They are identical or the same recording as Bill90's \"D6 Brush Slap1\" (BRUSH kit, note 39), Chaos Bank's Brush kit note 39, Aspirin 160 and ColomboGMGS2's Brush kit. They match none of the GS STANDARD snares. **This corrects the SpongeBob study**, which named the SC-88 STANDARD 1 snare (note 38) from a kit-level credit on *Ganbaru Watashi no Kakei Diary*; that game's copy is the brush slap. Earliest firm copy: *Turf Hero* (SNES, 1995-03-21).",
+   "earliest_copy": {
+    "date": "1992",
+    "game": "Snakes (Amiga, 1992)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "1995-03-21",
+    "game": "Turf Hero (SNES)",
+    "verdict": "same recording, with differences (candidate covers 57% of the sample)"
+   },
+   "copies": 65,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "D6 Brush Slap1",
+     "verdict": "identical",
+     "presets": [
+      "128:32 JAZZ(GS) / Full Drm GS3 A A B A 102-102",
+      "128:40 BRUSH(GS) / GM_GS-40 A 39-39",
+      "128:40 BRUSH(GS) / Full Drm GS3 A 102-102"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
+     "sample": "Brush Slap",
+     "verdict": "identical",
+     "presets": [
+      "128:40 Drum [Brush] -SC88P / Drum [Brush] -SC88P 39-39"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/Aspirin 160 GM GS Bank.sf2",
+     "sample": "Brush Slap-Asp",
+     "verdict": "identical",
+     "presets": [
+      "127:40 BrushXG / Brush 39-39",
+      "127:40 BrushXG / Brush 39-39",
+      "127:40 BrushXG / Brush 39-39"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Nintendo_64_ver_2.0.sf2",
+     "sample": "AC_11",
+     "verdict": "same recording, with differences",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 2",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 39-39"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Slap(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:53 Dholki 126 / DK-XGTech 25-25",
+      "127:53 Dholki 127 / DK-XGTech 25-25",
+      "127:61 Garage Drums 127 / DK-XGRock 25-25"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
+     "sample": "Brush Slap(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 BRUSH / BRUSH 39-39",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 88-88",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 87-87"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2",
+     "sample": "Brush Slap(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 BRUSH / BRUSH 39-39",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 88-88",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 87-87"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Brush Slap(L)",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "126:53 Dholki 126 / DK-XGTech 25-25",
+      "127:53 Dholki 127 / DK-XGTech 25-25",
+      "127:61 Garage Drums 127 / DK-XGRock 25-25"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
+     "sample": "Brush Slap(L)",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "128:40 BRUSH / BRUSH 39-39",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 88-88",
+      "128:50 KICK & SNARE / KICK & SNARE (GS) 87-87"
+     ]
+    }
+   ]
+  },
+  "G0054": {
+   "label": "flute_01",
+   "schioeler_games": 5,
+   "first_use": 2005,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: American Dragon: Jake Long DS prototype (2005), identical. A game by another GAX studio, so it shares the bank rather than being a source.",
+   "earliest_copy": {
+    "date": "2005-12-21",
+    "game": "American Dragon Jake Long - Attack of the Dark Dragon (NDS)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2005-12-21",
+    "game": "American Dragon Jake Long - Attack of the Dark Dragon (NDS)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0055": {
+   "label": "1_chuckb",
+   "schioeler_games": 5,
+   "first_use": 2003,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: Tony Hawk's Underground (GBA, 2003), identical. A game by another GAX studio, so it shares the bank rather than being a source.",
+   "earliest_copy": {
+    "date": "2003-10-27",
+    "game": "Tony Hawk's Underground (GBA)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2003-10-27",
+    "game": "Tony Hawk's Underground (GBA)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0056": {
+   "label": "1_chuckd",
+   "schioeler_games": 5,
+   "first_use": 2003,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: Tony Hawk's Underground (GBA, 2003), identical. A game by another GAX studio, so it shares the bank rather than being a source.",
+   "earliest_copy": {
+    "date": "2003-10-27",
+    "game": "Tony Hawk's Underground (GBA)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2003-10-27",
+    "game": "Tony Hawk's Underground (GBA)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0057": {
+   "label": "chinesedrum4",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+   "preset": "High Kotsuzumi (note 42; ASIA set note 57 on the SC-88 Pro)",
+   "confidence": "strong",
+   "reading": "Identical to \"High Kotsuzumi\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro), Touhou.sf2 (ETHNIC) and Bill90's SoundFont (ETHNIC(88) note 42, ASIA(88pro) note 57). Earliest copy: *Samurai Shodown II* (1994-10-28).",
+   "earliest_copy": {
+    "date": "1994-10-28",
+    "game": "Samurai Shodown II",
+    "verdict": "same recording, with differences (candidate covers 70% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-10-28",
+    "game": "Samurai Shodown II",
+    "verdict": "same recording, with differences (candidate covers 70% of the sample)"
+   },
+   "copies": 41,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "126:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 42-42",
+      "127:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 42-42",
+      "128:49 Ethnic (SC-88Pro) / DK-TAL-Ethnic 42-42"
+     ]
+    },
+    {
+     "font": "Internet Archive smt-midi-and-soundfont-bullshit / Touhou.sf2",
+     "sample": "High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 42-42"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Touhou.sf2",
+     "sample": "High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "128:49 ETHNIC / ETHNIC by ThomashLe 42-42"
+     ]
+    },
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "57=High Kotsuzumi",
+     "verdict": "identical",
+     "presets": [
+      "128:52 ASIA(88pro) / ASIA D 57-57",
+      "128:49 ETHNIC(88) / ETHNIC A 42-42"
+     ]
+    }
+   ]
+  },
+  "G0058": {
+   "label": "choir2",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0059": {
+   "label": "harpsichord1",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": "weak",
+   "reading": "One copy: *Summon Night* (PS1, 2000-01-06), probably same. The Barbie study called it weak. No credit.",
+   "earliest_copy": {
+    "date": "2000-01-06",
+    "game": "Summon Night (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": null,
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0060": {
+   "label": "piccolo1",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": "weak",
+   "reading": "A near-pure tone. Matches (ColomboGMGS2 \"Recorder98\", DooM.sf2 \"Piccol-7\") rest on pure-tone evidence only, and copies agree only 17%. No product.",
+   "earliest_copy": {
+    "date": "1991",
+    "game": "Magicland Dizzy (Amiga, 1991)",
+    "verdict": "probably same recording, altered [pure-tone evidence only]"
+   },
+   "earliest_firm_copy": null,
+   "copies": 20,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Recorder98L",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "presets": [
+      "0:74 Recorder / RecorderOrpheus1 97-127"
+     ]
+    },
+    {
+     "font": "musical-artifacts #4027 “My Scrapped Soundfonts”",
+     "sample": "Sine Wave",
+     "verdict": "same recording, with differences [pure-tone evidence only]",
+     "presets": [
+      "0:82 Sine Wave / Sine Wave 0-127"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Recorder98R",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:74 Recorder / RecorderOrpheus1 97-127"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/DooM.sf2",
+     "sample": "Piccol-7",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #15 “OPL-3 FM 128M Soundfont”",
+     "sample": "044_15",
+     "verdict": "probably same recording, altered [pure-tone evidence only]",
+     "presets": [
+      "0:44 044 / 044 106-127"
+     ]
+    }
+   ]
+  },
+  "G0061": {
+   "label": "Wave 9",
+   "schioeler_games": 5,
+   "first_use": 2006,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0062": {
+   "label": "Timpani",
+   "schioeler_games": 5,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0063": {
+   "label": "Wave 10",
+   "schioeler_games": 5,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0064": {
+   "label": "Wave 11",
+   "schioeler_games": 5,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0065": {
+   "label": "French Horn",
+   "schioeler_games": 5,
+   "first_use": 2003,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "preset": "French Horns",
+   "confidence": "weak",
+   "reading": "Probably the same recording as Bill90's \"SC88 FrHorns\" (French Horns, note range 53–58). Game copies agree only 27%, so this rests on that one font.",
+   "earliest_copy": {
+    "date": "1999-10-21",
+    "game": "Light Fantasy Gaiden - Nyanyan ga Nyan (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "2003-08-07",
+    "game": "Summon Night 3 (PS2)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 6,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "Bill90's SoundFont",
+     "sample": "SC88 FrHorns F#2m",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:60 French Horns / SC88 FrHorns 1 A A A 53-58"
+     ]
+    }
+   ]
+  },
+  "G0066": {
+   "label": "Banjo",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Earliest copy: *Earthworm Jim 2* (SNES, 1995-11), probably same. No credit. The Game Boy Advance.sf2 \"Banjo 1\" match is uncertain.",
+   "earliest_copy": {
+    "date": "1995-11",
+    "game": "Earthworm Jim 2 (SNES)",
+    "verdict": "probably same recording, altered (candidate covers 48% of the sample)"
+   },
+   "earliest_firm_copy": null,
+   "copies": 7,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0067": {
+   "label": "Wave 12",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "SpongeBob Movie sample #3 (Choir Organ 2). Earliest copy: *Seireiki Rayblade* (PS1, 2000-03-23), probably same; that game also holds the Choir Organ (G0019). No credit.",
+   "earliest_copy": {
+    "date": "2000-03-23",
+    "game": "Seireiki Rayblade (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": null,
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0068": {
+   "label": "Wave 13",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0069": {
+   "label": "Clean Guitar",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0070": {
+   "label": "bongo4",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "product",
+   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "preset": "Mute High Conga (note 62)",
+   "confidence": "strong",
+   "reading": "The same source sample as G0028, edited differently. It is identical to Advent GM 7 \"CONGA1\" (note 62) and the same recording as ColomboGMGS2's \"Conga High Muted\" and the *Mother 3* bongo.",
+   "earliest_copy": {
+    "date": "1994-03-18",
+    "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
+    "verdict": "same recording, with differences"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-03-18",
+    "game": "Virtual Soccer [J.League Super Soccer] (SNES)",
+    "verdict": "same recording, with differences"
+   },
+   "copies": 109,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
+     "sample": "CONGA1",
+     "verdict": "identical",
+     "presets": [
+      "128:0 Standard / CONGA1 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI”",
+     "sample": "Sample 9",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instr bnk0 num0 / Instr bnk0 num0 62-62"
+     ]
+    },
+    {
+     "font": "ColomboGMGS2 v11.6",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "126:3 GS Standard MT-32 / DK-StanMT32 62-62",
+      "128:3 Standard MT-32 / DK-StanMT32 62-62",
+      "127:3 XG Standard MT-32 / DK-StanMT32 62-62"
+     ]
+    },
+    {
+     "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
+     "sample": "62_conga1",
+     "verdict": "same recording, with differences (candidate covers 72% of th",
+     "presets": [
+      "128:34 Conga 1 / d62_conga1 0-127",
+      "128:0 Standard Drum Kit / Drum Kit Global 62-62",
+      "128:1 Power Drum Kit / Drum Kit Global 62-62"
+     ]
+    },
+    {
+     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
+     "sample": "zzBongo",
+     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "presets": [
+      "0:25 Bongo 1 / zzBongo1 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
+     "sample": "zzBongo",
+     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "presets": [
+      "0:25 Bongo 1 / zzBongo1 0-127"
+     ]
+    },
+    {
+     "font": "Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2",
+     "sample": "Sample @0x4c91a4",
+     "verdict": "same recording, with differences (candidate covers 78% of th",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #10303 “Metal Slug Soundfont (and Drumkit)”",
+     "sample": "Conga Mute",
+     "verdict": "probably same recording, altered",
+     "presets": []
+    },
+    {
+     "font": "musical-artifacts #2046 “The Mario Kart Super Circuit Soundfont + Midi Rips”",
+     "sample": "Sample @0x1ad0e4",
+     "verdict": "probably same recording, altered (candidate covers 84% of th",
+     "presets": [
+      "128:0 Drum Kit / 0xf3a9c EveryKeySpli 62-62"
+     ]
+    }
+   ]
+  },
+  "G0071": {
+   "label": "Clean Guitar",
+   "schioeler_games": 5,
+   "first_use": 2003,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Includes SpongeBob Movie sample #22 (Banjo). No copy anywhere. The home-console *Lights, Camera, Pants!* is credited with Northstar Global Instruments \"Banjo 1S\", but that version is not in the rips.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0072": {
+   "label": "Wave 14",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": "weak",
+   "reading": "Two copies: *Toys Dream* (PS1, 1998-11-26), probably same, and *Kira Kira Pop Princess* (DS, 2006), same recording. No credit.",
+   "earliest_copy": {
+    "date": "1998-11-26",
+    "game": "Toys Dream (PS1)",
+    "verdict": "probably same recording, altered"
+   },
+   "earliest_firm_copy": {
+    "date": "2006-10-26",
+    "game": "Kira Kira - Pop Princess [Pinky Street - Kira Kira Music Hour] (NDS)",
+    "verdict": "same recording, with differences (candidate covers 86% of the sample)"
+   },
+   "copies": 2,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0073": {
+   "label": "Wave 15",
+   "schioeler_games": 5,
+   "first_use": 2006,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: Monster House (DS, 2006), identical. A game by another GAX studio, so it shares the bank rather than being a source.",
+   "earliest_copy": {
+    "date": "2006-07-18",
+    "game": "Monster House (NDS)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2006-07-18",
+    "game": "Monster House (NDS)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0074": {
+   "label": "Wave 16",
+   "schioeler_games": 5,
+   "first_use": 2006,
+   "status": "gax-only",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "Only copy: Monster House (DS, 2006), identical. A game by another GAX studio, so it shares the bank rather than being a source.",
+   "earliest_copy": {
+    "date": "2006-07-18",
+    "game": "Monster House (NDS)",
+    "verdict": "identical"
+   },
+   "earliest_firm_copy": {
+    "date": "2006-07-18",
+    "game": "Monster House (NDS)",
+    "verdict": "identical"
+   },
+   "copies": 1,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0075": {
+   "label": "Wave 17",
+   "schioeler_games": 5,
+   "first_use": 2006,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0076": {
+   "label": "Wave 18",
+   "schioeler_games": 5,
+   "first_use": 2005,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0077": {
+   "label": "Wave 19",
+   "schioeler_games": 5,
+   "first_use": 2004,
+   "status": "none",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "No copy in any game rip or SoundFont.",
+   "earliest_copy": null,
+   "earliest_firm_copy": null,
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0078": {
+   "label": "Glockenspiel",
+   "schioeler_games": 5,
+   "first_use": 2003,
+   "status": "earliest-copy",
+   "product": null,
+   "preset": null,
+   "confidence": null,
+   "reading": "SpongeBob Movie sample #14, a vibraphone. Earliest copy: *Newman Haas IndyCar* (SNES, 1994-11). It is not a Roland SOUND Canvas, JV or XV vibraphone (checked). The only credit on a copy is IK Multimedia SampleTank 2 XL \"Vibes 2\" (2003), which is younger than the 1994 copy, so SampleTank carried an older recording.",
+   "earliest_copy": {
+    "date": "1994-11",
+    "game": "Newman Haas IndyCar featuring Nigel Mansell (SNES)",
+    "verdict": "same recording (SpongeBob study)"
+   },
+   "earliest_firm_copy": {
+    "date": "1994-11",
+    "game": "Newman Haas IndyCar featuring Nigel Mansell (SNES)",
+    "verdict": "same recording (SpongeBob study)"
+   },
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0079": {
+   "label": "Accordion",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "preset": "SC-88 Map 022 Accordion Fr",
+   "confidence": "strong",
+   "reading": "SpongeBob Movie sample #8. The sheet credits *nintendogs* with \"SC-88 Map 022 Accordion Fr\", and its accordion is the same recording. Hi-fi copies in *King of Fighters Kyo* (PS1, 1998) and *Thousand Arms* confirm it; the SC-88 Pro's own accordion is a different recording.",
+   "earliest_copy": {
+    "date": "1998-08-27",
+    "game": "The King of Fighters Kyo (PS1)",
+    "verdict": "same recording (SpongeBob study)"
+   },
+   "earliest_firm_copy": {
+    "date": "1998-08-27",
+    "game": "The King of Fighters Kyo (PS1)",
+    "verdict": "same recording (SpongeBob study)"
+   },
+   "copies": 0,
+   "dropped_copies": [],
+   "soundfont_matches": []
+  },
+  "G0080": {
+   "label": "Wave 20",
+   "schioeler_games": 5,
+   "first_use": 2002,
+   "status": "product",
+   "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+   "preset": "Brush Tap (note 38)",
+   "confidence": "strong",
+   "reading": "Identical to Bill90's \"C6 Brush Tap1\" (BRUSH kit, note 38), and the same recording as ColomboGMGS2's \"Brush Tab\" and General MIDI 64's \"G_BRUSHTAP\" (BRUSH, note 38). The *Final Fantasy X* drum-kit rip holds it at keys 37–38, and the sheet credits FFX with SC-8820 drum sets. Earliest copy: *Quiz King of Fighters* (1995-02-25).",
+   "earliest_copy": {
+    "date": "1995-02-25",
+    "game": "Quiz King of Fighters",
+    "verdict": "same recording, with differences (candidate covers 32% of the sample)"
+   },
+   "earliest_firm_copy": {
+    "date": "1995-02-25",
+    "game": "Quiz King of Fighters",
+    "verdict": "same recording, with differences (candidate covers 32% of the sample)"
+   },
+   "copies": 6,
+   "dropped_copies": [],
+   "soundfont_matches": [
+    {
+     "font": "musical-artifacts #1131 “Final Fantasy X 2.0 [PS2]”",
+     "sample": "Sample 1",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Instrument 0 / layer 1 37-38"
+     ]
+    },
+    {
+     "font": "Hugging Face NewTab/soundfonts/General_MIDI_64_1.6.sf2",
+     "sample": "G_BRUSHTAP",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 BRUSH / BRUSH 38-38"
+     ]
+    }
+   ]
+  }
+ }
+}
