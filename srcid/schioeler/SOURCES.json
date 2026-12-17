@@ -304,7 +304,7 @@
      ]
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
      "sample": "D#4 Open High Conga",
      "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
@@ -314,13 +314,13 @@
      ]
     },
     {
-     "font": "Hugging Face NewTab/soundfonts/ChoriumRevA.sf2",
-     "sample": "Open High Conga",
-     "verdict": "probably same recording, altered (candidate covers 72% of the sample)",
+     "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
+     "sample": "D#4 Open High Conga",
+     "verdict": "probably same recording, altered (candidate covers 76% of the sample)",
      "presets": [
-      "127:48 Orchestra_127 / 54-64 orch_s 63-63",
-      "127:48 Orchestra_127 / 54-64 orch_s 63-63",
-      "127:48 Orchestra_127 / 54-64 orch_s 63-63"
+      "120:8 GM2 Room / GS_Stand_000 B C B 63-63",
+      "120:8 GM2 Room / GS_Stand_000 B C B 64-64",
+      "120:0 GM2 Standard / GS_Stand_000 B C D 63-63"
      ]
     },
     {
@@ -358,7 +358,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 41 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical) and 44 more"
     },
     {
      "recordings": 2,
@@ -485,6 +485,16 @@
      ]
     },
     {
+     "font": "Internet Archive rkhive / Chaos Bank V1.9 (12Mb).sf2",
+     "sample": "Low Conga",
+     "verdict": "identical",
+     "presets": [
+      "128:7 Drum [Room] / Drum [Room] -SC88P 64-64",
+      "128:127 CM-64/32 (MT-32) / Drum [Stan1] -SC88P 64-64",
+      "128:48 Drum [Orch] -SC88P / Drum [Orchestra] 64-64"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Advent GM 7.sf2",
      "sample": "CONGA3",
      "verdict": "identical",
@@ -519,14 +529,6 @@
       "128:0 64 Trump Kit / Instr_06 64-64",
       "128:25 TR-808 Kit / Instr_0D 64-64",
       "128:16 SC-88 Kit / SC88DRUMS 64-64"
-     ]
-    },
-    {
-     "font": "musical-artifacts #6674 “Animal Crossing City Folk (Nintendo Wii) Soundfonts”",
-     "sample": "Sample_0007",
-     "verdict": "identical",
-     "presets": [
-      "0:4 Instr bnk0 num4 / Instr bnk0 num4 65-65"
      ]
     }
    ],
@@ -1102,6 +1104,16 @@
      ]
     },
     {
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
+     "sample": "D4 Mute High Conga",
+     "verdict": "same recording, with differences (candidate covers 81% of the sample)",
+     "presets": [
+      "120:8 GM2 Room / GS_Stand_000 B C B 62-62",
+      "120:0 GM2 Standard / GS_Stand_000 B C D 62-62",
+      "120:24 GM2 Electric / GS_Stand_000 B A A 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D4 Mute High Conga",
      "verdict": "same recording, with differences (candidate covers 81% of the sample)",
@@ -1144,7 +1156,7 @@
      ]
     },
     {
-     "font": "Internet Archive retro-game-soundfonts / SNES (Accurate).sf2",
+     "font": "Hugging Face jbilcke/soundfonts/16bit_Soundfont.sf2",
      "sample": "62_conga1",
      "verdict": "same recording, with differences (candidate covers 55% of the sample)",
      "presets": [
@@ -1232,6 +1244,16 @@
      "presets": [
       "8:104 Tambra / 007 Clav. A A A A 58-68",
       "16:104 Tamboura / 007 Clav. A A 58-68"
+     ]
+    },
+    {
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
+     "sample": "007 Clav. 63e",
+     "verdict": "identical",
+     "presets": [
+      "3:38 Clav.Bass / 007 Clav. A A A A 58-68",
+      "1:7 Phase Clav. / 007 Clav. A A A 58-68",
+      "0:7 Clav. / 007 Clav. A A A B A 58-68"
      ]
     },
     {
@@ -2075,6 +2097,15 @@
      ]
     },
     {
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
+     "sample": "D6 Brush Slap1",
+     "verdict": "identical",
+     "presets": [
+      "120:40 GM2 Brush / GS_Stand_000 B C G 39-39",
+      "128:40 GS Brush / GS_Stand_000 B 39-39"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2",
      "sample": "D6 Brush Slap1",
      "verdict": "identical",
@@ -2091,6 +2122,14 @@
       "127:40 BrushXG / Brush 39-39",
       "127:40 BrushXG / Brush 39-39",
       "127:40 BrushXG / Brush 39-39"
+     ]
+    },
+    {
+     "font": "Internet Archive rkhive / Chaos Bank V1.9 (12Mb).sf2",
+     "sample": "Brush Slap",
+     "verdict": "identical",
+     "presets": [
+      "128:40 Drum [Brush] -SC88P / Drum [Brush] -SC88P 39-39"
      ]
     },
     {
@@ -2128,22 +2167,6 @@
      "presets": [
       "0:1 Instr_01 / Instr_01 0-127"
      ]
-    },
-    {
-     "font": "Internet Archive midimusicbackup04132023file / Nintendo 64.sf2",
-     "sample": "AC_11",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:0 Standard / Main Percussion 40-40",
-      "128:25 TR-808 / TR-808 40-40",
-      "128:127 XG Percussion / XG 40-40"
-     ]
-    },
-    {
-     "font": "Hugging Face Mechai1230/Soundfont-Pack/Nintendo_64_ver_2.0.sf2",
-     "sample": "AC_11",
-     "verdict": "same recording, with differences",
-     "presets": []
     }
    ]
   },
@@ -2281,6 +2304,14 @@
      "verdict": "identical",
      "presets": [
       "128:49 ETHNIC / ETHNIC by ThomashLe 42-42"
+     ]
+    },
+    {
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / BBP.sf2",
+     "sample": "6-36",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:49 Kit: Jpn Perc / Kit: Jpn Perc 42-42"
      ]
     },
     {
@@ -2451,6 +2482,14 @@
      "verdict": "probably same recording, altered",
      "presets": [
       "0:60 French Horns / SC88 FrHorns 1 A A A 53-58"
+     ]
+    },
+    {
+     "font": "Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2",
+     "sample": "SC88 FrHorns F#2m",
+     "verdict": "probably same recording, altered",
+     "presets": [
+      "0:60 French Horns / SC88 FrHorns 1 A A B 53-58"
      ]
     },
     {
@@ -3029,6 +3068,14 @@
      "verdict": "same recording, with differences",
      "presets": [
       "0:0 Instr_00 / Instr_00 0-127"
+     ]
+    },
+    {
+     "font": "Internet Archive fanon-park-magical-mayhem-soundfont-demos / General_MIDI_64_1.6.sf2",
+     "sample": "G_BRUSHTAP",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "128:40 BRUSH / BRUSH 38-38"
      ]
     },
     {
