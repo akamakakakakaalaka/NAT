@@ -17,9 +17,10 @@ def font_name(f):
         p = f[3:].split('/'); return f"Internet Archive {p[0]} / {p[-1]}"
     return {"Bill90's SoundFont.sf2": "Bill90's SoundFont", 'ColomboGMGS2.sf2': 'ColomboGMGS2 v11.6'}.get(f, f)
 
-# SoundFonts ripped from Schiøler's own games hold his samples, so they are not sources (Crash Fusion is Crash Purple's European title)
-OWN = ('/[GBA] Crash Bandicoot Fusion/', '/[GBA] Crash Nitro Kart/')
-def own(f): return any(x in f for x in OWN)
+# SoundFonts ripped from Schiøler's own games hold his samples, so they are not sources (Crash Fusion is Crash Purple's European title;
+# the Madagascar DS rip holds the GBA game's samples identically: the DS version, also Vicarious Visions, 2005)
+OWN = ('/[GBA] Crash Bandicoot Fusion/', '/[GBA] Crash Nitro Kart/', '/Madagascar ds sf2 and midi/')
+def own(f, smp=''): return any(x in f for x in OWN) or smp.startswith('MDGSC')   # Sarukh's DS GM font names its Madagascar DS samples MDGSC_n
 
 # kit pass (every drum-kit sample of the two GS reference fonts)
 KIT = collections.defaultdict(list)
@@ -126,7 +127,7 @@ for g in range(81):
     e = val[0] if val else None
     f = next((x for x in val if x['verdict'].startswith(FIRM)), None)
     cur = CUR.get(g) or dict(status='none', summary='No copy in any game rip or SoundFont.')
-    sfm = [dict(font=font_name(m['font']), sample=m['sample'], verdict=m['verdict'], presets=m.get('presets', [])[:3]) for m in E.get(k, {}).get('matches', []) if not own(m['font'])]
+    sfm = [dict(font=font_name(m['font']), sample=m['sample'], verdict=m['verdict'], presets=m.get('presets', [])[:3]) for m in E.get(k, {}).get('matches', []) if not own(m['font'], m['sample'])]
     seen = {(m['font'], m['sample']) for m in sfm}
     sfm += [m for m in KIT.get(g, []) if (m['font'], m['sample']) not in seen]
     REF = ("Bill90's SoundFont", 'ColomboGMGS2 v11.6')   # the two GS reference fonts stay in the short list
@@ -156,6 +157,8 @@ MIXNOTE = {(6, '506c68'): 'GS Open High Conga (note 63), identical (Bill90\u2019
            (71, 'a7c0d7'): 'SpongeBob Movie banjo (#22): no copy',
            (71, 'ec383d'): 'GS Brush Slap (note 39), same recording as G0053 (fine detail 0.84-0.94)',
            (36, 'a13371'): 'SC-88 ETHNIC kit Wadaiko Rim (note 37; SC-88 Pro ASIA kit note 51): same recording as Bill90\u2019s "51=Wadaiko Rim", fine detail 0.97',
+           (40, '8f8b6b'): 'a near-pure tone, untraced: a Doom.sf2 calliope ("MUS082_6") scored *same recording* at fine detail 0.83, but in a control check four plain '
+                           'sine waves scored 0.81-0.85 and two unrelated samples of the same font (choir, bass) 0.93, so it is a look-alike',
            (36, 'a74ad2'): 'GS Mute High Conga (note 62), the recording of G0028 / G0070: same recording as Bill90\u2019s and ColomboGMGS2\u2019s, fine detail 0.88-0.91'}
 MIX = {}
 NEWT = collections.defaultdict(list)
@@ -179,7 +182,7 @@ for g in sorted({k[0] for k in PAIRS}):
     for hs in sorted(sub.values(), key=lambda v: -sum(len(M[h]['games']) for h in v)):
         note = next((MIXNOTE[(g, h[:6])] for h in hs if (g, h[:6]) in MIXNOTE), None)
         sfx = [m for h in hs for i in NEWT.get(h, []) for m in E.get(f'G{i}', {}).get('matches', [])
-               if m['verdict'].startswith(('identical', 'same')) and not own(m['font'])]
+               if m['verdict'].startswith(('identical', 'same')) and not own(m['font'], m['sample'])]
         if sfx:
             seen_s = set(); lab = []
             for m in sfx:
@@ -219,10 +222,12 @@ L = ['# Source products for the 81 shared sample groups', '',
      "Bill90's SoundFont and ColomboGMGS2 (both built from GS sound sets), then freely distributed fonts from Hugging "
      'Face, musical-artifacts.com and the Internet Archive (game rips and free banks; dumps of commercial instruments and '
      'sample libraries were left out). Fonts ripped from Schiøler\u2019s own games (*Crash Bandicoot Fusion*, which is '
-     '*Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed. A second pass compared every drum-kit sample of the two GS fonts with the drum '
+     '*Crash Purple*, and *Crash Nitro Kart*) hold his own samples, so they are not listed; nor are the *Madagascar* DS rip and the "MDGSC" '
+     'samples taken from it into a DS GM font: that game (also by Vicarious Visions, 2005) holds his GBA *Madagascar* samples identically. A second pass compared every drum-kit sample of the two GS fonts with the drum '
      'groups at a wider pitch range, because the regular scan misses short, noisy hits (Wave 20, below, fell under its 0.70 gate). '
      'Font samples that scored only *probably same* with fine detail under 0.75 are look-alikes and are not listed, except the two '
-     'that a control check singled out (G0045 and G0065, see their readings).',
+     'that a control check singled out (G0045 and G0065, see their readings). A control check also removed one *same recording* '
+     'match: G0040\u2019s second recording is a near-pure tone, and plain sine waves scored as high as the Doom.sf2 calliope it had matched.',
      '3. **Sheet credits**: where a game whose rip holds the same recording is credited in the VGM Sound Sources sheet with '
      'a fitting preset, that preset is named, and the credit has to agree with the SoundFont labels and with the dates.',
      '4. **Scene music**: ExoticA lists Martin Schiøler as the Amiga musician Julius (earlier Mad Freak), '
@@ -307,6 +312,6 @@ L += ['## Groups with no copy', '',
       'SoundFont matches; the two weak font matches that readings rest on were checked against every sample of that instrument '
       'family in the two GS fonts. The French Horn (G0065) match is specific. The Glockenspiel (G0045) match is only just ahead of a celesta, '
       'so it is now *weak*, not *probable*.',
-      '- **Fonts ripped from Schiøler\u2019s own games** (*Crash Bandicoot Fusion*, *Crash Nitro Kart*) are not listed as matches.', '']
+      '- **Fonts ripped from Schiøler\u2019s own games** (*Crash Bandicoot Fusion*, *Crash Nitro Kart*) are not listed as matches, nor is the *Madagascar* DS rip, which holds the GBA game\u2019s samples.', '']
 open(os.path.join(OUT, 'SOURCES.md'), 'w').write('\n'.join(L) + '\n')
 print('wrote SOURCES.md', len(L), 'lines')

@@ -168,6 +168,16 @@
      ]
     },
     {
+     "font": "musical-artifacts #10166 “FluidR3_GM_GS_Balanced_v10”",
+     "sample": "Harp C#5(R)",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75",
+      "0:46 Harp / Orchestral Harp 72-75"
+     ]
+    },
+    {
      "font": "Internet Archive winamp-plugins / FluidR3_GM.sf2",
      "sample": "Harp C#5(R)",
      "verdict": "same recording, with differences",
@@ -179,16 +189,6 @@
     },
     {
      "font": "Internet Archive fluid-r-3-gm-gs-balanced-v-9 / FluidR3_GM_GS_Balanced_v10.sf2",
-     "sample": "Harp C#5(R)",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "0:46 Harp / Orchestral Harp 72-75",
-      "0:46 Harp / Orchestral Harp 72-75",
-      "0:46 Harp / Orchestral Harp 72-75"
-     ]
-    },
-    {
-     "font": "Hugging Face NewTab/soundfonts/GalaxyStars GM-GS-88-MT.sf2",
      "sample": "Harp C#5(R)",
      "verdict": "same recording, with differences",
      "presets": [
@@ -358,7 +358,7 @@
       "The Ant Bully",
       "everGirl"
      ],
-     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 40 more"
+     "trace": "GS Open High Conga (note 63), identical (Bill90’s \"D#4 Open High Conga\", fine detail 0.961-0.967). SoundFonts: musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Hugging Face NewTab/soundfonts/GM2_Map_Soundfont.sf2 “D#4 Open High Conga” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 10” (identical) and 41 more"
     },
     {
      "recordings": 2,
@@ -1609,7 +1609,7 @@
       "Teen Titans 2- The Brotherhood's Revenge",
       "X-Men- The Official Game"
      ],
-     "trace": null
+     "trace": "a near-pure tone, untraced: a Doom.sf2 calliope (\"MUS082_6\") scored *same recording* at fine detail 0.83, but in a control check four plain sine waves scored 0.81-0.85 and two unrelated samples of the same font (choir, bass) 0.93, so it is a look-alike"
     },
     {
      "recordings": 1,
@@ -2084,6 +2084,16 @@
      ]
     },
     {
+     "font": "Internet Archive families-soundfont-demos / Aspirin_2014_GMGS.sf2",
+     "sample": "Brush Slap-Asp",
+     "verdict": "identical",
+     "presets": [
+      "127:40 BrushXG / Brush 39-39",
+      "127:40 BrushXG / Brush 39-39",
+      "127:40 BrushXG / Brush 39-39"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/Chaos Bank V1.9.sf2",
      "sample": "Brush Slap",
      "verdict": "identical",
@@ -2134,14 +2144,6 @@
      "sample": "AC_11",
      "verdict": "same recording, with differences",
      "presets": []
-    },
-    {
-     "font": "Internet Archive winamp-plugins / Musica_Theoria_v2_(GM).sf2",
-     "sample": "BrushSlap [Br] -SC88",
-     "verdict": "same recording, with differences",
-     "presets": [
-      "128:40 Brush [SC-55] / Brush 39-39"
-     ]
     }
    ]
   },
@@ -2658,6 +2660,25 @@
      ]
     },
     {
+     "font": "Internet Archive dope-soundfonts / Drumset - Orchestra.sf2",
+     "sample": "Conga High Muted",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 *Orchestra Drums / *Standart Drums 62-62",
+      "0:0 *Orchestra Drums / *Standart Drums 62-62",
+      "0:0 *Orchestra Drums / *Standart Drums 62-62"
+     ]
+    },
+    {
+     "font": "Internet Archive dope-soundfonts / Drumset - Power.sf2",
+     "sample": "Conga High muted",
+     "verdict": "same recording, with differences",
+     "presets": [
+      "0:0 Power / Standard HG 62-62",
+      "0:0 Power / Standard HG 62-62"
+     ]
+    },
+    {
      "font": "Hugging Face NewTab/soundfonts/JClive21.sf2",
      "sample": "Conga High muted2",
      "verdict": "same recording, with differences",
@@ -2685,22 +2706,6 @@
       "128:34 Conga 1 / d62_conga1 0-127",
       "128:0 Standard Drum Kit / Drum Kit Global 62-62",
       "128:1 Power Drum Kit / Drum Kit Global 62-62"
-     ]
-    },
-    {
-     "font": "musical-artifacts #188 “MOTHER 3 Soundfont”",
-     "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 78% of the sample)",
-     "presets": [
-      "0:25 Bongo 1 / zzBongo1 0-127"
-     ]
-    },
-    {
-     "font": "Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2",
-     "sample": "zzBongo",
-     "verdict": "same recording, with differences (candidate covers 78% of the sample)",
-     "presets": [
-      "0:25 Bongo 1 / zzBongo1 0-127"
      ]
     }
    ]
