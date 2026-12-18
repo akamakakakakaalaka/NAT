@@ -29,6 +29,19 @@ FMRX = re.compile(r"(?i)\bopl[ -]?[234]?\b|opl[ -]?[234]|\bfm\b|fm[ -]?synth|ym2
 MA = {a['id']: a for a in json.load(open(os.path.join(HERE, '../sf/meta/all_sf2.json')))}
 
 
+sys.path.insert(0, os.path.join(HERE, '../sf'))
+from select_lib import DUMP   # commercial synth / sample-CD / sound-card / phone ROM dumps and commercial libraries
+DUMP_OK = {'emulator', 'trinity'}   # words that, in these game-rip listings, are not about a hardware set
+
+
+def excluded(a):
+    t = item_text(a); m = HW.search(t)
+    if m: return m.group(0)
+    for m in DUMP.finditer(t):
+        if m.group(0).lower() not in DUMP_OK: return m.group(0)
+    return None
+
+
 def item_text(a):
     t = ' '.join([a.get('name') or '', a['id'], str(a.get('author') or ''), ' '.join(a.get('tags') or [])])
     if a['id'].startswith('ma:'):
@@ -211,8 +224,8 @@ def main():
         for a in json.load(open(f)):
             if a['id'] not in ids: ids.add(a['id']); items.append(a)
     todo = [a for a in items if a['id'] not in done]
-    hw = [a for a in todo if not a.get('local') and HW.search(item_text(a))]
-    for a in hw: open(OUT + '/done.jsonl', 'a').write(json.dumps(dict(id=a['id'], name=a.get('name'), error='skipped: hardware sample set (' + HW.search(item_text(a)).group(0) + ')')) + '\n')
+    hw = [a for a in todo if not a.get('local') and excluded(a)]
+    for a in hw: open(OUT + '/done.jsonl', 'a').write(json.dumps(dict(id=a['id'], name=a.get('name'), error='skipped: hardware or commercial sample set (' + excluded(a) + ')')) + '\n')
     todo = [a for a in todo if a not in hw]; print('skipped as hardware sample sets', len(hw), flush=True)
     if os.environ.get('ALLSCAN_LIMIT'): todo = todo[:int(os.environ['ALLSCAN_LIMIT'])]
     print('items', len(items), 'to do', len(todo), 'samples seen', len(seen), flush=True)
