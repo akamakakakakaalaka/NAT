@@ -118,7 +118,11 @@ def fetch(a):
     d = f'{DL}/' + hashlib.md5(str(a['id']).encode()).hexdigest()[:16]; os.makedirs(d, exist_ok=True)
     if a.get('local'): return d, [(a['local'], os.path.basename(a['local']))]
     err = None
-    for url in [a['url']] + list(a.get('alt') or []):
+    urls = [a['url']] + list(a.get('alt') or []); member = None
+    m7 = re.search(r'^(https://archive\.org/download/.+?\.7z)/(.+)$', a['url'], re.I)
+    if m7:   # archive.org streams 7z members without a length; big ones hit the size cap, so fetch the archive itself
+        urls = [m7.group(1)] + urls; member = urllib.parse.unquote(m7.group(2))
+    for url in urls:
         f = d + '/file.bin'
         r = subprocess.run(['curl', '-sL', '-f', '-m', '2400', '--max-filesize', str(MAXB), '-o', f, url], capture_output=True)
         if r.returncode or not os.path.exists(f): err = f'curl {r.returncode}'; continue
@@ -144,7 +148,11 @@ def fetch(a):
             os.remove(f); return d, paths
         if mg[:6] == b'7z\xbc\xaf\x27\x1c':
             x = d + '/x'; os.makedirs(x, exist_ok=True)
-            subprocess.run(['7z', 'x', '-y', '-o' + x, f, '-ir!*.sf2', '-ir!*.sf3', '-ir!*.SF2'], capture_output=True); os.remove(f)
+            if member and url != a['url']:
+                subprocess.run(['7z', 'x', '-y', '-o' + x, f, member], capture_output=True)
+            if not any(fs for _, _, fs in os.walk(x)):
+                subprocess.run(['7z', 'x', '-y', '-o' + x, f, '-ir!*.sf2', '-ir!*.sf3', '-ir!*.SF2'], capture_output=True)
+            os.remove(f)
             for root, _, fs in os.walk(x):
                 for n in fs:
                     q = os.path.join(root, n)
