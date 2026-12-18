@@ -108,7 +108,7 @@ The 81 groups come from a first clustering of the 1,433 recordings. Every distin
 
 | recordings | uses | games | longest member | what it is |
 |---|---|---|---|---|
-| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: Internet Archive smt-midi-and-soundfont-bullshit / bgm02.sf2 “Sample 14” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical) and 55 more |
+| 9 | 19 | Bruce Lee- Return of the Legend; CT Special Forces 2- Back in the Trenches; Crash Bandicoot Purple- Ripto's Rampage; Crash Nitro Kart; Disney's Brother Bear; Disney's The Lion King 1½; Dr. Seuss' The Cat in the Hat; Looney Tunes- Double Pack; Madagascar; Madagascar- Operation Penguin; Over the Hedge; Over the Hedge- Hammy Goes Nuts; Scooby-Doo! Mystery Mayhem; SpongeBob SquarePants- Creature from the Krusty Krab; Spyro Orange- The Cortex Conspiracy; Tak- The Great Juju Challenge; That's So Raven 2- Supernatural Style; The Ant Bully; everGirl |  | GS Open High Conga (note 63), identical (Bill90’s "D#4 Open High Conga", fine detail 0.961-0.967). SoundFonts: Internet Archive smt-midi-and-soundfont-bullshit / bgm02.sf2 “Sample 14” (identical); musical-artifacts #1592 “RPG Maker DS+ SF2 and MIDI” “Sample 14” (identical); Bill90's SoundFont “D#4 Open High Conga” (identical); Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2 “D#4 Open High Conga” (identical) and 56 more |
 | 2 | 3 | Foster's Home for Imaginary Friends; Mighty Beanz- Pocket Puzzles; The Adventures of Jimmy Neutron Boy Genius- Attack of the Twonkies | yes | a different drum, untraced (fine detail 0.41 against the GS Open High Conga) |
 
 ### G0010 bongo1
@@ -206,7 +206,6 @@ SoundFont matches of the group’s longest member:
 - musical-artifacts #188 “MOTHER 3 Soundfont”: “zzBongo2”, probably same recording, altered (candidate covers 77% of the sample) (used in 0:26 Bongo 2 / zzBongo2 0-127)
 - Internet Archive fluidvoltclaymemoryflac / Mother 3 Drumkit.sf2: “zzBongo2”, probably same recording, altered (candidate covers 77% of the sample) (used in 0:26 Bongo 2 / zzBongo2 0-127)
 - Hugging Face Mechai1230/Soundfont-Pack/Mother 3.sf2: “Sample @0x4c985c”, probably same recording, altered (candidate covers 77% of the sample)
-- Internet Archive fanonpark-midnight-getaway-gba-demos / GM2 Map Soundfont.sf2: “D#4 Open High Conga”, probably same recording, altered (candidate covers 76% of the sample) (used in 120:8 GM2 Room / GS_Stand_000 B C B 63-63; 120:8 GM2 Room / GS_Stand_000 B C B 64-64)
 - Hugging Face NewTab/soundfonts/GM Bank 8.22 MB.sf2: “OHICONGA”, probably same recording, altered (used in 128:0 Standard / Open High Conga 63-63)
 
 ### G0010 bongo1
@@ -232,13 +231,12 @@ Product check (v2): **confirmed**, Roland SOUND Canvas SC-55 (1991), GS standard
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Side Stick”, same recording, with differences (used in 126:2 GS Standard SC55 / DK-StanSC55 37-37; 128:2 Standard SC55 / DK-StanSC55 37-37)
 - Internet Archive the-ultimate-earthbound-soundfont / The_Finished_Paper_Mario_Soundfont_V3.3.sf2: “BANK_03_INSTR_000C_S”, same recording, with differences (used in 128:1 General Percussion / General Percussion 37-37; 128:2 Powerful Percussion / Powerful Percussion 37-37)
+- Internet Archive south-park-parents-the-treasure-of-starks-pond-soundfont-demos / Aspirin Stereo V1.2 Bank.sf2: “Rim Shot [St1] -SC88”, same recording, with differences (candidate covers 87% of the sample) (used in 126:40 Asprin Brush- / Asp-Perc[R) 37-37; 126:40 Asprin Brush- / Asp-Perc[L) 37-37)
 - Internet Archive spparents-an-australian-rescue-soundfont-demos / ChoriumRevA.sf2: “Side Stick”, same recording, with differences (used in 127:10 Jungle_127 / 35-50 Jungle_s 37-37; 127:10 Jungle_127 / 35-50 Jungle_s 37-37)
 - Hugging Face NewTab/soundfonts/ChoriumRevA.sf2: “Side Stick”, same recording, with differences (used in 127:10 Jungle_127 / 35-50 Jungle_s 37-37; 127:10 Jungle_127 / 35-50 Jungle_s 37-37)
 - musical-artifacts #3225 “Classroom Of The Elite Intruments”: “{S} Metronome Click”, same recording, with differences (candidate covers 79% of the sample) (used in 128:8 Room Drum Kit / Room Drum Kit0 33-33)
-- musical-artifacts #4147 “Falcosoft soundfonts”: “Met Click 1”, same recording, with differences (candidate covers 79% of the sample) (used in 128:48 Orchestra / Standard7 33-33; 128:48 Orchestra / Standard7 33-33)
 - Internet Archive midimusicbackup04132023file / Namco_Arcade_WSG_REMAKE.sf2: “SIDE_60”, same recording, with differences (candidate covers 75% of the sample) (used in 128:0 Power / Power 33-33; 128:0 Power / Power 37-37)
 - Internet Archive scc1t2 / Scc1t2.sf2: “SIDE_60”, same recording, with differences (candidate covers 79% of the sample) (used in 128:0 Standard / Standard 33-33; 128:0 Standard / Standard 37-37)
-- Hugging Face NewTab/soundfonts/DooM.sf2: “Rim Shot [St1] -SC88”, probably same recording, altered
 
 ### G0028 Bongo
 
@@ -449,7 +447,9 @@ A near-pure tone. Matches (ColomboGMGS2 "Recorder98", DooM.sf2 "Piccol-7") rest 
 
 SoundFont matches:
 - ColomboGMGS2 v11.6: “Recorder98L”, same recording, with differences [pure-tone evidence only] (used in 0:74 Recorder / RecorderOrpheus1 97-127)
+- Internet Archive leap-font-complete-collection-4-instrument-packs / Leap-Font (complete set).sf2: “Oboe Hi”, same recording, with differences [pure-tone evidence only] (used in 0:68 Oboe / Oboe 82-127; 0:69 English Horn / English Horn 82-127)
 - musical-artifacts #4027 “My Scrapped Soundfonts”: “Sine Wave”, same recording, with differences [pure-tone evidence only] (used in 0:82 Sine Wave / Sine Wave 0-127)
+- Internet Archive StartZero2016 / 1S-LP-Ax-exotica_birds_3.sf2: “exotica 271”, same recording, with differences [pure-tone evidence only] (used in 0:14 exotica 271 / exotica 271 0-127)
 
 ### G0066 Banjo
 
