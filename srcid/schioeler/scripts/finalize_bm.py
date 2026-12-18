@@ -61,7 +61,9 @@ for t, r in R.items():
         if hm >= 0.97:
             r['kind'] = 'recreation'; r['best'] = dict(method='additive resynthesis of the game copy at 44.1 kHz / 16-bit', harmonicity=round(hm, 4),
                                                          quality=dict(rate=44100, bits=16, bandwidth_hz=None, length_s=r['target_quality']['length_s']))
-    for s in sim: s['slot'] = fix(B.slot(USES.get((s['font'], s['sample']), s['uses']), drum, cat, s['sample']), s['sample'])
+    simg = r.get('similar_gs') or sim   # the GM/GS slot is read from the two GS fonts (bm_all keeps their closest sounds apart)
+    for s in sim + (simg if simg is not sim else []):
+        s['slot'] = fix(B.slot(USES.get((s['font'], s['sample']), s['uses']), drum, cat, s['sample']), s['sample']) if s.get('src', 'gs') == 'gs' else None
     chosen = None
     for s in same:
         if s['src'] == 'gs':
@@ -69,7 +71,7 @@ for t, r in R.items():
             if sl: chosen = dict(basis=f"same recording in {s['font']}", sample=s['sample'], slot=fix(sl, s['sample'])); break
     lab2 = r.get('label_used', r['label'])
     if not chosen and cat and not lab2.startswith('?'):
-        sl = sim[0]['slot'] if sim else None
+        sl = simg[0]['slot'] if simg else None
         if sl and sl['type'] == 'drum' and sl['kit_program'] not in STD | {40, 48}:   # SFX / ETHNIC / a font's own kit: the GS STANDARD kit at that note
             sl = dict(sl, kit_program=0, kit='STANDARD', found_in=sl.get('found_in', ''))
         progs, keys, eq = cat
@@ -80,15 +82,15 @@ for t, r in R.items():
             p_ = eq[0] if eq else progs[0]
             sl = dict(type='melodic', program=p_, program_name=B.gm_name(p_), gs_bank=0, preset='', keys='0-127')
         what = 'the instrument the label names'
-        chosen = dict(basis=what, sample=sim[0]['sample'] if sim else '', slot=fix(sl, sim[0]['sample'] if sim else ''))
+        chosen = dict(basis=what, sample=simg[0]['sample'] if simg else '', slot=fix(sl, simg[0]['sample'] if simg else ''))
     if not chosen:
         for s in near:
             if s['src'] == 'gs':
                 sl = B.slot(USES.get((s['font'], s['sample']), s['uses']), drum, cat, s['sample'])
                 if sl: chosen = dict(basis=f"probably same recording in {s['font']}", sample=s['sample'], slot=fix(sl, s['sample'])); break
-    if not chosen and sim and sim[0]['slot']:
+    if not chosen and simg and simg[0]['slot']:
         what = f" within the auto-detected class \u201c{lab2.lstrip('?')}\u201d" if lab2.startswith('?') and cat else ''
-        chosen = dict(basis=f"by sound only: closest sound{what} in {sim[0]['font']}", sample=sim[0]['sample'], slot=sim[0]['slot'])
+        chosen = dict(basis=f"by sound only: closest sound{what} in {simg[0]['font']}", sample=simg[0]['sample'], slot=simg[0]['slot'])
     r['gm'] = chosen
 json.dump(R, open(out, 'w'), indent=1, default=float)
 import collections

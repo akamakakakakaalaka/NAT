@@ -14,16 +14,17 @@ warnings.filterwarnings('ignore'); sys.path.insert(0, os.getcwd()); sys.path.ins
 import numpy as np, soundfile as sf
 import sf2 as msf2, deep
 from v2_search import at
-from recreate import recreate, harmonicity
+from recreate import recreate, harmonicity, yin_f0
 from best_match import free_font_index, DRUM, KIT, gm_name
 spec = importlib.util.spec_from_file_location('sfw', '/home/user/NAT/port/kceo_sf/sf2.py'); W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
 
 OUT = sys.argv[1]; ONLY = sys.argv[2:]
 os.makedirs(OUT, exist_ok=True)
 I = json.load(open('sbm/info.json'))
-R = {}
-for f in sorted(glob.glob('bm_v2_*.json')): R.update({int(k): v for k, v in json.load(open(f)).items()})
+R = {int(k): v for k, v in json.load(open(os.environ.get('BM_JSON', 'bm/best_match_final.json'))).items()}   # finalize_bm.py output
 CI = json.load(open('bm/catalog_index.json'))
+for _g in CI.values():
+    for _r in _g['presets']: _r['gens'] = {int(k): v for k, v in _r['gens'].items()}
 VC = json.load(open('bm/variant_cents.json'))
 ALIGN = json.load(open('bm/align.json')) if os.path.exists('bm/align.json') else {}
 GSP = {"Bill90's SoundFont.sf2": "../refs/x_Bill90s_SoundFont/Bill90's SoundFont.sf2", 'ColomboGMGS2.sf2': '../refs/x_ColomboGMGS2/ColomboGMGS2.sf2'}
@@ -47,8 +48,12 @@ for fn, p in GSP.items():
 FI = free_font_index()
 
 
-def source_audio(font, sample):
+def source_audio(font, sample, cand=None):
     if (font, sample) in GS: return GS[(font, sample)]
+    if cand and cand.get('uid') is not None:   # a sample kept by the all-fonts scan (allscan.py)
+        p = f"../sf/all/saved/{cand['uid']}.npy"
+        if os.path.exists(p):
+            lp = cand.get('loop'); return (np.load(p).astype(np.int16), int(cand['rate'] if 'rate' in cand else cand['quality']['rate']), tuple(lp) if lp else None)
     fi = FI.get((font, sample))
     if fi: return (np.array(np.load(fi[0])[fi[1]], np.int16), fi[2], None)
     return None
@@ -117,7 +122,8 @@ def replacement(row):
     g_loop = row['gens'].get(54, 0) in (1, 3) and row['loop'][1] - row['loop'][0] > 8
     cv = VC.get(f'{cid}|{h}', {}).get('cents', 0.0)
     key = (cid, h, g_loop, tuple(row['loop']))
-    if key in CACHE: return CACHE[key]
+    if key in CACHE:
+        c_ = CACHE[key]; return dict(c_, root=min(127, max(0, row['root'] + c_['root_rel'])))
     info = dict(cid=cid, kind='original', font='', sample='')
     out = None
     lab = (r or {}).get('label_used') or (r or {}).get('label') or ''
@@ -125,7 +131,7 @@ def replacement(row):
     dur_g = len(xg) / 8363; i_on_g = onset(xg)
     # 1) same recording at higher quality
     if r and r['kind'] in ('same recording', 'probably same recording') and r['best']:
-        b = r['best']; srcd = source_audio(b['font'], b['sample'])
+        b = r['best']; srcd = source_audio(b['font'], b['sample'], b)
         if srcd:
             pcm, rate, lp = srcd
             hint = None
@@ -140,21 +146,29 @@ def replacement(row):
             o = recreate(xg.astype(float), 8363, f0v, tuple(row['loop']) if g_loop else None)
             if o:
                 pcm = o['pcm']; lp = o['loop']
-                CACHE[key] = res = dict(pcm=pcm, rate=o['rate'], loop=lp, root=row['root'], corr=int(round(o['corr_cents'])), info=dict(
+                CACHE[key] = res = dict(pcm=pcm, rate=o['rate'], loop=lp, root=row['root'], root_rel=0, corr=int(round(o['corr_cents'])), info=dict(
                     info, kind='recreation', harmonicity=o['harmonicity'], extended=o['extended'], law=o['law'], harmonics=o['harmonics']))
                 return res
     # 3) most similar GS-font sound
     if out is None and r and (r['similar'] or r.get('similar_any')):
-        s = (r['similar'] or r['similar_any'])[0]; srcd = source_audio(s['font'], s['sample'])
+        s = r['best'] if r['kind'] == 'similar sound' and r.get('best') else (r['similar'] or r['similar_any'])[0]; srcd = source_audio(s['font'], s['sample'], s)
         if srcd:
             pcm, rate, lp = srcd
             out = (pcm, rate, lp, -100 * s['semitones']); info.update(kind='similar sound', font=s['font'], sample=s['sample'], distance_db=s['distance_db'])
     if out is None:   # 4) the game's own sample
-        CACHE[key] = res = dict(pcm=xg, rate=8363, loop=tuple(row['loop']) if g_loop else None, root=row['root'], corr=row.get('corr', 0), info=info)
+        CACHE[key] = res = dict(pcm=xg, rate=8363, loop=tuple(row['loop']) if g_loop else None, root=row['root'], root_rel=0, corr=row.get('corr', 0), info=info)
         return res
     pcm, rate, lp, k = out
     # tuning: root such that at the game's root key the replacement sounds where this copy does
     Rr = row['root'] + (k - cv) / 100
+    # check against measured pitch: octave slips always, the full residue for stand-ins when both sounds are clearly periodic
+    fg = yin_f0(xg.astype(float), 8363); fr = yin_f0(pcm.astype(float), rate)
+    if fg and fr:
+        c = 1200 * math.log2(fr * 2 ** ((row['root'] - Rr) / 12) / fg); cm = (c + 600) % 1200 - 600
+        if info['kind'] == 'similar sound' and harmonicity(xg.astype(float), 8363, fg) >= 0.9 and harmonicity(pcm.astype(float), rate, fr) >= 0.9:
+            Rr += c / 100; info['pitch_fix_cents'] = round(c)
+        elif abs(cm) <= 50 and abs(c) > 600:
+            Rr += round(c / 1200) * 12; info['pitch_fix_cents'] = round(c / 1200) * 1200
     Ri = int(round(Rr)); corr = int(round(100 * (Ri - Rr)))
     Ri = min(127, max(0, Ri))
     q = 2 ** ((row['root'] - Rr) / 12)                  # playback-rate factor of the replacement at the game's root key
@@ -189,19 +203,23 @@ def replacement(row):
     y = y * gain
     pk = np.abs(y).max()
     if pk > 32000: y *= 32000 / pk
-    res = dict(pcm=np.round(y).astype(np.int16), rate=int(rate), loop=lp, root=Ri, corr=corr, info=info)
+    res = dict(pcm=np.round(y).astype(np.int16), rate=int(rate), loop=lp, root=Ri, root_rel=Ri - row['root'], corr=corr, info=info)
     CACHE[key] = res
     return res
 
 
 # ---------------------------------------------------------------- per game
+# notes a drum may move to when its own note is taken in the game kit (same instrument family first)
+_FAM = [[35, 36], [38, 40], [37, 39, 31], [42, 44, 46], [49, 57, 55, 52], [51, 59, 53], [41, 43, 45, 47, 48, 50], [60, 61], [62, 63, 64],
+        [65, 66], [67, 68], [69, 70, 82], [73, 74], [75, 76, 77], [78, 79], [80, 81], [86, 87], [54, 83, 84], [27, 28, 29, 30, 32, 33, 34]]
+ALT = {n: f for f in _FAM for n in f}
 def build(game):
     rows = CI[game]['presets']
-    mel = {}; kits = collections.defaultdict(dict); table = []
+    mel = {}; kits = collections.defaultdict(dict); table = []; placed = {}
     samples = {}
     for row in rows:
         cid = row['cid']; r = R.get(cid); rep = replacement(row)
-        sk = (id(rep['pcm']), rep['root'], rep['corr'])
+        sk = (id(rep['pcm']), rep['corr'])
         if sk not in samples:
             samples[sk] = W.Sample(f"{cid:04d} {(r or {}).get('label', '')}"[:20], rep['pcm'], rep['rate'], rep['root'], rep['corr'], rep['loop'])
         smp = samples[sk]
@@ -210,17 +228,28 @@ def build(game):
         sl = (r or {}).get('gm', {}) or {}
         sl = sl.get('slot')
         name = (r or {}).get('label', row['preset'])
-        if sl and sl['type'] == 'drum':
-            kp, note = sl['kit_program'], sl['note']
-            while note in kits[kp]: kp = kp + 1 if kp < 127 else 0
+        dk = (cid, row['hash'], row['root'], tuple(sorted(gens.items())), bool(rep['loop']))
+        if dk in placed:                    # the same sample with the same settings: one slot
+            where = placed[dk]
+        elif sl and sl['type'] == 'drum':
+            # every drum of the game in one kit (program 0), on its GM note or the nearest equivalent note; overflow to kit 1, 2...
+            note = sl['note']; kp = 0
+            cands = [note] + [n for n in ALT.get(note, []) if n != note]
+            while True:
+                free = [n for n in cands if n not in kits[kp]]
+                if free: note = free[0]; break
+                kp += 1
             g2 = dict(gens); g2[58] = min(127, max(0, rep['root'] + note - row['root']))
             kits[kp][note] = W.Zone(smp, note, note, g2)
-            where = dict(bank=128, program=kp, note=note, note_name=DRUM.get(note, ''))
+            where = dict(bank=128, program=kp, note=note, note_name=DRUM.get(note, sl.get('note_name', '')),
+                         gs_kit=f"{sl['kit_program']} {sl['kit']}", gs_note=sl['note'])
         else:
             prog = sl['program'] if sl else 0; bank = sl['gs_bank'] if sl else 0
             while (bank, prog) in mel: bank = bank + 1 if bank < 127 else 0
-            mel[(bank, prog)] = (W.Instrument(f'{prog:03d} {name}'[:20], [W.Zone(smp, 0, 127, gens)]), name)
+            g2 = dict(gens); g2[58] = rep['root']
+            mel[(bank, prog)] = (W.Instrument(f'{prog:03d} {name}'[:20], [W.Zone(smp, 0, 127, g2)]), name)
             where = dict(bank=bank, program=prog, program_name=gm_name(prog))
+        placed[dk] = where
         inf = rep['info']
         table.append(dict(preset=row['preset'], group=cid, label=name, kind=inf['kind'], font=inf.get('font', ''), sample=inf.get('sample', ''),
                           rate=rep['rate'], loop=bool(rep['loop']), **where))
@@ -228,12 +257,12 @@ def build(game):
     for (bank, prog), (ins, name) in mel.items():
         presets.append(W.Preset(f'{gm_name(prog)}'[:20] if bank == 0 else f'{gm_name(prog)[:14]} b{bank}', bank, prog, [(ins, 0, 127, {})]))
     for kp, zones in kits.items():
-        ins = W.Instrument(f'Kit {kp} {KIT.get(kp, "")}'[:20], [zones[n] for n in sorted(zones)])
-        presets.append(W.Preset(f'{KIT.get(kp, "Kit " + str(kp))}'[:20], 128, kp, [(ins, 0, 127, {})]))
+        ins = W.Instrument(f'Game kit {kp}'[:20], [zones[n] for n in sorted(zones)])
+        presets.append(W.Preset(f'Game kit {kp}'[:20], 128, kp, [(ins, 0, 127, {})]))
     safe = re.sub(r'[\\/:*?"<>|]', '_', game)
     W.write(os.path.join(OUT, f'{safe} GM-GS Upgraded.sf2'), presets, name=f'{game[:180]} GM/GS upgraded')
     with open(os.path.join(OUT, f'{safe} GM-GS map.csv'), 'w', newline='') as fo:
-        w = csv.DictWriter(fo, fieldnames=['preset', 'group', 'label', 'kind', 'font', 'sample', 'rate', 'loop', 'bank', 'program', 'program_name', 'note', 'note_name'])
+        w = csv.DictWriter(fo, fieldnames=['preset', 'group', 'label', 'kind', 'font', 'sample', 'rate', 'loop', 'bank', 'program', 'program_name', 'note', 'note_name', 'gs_kit', 'gs_note'])
         w.writeheader(); [w.writerow(t) for t in table]
     return table
 
