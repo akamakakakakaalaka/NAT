@@ -100,6 +100,10 @@ GENERIC = re.compile(r'^(sample|instr|smp|instrument|\d+$|[a-z]?\d+$)', re.I)
 
 def verdict_ok(v, detail):
     w = v.split()[0]
+    # the comparator falls back to the waveform when the aperiodic part is buried in the 8-bit floor and tags the
+    # verdict; a plain sine at the target's pitch then scores "same recording" too (v2s/sine_control.json), so such a
+    # verdict counts as "probably same" at most
+    if w in POSV and 'pure-tone evidence only' in v: w = 'probably'
     return 'firm' if w in POSV else ('probable' if w == 'probably' and (detail is None or detail >= 0.75) else None)
 
 
@@ -419,7 +423,9 @@ if __name__ == '__main__':
     R = run(); json.dump(R, open(sys.argv[1], 'w'), indent=1, default=str)
     if len(sys.argv) > 2:
         write_md(R, sys.argv[2])
-        json.dump({g: dict(product=product_text(g, r), confidence=r['tier'], check=summary(g, r)) for g, r in R.items()},
-                  open(os.path.join(os.path.dirname(sys.argv[2]), 'product_check.json'), 'w'), indent=1, ensure_ascii=False)
+        pj = os.path.join(os.path.dirname(sys.argv[2]), 'product_check.json')
+        P = json.load(open(pj)) if os.path.exists(pj) else {}   # trace_v2b.py adds the other groups to the same file
+        P.update({g: dict(product=product_text(g, r), confidence=r['tier'], check=summary(g, r)) for g, r in R.items()})
+        json.dump(dict(sorted(P.items())), open(pj, 'w'), indent=1, ensure_ascii=False)
     for g, r in R.items():
         print(f"{g} {r['label']:<13} {r['tier']:<9} (v1 {r['v1']['confidence']}) A{int(r['A'])} B{int(r['B'])}{'L' if r['B_label'] else ''} C{int(r['C'])} D{int(r['D'])} | {product_text(g, r)[:90]}")
