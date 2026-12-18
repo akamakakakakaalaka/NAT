@@ -1,0 +1,87 @@
+{
+ "G0004": {
+  "product": "Roland SR-JV80-02 Orchestral (1992-11)",
+  "confidence": "strong",
+  "check": "16 independent font samples hold it; credited at two independent games that hold it"
+ },
+ "G0006": {
+  "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules); the same recording is in two fonts of Roland JV drum waves (JV-80, 1991)",
+  "confidence": "strong",
+  "check": "42 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module; the JV-80 (1991) is as old"
+ },
+ "G0010": {
+  "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
+  "confidence": "strong",
+  "check": "32 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module; a kit with the same label plays another sound there"
+ },
+ "G0012": {
+  "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
+  "confidence": "confirmed",
+  "check": "16 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
+ },
+ "G0028": {
+  "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
+  "confidence": "confirmed",
+  "check": "29 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
+ },
+ "G0034": {
+  "product": "Roland SOUND Canvas SC-88 (1994), GS ETHNIC drum set",
+  "confidence": "strong",
+  "check": "8 independent font samples hold it; labelled SC-88 at the key; the SC-55 has no ETHNIC drum set (sheet drum set list); \"probably same\" copies from 1992-04 predate it"
+ },
+ "G0043": {
+  "product": "Roland GS JAZZ drum set, first on the SOUND Canvas SC-55 (1991) by kit label; this recording verified on the SC-88 (1994)",
+  "confidence": "strong",
+  "check": "9 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include JAZZ; \"probably same\" copies from 1990 predate it"
+ },
+ "G0045": {
+  "product": "Roland GS sound set (SOUND Canvas line)",
+  "confidence": "weak",
+  "check": "no font sample holds it"
+ },
+ "G0048": {
+  "product": "Roland SOUND Canvas SC-88 (1994)",
+  "confidence": "probable",
+  "check": "no font sample holds it; the SC-55 and SC-88 Pro flutes are different recordings (SpongeBob Movie study)"
+ },
+ "G0049": {
+  "product": "Roland SOUND Canvas SC-55 (1991)",
+  "confidence": "probable",
+  "check": "font matches are not specific (6 different xylophone samples match part of it); credited at two independent games that hold it"
+ },
+ "G0050": {
+  "product": "Roland SOUND Canvas SC-88 Pro (1996), GS ETHNIC drum set",
+  "confidence": "probable",
+  "check": "fewer than two independent font samples hold it; labelled SC-88 Pro at the key; the SC-88's ETHNIC set plays another sound at note 75 (Bill90's SoundFont \"D#4 Open High Conga\", fine detail 0.09); \"probably same\" copies from 1993-06 predate it"
+ },
+ "G0053": {
+  "product": "Roland GS BRUSH drum set, first on the SOUND Canvas SC-55 (1991) by kit label; this recording verified on the SC-88 (1994)",
+  "confidence": "strong",
+  "check": "15 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include BRUSH"
+ },
+ "G0057": {
+  "product": "Roland SOUND Canvas SC-88 (1994), GS ETHNIC drum set",
+  "confidence": "confirmed",
+  "check": "3 independent font samples hold it; labelled SC-88 at the key; the SC-55 has no ETHNIC drum set (sheet drum set list)"
+ },
+ "G0065": {
+  "product": "Roland SOUND Canvas SC-88 (1994)",
+  "confidence": "weak",
+  "check": "no font sample holds it"
+ },
+ "G0070": {
+  "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
+  "confidence": "confirmed",
+  "check": "14 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
+ },
+ "G0079": {
+  "product": "Roland SOUND Canvas SC-88 (1994)",
+  "confidence": "probable",
+  "check": "no font sample holds it"
+ },
+ "G0080": {
+  "product": "Roland GS BRUSH drum set, first on the SOUND Canvas SC-55 (1991) by kit label",
+  "confidence": "strong",
+  "check": "5 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include BRUSH"
+ }
+}

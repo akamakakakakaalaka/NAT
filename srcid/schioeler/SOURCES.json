@@ -90,9 +90,9 @@
    "schioeler_games": 23,
    "first_use": 2002,
    "status": "product",
-   "product": "Roland SR-JV80-02 Orchestral (1993)",
+   "product": "Roland SR-JV80-02 Orchestral (1992-11)",
    "preset": "186 Harp 1",
-   "confidence": "probable",
+   "confidence": "strong",
    "reading": "A Roland harp. The Barbie study found identical copies in *Sonic Advance* and *Vagrant Story*, both credited with SR-JV80-02 \"186 Harp 1\" at the copy. SoundFonts agree that it is a Roland harp: ColomboGMGS2 names the sample \"Roland Cel Harp\". The *Paper Mario* and *Rhythm Heaven* (DS) game fonts hold the same recording, and the sheet credits those games with \"SC-88 Map 047 Harp\" (SC-88 Pro / SC-8850). So Roland used the same harp recording in the SC-88 map, and the earliest credited product is the SR-JV80-02. Earliest copy: *TwinBee Yahho!* (Konami GX, 1995-04-19).",
    "earliest_copy": {
     "date": "1995-04-19",
@@ -195,7 +195,12 @@
       "0:46 Harp / Orchestral Harp 72-75"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SR-JV80-02 Orchestral (1993)",
+    "confidence": "probable"
+   },
+   "product_check": "16 independent font samples hold it; credited at two independent games that hold it"
   },
   "G0005": {
    "label": "orch1",
@@ -217,7 +222,7 @@
    "schioeler_games": 22,
    "first_use": 2003,
    "status": "product",
-   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules); the same recording is in two fonts of Roland JV drum waves (JV-80, 1991)",
    "preset": "Open High Conga (note 63), main recording",
    "confidence": "strong",
    "reading": "bongo3 holds two recordings (see *Groups that hold more than one recording*). The main one, in 13 of the group's games (*Crash Bandicoot Purple*, *Madagascar*, *Over the Hedge*, *Brother Bear* and others), is identical to \"D#4 Open High Conga\" in Bill90's SoundFont (GS STANDARD kit, note 63): three of its copies were compared directly, fine detail 0.961-0.967. The GM Bank 8.22 font calls it \"OHICONGA\", and the *Mother 3* rip, credited with SK-88 Pro STANDARD 1 / ETHNIC, holds it too. The group's longest member, used in *Mighty Beanz* and (with *Jimmy Neutron* and *Foster's Home*) a second recording, is a different drum (fine detail 0.41 against the GS conga); the first version of this report traced that member and called it only *probably same*. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18), probably same; first firm copy *Tower Dream 2* (PS1, 1998-12-23); *The King of Fighters '97* (Neo Geo, 1997) also holds the main recording (fine detail 0.93). The sheet credits two of Schiøler's own games that use this recording, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA).",
@@ -328,6 +333,11 @@
      ]
     }
    ],
+   "first_report": {
+    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+    "confidence": "strong"
+   },
+   "product_check": "42 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module; the JV-80 (1991) is as old",
    "recordings": [
     {
      "recordings": 9,
@@ -419,7 +429,7 @@
    "schioeler_games": 15,
    "first_use": 2003,
    "status": "product",
-   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
    "preset": "Low Conga (note 64)",
    "confidence": "strong",
    "reading": "Identical to the low conga in Bill90's SoundFont (its SC-88 ETHNIC kit), GM Bank 8.22 MB (\"LOWCONGA\", Standard kit note 64), Advent GM 7 and Chaos Bank V1.9 (SC-88 Pro Room kit and its CM-64/MT-32 kit, note 64). It is the same recording as ColomboGMGS2's \"Open Low Conga\" in its SC-55 Standard kit. Copies reach back to *Art of Fighting 2* (Neo Geo, 1994-02-03, same recording 0.989), before the SC-88, so the SC-55 generation is the earliest fit. 211 copies. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets, but those games (and *Tak*, *That's So Raven 2*, *everGirl*) hold a **different** low conga under this group: its closest GS kit sample is the Open Low Conga, and the fine detail does not line up (0.07-0.11). Two more recordings sit in the group (*Brother Bear* / *Lion King 1½*, and *The Cat in the Hat*). The SC-55 Low Conga trace holds for the main recording (7 games: *Madagascar*, *Over the Hedge*, *The Ant Bully*, *Bruce Lee* and others).",
@@ -527,6 +537,11 @@
      ]
     }
    ],
+   "first_report": {
+    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+    "confidence": "strong"
+   },
+   "product_check": "32 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module; a kit with the same label plays another sound there",
    "recordings": [
     {
      "recordings": 3,
@@ -597,9 +612,9 @@
    "schioeler_games": 13,
    "first_use": 2004,
    "status": "product",
-   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
    "preset": "Side Stick (note 37)",
-   "confidence": "strong",
+   "confidence": "confirmed",
    "reading": "The same recording as ColomboGMGS2's Side Stick (SC-55 Standard kit, note 37), \"SIDE_60\" in the gm.sf2 conversion of the Roland-made GS Wavetable set, and Chaos Bank's Side Stick. DooM.sf2 names a copy \"Rim Shot [St1] -SC88\". Earliest dated copy: *Yuujin no Furi Furi Girls* (SNES, 1994-07-01). The 1988 *Super Mario Bros. 3* entry in the scan was a fan-made module, not a 1988 copy. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1994-07-01",
@@ -720,7 +735,12 @@
      "verdict": "probably same recording, altered",
      "presets": []
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+    "confidence": "strong"
+   },
+   "product_check": "16 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
   },
   "G0013": {
    "label": "hiphophihat1",
@@ -1030,9 +1050,9 @@
    "schioeler_games": 9,
    "first_use": 2003,
    "status": "product",
-   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
    "preset": "Mute High Conga (note 62)",
-   "confidence": "strong",
+   "confidence": "confirmed",
    "reading": "The same recording as Bill90's Mute High Conga (GS STANDARD and ROOM kits, note 62), ColomboGMGS2's \"Mute High Conga\" (SC-55 Standard) and \"Conga High Muted\" (its MT-32 kit), Chaos Bank, Advent GM 7 \"CONGA1\" and 16bit_Soundfont \"62_conga1\". The *Mother 3* and *Metal Slug* rips hold it too. Earliest copy: *J.League Super Soccer* (SNES, 1994-03-18).",
    "earliest_copy": {
     "date": "1994-03-18",
@@ -1153,7 +1173,12 @@
       "128:1 Power Drum Kit / Drum Kit Global 62-62"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+    "confidence": "strong"
+   },
+   "product_check": "29 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
   },
   "G0029": {
    "label": "Snare",
@@ -1311,7 +1336,7 @@
    "schioeler_games": 8,
    "first_use": 2002,
    "status": "product",
-   "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+   "product": "Roland SOUND Canvas SC-88 (1994), GS ETHNIC drum set",
    "preset": "Tabla Na (note 58)",
    "confidence": "strong",
    "reading": "Identical to \"Tabla Na\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro) and Touhou.sf2 (ETHNIC kit), and the same recording as Bill90's ETHNIC(88) Tabla Na. The *Final Fantasy X* rip, which the sheet credits with \"SC-8820 Drum Set 050 ETHNIC: Tablas\", holds it identical, and so does the *Shin Megami Tensei* PS1 rip (credited with the SC-88 Pro). Firm copies start in 1997. The 1992 *Street Fighter II CE* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
@@ -1412,7 +1437,12 @@
       "0:0 Instrument 0 / layer 1 57-58"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+    "confidence": "strong"
+   },
+   "product_check": "8 independent font samples hold it; labelled SC-88 at the key; the SC-55 has no ETHNIC drum set (sheet drum set list); \"probably same\" copies from 1992-04 predate it"
   },
   "G0035": {
    "label": "Low Strings",
@@ -1665,9 +1695,9 @@
    "schioeler_games": 7,
    "first_use": 2001,
    "status": "product",
-   "product": "Roland SOUND Canvas SC-88 (1994)",
+   "product": "Roland GS JAZZ drum set, first on the SOUND Canvas SC-55 (1991) by kit label; this recording verified on the SC-88 (1994)",
    "preset": "Jazz Kick 1 (GS JAZZ drum set, note 36)",
-   "confidence": "probable",
+   "confidence": "strong",
    "reading": "SpongeBob Movie sample #16. The SpongeBob study found it identical in *Ganbaru Watashi no Kakei Diary* (DS), whose drums the sheet credits to the SC-88 map drum sets. It is also the same recording as ColomboGMGS2's \"JazzK1\" in its GS kick set and as \"B2 Jazz Kick1\" in the GM2 Map SoundFont, and ChoriumRevA holds it identical (fine detail 0.93) as \"[88] Jazz Kick1\", the tag that font gives its SC-88 kit samples (its \"[88] Brush Slap1\" is G0053's brush slap; its \"[88] Standard2 Kick1\" is a different kick). The GM2 Map font plays it at note 36 of its GS JAZZ kit. So the fonts agree it is the SC-88's Jazz Kick 1. The SpongeBob study named the SC-88 map's STANDARD 1 kick from the DS game's kit-level credit; the sample itself is the JAZZ kit kick. All seven members (SpongeBob, *Cat in the Hat* at twice the rate, *M&M's Blast!*, *Frogger*) are this one recording. Firm copies from *Tokimeki Memorial* (PS1, 1995-10-13). Three earlier copies (1990–1993) are only \"probably same\".",
    "earliest_copy": {
     "date": "1990",
@@ -1700,7 +1730,12 @@
       "0:127 Instr bnk 0 num 127 / Instr bnk 0 num 127 48-48"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994)",
+    "confidence": "probable"
+   },
+   "product_check": "9 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include JAZZ; \"probably same\" copies from 1990 predate it"
   },
   "G0044": {
    "label": "Wave 6",
@@ -1798,7 +1833,12 @@
       "1:11 Vibraphone / Vibraphone 58-70"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS sound set (SOUND Canvas line)",
+    "confidence": "weak"
+   },
+   "product_check": "no font sample holds it"
   },
   "G0046": {
    "label": "suspence1",
@@ -1851,7 +1891,12 @@
    },
    "copies": 16,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994)",
+    "confidence": "probable"
+   },
+   "product_check": "no font sample holds it; the SC-55 and SC-88 Pro flutes are different recordings (SpongeBob Movie study)"
   },
   "G0049": {
    "label": "Wave 7",
@@ -1941,14 +1986,19 @@
       "0:13 Xylophone / Xylophone 0-88"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-55 (1991)",
+    "confidence": "probable"
+   },
+   "product_check": "font matches are not specific (6 different xylophone samples match part of it); credited at two independent games that hold it"
   },
   "G0050": {
    "label": "bongo2",
    "schioeler_games": 6,
    "first_use": 2003,
    "status": "product",
-   "product": "Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set",
+   "product": "Roland SOUND Canvas SC-88 Pro (1996), GS ETHNIC drum set",
    "preset": "Mute Low Conga (note 75)",
    "confidence": "probable",
    "reading": "The same recording as \"Mute Low Conga\" in ColomboGMGS2's Ethnic kit (labelled SC-88 Pro) and Touhou.sf2's ETHNIC kit, note 75. Firm copies start in 1998. The 1993 *SegaSonic* copy is only \"probably same\" and stands alone. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
@@ -2025,7 +2075,12 @@
       "0:2 Instrument 2 / layer 1 66-75"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 Pro (1996), ETHNIC drum set",
+    "confidence": "probable"
+   },
+   "product_check": "fewer than two independent font samples hold it; labelled SC-88 Pro at the key; the SC-88's ETHNIC set plays another sound at note 75 (Bill90's SoundFont \"D#4 Open High Conga\", fine detail 0.09); \"probably same\" copies from 1993-06 predate it"
   },
   "G0051": {
    "label": "string1",
@@ -2062,7 +2117,7 @@
    "schioeler_games": 5,
    "first_use": 2002,
    "status": "product",
-   "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+   "product": "Roland GS BRUSH drum set, first on the SOUND Canvas SC-55 (1991) by kit label; this recording verified on the SC-88 (1994)",
    "preset": "Brush Slap (note 39)",
    "confidence": "strong",
    "reading": "All four recordings in this group are the GS Brush Slap: both Frogger samples and the SpongeBob snares, including SpongeBob Movie sample #17. They are identical or the same recording as Bill90's \"D6 Brush Slap1\" (BRUSH kit, note 39), Chaos Bank's Brush kit note 39, Aspirin 160 and ColomboGMGS2's Brush kit. They match none of the GS STANDARD snares. **This corrects the SpongeBob study**, which named the SC-88 STANDARD 1 snare (note 38) from a kit-level credit on *Ganbaru Watashi no Kakei Diary*; that game's copy is the brush slap. Earliest firm copy: *Turf Hero* (SNES, 1995-03-21).",
@@ -2173,7 +2228,12 @@
       "127:40 Brush_127 / 35-50 Brush_s 39-39"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+    "confidence": "strong"
+   },
+   "product_check": "15 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include BRUSH"
   },
   "G0054": {
    "label": "flute_01",
@@ -2249,9 +2309,9 @@
    "schioeler_games": 5,
    "first_use": 2002,
    "status": "product",
-   "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+   "product": "Roland SOUND Canvas SC-88 (1994), GS ETHNIC drum set",
    "preset": "High Kotsuzumi (note 42; ASIA set note 57 on the SC-88 Pro)",
-   "confidence": "strong",
+   "confidence": "confirmed",
    "reading": "Identical to \"High Kotsuzumi\" in ColomboGMGS2 (Ethnic kit, SC-88 Pro), Touhou.sf2 (ETHNIC) and Bill90's SoundFont (ETHNIC(88) note 42, ASIA(88pro) note 57). Earliest copy: *Samurai Shodown II* (1994-10-28).",
    "earliest_copy": {
     "date": "1994-10-28",
@@ -2327,7 +2387,12 @@
       "128:49 Kit: Jpn Perc / Kit: Jpn Perc 42-42"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994), ETHNIC drum set",
+    "confidence": "strong"
+   },
+   "product_check": "3 independent font samples hold it; labelled SC-88 at the key; the SC-55 has no ETHNIC drum set (sheet drum set list)"
   },
   "G0058": {
    "label": "choir2",
@@ -2505,7 +2570,12 @@
       "0:60 French Horns / SC88 FrHorns 1 A A B 53-58"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994)",
+    "confidence": "weak"
+   },
+   "product_check": "no font sample holds it"
   },
   "G0066": {
    "label": "Banjo",
@@ -2642,9 +2712,9 @@
    "schioeler_games": 5,
    "first_use": 2004,
    "status": "product",
-   "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+   "product": "Roland SOUND Canvas SC-55 (1991), GS standard drum set (and later GS modules)",
    "preset": "Mute High Conga (note 62)",
-   "confidence": "strong",
+   "confidence": "confirmed",
    "reading": "The same source sample as G0028, edited differently. It is identical to Advent GM 7 \"CONGA1\" (note 62) and the same recording as ColomboGMGS2's \"Conga High Muted\" and the *Mother 3* bongo. The sheet credits two of Schiøler's own games that use this group, *Crash Bandicoot Purple* and *Spyro Orange* (GBA, 2004), with the SC-8850's \"SC-88 Map\" drum sets (001 STANDARD 1, 049 ORCHESTRA). Those two games use six of the 81 groups, all conga, side-stick and tabla hits; five are the GS recordings named in this report, and the low conga is another recording.",
    "earliest_copy": {
     "date": "1994-03-18",
@@ -2748,7 +2818,12 @@
       "127:48 Orchestra[PART3] / Standard22 62-62"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS standard drum set (SOUND Canvas SC-55, 1991, and later GS modules)",
+    "confidence": "strong"
+   },
+   "product_check": "14 independent font samples hold it; labelled SC-55 at the key; the SC-55 (1991) is the first GS module"
   },
   "G0071": {
    "label": "Clean Guitar",
@@ -2984,7 +3059,7 @@
    "status": "product",
    "product": "Roland SOUND Canvas SC-88 (1994)",
    "preset": "SC-88 Map 022 Accordion Fr",
-   "confidence": "strong",
+   "confidence": "probable",
    "reading": "SpongeBob Movie sample #8. The sheet credits *nintendogs* with \"SC-88 Map 022 Accordion Fr\", and its accordion is the same recording. Hi-fi copies in *King of Fighters Kyo* (PS1, 1998) and *Thousand Arms* confirm it; the SC-88 Pro's own accordion is a different recording.",
    "earliest_copy": {
     "date": "1998-08-27",
@@ -2998,14 +3073,19 @@
    },
    "copies": 0,
    "dropped_copies": [],
-   "soundfont_matches": []
+   "soundfont_matches": [],
+   "first_report": {
+    "product": "Roland SOUND Canvas SC-88 (1994)",
+    "confidence": "strong"
+   },
+   "product_check": "no font sample holds it"
   },
   "G0080": {
    "label": "Wave 20",
    "schioeler_games": 5,
    "first_use": 2002,
    "status": "product",
-   "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+   "product": "Roland GS BRUSH drum set, first on the SOUND Canvas SC-55 (1991) by kit label",
    "preset": "Brush Tap (note 38)",
    "confidence": "strong",
    "reading": "Identical to Bill90's \"C6 Brush Tap1\" (BRUSH kit, note 38), and the same recording as ColomboGMGS2's \"Brush Tab\" and General MIDI 64's \"G_BRUSHTAP\" (BRUSH, note 38). The *Final Fantasy X* drum-kit rip holds it at keys 37–38, and the sheet credits FFX with SC-8820 drum sets. Earliest copy: *Quiz King of Fighters* (1995-02-25).",
@@ -3087,7 +3167,12 @@
       "128:40 BRUSH / BRUSH 38-38"
      ]
     }
-   ]
+   ],
+   "first_report": {
+    "product": "Roland GS drum sets (SOUND Canvas SC-55, 1991, and later GS modules), BRUSH set",
+    "confidence": "strong"
+   },
+   "product_check": "5 independent font samples hold it; only \"(GS)\" kit labels date it to the SC-55 era; the SC-55 (1991) is the first GS module, and its drum sets include BRUSH"
   }
  }
 }

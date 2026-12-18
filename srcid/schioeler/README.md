@@ -25,7 +25,8 @@ and the credits. The repository holds no samples, audio or SoundFonts.
 ## Results: groups with a copy older than Schiøler's first use
 
 Source products for these groups, from SoundFonts, sheet credits and the earlier studies, are in
-[`SOURCES.md`](SOURCES.md). Two dates in the table below were corrected after the first version: the Side Stick's
+[`SOURCES.md`](SOURCES.md); the 17 named products were tested again in [`PRODUCT_CHECK.md`](PRODUCT_CHECK.md)
+(4 confirmed, 7 strong, 4 probable, 2 weak). Two dates in the table below were corrected after the first version: the Side Stick's
 "1988 *Super Mario Bros. 3*" copy is a fan-made `.it` module, and Wave 7's "1992 *Monkey Island 2*" copy is an `.xm`
 module, a format from 1994. Both are dropped. The copy counts and agreement figures still include them.
 

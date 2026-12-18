@@ -140,6 +140,16 @@ for g in range(81):
                    copies=len(val), dropped_copies=[dict(date=x['date'], archive=x['archive'], reason=dropped(x)) for x in cps if dropped(x)],
                    soundfont_matches=short_list(sfm, cur['summary']))
 
+# ---------- product check (v2) ----------
+# trace_v2.py re-tests the 17 named products (version table per drum group, tests A-E) and writes product_check.json;
+# its product and tier replace the first reading's, which stays under first_report
+PC_PATH = os.path.join(OUT, 'product_check.json')
+PC = json.load(open(PC_PATH)) if os.path.exists(PC_PATH) else {}
+for k, pc in PC.items():
+    r = rows[k]
+    r['first_report'] = dict(product=r['product'], confidence=r['confidence'])
+    r['product'] = pc['product']; r['confidence'] = pc['confidence']; r['product_check'] = pc['check']
+
 # ---------- groups that hold more than one recording ----------
 # every distinct member recording was compared with every other (deep comparator, started at octave stretches as well,
 # because the high-passed alignment misses low, thumpy sounds); only identical / same-recording links join recordings
@@ -239,7 +249,11 @@ L = ['# Source products for the 81 shared sample groups', '',
      'own earlier tracker music.' + PINK,
      '5. **Confidence**: *strong* means identical or same-recording copies under the product\u2019s own preset name in '
      'several independent fonts or credits; *probable* means one firm line of evidence, or several *probably same* '
-     'matches; *weak* means one font, or copies that disagree with each other.', '',
+     'matches; *weak* means one font, or copies that disagree with each other.' + (
+     ' The 17 named products were then tested again ([`PRODUCT_CHECK.md`](PRODUCT_CHECK.md)): a version table per drum group '
+     '(every kit sample that the two GS fonts label by module, at the group\u2019s note), and five stated tests (identity in two '
+     'independent fonts, a module label, earlier modules ruled out, dates, credits). Their product and confidence in the table '
+     'come from that check; *confirmed* means all tests pass with no caution.' if PC else ''), '',
      '## Results', '',
      '| group | label | his games | first use | status | source product | preset / kit note | confidence | earliest firm copy (identical or same recording) |',
      '|---|---|---|---|---|---|---|---|---|']
@@ -279,6 +293,11 @@ for k, r in sorted(rows.items(), key=lambda kv: (order[kv[1]['status']], kv[0]))
     if r['status'] == 'none' and not r['soundfont_matches'] and r['reading'].startswith('No copy in any'): continue
     L.append(f"### {k} {r['label']}")
     L.append(''); L.append(r['reading'])
+    if r.get('product_check'):
+        fr = r['first_report']
+        L.append(''); L.append(f"Product check (v2): **{r['confidence']}**, {r['product']}. {r['product_check'][0].upper() + r['product_check'][1:]}."
+                               + (f" (First report: {fr['confidence']}.)" if fr['confidence'] != r['confidence'] else '')
+                               + ' Details in [`PRODUCT_CHECK.md`](PRODUCT_CHECK.md).')
     if r['soundfont_matches']:
         L.append(''); L.append('SoundFont matches of the group\u2019s longest member:' if k in MIX else 'SoundFont matches:')
         cited = set(re.findall(r'"([^"]+)"', r['reading']))
