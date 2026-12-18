@@ -268,7 +268,7 @@ def deep_rows():
             try: r = json.loads(l)
             except Exception: continue
             k = (r['target'], r['aid'], r['sample'])
-            if k not in R or r['detail'] > R[k]['detail']: R[k] = r
+            if k not in R or (r['detail'] or 0) > (R[k]['detail'] or 0): R[k] = r
     return R
 
 
@@ -284,7 +284,7 @@ def gs_rows():
             except Exception: continue
             if 'cand' not in r or 'verdict' not in r: continue
             k = (r['target'], r['font'], r['cand'])
-            if k not in R or r['detail'] > R[k]['detail']: R[k] = r
+            if k not in R or (r['detail'] or 0) > (R[k]['detail'] or 0): R[k] = r
     return R
 
 

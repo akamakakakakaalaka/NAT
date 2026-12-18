@@ -231,7 +231,11 @@ def main():
     print('items', len(items), 'to do', len(todo), 'samples seen', len(seen), flush=True)
     # one download thread per host, so no host gets more than one connection at a time
     q = queue.Queue(3); groups = collections.defaultdict(list)
-    for a in todo: groups['local' if a.get('local') else urllib.parse.urlparse(a['url']).netloc].append(a)
+    NIA = int(os.environ.get('SF_IA_CONN', 1))   # archive.org: this many connections (items interleaved)
+    for i, a in enumerate(todo):
+        h = 'local' if a.get('local') else urllib.parse.urlparse(a['url']).netloc
+        if h == 'archive.org' and NIA > 1: h += f'#{i % NIA}'
+        groups[h].append(a)
 
     def pre(lst):
         for a in lst:

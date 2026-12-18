@@ -160,7 +160,7 @@ def main():
             row['uses'] = c['uses'][:6]
             chk.write(json.dumps(row, default=float) + '\n'); chk.flush(); GR[(t, c['font'], c['sample'])] = row
         # ---- same recording (firm) and probably-same, from every source of evidence
-        same, near, seen = [], [], set()
+        same, near, pure, seen = [], [], [], set()
         bykey = {(c['font'], c['sample']): c for c in cand}
 
         def add(font, sample, verdict, detail=None, cover=1.0, cents=None):
@@ -175,6 +175,7 @@ def main():
                 zq = np.load(fi[0]); q = quality(zq[fi[1]], fi[2]); q['length_s'] = round(fi[3] / fi[2], 3)
                 e = dict(font=font, file=fi[5], sample=sample, src='free', verdict=verdict, detail=detail, cover=cover, quality=q, uses=fi[4][:6])
             if cents is not None: e['cents'] = cents
+            if 'pure-tone' in verdict: pure.append(e); return   # a sine matches it as well: not evidence of the recording
             (same if firm(verdict) else near).append(e)
         for m in SFE.get(g, {}).get('matches', []): add(m['font'], m['sample'], m['verdict'], m.get('detail'), m.get('cover') if m.get('cover') is not None else 1.0)
         for (tt, font, cn), r in GR.items():   # GS-font passes and this script's checks (free-font evidence comes from sf_evidence.json, which applies the FM rule)
@@ -190,7 +191,7 @@ def main():
         else: kind, bestc = 'none', None
         res[str(t)] = dict(target=t, label=lab, label_used=lab2, seconds=round(time.time() - t0_, 1), group=f'G{o.get("parent", t):04d}', games=o.get('n_games'),
                            pitched=bool(f0), f0_hz=f0, drum=drum, category=cat and dict(programs=cat[0], notes=cat[1], label_programs=cat[2]), target_quality=tq,
-                           kind=kind, best=bestc, similar_basis=basis, n_candidates=len(cand), n_checked=len(pick), same_recording=same[:8], probably_same=near[:5],
+                           kind=kind, best=bestc, similar_basis=basis, n_candidates=len(cand), n_checked=len(pick), same_recording=same[:8], probably_same=near[:5], pure_tone_only=pure[:3],
                            similar=similar, similar_any=similar_any, similar_gs=similar_gs)
         b = bestc
         print(t, f'{time.time() - t0_:.0f}s', lab2[:16].ljust(16), kind[:9].ljust(9),
