@@ -48,10 +48,12 @@ for t, r in R.items():
     if t in SINEBAD and (r['same_recording'] or r['probably_same']):
         r['set_aside_pure_tone'] = r['same_recording'] + r['probably_same']; r['same_recording'] = []; r['probably_same'] = []; n_set += 1
     tq = r['target_quality']
-    better = lambda c: c and (c['quality']['rate'] > tq['rate'] * 1.2 or c['quality']['bits'] > tq['bits'] + 2)
+    better = lambda c: c and (c['quality']['rate'] > tq['rate'] * 1.2 or c['quality']['bits'] > tq['bits'] + 2) and \
+        (c['quality']['bandwidth_hz'] or 0) >= 0.95 * tq['bandwidth_hz']   # never less real content than the game copy
     same, near, sim = r['same_recording'], r['probably_same'], r['similar'] or r.get('similar_any') or []
-    if same and better(same[0]): r['kind'], r['best'] = 'same recording', same[0]
-    elif near and better(near[0]): r['kind'], r['best'] = 'probably same recording', near[0]
+    b_same = next((c for c in same if better(c)), None); b_near = next((c for c in near if better(c)), None)
+    if b_same: r['kind'], r['best'] = 'same recording', b_same
+    elif b_near: r['kind'], r['best'] = 'probably same recording', b_near
     elif sim: r['kind'], r['best'] = 'similar sound', sim[0]
     else: r['kind'], r['best'] = 'none', None
     lab2 = r.get('label_used', r['label'])
@@ -88,9 +90,10 @@ for t, r in R.items():
             if s['src'] == 'gs':
                 sl = B.slot(USES.get((s['font'], s['sample']), s['uses']), drum, cat, s['sample'])
                 if sl: chosen = dict(basis=f"probably same recording in {s['font']}", sample=s['sample'], slot=fix(sl, s['sample'])); break
-    if not chosen and simg and simg[0]['slot']:
+    s_ = next((s for s in simg if s['slot']), None) if not chosen else None   # the closest GS-font sample that a GS preset plays
+    if s_:
         what = f" within the auto-detected class \u201c{lab2.lstrip('?')}\u201d" if lab2.startswith('?') and cat else ''
-        chosen = dict(basis=f"by sound only: closest sound{what} in {simg[0]['font']}", sample=simg[0]['sample'], slot=simg[0]['slot'])
+        chosen = dict(basis=f"by sound only: closest sound{what} in {s_['font']}", sample=s_['sample'], slot=s_['slot'])
     r['gm'] = chosen
 json.dump(R, open(out, 'w'), indent=1, default=float)
 import collections

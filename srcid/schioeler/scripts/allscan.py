@@ -76,6 +76,9 @@ def _score(a):
 
 
 # ---------------------------------------------------------------- categories
+def sing(w): return w[:-1] if w.endswith('s') and not w.endswith(('ss', 'us', 'is')) else w
+
+
 def build_cats(T):
     import best_match as BM
     stop = {'acoustic', 'electric', 'high', 'low', 'hi', 'mid', 'open', 'closed', 'mute', 'muted', 'long', 'short', 'pedal',
@@ -88,10 +91,10 @@ def build_cats(T):
         progs, keys, eq = t['cat']; words = set()
         for p in eq or progs[:1]:
             n = re.sub(r'\(.*?\)|\d', '', BM.GM[p]).lower().split()
-            words |= {w.rstrip('s') for w in n if w not in stop and len(w) >= 3}
+            words |= {sing(w) for w in n if w not in stop and len(sing(w)) >= 3}
         for k in keys:
             n = BM.DRUM.get(k, '').lower().replace('-', '').split()
-            words |= {w.rstrip('s') for w in n if w not in stop and len(w) >= 3}
+            words |= {sing(w) for w in n if w not in stop and len(sing(w)) >= 3}
             if 'bass drum' in BM.DRUM.get(k, '').lower(): words.add('bass ?drum|kick')
             if 'cymbal' in BM.DRUM.get(k, '').lower(): words.add('cym')
         if keys and any(k in (38, 40) for k in keys): words.add('snare')

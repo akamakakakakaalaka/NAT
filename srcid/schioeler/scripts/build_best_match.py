@@ -47,7 +47,7 @@ L = ['# Best available version of each shared sample, with its GM/GS slot', '',
      '## How the version was chosen', '',
      'In this order of preference:', '',
      '1. **Same recording**: a font sample the deep comparator judged identical to the game sample or the same recording,',
-     '   at a higher sample rate or bit depth than the game copy. Not counted: matches on pure-tone evidence alone (a',
+     '   at a higher sample rate or bit depth than the game copy and with no less real bandwidth. Not counted: matches on pure-tone evidence alone (a',
      '   synthetic sine passes those too; they are listed apart), fonts ripped from Schi\u00f8ler\u2019s own games, and FM',
      '   renders. Among several copies the best covers the whole sound, then has the highest bit depth, real bandwidth',
      '   (highest 1/3-octave band within 60 dB of the loudest) and sample rate.',
@@ -94,8 +94,10 @@ for r in rows:
     basis = g['basis'].replace("Bill90's SoundFont.sf2", "Bill90's").replace('ColomboGMGS2.sf2', 'Colombo') if g else '—'
     if g and g['sample'] and g['sample'] != (b or {}).get('sample') and 'label names' not in basis: basis += f" (\u201c{esc(g['sample'])}\u201d)"
     L.append(f"| {r['group'] if r['target'] >= 1433 else r['target']} | {esc(r['label'])} | {r['games'] or ''} | {r['kind']}{extra} | {fs} | {q} | {esc(sl)} | {esc(basis)} |")
-L += ['', '## Runners-up', '',
-      'Other same-recording copies (best first), matches on pure-tone evidence only, and the next most similar sounds, for choosing by ear.', '']
+RU = ['# Runners-up for each sample', '', 'Companion to BEST_MATCH.md. Other same-recording copies (best first), matches on pure-tone'
+      ' evidence only, and the next most similar sounds, for choosing by ear.', '']
+if ALL: L += ['', 'Runners-up (other copies and the next most similar sounds) are in [BEST_MATCH_RUNNERS_UP.md](BEST_MATCH_RUNNERS_UP.md).']
+else: L += ['', '## Runners-up', '']; RU = L
 for r in rows:
     parts = []
     if len(r['same_recording']) > 1:
@@ -107,10 +109,17 @@ for r in rows:
     sims = [s for s in r['similar'] if not (r['best'] and s['sample'] == r['best'].get('sample'))][:3]
     if sims:
         parts.append('similar: ' + '; '.join(f"{esc(font_name(s['font']))} \u201c{esc(s['sample'])}\u201d {s['distance_db']} dB" + (f" \u2192 {esc(slot_txt(s['slot']))}" if s.get('slot') else '') for s in sims))
-    if parts: L.append(f"- **{r['label']}** ({r['group']}): " + ' \u2014 '.join(parts))
-L += ['', 'No audio is published here; the SoundFonts are named so they can be fetched from their own pages.', '']
+    if parts: RU.append(f"- **{r['label']}** ({r['group']}): " + ' \u2014 '.join(parts))
+NOTE = ['', 'No audio is published here; the SoundFonts are named so they can be fetched from their own pages.', '']
+L += NOTE
 open(os.path.join(OUT, 'BEST_MATCH.md'), 'w').write('\n'.join(L))
-slim = {k: {kk: v[kk] for kk in ('target', 'label', 'group', 'games', 'pitched', 'f0_hz', 'drum', 'target_quality', 'kind', 'best', 'gm',
-                                  'same_recording', 'probably_same', 'pure_tone_only', 'similar', 'similar_gs') if kk in v} for k, v in R.items()}
-json.dump(slim, open(os.path.join(OUT, 'best_match.json'), 'w'), indent=1, ensure_ascii=False)
+if RU is not L: open(os.path.join(OUT, 'BEST_MATCH_RUNNERS_UP.md'), 'w').write('\n'.join(RU + NOTE))
+CAP = dict(same_recording=8, probably_same=5, pure_tone_only=5, similar=5, similar_gs=3)
+DROP = ('uses', 'file', 'uid', 'gens', 'src')
+def slim_c(c): return {a: b for a, b in c.items() if a not in DROP} if isinstance(c, dict) else c
+slim = {k: {kk: ([slim_c(c) for c in v[kk][:CAP[kk]]] if kk in CAP else slim_c(v[kk]) if kk == 'best' else v[kk])
+            for kk in ('target', 'label', 'group', 'games', 'pitched', 'f0_hz', 'drum', 'target_quality', 'kind', 'best', 'gm',
+                       'same_recording', 'probably_same', 'pure_tone_only', 'similar', 'similar_gs') if kk in v} for k, v in R.items()}
+with open(os.path.join(OUT, 'best_match.json'), 'w') as fo:   # one line per sample
+    fo.write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, default=float)}' for k, v in slim.items()) + '\n}\n')
 print('wrote', len(rows), 'rows', dict(cnt))
