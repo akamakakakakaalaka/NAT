@@ -26,7 +26,9 @@ and the credits. The repository holds no samples, audio or SoundFonts.
 
 Source products for these groups, from SoundFonts, sheet credits and the earlier studies, are in
 [`SOURCES.md`](SOURCES.md); the 17 named products were tested again in [`PRODUCT_CHECK.md`](PRODUCT_CHECK.md)
-(4 confirmed, 7 strong, 4 probable, 2 weak). Two dates in the table below were corrected after the first version: the Side Stick's
+(4 confirmed, 7 strong, 4 probable, 2 weak). The best-quality version of each group's sound (same recording, a clean recreation of a
+synthetic wave, or the closest GS-font sound) and its GM program / GS bank or GS drum kit and note are in
+[`BEST_MATCH.md`](BEST_MATCH.md). Two dates in the table below were corrected after the first version: the Side Stick's
 "1988 *Super Mario Bros. 3*" copy is a fan-made `.it` module, and Wave 7's "1992 *Monkey Island 2*" copy is an `.xm`
 module, a format from 1994. Both are dropped. The copy counts and agreement figures still include them.
 
