@@ -214,6 +214,13 @@ def main():
     nat, mp = load(natp), load(mpp)
     mp = {k: [s for s in v if s['mp2k']] for k, v in mp.items()}
     mp = {k: v for k, v in mp.items() if v}
+    # the same game dumped twice (e.g. a "[tagged]" re-release of a set, or one credited differently) counts once:
+    # keep the set with the most measured songs, then the shorter name
+    same = collections.defaultdict(list)
+    for k in mp: same[(short(k).lower(), year(k))].append(k)
+    dup = [k for ks in same.values() if len(ks) > 1 for k in sorted(ks, key=lambda k: (-len(mp[k]), len(k)))[1:]]
+    for k in dup: del mp[k]
+    if dup: print('duplicate sets dropped:', len(dup), file=sys.stderr)
     games = dict(nat); games.update(mp)
     # ---- per game: medians of song features
     prof, meta = {}, {}

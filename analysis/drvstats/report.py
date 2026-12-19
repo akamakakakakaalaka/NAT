@@ -168,6 +168,13 @@ def main():
                 live = '–' if r['mp2000_live'] in ('', None) else f"{float(r['mp2000_live']) * 100:.0f}%"
                 w(f"| {short(r['set'])} | {r['catalog_driver']} | {r['smsh_in_lib']} | {live} | {'yes' if r.get('confirmed_mp2000') == 'True' else ''} |")
             w('')
+            w('Reading the table: where `Smsh` is in the lib and MP2000 is live in the measured songs, the game plays its music through MP2000 '
+              'whatever the catalog says. Where the catalog says "MP2000 screen" and `Smsh` is absent, the game uses a driver without the standard '
+              'MP2000 SoundInfo id; those games are not in the comparison.\n')
+        q = [r for r in rows if r['smsh_in_lib'] == 'True' and r['mp2000_live'] not in ('', None) and float(r['mp2000_live']) < 0.5]
+        if q:
+            w('MP2000 code present but not playing the music in most measured songs (only songs where MP2000 is live are compared): '
+              + '; '.join(f"{short(r['set'])} ({float(r['mp2000_live']):.0%} live)" for r in q) + '.\n')
     w('## Method\n')
     w('* **Per song:** PSG notes start when a channel starts sounding, its level jumps up (re-trigger) or its pitch moves by ¾ semitone or more. '
       'ADSR is read from the per-frame envelope level of each note: attack = frames to 95% of the peak; sustain = the longest flat stretch after the peak; '

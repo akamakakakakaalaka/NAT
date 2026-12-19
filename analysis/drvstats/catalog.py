@@ -23,7 +23,11 @@ def set_names(s):
     base = re.sub(r'\s*\(\d{4}.*$', '', s)
     alts = re.findall(r'\[([^\]]+)\]', base)
     main = re.sub(r'\s*\[[^\]]+\]', '', base).strip()
-    return [main] + alts
+    names = [main] + alts
+    if ' - ' in main:                       # "Smurfs, The - The Revenge of the Smurfs": also try the subtitle alone
+        sub = main.split(' - ', 1)[1]
+        if len(sub.split()) >= 3: names.append(sub)
+    return names
 
 
 def is_mp2k(drv):
@@ -77,6 +81,9 @@ def main():
           sum(r['agree'] == 'yes' for r in m), 'agree;', sum(r['agree'] == 'NO' for r in m), 'disagree')
     for r in m:
         if r['agree'] == 'NO': print('  ', r['set'][:70], '| catalog:', r['catalog_driver'], '| Smsh:', r['smsh_in_lib'], '| live:', r['mp2000_live'])
+    q = [r for r in res if r['smsh_in_lib'] and r['mp2000_live'] != '' and r['mp2000_live'] < 0.5]
+    print(len(q), 'sets have the MP2000 signature but MP2000 is not playing most measured songs:')
+    for r in q: print('  ', r['set'][:70], '| catalog:', r['catalog_driver'] or '-', '| live:', r['mp2000_live'])
 
 
 if __name__ == '__main__':
