@@ -3,7 +3,8 @@
 gsf.joshw.info set contains: MP2000's 'Smsh' SoundInfo id in the GSF lib (static), and whether MP2000's
 SoundInfo was live while the songs played (runtime, from extract.py output).
 
-usage: catalog.py <catalog.xlsx> <classify.jsonl> <out.csv> [<extract out.jsonl> ...]
+usage: catalog.py <catalog.xlsx> <classify.jsonl> <out.csv> [<extract out.jsonl> ...] [--confirmed "title;title;..."]
+  --confirmed: titles you already know to be MP2000 (noted in the output)
 """
 import sys, re, json, csv, difflib, collections, unicodedata
 import openpyxl
@@ -30,7 +31,11 @@ def is_mp2k(drv):
 
 
 def main():
-    xl, cls, out = sys.argv[1:4]
+    a = sys.argv[1:]
+    conf = []
+    if '--confirmed' in a:
+        i = a.index('--confirmed'); conf = [norm(x) for x in a[i + 1].split(';') if x.strip()]; del a[i:i + 2]
+    xl, cls, out = a[:3]
     wb = openpyxl.load_workbook(xl, read_only=True, data_only=True)
     rows = list(wb.worksheets[0].iter_rows(values_only=True))[1:]
     cat = {}
@@ -38,7 +43,7 @@ def main():
         if r[0]: cat.setdefault(norm(str(r[0])), (str(r[0]), r[1] or '', r[2] or ''))
     keys = list(cat)
     runtime = collections.defaultdict(list)
-    for p in sys.argv[4:]:
+    for p in a[3:]:
         for l in open(p):
             j = json.loads(l)
             if not j.get('error'): runtime[j['game']].append(bool(j.get('mp2k')))
@@ -60,7 +65,8 @@ def main():
         rt = runtime.get(x['set'])
         res.append(dict(set=x['set'], catalog_game=hit[0] if hit else '', catalog_driver=hit[1] if hit else '',
                         catalog_evidence=hit[2] if hit else '', match=how if hit else 'none',
-                        smsh_in_lib=x['mp2000'], mp2000_live=(round(sum(rt) / len(rt), 2) if rt else '')))
+                        smsh_in_lib=x['mp2000'], mp2000_live=(round(sum(rt) / len(rt), 2) if rt else ''),
+                        confirmed_mp2000=any(c in norm(' '.join(set_names(x['set']))) for c in conf)))
     for r in res:
         c = is_mp2k(r['catalog_driver'])
         r['agree'] = '' if not r['catalog_driver'] else ('yes' if c == r['smsh_in_lib'] else 'NO')

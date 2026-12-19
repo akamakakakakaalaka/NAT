@@ -162,10 +162,11 @@ def main():
         w(f"{len(rows)} joshw sets with a GSF lib; {len(m)} matched to a catalog entry by title. For {len(m) - len(dis)} the catalog's driver "
           f"agrees with the lib (MP2000 when MP2000's `Smsh` SoundInfo id is in the code, something else when it is not). {len(dis)} disagree:\n")
         if dis:
-            w('| set | catalog says | `Smsh` in lib | MP2000 live in measured songs |')
-            w('| --- | --- | --- | --- |')
+            w('| set | catalog says | `Smsh` in lib | MP2000 SoundInfo live in measured songs | also reported as MP2000 by you |')
+            w('| --- | --- | --- | --- | --- |')
             for r in dis:
-                w(f"| {short(r['set'])} | {r['catalog_driver']} | {r['smsh_in_lib']} | {r['mp2000_live'] or '–'} |")
+                live = '–' if r['mp2000_live'] in ('', None) else f"{float(r['mp2000_live']) * 100:.0f}%"
+                w(f"| {short(r['set'])} | {r['catalog_driver']} | {r['smsh_in_lib']} | {live} | {'yes' if r.get('confirmed_mp2000') == 'True' else ''} |")
             w('')
     w('## Method\n')
     w('* **Per song:** PSG notes start when a channel starts sounding, its level jumps up (re-trigger) or its pitch moves by ¾ semitone or more. '
