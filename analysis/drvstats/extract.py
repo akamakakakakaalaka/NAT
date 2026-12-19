@@ -47,6 +47,10 @@ def rom_image(mini):
             o = off & 0x01FFFFFF
             if len(img) < o + len(data): img.extend(b'\0' * (o + len(data) - len(img)))
             img[o:o + len(data)] = data
+        for n in range(2, 10):                      # _lib2.._lib9 overlay after the file's own data
+            ln = tags.get('_lib%d' % n)
+            if not ln or depth >= 4: break
+            keep = mb[:]; apply(os.path.join(os.path.dirname(path), ln), depth + 1); mb[:] = keep
     apply(mini)
     r = Img(img)
     if mb and mb[0]: r.base = 0x02000000

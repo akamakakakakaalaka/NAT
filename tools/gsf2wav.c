@@ -102,7 +102,6 @@ static char *loadPSF(const char *path, int depth) {
 		char *dup = strdup(path); snprintf(full, sizeof full, "%s/%s", dirname(dup), lib); free(dup);
 		free(loadPSF(full, depth + 1));
 	}
-	if (getTag(tags, "_lib2", lib, sizeof lib)) { fprintf(stderr, "_lib2+ not supported\n"); exit(1); }
 	if (plen) {
 		if (crc32(0, b + 16 + rlen, plen) != crc) { fprintf(stderr, "%s: CRC mismatch\n", path); exit(1); }
 		uLongf ulen = ROM_MAX + 12; uint8_t *u = malloc(ulen);
@@ -113,6 +112,13 @@ static char *loadPSF(const char *path, int depth) {
 		if (depth > 0 || !entryPoint) entryPoint = ep;
 		memcpy(rom + off, u + 12, size); if (off + size > romEnd) romEnd = off + size;
 		free(u);
+	}
+	/* _lib2.._lib9 overlay the image after this file's data, in order; they do not set the entry point */
+	for (int n = 2; n <= 9; n++) {
+		char key[8]; snprintf(key, sizeof key, "_lib%d", n);
+		if (!getTag(tags, key, lib, sizeof lib)) break;
+		char *dup = strdup(path); snprintf(full, sizeof full, "%s/%s", dirname(dup), lib); free(dup);
+		uint32_t keep = entryPoint; free(loadPSF(full, depth + 1)); entryPoint = keep;
 	}
 	free(b);
 	return tags;
