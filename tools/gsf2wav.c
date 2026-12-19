@@ -16,6 +16,7 @@
  *        add  --io FILE  anywhere to also log, after every frame, 10 u16 sound/timer/DMA
  *        registers: SOUNDCNT_L, SOUNDCNT_H, SOUNDCNT_X, SOUNDBIAS, TM0CNT_L/H, TM1CNT_L/H,
  *        DMA1CNT_H, DMA2CNT_H (used for driver statistics: mixing rate, PSG usage, ...)
+ *        add  --deep FILE  for a 1252-byte per-frame record (hw + psg + DMA sources + FIFO RMS + MP2000 structs)
  *        add  --only pcm|psg|a|b  to render only the DirectSound FIFOs, only the four PSG channels, or one FIFO
  *        (mGBA's per-channel force-disable; the mix, clamp and output stage are unchanged)
  *        add  --timers FILE  to single-step 30000 instructions after frames 120, 600, 1200,
@@ -47,6 +48,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <libgen.h>
+#include <math.h>
 
 #define ROM_MAX 0x02000000u
 
@@ -205,6 +207,44 @@ static void hwRecord(struct mCore *core, FILE *f) {
 	fwrite(r, 2, 24, f);
 }
 
+
+/* --deep: one 1252-byte record per video frame, for driver statistics (analysis/drvstats):
+ *   0..47     the --hw record (24 u16)
+ *   48..111   the --psg record (32 u16)
+ *   112..135  DMA1, DMA2: u32 source register, u32 current source address, u16 control, u16 0
+ *   136..143  FIFO A, B: u16 number of the DMA feeding it, u16 RMS of its 32 queued bytes (x256)
+ *   144..1251 MP2000, when 0x03007FF0 points at a SoundInfo holding 'Smsh' (zeros otherwise): u32 SoundInfo
+ *             address, SoundInfo bytes 0x000-0x34F (header and the 12 DirectSound channel structs at +0x50),
+ *             then the 4 CGB channel structs (0x40 each) at *(SoundInfo+0x1C) */
+#define DEEP_REC 1252
+static void deepRecord(struct mCore *core, FILE *f) {
+	static uint8_t rec[DEEP_REC]; memset(rec, 0, sizeof rec);
+	struct GBA *gba = core->board;
+	FILE *mem = fmemopen(rec, 112, "wb"); hwRecord(core, mem); psgRecord(core, mem); fclose(mem);
+	for (int k = 0; k < 2; k++) {
+		struct GBADMA *d = &gba->memory.dma[1 + k]; uint8_t *o = rec + 112 + 12 * k;
+		memcpy(o, &d->source, 4); memcpy(o + 4, &d->nextSource, 4); uint16_t c = d->reg; memcpy(o + 8, &c, 2);
+	}
+	for (int k = 0; k < 2; k++) {
+		struct GBAAudioFIFO *q = k ? &gba->audio.chB : &gba->audio.chA; double s = 0;
+		for (int i = 0; i < GBA_AUDIO_FIFO_SIZE; i++) for (int b = 0; b < 4; b++) { int8_t v = q->fifo[i] >> (8 * b); s += v * v; }
+		uint16_t o[2] = { (uint16_t)q->dmaSource, (uint16_t)(sqrt(s / (GBA_AUDIO_FIFO_SIZE * 4)) * 256) };
+		memcpy(rec + 136 + 4 * k, o, 4);
+	}
+	uint32_t si = core->busRead32(core, 0x03007FF0);
+	if ((si >> 24 == 3 && (si & 0xFFFFFF) < 0x8000) || (si >> 24 == 2 && (si & 0xFFFFFF) < 0x40000)) {
+		uint32_t id = core->busRead32(core, si);
+		if (id == 0x68736D53 || id == 0x68736D54) {
+			uint8_t *o = rec + 144; memcpy(o, &si, 4);
+			for (int i = 0; i < 0x350; i++) o[4 + i] = core->busRead8(core, si + i);
+			uint32_t cg = core->busRead32(core, si + 0x1C);
+			if ((cg >> 24 == 3 && (cg & 0xFFFFFF) < 0x8000) || (cg >> 24 == 2 && (cg & 0xFFFFFF) < 0x40000))
+				for (int i = 0; i < 0x100; i++) o[4 + 0x350 + i] = core->busRead8(core, cg + i);
+		}
+	}
+	fwrite(rec, 1, DEEP_REC, f);
+}
+
 static int probe(int argc, char **argv) {
 	if (argc < 9) { fprintf(stderr, "usage: --probe in.minigsf out.bin frames ptr off stride count\n"); return 1; }
 	uint32_t romSize = loadGame(argv[2]);
@@ -253,7 +293,7 @@ static int probe(int argc, char **argv);
 
 int main(int argc, char **argv) {
 	if (argc > 1 && !strcmp(argv[1], "--probe")) return probe(argc, argv);
-	FILE *iof = NULL, *tmf = NULL, *hwf = NULL, *psgf = NULL;
+	FILE *iof = NULL, *tmf = NULL, *hwf = NULL, *psgf = NULL, *deepf = NULL;
 	int only = 0;                                          /* 1 = PCM only, 2 = PSG only */
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--only")) {
 		only = !strcmp(argv[i + 1], "pcm") ? 1 : !strcmp(argv[i + 1], "psg") ? 2 : !strcmp(argv[i + 1], "a") ? 3 : !strcmp(argv[i + 1], "b") ? 4 : 0;
@@ -268,6 +308,11 @@ int main(int argc, char **argv) {
 	}
 	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--psg")) {
 		psgf = fopen(argv[i + 1], "wb"); if (!psgf) { perror(argv[i + 1]); return 1; }
+		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
+		argc -= 2; break;
+	}
+	for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--deep")) {
+		deepf = fopen(argv[i + 1], "wb"); if (!deepf) { perror(argv[i + 1]); return 1; }
 		for (int j = i; j + 2 < argc + 1; j++) argv[j] = argv[j + 2];
 		argc -= 2; break;
 	}
@@ -353,6 +398,7 @@ int main(int argc, char **argv) {
 		}
 		if (hwf) hwRecord(core, hwf);
 		if (psgf) psgRecord(core, psgf);
+		if (deepf) deepRecord(core, deepf);
 		if (iof) { uint16_t r[10]; for (int i = 0; i < 10; i++) r[i] = core->busRead16(core, ioRegs[i]); fwrite(r, 2, 10, iof); }
 		int n;
 		while ((n = blip_samples_avail(L)) > 0 && done < total) {
