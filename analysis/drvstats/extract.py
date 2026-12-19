@@ -101,18 +101,37 @@ def mp2k_wave(img, wav, cache):
     return r
 
 
+def nat_headers(img):
+    """every plausible Natsume sample header in the image: u32 size, u16 rate, u8 fine, u8 root, u32 loop flag,
+    u32 loop start, then the signed 8-bit data. -> sorted array of (data start, data end) addresses"""
+    n = len(img) // 4 - 4
+    a = np.frombuffer(img[:4 * (n + 4)], '<u4').astype(np.int64)
+    size, w1, loop, ls = a[:n], a[1:n + 1], a[2:n + 2], a[3:n + 3]
+    rate, root = w1 & 0xFFFF, (w1 >> 24) & 0xFF
+    ok = (size >= 16) & (size < 0x400000) & (rate >= 1000) & (rate <= 65535) & (root < 128) & ((loop == 0) | (loop == 1)) & (ls <= size)
+    i = np.nonzero(ok)[0]
+    st = 0x08000000 + 4 * i + 16
+    keep = st - 0x08000000 + size[i] <= len(img)
+    return st[keep], (st + size[i])[keep], (4 * i)[keep]
+
+
 def nat_sample(img, addr, cache):
-    """Natsume sample: 16-byte header u32 size, u16 rate, u8 fine, u8 root, u32 loop flag, u32 loop start, data."""
+    """the Natsume sample whose data holds addr (the driver starts its DMA 16 bytes into the data, after
+    queueing the first 16 bytes itself); the closest header before addr wins"""
     if addr in cache: return cache[addr]
+    if '_hdrs' not in cache: cache['_hdrs'] = nat_headers(img)
+    st, en, off = cache['_hdrs']
     r = None
-    for hdr in (addr - 16, addr):
-        h = rd(img, hdr, '<IHBBII')
-        if not h: continue
-        size, rate, fine, root, loop, ls = h
-        if 16 <= size < 0x400000 and 1000 <= rate <= 65535 and root < 128 and loop in (0, 1) and ls <= size:
-            o = hdr - 0x08000000 + 16
-            r = describe(img[o:o + size], loop, ls, rate)
-            if r: r.update(hdr=hdr, root=root); break
+    j = np.searchsorted(st, addr, side='right') - 1
+    while j >= 0 and addr - st[j] < 0x400000:
+        if st[j] <= addr < en[j]:
+            o = int(off[j])
+            size, rate, fine, root, loop, ls = struct.unpack_from('<IHBBII', img, o)
+            r = describe(img[o + 16:o + 16 + size], loop, ls, rate)
+            if r: r.update(hdr=0x08000000 + o, root=root, offset=int(addr - st[j]))
+            break
+        j -= 1
+        if addr - st[j] > 0x40000: break
     cache[addr] = r
     return r
 
@@ -168,23 +187,38 @@ def psg_pitch(p, c):
     return 69 + 12 * np.log2(f / 440.0)
 
 
+_WC = {}
 def wave_cycle(p, t):
     """the 32 (or 64) nibbles the wave channel plays at frame t, centred"""
-    b = p[t, 14:30].astype('<u2').tobytes()
-    bank = (p[t, 9] >> 1) & 1; size64 = (p[t, 9] >> 2) & 1
+    key = p[t, 9].item() & 6, p[t, 14:30].astype('<u2').tobytes()
+    if key in _WC: return _WC[key]
+    b = key[1]
+    bank = (key[0] >> 1) & 1; size64 = (key[0] >> 2) & 1
     nib = np.array([[x >> 4, x & 15] for x in b]).ravel().astype(float)
     cyc = nib if size64 else nib[32 * bank:32 * bank + 32]
-    return cyc - 7.5
+    cyc = cyc - 7.5
+    # the buffer may hold the waveform 2 or 4 times over (e.g. one 32-nibble wave in both banks in 64-nibble
+    # mode): keep one period and count the repeats, which raise the pitch by an octave each doubling
+    reps = 1
+    while len(cyc) // reps >= 8 and len(cyc) % (2 * reps) == 0:
+        q = len(cyc) // (2 * reps)
+        if np.array_equal(cyc[:q], cyc[q:2 * q]) and np.array_equal(cyc[:2 * q], np.tile(cyc[:q], 2)): reps *= 2
+        else: break
+    one = cyc[:len(cyc) // reps]
+    if len(_WC) > 4096: _WC.clear()
+    _WC[key] = (one, reps)
+    return _WC[key]
 
 
 def wave_canon(cyc):
     """rotate so the fundamental has zero phase (sine-like start), resample to 32 points"""
-    F = np.fft.rfft(cyc)
-    if len(cyc) == 64: F = F[:17] / 2
+    F = np.fft.rfft(cyc) * (32 / len(cyc))
+    if len(F) < 17: F = np.concatenate([F, np.zeros(17 - len(F), complex)])
+    F = F[:17]
     k = np.arange(len(F))
     ph = np.angle(F[1]) if abs(F[1]) > 1e-6 else 0.0
     F = F * np.exp(-1j * k * (ph + np.pi / 2))     # fundamental -> -sin phase i.e. cos(...-pi/2): a rising zero at 0
-    return np.fft.irfft(F, 32) * (32 / 32), np.abs(F[1:17]) / 16
+    return np.fft.irfft(F, 32), np.abs(F[1:17]) / 16
 
 
 def psg_stats(d, w0):
@@ -209,7 +243,8 @@ def psg_stats(d, w0):
         if c == 2:
             amp = np.zeros(N)
             for t in np.nonzero(s)[0]:
-                cyc = wave_cycle(p, t); amp[t] = cyc.std() / 7.5 * (lev[t, 2] / 16.0)
+                cyc, reps = wave_cycle(p, t); amp[t] = cyc.std() / 7.5 * (lev[t, 2] / 16.0)
+                pitch[t] += 12 * math.log2(reps)
         else:
             amp = lvl.copy()
         amp = amp * master * ratio
@@ -256,7 +291,7 @@ def psg_stats(d, w0):
         o['role'] = role
         if c == 2 and s.any():
             for t in np.nonzero(s)[0]:
-                cyc = wave_cycle(p, t)
+                cyc, reps = wave_cycle(p, t)
                 if not cyc.any() or cyc.std() == 0: continue
                 wv, hm = wave_canon(cyc)
                 wave_sum += wv / (cyc.std()); harm_sum += hm / (np.linalg.norm(hm) + 1e-9); wave_w += 1
@@ -300,30 +335,50 @@ def mp2k_pcm(d, w0, img):
 
 
 def nat_pcm(d, w0, img):
-    """Natsume: each FIFO is one voice. A note = one sample started on that FIFO's DMA."""
-    r = d[w0:]; N = len(r); dur = N / FPS
+    """Natsume: each FIFO is one voice, streamed by DMA straight from the sample in ROM at a timer-set rate.
+    A note starts when the FIFO starts, when the DMA moves to another sample or back to the start of the same
+    one, or when the same start is re-armed (the DMA address jumps back). A loop is the DMA moved to the
+    sample's loop start."""
+    r = d[w0:]; N = len(r)
     cnth = r['hw'][:, 15].astype(int)
     notes = []; cache = {}
     act = np.zeros(N, int)
     for k, (src, cur, cnt, rms, vbit) in enumerate((('d1src', 'd1cur', 'd1cnt', 'fa_rms', 2), ('d2src', 'd2cur', 'd2cnt', 'fb_rms', 3))):
         S = r[src].astype(np.int64); C = r[cur].astype(np.int64); E = (r[cnt].astype(int) & 0x8000) > 0
-        rom = (S >= 0x08000000) & (S < 0x0A000000)
-        playing = E & (r[rms] > 0)
+        smp = [nat_sample(img, int(v), cache) if v else None for v in S]
+        playing = np.zeros(N, bool)
+        for t in range(N):
+            if not E[t]: continue
+            m = smp[t]
+            playing[t] = (m['hdr'] + 16 <= C[t] <= m['hdr'] + 16 + m['size'] + 64) if m else (r[rms][t] > 0)
         act += playing
         t = 0
         while t < N:
             if not playing[t]: t += 1; continue
-            t0 = t; t += 1
-            while t < N and playing[t] and S[t] == S[t0] and not (C[t] < C[t - 1] and C[t] < S[t0] + 64): t += 1
+            t0 = t; t += 1; nloop = 0
+            while t < N and playing[t]:
+                a, b = smp[t], smp[t0]
+                if S[t] != S[t - 1]:
+                    if not (a and b and a['hash'] == b['hash'] and b['loop'] and abs(a['offset'] - (b['ls'] or 0)) <= 32): break
+                    nloop += 1
+                elif C[t] < C[t - 1]: break
+                t += 1
             lv = np.where((cnth[t0:t] >> vbit) & 1, 1.0, 0.5)
             tsel = (cnth[t0] >> (10 + 4 * k)) & 1
             rel = int(r['hw'][t0, 19 if tsel else 17]); pre = int(r['hw'][t0, 20 if tsel else 18]) & 3
             hz = 16777216 / max(1, 65536 - rel) / (1, 64, 256, 1024)[pre]
-            notes.append(dict(k=k, t0=t0, t1=t, rel=None, wav=int(S[t0]), rom=bool(rom[t0]), env=lv.tolist(), freq=hz,
-                              loops=int(((np.diff(C[t0:t]) < 0)).sum())))
+            notes.append(dict(k=k, t0=t0, t1=t, rel=None, wav=int(S[t0]), rom=bool(0x08000000 <= S[t0] < 0x0A000000),
+                              env=lv.tolist(), freq=hz, loops=nloop))
     out = dict(voices_mean=float(act.mean()), voices_p95=float(np.percentile(act, 95)), voices_max=int(act.max()),
                ge1=float((act >= 1).mean()), ge2=float((act >= 2).mean()), ge3=float((act >= 3).mean()))
     return notes, cache, out
+
+
+def native_rate(n):
+    """the sample's own rate: MP2000 WaveData rate (freq/1024, i.e. the rate at key 60), Natsume header rate;
+    a header value outside 1-65.5 kHz (some fixed-frequency MP2000 drums) gives way to the rate it is played at"""
+    r = n['s']['rate'] if n['s'] else 0
+    return r if 1000 <= r <= 65535 else n.get('rate', 0)
 
 
 def pcm_stats(d, w0, img, is_mp2k):
@@ -333,6 +388,7 @@ def pcm_stats(d, w0, img, is_mp2k):
     groups = collections.defaultdict(list)
     for n in notes:
         s = mp2k_wave(img, n['wav'], cache) if is_mp2k else nat_sample(img, n['wav'], cache)
+        if s and not is_mp2k and s.get('offset', 0) > 64: s = None if not s['loop'] else s
         n['s'] = s
         fr = n.get('freq', 0)
         n['rate'] = fr if 500 < fr < 400000 else (s['rate'] if s else 0)
@@ -341,8 +397,8 @@ def pcm_stats(d, w0, img, is_mp2k):
         lab = [f"v{n['k']}" if not is_mp2k else 'all', role, 'all']
         for g in set([role, 'all'] + ([f"fifo{'AB'[n['k']]}"] if not is_mp2k else [])): groups[g].append(n)
         if s:
-            e = smp.setdefault(s['hash'], dict({k: v for k, v in s.items()}, notes=0, roles=collections.Counter(), chans=collections.Counter()))
-            e['notes'] += 1; e['chans'][n['k']] += 1
+            e = smp.setdefault(s['hash'], dict({k: v for k, v in s.items()}, notes=0, roles=collections.Counter(), chans=collections.Counter(), play=[]))
+            e['notes'] += 1; e['chans'][n['k']] += 1; e['play'].append(n['rate'])
     out['notes_s'] = len(notes) / dur
     out['n_notes'] = len(notes)
     for g, lst in groups.items():
@@ -358,6 +414,10 @@ def pcm_stats(d, w0, img, is_mp2k):
                 o['loop_len_frac'] = float(np.median([(n['s']['size'] - n['s']['ls']) / n['s']['size'] for n in lp]))
                 o['short_loop'] = float(np.mean([(n['s']['size'] - n['s']['ls']) / max(1, n['rate']) < 0.05 for n in lp]))
             o['sample_ms'] = float(np.median([n['s']['size'] / max(1, n['rate']) * 1000 for n in known]))
+            nat = np.array([native_rate(n) for n in known], float); nat = nat[nat > 0]
+            if len(nat):
+                o['native_rate_med'] = float(np.median(nat))
+                o['native_rate_iqr_oct'] = float(np.log2(np.percentile(nat, 75) / np.percentile(nat, 25)))
             o['rate_med'] = float(np.median([n['rate'] for n in known]))
             o['drum_share'] = float(np.mean([n['s']['drum'] for n in known]))
         envs = []
@@ -375,7 +435,8 @@ def pcm_stats(d, w0, img, is_mp2k):
     if not is_mp2k:
         out['rom_dma'] = float(np.mean([n['rom'] for n in notes])) if notes else None
         out['found_hdr'] = float(np.mean([n['s'] is not None for n in notes])) if notes else None
-    samples = [dict({k: v for k, v in e.items() if k not in ('roles', 'chans')}, chans=dict(e['chans'])) for e in smp.values()]
+    samples = [dict({k: v for k, v in e.items() if k not in ('roles', 'chans', 'play')}, chans=dict(e['chans']),
+                    play_rate=float(np.median(e['play'])) if e['play'] else None) for e in smp.values()]
     return out, samples
 
 
@@ -393,6 +454,7 @@ def hw_stats(d, w0):
             cur = r[src][u].astype(np.int64)
             o['src_rom'] = float(((cur >= 0x08000000) & (cur < 0x0A000000)).mean())
             o['src_ram'] = float(((cur >= 0x02000000) & (cur < 0x04000000)).mean())
+            o['src_fixed'] = float((r[src][u] == r[src.replace('cur', 'src')][u]).mean())   # fixed-source DMA: the CPU feeds one word
             o['rms'] = float(r[rms][u].mean() / 256 / 128)
         out[f'fifo{ab}'] = o
     for t, (lo, hi) in enumerate(((17, 18), (19, 20))):
@@ -451,7 +513,7 @@ def run(job):
             w0 = int(np.argmax(act))
             img = rom_image(job['file'])
             is_mp2k = bool((d['si'][w0:] != 0).mean() > 0.5)
-            out = dict(job, mp2k=is_mp2k, frames=len(d) - w0)
+            out = dict(job, v=3, mp2k=is_mp2k, frames=len(d) - w0)
             out['hw'] = hw_stats(d, w0)
             out['psg'] = psg_stats(d, w0)
             out['pcm'], out['samples'] = pcm_stats(d, w0, img, is_mp2k)
