@@ -31,7 +31,9 @@ def main():
         for d in dirs:
             game = os.path.basename(d.rstrip('/'))
             songs = []
-            for f in sorted(glob.glob(glob.escape(d) + '/**/*.minigsf', recursive=True)):
+            fs = sorted(glob.glob(glob.escape(d) + '/**/*.minigsf', recursive=True))
+            fs = fs or sorted(glob.glob(glob.escape(d) + '/**/*.gsf', recursive=True))   # sets of self-contained .gsf files
+            for f in fs:
                 try: tags = load(f)[3]
                 except Exception: continue
                 L = secs(tags.get('length', '')) if tags.get('length') else None

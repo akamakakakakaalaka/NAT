@@ -53,6 +53,7 @@
 #define ROM_MAX 0x02000000u
 
 static uint8_t *rom; static uint32_t romEnd; static uint32_t entryPoint;
+static int isMB;   /* multiboot GSF: image runs from EWRAM (0x02000000), not cartridge ROM */
 
 static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
 
@@ -143,16 +144,34 @@ static struct mCore *bootCore(uint32_t romSize) {
 	core->setVideoBuffer(core, calloc(w * h, sizeof(color_t)), w);
 	core->setAudioBufferSize(core, 4096);
 	struct VFile *vf = VFileFromMemory(rom, romSize);
-	if (!core->loadROM(core, vf)) { fprintf(stderr, "loadROM failed\n"); exit(1); }
+	if (isMB ? !GBALoadMB(core->board, vf) : !core->loadROM(core, vf)) { fprintf(stderr, "loadROM failed\n"); exit(1); }
 	return core;
 }
 
 static uint32_t loadGame(const char *path) {
 	rom = calloc(1, ROM_MAX);
 	free(loadPSF(path, 0));
-	if ((entryPoint & 0xFF000000) != 0x08000000) { fprintf(stderr, "entry %08x: multiboot GSF not handled\n", entryPoint); exit(1); }
+	isMB = (entryPoint & 0xFF000000) == 0x02000000;
+	if (!isMB && (entryPoint & 0xFF000000) != 0x08000000) { fprintf(stderr, "entry %08x: not a ROM or multiboot GSF\n", entryPoint); exit(1); }
+	if (isMB) {   /* multiboot image: at most 256 KiB, loaded into EWRAM */
+		if (romEnd > 0x40000) { fprintf(stderr, "multiboot image too large\n"); exit(1); }
+		return (romEnd + 3) & ~3u;
+	}
 	uint32_t romSize = 0x100000; while (romSize < romEnd) romSize <<= 1;
 	return romSize;
+}
+
+/* After reset, start a multiboot GSF at its own entry point (the BIOS skip would
+ * pick 0x02000000 or 0x020000C0 by a heuristic). Reload the ARM prefetch for the new PC. */
+static void mbEntry(struct mCore *core) {
+	if (!isMB) return;
+	struct ARMCore *cpu = ((struct GBA *) core->board)->cpu;
+	uint32_t pc = entryPoint & ~3u;
+	cpu->memory.setActiveRegion(cpu, pc);
+	const uint32_t *r = (const uint32_t *) cpu->memory.activeRegion;
+	cpu->prefetch[0] = r[(pc & cpu->memory.activeMask) >> 2];
+	cpu->prefetch[1] = r[((pc + 4) & cpu->memory.activeMask) >> 2];
+	cpu->gprs[ARM_PC] = pc + 4;
 }
 
 /* --hw: one 24 x u16 record per video frame describing how the sound hardware is being driven:
@@ -252,7 +271,7 @@ static int probe(int argc, char **argv) {
 	uint32_t ptr = strtoul(argv[5], 0, 0), off = strtoul(argv[6], 0, 0), stride = strtoul(argv[7], 0, 0);
 	int count = atoi(argv[8]);
 	struct mCore *core = bootCore(romSize);
-	core->reset(core);
+	core->reset(core); mbEntry(core);
 	FILE *out = fopen(argv[3], "wb"); if (!out) { perror(argv[3]); return 1; }
 	uint32_t *row = calloc(count, 4);
 	for (long f = 0; f < frames; f++) {
@@ -351,7 +370,7 @@ int main(int argc, char **argv) {
 	struct blip_t *L = core->getAudioChannel(core, 0), *R = core->getAudioChannel(core, 1);
 	blip_set_rates(L, core->frequency(core), rate);
 	blip_set_rates(R, core->frequency(core), rate);
-	core->reset(core);
+	core->reset(core); mbEntry(core);
 	if (only) {
 		struct GBA *gba = core->board;
 		for (int c = 0; c < 4; c++) gba->audio.psg.forceDisableCh[c] = only != 2;

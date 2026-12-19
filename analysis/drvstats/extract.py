@@ -31,10 +31,16 @@ assert DT.itemsize == 1252
 
 
 # ------------------------------------------------------------------ ROM image of a minigsf (lib chain + overlay)
+class Img(bytes):
+    """program image; .base = bus address of byte 0 (0x08000000 cartridge ROM, 0x02000000 multiboot in EWRAM)"""
+    base = 0x08000000
+
+
 def rom_image(mini):
-    img = bytearray()
+    img = bytearray(); mb = []
     def apply(path, depth=0):
         ep, off, data, tags = load(path)
+        if ep and (depth > 0 or not mb): mb[:] = [ep >> 24 == 2]
         lib = tags.get('_lib')
         if lib and depth < 4: apply(os.path.join(os.path.dirname(path), lib), depth + 1)
         if data and off is not None:
@@ -42,11 +48,13 @@ def rom_image(mini):
             if len(img) < o + len(data): img.extend(b'\0' * (o + len(data) - len(img)))
             img[o:o + len(data)] = data
     apply(mini)
-    return bytes(img)
+    r = Img(img)
+    if mb and mb[0]: r.base = 0x02000000
+    return r
 
 
 def rd(img, a, fmt):
-    o = a - 0x08000000
+    o = a - getattr(img, 'base', 0x08000000)
     if not 0 <= o <= len(img) - struct.calcsize(fmt): return None
     return struct.unpack_from(fmt, img, o)
 
@@ -92,7 +100,7 @@ def mp2k_wave(img, wav, cache):
     if h:
         typ, st, freq, ls, size = h
         if 0 < size < 0x400000 and typ in (0, 1):
-            o = wav - 0x08000000 + 16
+            o = wav - getattr(img, 'base', 0x08000000) + 16
             data = img[o:o + (size if typ == 0 else (size + 63) // 64 * 33)]
             loop = (st & 0xC000) != 0 and ls < size
             r = describe(data, loop, ls, freq / 1024.0)
