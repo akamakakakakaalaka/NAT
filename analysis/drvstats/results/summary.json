@@ -1,4 +1,5 @@
 {
+ "target_name": "Natsume",
  "natsume_games": [
   "Angelique",
   "Buffy the Vampire Slayer - Wrath of the Darkhul King",
@@ -339,18 +340,18 @@
  },
  "wave_natsume": {
   "shape": [
-   -0.16049890365130845,
+   -0.16049890365130848,
    0.5673773210690289,
-   1.2037367364679419,
-   1.4725407186199309,
-   1.2964144282907175,
+   1.203736736467942,
+   1.4725407186199306,
+   1.296414428290717,
    0.9777470203482407,
    0.8167333533924003,
-   0.8420231951523671,
+   0.8420231951523673,
    0.8905074987018938,
    0.8572176716167659,
    0.8489168650510843,
-   0.8238444933996852,
+   0.8238444933996855,
    0.7747962403960533,
    0.614605961321506,
    0.3914325435750502,
@@ -360,33 +361,33 @@
    -0.5042208864820885,
    -0.7291962399299081,
    -0.8608540718410262,
-   -0.9550980806747272,
-   -1.0815713563934526,
-   -1.1924348459661824,
+   -0.9550980806747275,
+   -1.0815713563934528,
+   -1.1924348459661822,
    -1.1364494025883238,
-   -0.9793269714738283,
+   -0.9793269714738286,
    -0.898367917933618,
    -1.1212103331933772,
-   -1.3984599080092477,
+   -1.3984599080092472,
    -1.4744597813428926,
-   -1.218343819048083,
+   -1.2183438190480829,
    -0.7349809685669605
   ],
   "harmonics": [
    0.8598797715234172,
-   0.23164038746096569,
+   0.23164038746096566,
    0.25464735958976104,
    0.1708056019864505,
    0.07976314216285604,
    0.05805958691741042,
    0.055425320414796586,
-   0.02970137919225423,
+   0.029701379192254223,
    0.0012503570805478521,
    0.002694850453428032,
-   0.0012344386847953047,
-   0.004718541187300615,
-   0.001122009306908185,
-   0.00516431861012737,
+   0.0012344386847953045,
+   0.004718541187300616,
+   0.0011220093069081853,
+   0.005164318610127369,
    0.0011737461762109038,
    0.004510757232474462
   ]
@@ -16569,85 +16570,307 @@
  "natsume_self": [
   {
    "game": "Hachiemon",
-   "overall": 0.434
+   "overall": 0.434,
+   "hw": 0.243,
+   "psg_use": 0.657,
+   "psg_adsr": 0.437,
+   "wave": 0.422,
+   "psg_loud": 0.356,
+   "share": 0.604,
+   "loop": 0.501,
+   "pcm_adsr": 0.229,
+   "pcm_use": 0.49,
+   "pcm_loud": 0.471,
+   "rate": 0.365
   },
   {
    "game": "Keitai Denjuu Telefang 2",
-   "overall": 0.506
+   "overall": 0.506,
+   "hw": 0.682,
+   "psg_use": 0.442,
+   "psg_adsr": 0.366,
+   "wave": 0.366,
+   "psg_loud": 0.416,
+   "share": 0.777,
+   "loop": 0.487,
+   "pcm_adsr": 0.146,
+   "pcm_use": 0.78,
+   "pcm_loud": 0.625,
+   "rate": 0.478
   },
   {
    "game": "WWE - Survivor Series",
-   "overall": 0.533
+   "overall": 0.533,
+   "hw": 0.216,
+   "psg_use": 0.803,
+   "psg_adsr": 0.887,
+   "wave": 0.874,
+   "psg_loud": 0.854,
+   "share": 0.353,
+   "loop": 0.411,
+   "pcm_adsr": 0.258,
+   "pcm_use": 0.293,
+   "pcm_loud": 0.256,
+   "rate": 0.66
   },
   {
    "game": "Buffy the Vampire Slayer - Wrath of the Darkhul King",
-   "overall": 0.534
+   "overall": 0.534,
+   "hw": 0.677,
+   "psg_use": 0.664,
+   "psg_adsr": 0.469,
+   "wave": 0.323,
+   "psg_loud": 0.332,
+   "share": 0.585,
+   "loop": 0.381,
+   "pcm_adsr": 0.579,
+   "pcm_use": 0.815,
+   "pcm_loud": 0.529,
+   "rate": 0.519
   },
   {
    "game": "WWE - Road to WrestleMania X8",
-   "overall": 0.539
+   "overall": 0.539,
+   "hw": 0.316,
+   "psg_use": 0.847,
+   "psg_adsr": 1.014,
+   "wave": 0.366,
+   "psg_loud": 0.603,
+   "share": 0.552,
+   "loop": 0.583,
+   "pcm_adsr": 0.192,
+   "pcm_use": 0.343,
+   "pcm_loud": 0.526,
+   "rate": 0.584
   },
   {
    "game": "Power Rangers - Dino Thunder",
-   "overall": 0.547
+   "overall": 0.547,
+   "hw": 0.404,
+   "psg_use": 0.732,
+   "psg_adsr": 0.652,
+   "wave": 1.072,
+   "psg_loud": 0.64,
+   "share": 0.424,
+   "loop": 0.564,
+   "pcm_adsr": 0.185,
+   "pcm_use": 0.461,
+   "pcm_loud": 0.33,
+   "rate": 0.56
   },
   {
    "game": "Family Tennis Advance",
-   "overall": 0.571
+   "overall": 0.571,
+   "hw": 0.424,
+   "psg_use": 0.679,
+   "psg_adsr": 0.446,
+   "wave": 0.871,
+   "psg_loud": 0.487,
+   "share": 0.757,
+   "loop": 0.77,
+   "pcm_adsr": 0.332,
+   "pcm_use": 0.687,
+   "pcm_loud": 0.386,
+   "rate": 0.443
   },
   {
    "game": "Medabots AX",
-   "overall": 0.574
+   "overall": 0.574,
+   "hw": 0.302,
+   "psg_use": 0.575,
+   "psg_adsr": 0.474,
+   "wave": 0.871,
+   "psg_loud": 0.367,
+   "share": 1.424,
+   "loop": 0.433,
+   "pcm_adsr": 0.332,
+   "pcm_use": 0.665,
+   "pcm_loud": 0.156,
+   "rate": 0.716
   },
   {
    "game": "Medarot G",
-   "overall": 0.581
+   "overall": 0.581,
+   "hw": 0.302,
+   "psg_use": 0.575,
+   "psg_adsr": 0.474,
+   "wave": 0.871,
+   "psg_loud": 0.367,
+   "share": 1.424,
+   "loop": 0.433,
+   "pcm_adsr": 0.332,
+   "pcm_use": 0.665,
+   "pcm_loud": 0.23,
+   "rate": 0.716
   },
   {
    "game": "Angelique",
-   "overall": 0.599
+   "overall": 0.599,
+   "hw": 0.239,
+   "psg_use": 0.882,
+   "psg_adsr": 0.66,
+   "wave": 0.871,
+   "psg_loud": 0.786,
+   "share": 0.689,
+   "loop": 0.426,
+   "pcm_adsr": 0.285,
+   "pcm_use": 0.712,
+   "pcm_loud": 0.744,
+   "rate": 0.295
   },
   {
    "game": "WWF Road to Wrestlemania",
-   "overall": 0.631
+   "overall": 0.631,
+   "hw": 0.604,
+   "psg_use": 0.644,
+   "psg_adsr": 0.86,
+   "wave": 0.366,
+   "psg_loud": 0.456,
+   "share": 0.249,
+   "loop": 0.656,
+   "pcm_adsr": 0.308,
+   "pcm_use": 0.811,
+   "pcm_loud": 1.158,
+   "rate": 0.823
   },
   {
    "game": "Medarot Navi",
-   "overall": 0.646
+   "overall": 0.646,
+   "hw": 0.658,
+   "psg_use": 1.129,
+   "psg_adsr": 0.669,
+   "wave": 0.871,
+   "psg_loud": 0.53,
+   "share": 0.373,
+   "loop": 0.639,
+   "pcm_adsr": 0.289,
+   "pcm_use": 0.728,
+   "pcm_loud": 1.008,
+   "rate": 0.216
   },
   {
    "game": "Power Rangers Ninja Storm",
-   "overall": 0.663
+   "overall": 0.663,
+   "hw": 0.263,
+   "psg_use": 0.763,
+   "psg_adsr": 0.624,
+   "wave": 0.428,
+   "psg_loud": 0.747,
+   "share": 0.8,
+   "loop": 1.909,
+   "pcm_adsr": 0.332,
+   "pcm_use": 0.462,
+   "pcm_loud": 0.544,
+   "rate": 0.418
   },
   {
    "game": "Monsters Inc.",
-   "overall": 0.666
+   "overall": 0.666,
+   "hw": 0.814,
+   "psg_use": 0.97,
+   "psg_adsr": 0.556,
+   "wave": 0.366,
+   "psg_loud": 0.916,
+   "share": 0.51,
+   "loop": 0.453,
+   "pcm_adsr": 0.22,
+   "pcm_use": 0.783,
+   "pcm_loud": 1.173,
+   "rate": 0.561
   },
   {
    "game": "Samurai Deeper Kyo",
-   "overall": 0.677
+   "overall": 0.677,
+   "hw": 0.47,
+   "psg_use": 0.688,
+   "psg_adsr": 0.549,
+   "wave": 0.366,
+   "psg_loud": 0.677,
+   "share": 1.105,
+   "loop": 0.726,
+   "pcm_adsr": 0.4,
+   "pcm_use": 0.975,
+   "pcm_loud": 0.722,
+   "rate": 0.766
   },
   {
    "game": "Harukanaru Toki no Naka de",
-   "overall": 0.716
+   "overall": 0.716,
+   "hw": 0.174,
+   "psg_use": 1.573,
+   "psg_adsr": 0.941,
+   "wave": 0.366,
+   "psg_loud": 0.746,
+   "share": 0.685,
+   "loop": 0.464,
+   "pcm_adsr": 0.681,
+   "pcm_use": 0.819,
+   "pcm_loud": 0.65,
+   "rate": 0.777
   },
   {
    "game": "Power Rangers SPD",
-   "overall": 0.733
+   "overall": 0.733,
+   "hw": 0.329,
+   "psg_use": 0.833,
+   "psg_adsr": 0.795,
+   "wave": 0.721,
+   "psg_loud": 1.284,
+   "share": 1.585,
+   "loop": 0.588,
+   "pcm_adsr": 0.322,
+   "pcm_use": 0.366,
+   "pcm_loud": 0.656,
+   "rate": 0.584
   },
   {
    "game": "Power Rangers Wild Force",
-   "overall": 0.738
+   "overall": 0.738,
+   "hw": 0.373,
+   "psg_use": 0.604,
+   "psg_adsr": 0.47,
+   "wave": 0.871,
+   "psg_loud": 0.393,
+   "share": 1.045,
+   "loop": 1.44,
+   "pcm_adsr": 0.307,
+   "pcm_use": 1.005,
+   "pcm_loud": 0.897,
+   "rate": 0.717
   },
   {
    "game": "Kidou Senshi Gundam Seed Destiny",
-   "overall": 1.25
+   "overall": 1.25,
+   "hw": 0.991,
+   "psg_use": 2.067,
+   "psg_adsr": 2.567,
+   "wave": 0.797,
+   "psg_loud": 1.722,
+   "share": 1.113,
+   "loop": 1.069,
+   "pcm_adsr": 0.62,
+   "pcm_use": 1.162,
+   "pcm_loud": 0.93,
+   "rate": 0.708
   },
   {
    "game": "Mobile Suit Gundam Seed Battle Assault",
-   "overall": 1.487
+   "overall": 1.487,
+   "hw": 0.912,
+   "psg_use": 2.073,
+   "psg_adsr": 2.602,
+   "wave": 1.522,
+   "psg_loud": 1.844,
+   "share": 2.311,
+   "loop": 1.211,
+   "pcm_adsr": 0.912,
+   "pcm_use": 1.222,
+   "pcm_loud": 1.015,
+   "rate": 0.735
   }
  ],
+ "others_name": null,
+ "others": [],
  "features": {
   "DirectSound voices available (log2)": {
    "category": "hw",
@@ -16764,7 +16987,7 @@
   "PCM from a RAM mix buffer": {
    "category": "hw",
    "natsume": 0.0012175270090471143,
-   "natsume_spread": 0.003696975562396807,
+   "natsume_spread": 0.0036969755623968074,
    "mp2000_median": 1.0,
    "per_natsume_game": {
     "Angelique": 0.0,
@@ -16791,7 +17014,7 @@
   },
   "PCM loudness range (dB)": {
    "category": "pcm_loud",
-   "natsume": 10.101311065408124,
+   "natsume": 10.101311065408122,
    "natsume_spread": 1.942343465642348,
    "mp2000_median": 7.671025796713145,
    "per_natsume_game": {
@@ -16903,8 +17126,8 @@
   },
   "PCM output while playing (dBFS)": {
    "category": "pcm_loud",
-   "natsume": -23.49349362021709,
-   "natsume_spread": 2.3228319480226944,
+   "natsume": -23.493493620217095,
+   "natsume_spread": 2.322831948022694,
    "mp2000_median": -28.127341411476078,
    "per_natsume_game": {
     "Angelique": -24.554114657057532,
@@ -16931,8 +17154,8 @@
   },
   "PCM peak (dBFS)": {
    "category": "pcm_loud",
-   "natsume": -9.006730371794939,
-   "natsume_spread": 1.3714477948861368,
+   "natsume": -9.00673037179494,
+   "natsume_spread": 1.3714477948861366,
    "mp2000_median": -12.632470062806775,
    "per_natsume_game": {
     "Angelique": -10.399992308426286,
@@ -16987,7 +17210,7 @@
   },
   "PCM voices sounding at once": {
    "category": "pcm_use",
-   "natsume": 1.5907901823545558,
+   "natsume": 1.5907901823545556,
    "natsume_spread": 0.18647039934116658,
    "mp2000_median": 4.15158610878013,
    "per_natsume_game": {
@@ -17155,7 +17378,7 @@
   },
   "PSG output while playing (dBFS)": {
    "category": "psg_loud",
-   "natsume": -23.850696770120724,
+   "natsume": -23.850696770120727,
    "natsume_spread": 1.6379045925756484,
    "mp2000_median": -34.27750002611142,
    "per_natsume_game": {
@@ -17267,7 +17490,7 @@
   },
   "all notes on a looping sample": {
    "category": "loop",
-   "natsume": 0.43049539450766294,
+   "natsume": 0.4304953945076628,
    "natsume_spread": 0.22103141180978064,
    "mp2000_median": 0.5894342268401838,
    "per_natsume_game": {
@@ -17323,8 +17546,8 @@
   },
   "all notes: spread of sample rates (IQR, octaves)": {
    "category": "rate",
-   "natsume": 0.18441251545665893,
-   "natsume_spread": 0.13755685055242436,
+   "natsume": 0.18441251545665888,
+   "natsume_spread": 0.13755685055242434,
    "mp2000_median": 0.20751874963942188,
    "per_natsume_game": {
     "Angelique": 0.0874628412503394,
@@ -17380,7 +17603,7 @@
   "distinct recordings heard (log2)": {
    "category": "share",
    "natsume": 4.466475226443789,
-   "natsume_spread": 0.6757509221927686,
+   "natsume_spread": 0.6757509221927687,
    "mp2000_median": 4.754887502163468,
    "per_natsume_game": {
     "Angelique": 4.857980995127572,
@@ -17631,7 +17854,7 @@
   },
   "drum samples: note length (log2 frames)": {
    "category": "pcm_adsr",
-   "natsume": 3.0247777649294423,
+   "natsume": 3.024777764929442,
    "natsume_spread": 0.7109657244524784,
    "mp2000_median": 3.0,
    "per_natsume_game": {
@@ -17687,7 +17910,7 @@
   },
   "drum samples: notes per second (log2 1+n)": {
    "category": "pcm_use",
-   "natsume": 2.2010716300680553,
+   "natsume": 2.2010716300680557,
    "natsume_spread": 0.6186121230530961,
    "mp2000_median": 2.2204003571509636,
    "per_natsume_game": {
@@ -17716,7 +17939,7 @@
   "drum samples: playback rate (octaves)": {
    "category": "rate",
    "natsume": 14.10479816540312,
-   "natsume_spread": 0.19858887689162752,
+   "natsume_spread": 0.1985888768916275,
    "mp2000_median": 13.944712061043486,
    "per_natsume_game": {
     "Angelique": 14.13581385534572,
@@ -17771,8 +17994,8 @@
   },
   "drum samples: sample length (log2 ms)": {
    "category": "loop",
-   "natsume": 7.674003738485817,
-   "natsume_spread": 0.8768434428361189,
+   "natsume": 7.674003738485818,
+   "natsume_spread": 0.876843442836119,
    "mp2000_median": 7.53425320794,
    "per_natsume_game": {
     "Angelique": 6.984272460723587,
@@ -17799,8 +18022,8 @@
   },
   "drum samples: sample rate (octaves)": {
    "category": "rate",
-   "natsume": 14.103990279167615,
-   "natsume_spread": 0.198330517965832,
+   "natsume": 14.103990279167618,
+   "natsume_spread": 0.19833051796583204,
    "mp2000_median": 13.944712061043486,
    "per_natsume_game": {
     "Angelique": 14.1357092861044,
@@ -17827,7 +18050,7 @@
   },
   "drum samples: spread of sample rates (IQR, octaves)": {
    "category": "rate",
-   "natsume": 0.21281026214249085,
+   "natsume": 0.2128102621424909,
    "natsume_spread": 0.13724799374229102,
    "mp2000_median": 0.0,
    "per_natsume_game": {
@@ -17941,10 +18164,10 @@
    "category": "pcm_adsr",
    "natsume": {
     "perc": 0.0,
-    "flat": 0.9999709045298458,
+    "flat": 0.9999709045298457,
     "decay-sustain": 2.9095470154010652e-05
    },
-   "natsume_spread": 5.237184627719817e-05,
+   "natsume_spread": 5.237184627724258e-05,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -18051,7 +18274,7 @@
   },
   "melodic samples: note length (log2 frames)": {
    "category": "pcm_adsr",
-   "natsume": 3.376195687316174,
+   "natsume": 3.376195687316173,
    "natsume_spread": 0.5127159688769153,
    "mp2000_median": 3.9534452978042594,
    "per_natsume_game": {
@@ -18079,8 +18302,8 @@
   },
   "melodic samples: notes on a looping sample": {
    "category": "loop",
-   "natsume": 0.8171091802793853,
-   "natsume_spread": 0.2594838443660436,
+   "natsume": 0.8171091802793855,
+   "natsume_spread": 0.25948384436604366,
    "mp2000_median": 0.8288471950515632,
    "per_natsume_game": {
     "Angelique": 1.0,
@@ -18107,7 +18330,7 @@
   },
   "melodic samples: notes per second (log2 1+n)": {
    "category": "pcm_use",
-   "natsume": 2.3058275646689372,
+   "natsume": 2.3058275646689363,
    "natsume_spread": 0.31153628825519164,
    "mp2000_median": 3.4621752052208357,
    "per_natsume_game": {
@@ -18191,7 +18414,7 @@
   },
   "melodic samples: sample length (log2 ms)": {
    "category": "loop",
-   "natsume": 9.81374997832644,
+   "natsume": 9.813749978326443,
    "natsume_spread": 0.2360290213018843,
    "mp2000_median": 9.098942605109134,
    "per_natsume_game": {
@@ -18248,7 +18471,7 @@
   "melodic samples: spread of sample rates (IQR, octaves)": {
    "category": "rate",
    "natsume": 0.027170423979189097,
-   "natsume_spread": 0.07565828112128004,
+   "natsume_spread": 0.07565828112128002,
    "mp2000_median": 0.0687414750099156,
    "per_natsume_game": {
     "Angelique": 0.0,
@@ -18472,7 +18695,7 @@
   "noise: clock settings (log2)": {
    "category": "psg_use",
    "natsume": 1.5634955726611355,
-   "natsume_spread": 0.3352039866984084,
+   "natsume_spread": 0.33520398669840845,
    "mp2000_median": 0.0,
    "per_natsume_game": {
     "Angelique": 1.584962500721156,
@@ -18529,10 +18752,10 @@
    "category": "psg_adsr",
    "natsume": {
     "perc": 0.0014758559605495382,
-    "flat": 0.2847995726555519,
-    "decay-sustain": 0.7137245713838986
+    "flat": 0.28479957265555195,
+    "decay-sustain": 0.7137245713838983
    },
-   "natsume_spread": 0.1898105108414561,
+   "natsume_spread": 0.18981051084145617,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -18659,7 +18882,7 @@
   },
   "noise: note length (log2 frames)": {
    "category": "psg_adsr",
-   "natsume": 1.6998424676960069,
+   "natsume": 1.699842467696007,
    "natsume_spread": 1.1571145490593935,
    "mp2000_median": 1.584962500721156,
    "per_natsume_game": {
@@ -18687,7 +18910,7 @@
   },
   "noise: notes per second (log2 1+n)": {
    "category": "psg_use",
-   "natsume": 3.189413571534933,
+   "natsume": 3.1894135715349337,
    "natsume_spread": 0.5783220357430054,
    "mp2000_median": 2.424831517632077,
    "per_natsume_game": {
@@ -18772,10 +18995,10 @@
   "noise: role": {
    "category": "psg_use",
    "natsume": {
-    "off": 0.4187284965060417,
-    "perc": 0.5812715034939582
+    "off": 0.41872849650604166,
+    "perc": 0.5812715034939583
    },
-   "natsume_spread": 0.38107011284807657,
+   "natsume_spread": 0.3810701128480766,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -18855,8 +19078,8 @@
   },
   "noise: share of PSG power": {
    "category": "psg_loud",
-   "natsume": 0.028066328815185577,
-   "natsume_spread": 0.03139780315078143,
+   "natsume": 0.02806632881518558,
+   "natsume_spread": 0.031397803150781424,
    "mp2000_median": 0.0,
    "per_natsume_game": {
     "Angelique": 0.0,
@@ -18911,7 +19134,7 @@
   },
   "noise: time sounding": {
    "category": "psg_use",
-   "natsume": 0.2862806703724368,
+   "natsume": 0.2862806703724369,
    "natsume_spread": 0.2749440572107512,
    "mp2000_median": 0.0,
    "per_natsume_game": {
@@ -19052,12 +19275,12 @@
   "square 1: duty": {
    "category": "psg_use",
    "natsume": {
-    "12.5%": 0.10461832347481873,
-    "25%": 0.5261714743909712,
+    "12.5%": 0.1046183234748187,
+    "25%": 0.5261714743909711,
     "50%": 0.2709979012458548,
-    "75%": 0.09821230088835535
+    "75%": 0.09821230088835534
    },
-   "natsume_spread": 0.21381507532571992,
+   "natsume_spread": 0.2138150753257199,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -19186,10 +19409,10 @@
    "category": "psg_adsr",
    "natsume": {
     "perc": 0.00025480581464347094,
-    "flat": 0.24178792824729212,
-    "decay-sustain": 0.7579572659380643
+    "flat": 0.24178792824729214,
+    "decay-sustain": 0.7579572659380645
    },
-   "natsume_spread": 0.09593460954305726,
+   "natsume_spread": 0.09593460954305723,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -19296,8 +19519,8 @@
   },
   "square 1: level while sounding (dB)": {
    "category": "psg_loud",
-   "natsume": -8.874447936850041,
-   "natsume_spread": 1.6350613419039468,
+   "natsume": -8.874447936850043,
+   "natsume_spread": 1.6350613419039466,
    "mp2000_median": -14.391728285046185,
    "per_natsume_game": {
     "Angelique": -8.51364085331419,
@@ -19324,8 +19547,8 @@
   },
   "square 1: median pitch (octaves)": {
    "category": "psg_use",
-   "natsume": 5.343533672786356,
-   "natsume_spread": 0.20603054963102665,
+   "natsume": 5.343533672786357,
+   "natsume_spread": 0.20603054963102663,
    "mp2000_median": 5.749471766013179,
    "per_natsume_game": {
     "Angelique": 5.335645089332382,
@@ -19352,8 +19575,8 @@
   },
   "square 1: note length (log2 frames)": {
    "category": "psg_adsr",
-   "natsume": 2.90425054240878,
-   "natsume_spread": 0.4954238615900589,
+   "natsume": 2.9042505424087794,
+   "natsume_spread": 0.49542386159005886,
    "mp2000_median": 3.169925001442312,
    "per_natsume_game": {
     "Angelique": 3.584962500721156,
@@ -19409,7 +19632,7 @@
   "square 1: peak level (of 15)": {
    "category": "psg_adsr",
    "natsume": 0.346265591860201,
-   "natsume_spread": 0.0639277921826458,
+   "natsume_spread": 0.06392779218264581,
    "mp2000_median": 0.18355583800841516,
    "per_natsume_game": {
     "Angelique": 0.35978180324310916,
@@ -19436,7 +19659,7 @@
   },
   "square 1: release (frames)": {
    "category": "psg_adsr",
-   "natsume": 1.0571164045578836,
+   "natsume": 1.0571164045578838,
    "natsume_spread": 0.6427589287255188,
    "mp2000_median": 0.28368794326241137,
    "per_natsume_game": {
@@ -19465,10 +19688,10 @@
   "square 1: role": {
    "category": "psg_use",
    "natsume": {
-    "off": 0.02164047750338073,
-    "high": 0.3996239694295063,
+    "off": 0.021640477503380728,
     "mid": 0.521152156370052,
-    "bass": 0.057583396697060994
+    "high": 0.39962396942950623,
+    "bass": 0.057583396697061
    },
    "natsume_spread": 0.12497791828164648,
    "mp2000_median": null,
@@ -19580,7 +19803,7 @@
   },
   "square 1: share of PSG power": {
    "category": "psg_loud",
-   "natsume": 0.1907876195536103,
+   "natsume": 0.19078761955361032,
    "natsume_spread": 0.027959791726360476,
    "mp2000_median": 0.24681994265752313,
    "per_natsume_game": {
@@ -19608,8 +19831,8 @@
   },
   "square 1: sustain (of peak)": {
    "category": "psg_adsr",
-   "natsume": 0.6691003190690658,
-   "natsume_spread": 0.09389706719547916,
+   "natsume": 0.6691003190690655,
+   "natsume_spread": 0.09389706719547915,
    "mp2000_median": 0.9838709677419355,
    "per_natsume_game": {
     "Angelique": 0.7559139072847683,
@@ -19664,8 +19887,8 @@
   },
   "square 1: time sounding": {
    "category": "psg_use",
-   "natsume": 0.8344845769116256,
-   "natsume_spread": 0.04675558204918151,
+   "natsume": 0.8344845769116255,
+   "natsume_spread": 0.046755582049181496,
    "mp2000_median": 0.0,
    "per_natsume_game": {
     "Angelique": 0.912175519122615,
@@ -19779,7 +20002,7 @@
    "natsume": {
     "12.5%": 0.024309615425570745,
     "25%": 0.33344593011915363,
-    "50%": 0.5399524811338032,
+    "50%": 0.5399524811338033,
     "75%": 0.10229197332147233
    },
    "natsume_spread": 0.260877888014594,
@@ -19911,7 +20134,7 @@
    "category": "psg_adsr",
    "natsume": {
     "perc": 0.0008978671127710417,
-    "flat": 0.12056301869324706,
+    "flat": 0.12056301869324708,
     "decay-sustain": 0.8785391141939819
    },
    "natsume_spread": 0.06699357345135652,
@@ -20049,7 +20272,7 @@
   },
   "square 2: median pitch (octaves)": {
    "category": "psg_use",
-   "natsume": 4.528788802443856,
+   "natsume": 4.528788802443857,
    "natsume_spread": 0.9258139911748146,
    "mp2000_median": 5.581761600405441,
    "per_natsume_game": {
@@ -20077,7 +20300,7 @@
   },
   "square 2: note length (log2 frames)": {
    "category": "psg_adsr",
-   "natsume": 3.0355313463252185,
+   "natsume": 3.0355313463252176,
    "natsume_spread": 0.6173139311487015,
    "mp2000_median": 3.245926548164837,
    "per_natsume_game": {
@@ -20105,8 +20328,8 @@
   },
   "square 2: notes per second (log2 1+n)": {
    "category": "psg_use",
-   "natsume": 3.1024182754459133,
-   "natsume_spread": 0.4269033191231311,
+   "natsume": 3.102418275445913,
+   "natsume_spread": 0.42690331912313106,
    "mp2000_median": 1.9929331976718738,
    "per_natsume_game": {
     "Angelique": 3.1969165767408514,
@@ -20161,7 +20384,7 @@
   },
   "square 2: release (frames)": {
    "category": "psg_adsr",
-   "natsume": 1.2605072443595369,
+   "natsume": 1.2605072443595366,
    "natsume_spread": 0.6239254932392351,
    "mp2000_median": 0.41411250240824155,
    "per_natsume_game": {
@@ -20190,10 +20413,10 @@
   "square 2: role": {
    "category": "psg_use",
    "natsume": {
-    "off": 0.01700338072918718,
+    "off": 0.017003380729187178,
     "bass": 0.5617108929968028,
-    "mid": 0.12418405987885967,
-    "high": 0.29710166639515045
+    "high": 0.29710166639515034,
+    "mid": 0.12418405987885967
    },
    "natsume_spread": 0.26213208584393566,
    "mp2000_median": null,
@@ -20307,7 +20530,7 @@
   "square 2: share of PSG power": {
    "category": "psg_loud",
    "natsume": 0.4049933493153512,
-   "natsume_spread": 0.09747906158568244,
+   "natsume_spread": 0.09747906158568245,
    "mp2000_median": 0.21437929684578536,
    "per_natsume_game": {
     "Angelique": 0.2648674828224178,
@@ -20335,7 +20558,7 @@
   "square 2: sustain (of peak)": {
    "category": "psg_adsr",
    "natsume": 0.6741994462465932,
-   "natsume_spread": 0.09065502071748886,
+   "natsume_spread": 0.09065502071748884,
    "mp2000_median": 0.9797352801120021,
    "per_natsume_game": {
     "Angelique": 0.7319472049689442,
@@ -20390,7 +20613,7 @@
   },
   "time with 2+ PCM voices": {
    "category": "pcm_use",
-   "natsume": 0.6377083783491019,
+   "natsume": 0.6377083783491018,
    "natsume_spread": 0.14255499652845446,
    "mp2000_median": 0.9697251425176618,
    "per_natsume_game": {
@@ -20446,7 +20669,7 @@
   },
   "time with any PCM": {
    "category": "pcm_use",
-   "natsume": 0.9598604338673603,
+   "natsume": 0.9598604338673604,
    "natsume_spread": 0.047051409093989076,
    "mp2000_median": 0.9988233367375408,
    "per_natsume_game": {
@@ -20474,7 +20697,7 @@
   },
   "timer retunes per second (log2 1+n)": {
    "category": "hw",
-   "natsume": 2.7776863008031047,
+   "natsume": 2.777686300803104,
    "natsume_spread": 0.5712821955547632,
    "mp2000_median": 0.0,
    "per_natsume_game": {
@@ -20559,7 +20782,7 @@
   "wave: centred": {
    "category": "psg_use",
    "natsume": 0.9765487468368393,
-   "natsume_spread": 0.10222164263760579,
+   "natsume_spread": 0.1022216426376058,
    "mp2000_median": 1.0,
    "per_natsume_game": {
     "Angelique": 1.0,
@@ -20587,7 +20810,7 @@
   "wave: decay (frames)": {
    "category": "psg_adsr",
    "natsume": 0.05,
-   "natsume_spread": 0.21794494717703367,
+   "natsume_spread": 0.21794494717703364,
    "mp2000_median": 0.0,
    "per_natsume_game": {
     "Angelique": 0.0,
@@ -20617,7 +20840,7 @@
    "natsume": {
     "perc": 0.0,
     "flat": 0.9194743377078735,
-    "decay-sustain": 0.08052566229212643
+    "decay-sustain": 0.08052566229212642
    },
    "natsume_spread": 0.11129052846071694,
    "mp2000_median": null,
@@ -20726,8 +20949,8 @@
   },
   "wave: level while sounding (dB)": {
    "category": "psg_loud",
-   "natsume": -6.160272382466408,
-   "natsume_spread": 1.9091530646845047,
+   "natsume": -6.160272382466407,
+   "natsume_spread": 1.909153064684505,
    "mp2000_median": -12.041199826559248,
    "per_natsume_game": {
     "Angelique": -3.8917144998500213,
@@ -20755,7 +20978,7 @@
   "wave: median pitch (octaves)": {
    "category": "psg_use",
    "natsume": 5.145784578307634,
-   "natsume_spread": 0.6354082781728069,
+   "natsume_spread": 0.6354082781728068,
    "mp2000_median": 3.7494717660131784,
    "per_natsume_game": {
     "Angelique": 3.9601028823320625,
@@ -20782,7 +21005,7 @@
   },
   "wave: note length (log2 frames)": {
    "category": "psg_adsr",
-   "natsume": 3.181567598353041,
+   "natsume": 3.1815675983530416,
    "natsume_spread": 0.6320811632655371,
    "mp2000_median": 3.39067985676233,
    "per_natsume_game": {
@@ -20810,8 +21033,8 @@
   },
   "wave: notes per second (log2 1+n)": {
    "category": "psg_use",
-   "natsume": 2.2573036603902255,
-   "natsume_spread": 0.5065884241690842,
+   "natsume": 2.257303660390225,
+   "natsume_spread": 0.5065884241690841,
    "mp2000_median": 1.920514522764246,
    "per_natsume_game": {
     "Angelique": 1.4652423786215343,
@@ -20838,8 +21061,8 @@
   },
   "wave: peak level (of 15)": {
    "category": "psg_adsr",
-   "natsume": 0.784583170705182,
-   "natsume_spread": 0.13761270717755877,
+   "natsume": 0.7845831707051819,
+   "natsume_spread": 0.1376127071775588,
    "mp2000_median": 0.39717722300520497,
    "per_natsume_game": {
     "Angelique": 0.9987266344116461,
@@ -20867,7 +21090,7 @@
   "wave: release (frames)": {
    "category": "psg_adsr",
    "natsume": 0.410873537472083,
-   "natsume_spread": 0.658754183788754,
+   "natsume_spread": 0.6587541837887539,
    "mp2000_median": 0.0,
    "per_natsume_game": {
     "Angelique": 0.0,
@@ -20895,12 +21118,12 @@
   "wave: role": {
    "category": "psg_use",
    "natsume": {
-    "off": 0.024561705381505157,
-    "high": 0.3874916825323198,
+    "off": 0.02456170538150516,
     "mid": 0.3747904131913118,
-    "bass": 0.21315619889486317
+    "high": 0.38749168253231975,
+    "bass": 0.21315619889486323
    },
-   "natsume_spread": 0.2618780378835864,
+   "natsume_spread": 0.26187803788358643,
    "mp2000_median": null,
    "per_natsume_game": {
     "Angelique": {
@@ -21013,7 +21236,7 @@
   },
   "wave: share of PSG power": {
    "category": "psg_loud",
-   "natsume": 0.347550815249286,
+   "natsume": 0.34755081524928605,
    "natsume_spread": 0.10957771933832113,
    "mp2000_median": 0.2614539827635238,
    "per_natsume_game": {
@@ -21041,8 +21264,8 @@
   },
   "wave: sustain (of peak)": {
    "category": "psg_adsr",
-   "natsume": 0.9760931852213266,
-   "natsume_spread": 0.057386161350966455,
+   "natsume": 0.9760931852213265,
+   "natsume_spread": 0.05738616135096645,
    "mp2000_median": 1.0,
    "per_natsume_game": {
     "Angelique": 1.0,

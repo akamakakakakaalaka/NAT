@@ -2,13 +2,20 @@
 """Aggregate per-song driver statistics (extract.py) per game, average the Natsume-driver games into one
 profile, and rank every MP2000 game by its distance from that profile, per category and overall.
 
-usage: rank.py <natsume.jsonl> <mp2000.jsonl> <out dir>
+usage: rank.py <target.jsonl> <mp2000.jsonl> <out dir> [--name Natsume] [--others other.jsonl --others-name NAME] [--pcm-only [N]]
+--pcm-only: keep only the target songs that play no PSG note (and target games with at least N such songs, default 3), rank only
+the MP2000 games that play no PSG note in any measured song, and drop the four PSG categories and the two PSG hardware settings
+(PSG/DirectSound mix ratio, NR50): both sides are DirectSound only, so the overall distance is the mean of the 7 other categories.
+--others: games of another driver (e.g. the other GUN family), scored against the target profile but kept out of it and
+out of the MP2000 ranking; summary.json 'others' gives each one's distance and where it would rank among the MP2000 games.
+The target driver defaults to Natsume; --name Quintet / --name GUN label the outputs for those drivers
+(the summary keys keep the natsume_ prefix: they mean "the target driver").
 
 Per game, each feature is the median over its measured songs. The Natsume profile is the mean over the
 Natsume games (each game counts once, whatever its song count); its spread across those games is kept.
 A feature's distance is |game - Natsume| divided by max(what counts as clearly different, the spread of the
 Natsume games), capped at 5. A category's distance is the RMS of its features; the overall distance is the
-mean of the eleven categories.
+mean of the eleven categories (seven with --pcm-only).
 """
 import json, os, re, sys, math, collections, csv
 import numpy as np
@@ -20,6 +27,13 @@ CATS = [('hw', 'Hardware handling'), ('psg_use', 'PSG channel use'), ('psg_adsr'
         ('wave', 'Wave-channel shape'), ('psg_loud', 'PSG loudness'), ('share', 'PCM recordings shared between games'),
         ('loop', 'PCM loop patterns'), ('pcm_adsr', 'PCM ADSR'), ('pcm_use', 'PCM channel use'), ('pcm_loud', 'PCM loudness'),
         ('rate', 'PCM sample rate')]
+PSG_CATS = ('psg_use', 'psg_adsr', 'wave', 'psg_loud')
+PSG_HW = ('PSG/DirectSound mix ratio', 'PSG master volume (NR50)')
+
+
+def psg_used(s):
+    """True when any PSG channel plays a note in the song"""
+    return bool((s.get('psg') or {}).get('channels_used'))
 
 
 def lg(x, eps=0.0):
@@ -54,7 +68,7 @@ def song_features(s):
     f('hw', 'PSG/DirectSound mix ratio', hw['psg_ratio'], 0.15)
     f('hw', 'PSG master volume (NR50)', hw['nr50'], 0.1)
     f('hw', 'SOUNDBIAS resolution setting', hw['bias_res'], 0.5)
-    cap = g(hw, 'mp2k', 'maxchans') if s['mp2k'] else 2
+    cap = g(hw, 'mp2k', 'maxchans') if s['mp2k'] else (g(s, 'pcm', 'cap') or 2)   # GUN: mixer channels in use
     f('hw', 'DirectSound voices available (log2)', lg(cap), 0.5)
     he = [psg[f'ch{c}'].get('hw_env') for c in (1, 2, 4) if psg[f'ch{c}'].get('hw_env') is not None]
     if he: f('hw', 'PSG notes using the hardware envelope', np.mean(he), 0.15)
@@ -209,11 +223,28 @@ def tv(a, b):
 
 
 def main():
-    natp, mpp, outd = sys.argv[1:4]
+    a = sys.argv[1:]
+    name = 'Natsume'
+    if '--name' in a: i = a.index('--name'); name = a[i + 1]; del a[i:i + 2]
+    othp, othname = None, None
+    if '--others' in a: i = a.index('--others'); othp = a[i + 1]; del a[i:i + 2]
+    if '--others-name' in a: i = a.index('--others-name'); othname = a[i + 1]; del a[i:i + 2]
+    pcm_only, min_songs = False, 3
+    if '--pcm-only' in a:
+        i = a.index('--pcm-only'); pcm_only = True
+        if i + 1 < len(a) and a[i + 1].isdigit(): min_songs = int(a[i + 1]); del a[i + 1]
+        del a[i]
+    global CATS
+    if pcm_only: CATS = [c for c in CATS if c[0] not in PSG_CATS]
+    natp, mpp, outd = a[:3]
     os.makedirs(outd, exist_ok=True)
     nat, mp = load(natp), load(mpp)
     mp = {k: [s for s in v if s['mp2k']] for k, v in mp.items()}
     mp = {k: v for k, v in mp.items() if v}
+    nat_all = {k: len(v) for k, v in nat.items()}
+    if pcm_only:
+        nat = {k: [s for s in v if not psg_used(s)] for k, v in nat.items()}
+        nat = {k: v for k, v in nat.items() if len(v) >= min_songs}
     # the same game dumped twice (e.g. a "[tagged]" re-release of a set, or one credited differently) counts once:
     # keep the set with the most measured songs, then the shorter name
     same = collections.defaultdict(list)
@@ -221,7 +252,11 @@ def main():
     dup = [k for ks in same.values() if len(ks) > 1 for k in sorted(ks, key=lambda k: (-len(mp[k]), len(k)))[1:]]
     for k in dup: del mp[k]
     if dup: print('duplicate sets dropped:', len(dup), file=sys.stderr)
-    games = dict(nat); games.update(mp)
+    oth = load(othp) if othp else {}
+    othset = set(oth)
+    games = dict(nat); games.update(mp); games.update(oth)
+    # the MP2000 games that are ranked: all, or (--pcm-only) those with no PSG note in any measured song
+    mpr = {gm for gm in mp if not pcm_only or not any(psg_used(s) for s in mp[gm])}
     # ---- per game: medians of song features
     prof, meta = {}, {}
     for gm, songs in games.items():
@@ -230,9 +265,12 @@ def main():
         for s in songs:
             F, D = song_features(s)
             for k, (c, v, sc) in F.items():
+                if pcm_only and (c in PSG_CATS or k in PSG_HW): continue
                 if k.startswith('_'): vecs[k].append((v, sc)); cat_of[k] = c; continue
                 vals[k].append(v); cat_of[k] = c; sc_of[k] = sc
-            for k, (c, d, sc) in D.items(): dists[k].append(d); cat_of[k] = c; sc_of[k] = sc
+            for k, (c, d, sc) in D.items():
+                if pcm_only and (c in PSG_CATS or k in PSG_HW): continue
+                dists[k].append(d); cat_of[k] = c; sc_of[k] = sc
         p = {k: float(np.median(v)) for k, v in vals.items()}
         for k, lst in dists.items():
             acc = collections.Counter()
@@ -259,6 +297,7 @@ def main():
     for gm in mp: bydev[developer(gm)].append(gm)
     for gm in games:
         if gm in natset: sh, n = share(gm, natset)
+        elif gm in othset: sh, n = share(gm, othset)
         else: sh, n = share(gm, bydev[developer(gm)])
         if sh is not None:
             prof[gm]['recordings shared with the same developer\'s other games'] = sh; CAT['recordings shared with the same developer\'s other games'] = 'share'
@@ -324,12 +363,13 @@ def main():
         cd = cat_dists(prof[gm])
         ov = float(np.mean([v for v in cd.values() if v is not None]))
         rows.append(dict(game=gm, natsume=gm in natset, overall=ov, **cd))
-    mprows = sorted([r for r in rows if not r['natsume']], key=lambda r: r['overall'])
+    othrows = sorted([r for r in rows if r['game'] in othset], key=lambda r: r['overall'])
+    mprows = sorted([r for r in rows if not r['natsume'] and r['game'] not in othset and r['game'] in mpr], key=lambda r: r['overall'])
     natrows = sorted([r for r in rows if r['natsume']], key=lambda r: r['overall'])
     # ---- outputs
     with open(os.path.join(outd, 'ranking.csv'), 'w', newline='') as fo:
         w = csv.writer(fo)
-        w.writerow(['rank', 'game', 'year', 'developer', 'songs', 'overall'] + [c for c, _ in CATS] + ['recordings', 'shared with Natsume games'])
+        w.writerow(['rank', 'game', 'year', 'developer', 'songs', 'overall'] + [c for c, _ in CATS] + ['recordings', f'shared with {name} games'])
         for i, r in enumerate(mprows, 1):
             m = meta[r['game']]
             w.writerow([i, short(r['game']), year(r['game']), developer(r['game']), m['songs'], round(r['overall'], 3)] +
@@ -341,10 +381,13 @@ def main():
         if k.startswith('_'): continue
         top = mprows[0]['game']
         feat_rows[k] = dict(category=CAT[k], natsume=jsonable(target[k]), natsume_spread=spread.get(k),
-                            mp2000_median=(float(np.median([prof[gm][k] for gm in mp if k in prof[gm]])) if not isinstance(target[k], dict) and any(k in prof[gm] for gm in mp) else None),
+                            mp2000_median=(float(np.median([prof[gm][k] for gm in mpr if k in prof[gm]])) if not isinstance(target[k], dict) and any(k in prof[gm] for gm in mpr) else None),
                             per_natsume_game={short(gm): jsonable(prof[gm].get(k)) for gm in sorted(natset)})
-    summary = dict(natsume_games=sorted(short(g) for g in natset), natsume_songs=sum(len(v) for v in nat.values()),
-                   mp2000_games=len(mp), mp2000_songs=sum(len(v) for v in mp.values()),
+    summary = dict(target_name=name, natsume_games=sorted(short(g) for g in natset), natsume_songs=sum(len(v) for v in nat.values()),
+                   mp2000_games=len(mpr), mp2000_songs=sum(len(mp[gm]) for gm in mpr),
+                   pcm_only=dict(min_songs=min_songs, mp2000_all=len(mp),
+                                 target_songs_all={short(k): nat_all[k] for k in sorted(nat_all)},
+                                 target_songs_used={short(k): len(v) for k, v in sorted(nat.items())}) if pcm_only else None,
                    recordings=dict(distinct=n_rec, distinct_data=n_hash), natsume_sharing=nat_share,
                    wave_natsume=dict(shape=jsonable(target.get('_wave_shape')), harmonics=jsonable(target.get('_wave_harm'))),
                    categories=[dict(key=c, name=n, top=[dict(game=short(r['game']), year=year(r['game']), d=round(r[c], 3))
@@ -353,14 +396,19 @@ def main():
                                  songs=meta[r['game']]['songs'], overall=round(r['overall'], 3),
                                  **{c: (None if r[c] is None else round(r[c], 3)) for c, _ in CATS},
                                  shared_with_natsume=meta[r['game']].get('shared_nat', 0)) for i, r in enumerate(mprows, 1)],
-                   natsume_self=[dict(game=short(r['game']), overall=round(r['overall'], 3)) for r in natrows],
+                   natsume_self=[dict(game=short(r['game']), overall=round(r['overall'], 3),
+                                     **{c: (None if r[c] is None else round(r[c], 3)) for c, _ in CATS}) for r in natrows],
+                   others_name=othname,
+                   others=[dict(game=short(r['game']), year=year(r['game']), overall=round(r['overall'], 3),
+                                would_rank=1 + sum(m['overall'] < r['overall'] for m in mprows),
+                                **{c: (None if r[c] is None else round(r[c], 3)) for c, _ in CATS}) for r in othrows],
                    features=feat_rows,
                    top_detail={short(r['game']): {k: jsonable(prof[r['game']].get(k)) for k in target if not k.startswith('_')} for r in mprows[:10]},
                    top_wave={short(r['game']): dict(shape=jsonable(prof[r['game']].get('_wave_shape')), harmonics=jsonable(prof[r['game']].get('_wave_harm'))) for r in mprows[:10]},
-                   nat_overlap=sorted([dict(game=short(gm), shared=meta[gm]['shared_nat'], recordings=meta[gm]['n_rec']) for gm in mp if meta[gm].get('shared_nat')],
+                   nat_overlap=sorted([dict(game=short(gm), shared=meta[gm]['shared_nat'], recordings=meta[gm]['n_rec']) for gm in mpr if meta[gm].get('shared_nat')],
                                       key=lambda x: -x['shared'])[:30])
     json.dump(summary, open(os.path.join(outd, 'summary.json'), 'w'), indent=1)
-    print('natsume games', len(natset), 'mp2000 games', len(mp))
+    print(name, 'games', len(natset), 'mp2000 games', len(mp))
     for r in mprows[:15]:
         print(f"{r['overall']:.3f}", short(r['game'])[:50], ' '.join(f"{c}={r[c]:.2f}" for c, _ in CATS if r[c] is not None))
 

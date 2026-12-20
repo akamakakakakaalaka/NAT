@@ -1,0 +1,142 @@
+{
+ "Animal Yokochou - Doki Doki Kyuushutsu Daisakusen! no Maki (2005)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30007f0",
+  "stride": 24,
+  "n": 12
+ },
+ "Captain Tsubasa - Eikou no Kiseki (2002-02-21)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3001c88",
+  "stride": 16,
+  "n": 12
+ },
+ "Gegege no Kitarou - Kikiippatsu! Youkai Rettou (2003-12-11)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3000730",
+  "stride": 28,
+  "n": 12
+ },
+ "GetBackers Dakkanya - Jigoku no Scaramouche (2001-04-26)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3000b10",
+  "stride": 12,
+  "n": 12
+ },
+ "Groove Adventure Rave - Hikari to Yami no Daikessen (2002-03-20)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3004218",
+  "stride": 16,
+  "n": 12
+ },
+ "Hikaru no Go (2001-10-25)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3000940",
+  "stride": 16,
+  "n": 12
+ },
+ "Hikaru no Go 2 (2002-07-18)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3000998",
+  "stride": 20,
+  "n": 12
+ },
+ "Hunter X Hunter - Minna Tomodachi Daisakusen!! (2003-04-24)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30022cc",
+  "stride": 28,
+  "n": 12
+ },
+ "Kami no Kijutsu - Illusion of the Evil Eyes (2002-03-28)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x3000a44",
+  "stride": 16,
+  "n": 12
+ },
+ "Mermaid Melody - Pichi Pichi Pitch (2003-10-09)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30025dc",
+  "stride": 24,
+  "n": 12
+ },
+ "Mermaid Melody - Pichi Pichi Pitch - Pichi Pichitto Live Start! (2004-03-18)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30026a0",
+  "stride": 24,
+  "n": 12
+ },
+ "Minna no Ouji-sama (2003-12-04)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30007c4",
+  "stride": 24,
+  "n": 12
+ },
+ "Rave Master - Special Attack Force! [Groove Adventure Rave - Hikari to Yami no Daikessen 2] (2002-09-26)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x300430c",
+  "stride": 24,
+  "n": 12
+ },
+ "Shaman King - Master of Spirits (2004-11-09)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30007f0",
+  "stride": 24,
+  "n": 12
+ },
+ "Shaman King - Master of Spirits 2 (2005-08-02)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30007f0",
+  "stride": 24,
+  "n": 12
+ },
+ "Tennis no Ouji-sama - Aim at the Victory! (2002-12-12)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30053d8",
+  "stride": 28,
+  "n": 12
+ },
+ "Tennis no Ouji-sama - Genius Boys Academy (2002-04-25)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30001a4",
+  "stride": 16,
+  "n": 12
+ },
+ "Tennis no Ouji-sama 2003 - Passion Red (2003-02-20)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30005a8",
+  "stride": 28,
+  "n": 12
+ },
+ "Tennis no Ouji-sama 2004 - Glorious Gold (2004-03-18)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x30007b0",
+  "stride": 24,
+  "n": 12
+ },
+ "Yu-Gi-Oh! 7 Trials to Glory - World Championship Tournament 2005 [Yu-Gi-Oh! Duel Monsters International 2] (2004-12-30)(-)(Konami)[GBA]": {
+  "base": "0x3004f78",
+  "stride": 24,
+  "n": 12
+ },
+ "Yu-Gi-Oh! Duel Monsters 5 Expert 1 (2001-07-05)(-)(Konami)[GBA]": {
+  "base": "0x30053b4",
+  "stride": 12,
+  "n": 12
+ },
+ "Yu-Gi-Oh! Duel Monsters 6 Expert 2 (2001-12-10)(-)(Konami)[GBA]": {
+  "base": "0x300528c",
+  "stride": 16,
+  "n": 12
+ },
+ "Yu-Gi-Oh! Dungeon Dice Monsters (2001-03-21)(-)(Konami)[GBA]": {
+  "base": "0x30000c0",
+  "stride": 12,
+  "n": 12
+ },
+ "Yu-Gi-Oh! GX Duel Academy [Yu-Gi-Oh! Duel Monsters GX - Mezase Duel King] (2005-11-13)(-)(Konami)[GBA]": {
+  "base": "0x3000eb8",
+  "stride": 24,
+  "n": 12
+ },
+ "Yu-Gi-Oh! The Eternal Duelist Soul (2002-10-15)(-)(Konami)[GBA]": {
+  "base": "0x300538c",
+  "stride": 16,
+  "n": 12
+ },
+ "Yu-Gi-Oh! Ultimate Masters - World Championship 2006 [Yu-Gi-Oh! Duel Monsters Expert 2006] (2006-02-23)(-)(Konami)[GBA]": {
+  "base": "0x3005434",
+  "stride": 28,
+  "n": 12
+ },
+ "Yu-Gi-Oh! World Championship Tournament 2004 [Yu-Gi-Oh! Duel Monsters Expert 3] (2004-02-05)(-)(Konami)[GBA]": {
+  "base": "0x30056a8",
+  "stride": 28,
+  "n": 13
+ },
+ "Yu-Gi-Oh! Worldwide Edition - Stairway to the Destined Duel [Yu-Gi-Oh! Duel Monsters International] (2003-04-08)(KCE Japan)(Konami)[GBA]": {
+  "base": "0x300528c",
+  "stride": 16,
+  "n": 12
+ }
+}

@@ -202,3 +202,51 @@ Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/R
 *Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki* (the one GUN-driver game missing from JoshW's
 archive), ripped from the ROM by patching the game's startup to call its play-song and driver-update
 routines. The 37 songs have loop points found from the audio. Addresses and method: [`gun/`](gun/README.md).
+
+## Natsume, Quintet and GUN drivers against every MP2000 game
+
+`analysis/drvstats/` plays every song on the mGBA core and logs the sound hardware frame by frame (`tools/gsf2wav --deep`, plus
+`--probe` for GUN's mixer). Each driver's games are averaged into one profile, with each game counting once. Every MP2000 game
+(764 games, 8,111 songs) is then ranked against that profile in 11 categories: hardware handling, PSG channel use, PSG ADSR,
+wave-channel shape, PSG loudness, shared PCM recordings, PCM loops, PCM ADSR, PCM channel use, PCM loudness and PCM sample rate.
+A distance of 1 is one clear step away, and 5 is the cap.
+
+| driver | games (songs) | closest MP2000 game | next | its own games sit at | report |
+| --- | --- | --- | --- | --- | --- |
+| Natsume | 20 (483) | Final Fight One 1.38 | MMBN 1.41, Rockman EXE 4.5 1.43 | 0.43–1.49 | `results/` |
+| Quintet ("Ochiai") | 13 (381) | Mega Man Battle Network 1.08 | MMBN5 1.22, MMBN3 1.32 | 0.34–0.95 | `results_quintet/` |
+| GUN 2001–2003 | 13 (445) | Mega Man Battle Network 0.74 | Tekken Advance 0.82, Sonic Advance 0.85 | 0.68–1.27 | `results_gun_2001_2003/` |
+| GUN 2003–2006 | 15 (422) | J-League Pocket 0.95 | Tekken Advance 0.96, Momotarou Dentetsu G 0.99 | 0.57–2.46 | `results_gun_2003_2006/` |
+| GUN, songs without PSG | 10 (158) | The Barbie Diaries: High School Mystery 0.81 | Yu-Gi-Oh! Destiny Board Traveler 0.84 | 0.43–0.99 | `results_gun_pcm_only/` |
+
+Each report gives the closest game per category, the top 40, every measure against the MP2000 median, and the driver's own games
+against their average. `ranking.csv` has all the games.
+
+**Quintet.** The earlier comparison in `analysis/` (above) found Sonic Pinball Party. That comparison used other measures and 12 tracks per game.
+This one ranks Sonic Pinball Party 24th (1.75), and the Battle Network games take four of the top five places.
+
+**GUN, two families.** The GUN games are split by their driver code. `gunfamily.py family` plays two songs per game with
+`tools/gsfcov ... exec`, keeps the Thumb code that ran, and masks operands that only encode addresses. It then counts the
+6-instruction windows each game shares with anchor games. The old anchors are Captain Tsubasa and the two Rave games; the new
+anchors are Animal Yokochou, Minna no Ouji-sama and the two Mermaid Melody games. Per-game shares are in `results_gun_families.csv`.
+- **2001–2003 family:** 30–62 % of windows shared with the old anchors and 3–10 % with the new. Rave Master is a transitional build
+  (19 %/20 %) and is grouped with the Rave games. The three 2001 games (Dungeon Dice Monsters, GetBackers, Duel Monsters 5) are on an
+  earlier build again, with 12-byte mixer channels and 2–5 % shared with either family. Without them the 2001–2003 ranking starts
+  Tekken Advance 0.91, Sonic Advance 0.97, Sonic Advance 3 0.98.
+- **2003–2006 family:** 26–48 % shared with the new anchors and 10–19 % with the old. Tennis no Ouji-sama: Aim at the Victory
+  (December 2002) is already on the new code.
+- **Across the split:** the new family's games score a median 1.42 against the old profile, and the old family's games score 1.69
+  against the new. Each family's own games have a median of 0.92 and 1.06 against their own profile.
+
+**Mermaid Melody.** Both Mermaid Melody games play no PSG at all, so three PSG categories sit at the cap. That puts them 2.40 and 2.47
+from the 2003–2006 average. Over the seven non-PSG categories they are at 1.07 and 1.16.
+
+**Songs without PSG.** `rank.py --pcm-only` keeps only the GUN songs in which no PSG channel plays a note, from the 10 games with at
+least three such songs. It ranks them against the 341 MP2000 games that play no PSG note in any measured song, and drops the PSG
+categories and the two PSG hardware settings. The GUN side includes both Mermaid Melody games (every song), WCT 2004 (11 of 12),
+7 Trials to Glory (22 of 27), Minna no Ouji-sama (22 of 32) and Kami no Kijutsu (7 of 37). Second place goes to KCE Japan's own MP2000
+game *Yu-Gi-Oh! Destiny Board Traveler*, which shares 7 recordings with these GUN games.
+
+Rebuild: `mkjobs.py` (with `--driver gun --gun-channels gun_channels.json` for GUN, or `--driver quintet`), then `extract.py`,
+`rank.py` and `report.py`. `gun_channels.json` gives each GUN game's mixer channel records in IWRAM; `gunfamily.py channels`
+finds them.

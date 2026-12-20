@@ -1,0 +1,765 @@
+rank,game,year,developer,songs,overall,hw,psg_use,psg_adsr,wave,psg_loud,share,loop,pcm_adsr,pcm_use,pcm_loud,rate,recordings,shared with Quintet games
+1,Mega Man Battle Network [Battle Network Rockman EXE],2001,Capcom Production Studio 2,12,1.081,2.928,1.124,0.933,1.897,0.458,0.499,0.499,0.474,1.431,0.522,1.123,31,0
+2,Mega Man Battle Network 5 - Team Proto Man [Rockman EXE 5 - Team of Blues],2004,Capcom Production Studio 2,12,1.216,3.037,0.938,1.043,1.76,1.111,0.282,0.642,0.496,2.156,0.821,1.096,36,0
+3,Mega Man Battle Network 3 White [Battle Network Rockman EXE 3],2002,Capcom Production Studio 2,12,1.319,2.984,1.072,1.137,1.932,1.292,0.267,0.6,2.033,1.518,0.546,1.133,37,0
+4,Mega Man Battle Network 6 - Cybeast Gregar [Rockman EXE 6 - Dennoujuu Gregar],2005,Capcom Production Studio 2,12,1.385,2.939,1.13,1.179,1.893,1.187,0.831,0.619,1.875,1.641,0.814,1.123,40,0
+5,Klonoa Heroes - Densetsu no Star Medal,2002,Namco,12,1.404,3.477,1.555,1.118,1.619,1.316,1.507,0.967,1.398,1.068,0.633,0.782,59,0
+6,Rockman EXE 4.5 - Real Operation,2004,Capcom Production Studio 2,12,1.45,3.133,0.928,1.001,1.826,1.497,0.649,1.543,1.447,1.944,0.849,1.133,34,0
+7,Mega Man Battle Network 2 [Battle Network Rockman EXE 2],2001,Capcom Production Studio 2,12,1.461,2.938,1.132,1.118,1.824,1.369,0.86,0.453,2.46,2.33,0.453,1.138,28,0
+8,Sonic Advance,2001,"Sonic Team, Dimps",12,1.494,3.164,1.682,1.048,1.544,1.393,0.393,1.632,0.907,2.758,0.72,1.195,43,0
+9,Final Fight One,2001,Capcom Production Studio 3,12,1.521,3.238,1.446,1.297,1.7,1.827,1.389,1.629,0.199,1.768,0.381,1.857,34,0
+10,Guilty Gear X - Advance Edition,2002,Arc System Works,12,1.534,3.143,1.555,1.207,1.87,1.055,2.362,2.206,0.189,0.288,0.957,2.039,8,0
+11,Mega Man Battle Network 4 - Red Sun [Rockman EXE 4 Tournament - Red Sun],2003,Capcom Production Studio 2,12,1.536,3.027,1.166,1.291,2.095,1.173,0.157,1.736,1.388,2.708,1.019,1.138,30,0
+12,Summon Night - Craft Sword Monogatari - Hajimari no Ishi,2005,Flight-Plan,12,1.627,2.915,1.211,1.273,1.707,1.304,1.264,1.825,1.189,2.219,0.637,2.358,80,0
+13,Summon Night - Swordcraft Story [Summon Night - Craft Sword Monogatari],2003,Flight-Plan,12,1.655,2.97,1.39,1.251,1.683,1.126,0.84,2.104,0.104,2.949,1.265,2.518,18,0
+14,Sonic Advance 2,2002,"Sonic Team, Dimps",12,1.666,3.019,1.43,1.233,1.964,2.016,1.881,1.646,0.713,2.657,0.626,1.145,110,0
+15,"King of Fighters EX, The - Neo Blood",2002,Artoon,11,1.67,3.163,1.635,0.968,1.924,1.395,1.433,2.1,0.814,1.126,0.872,2.936,25,0
+16,Hot Wheels - World Race,2003,Climax Group,6,1.674,3.191,1.752,1.443,1.932,2.021,1.868,1.967,0.705,0.937,0.258,2.337,13,0
+17,Sonic Advance 3,2004,Dimps,12,1.677,3.043,1.71,1.324,2.054,2.211,1.783,0.934,0.573,2.757,0.907,1.153,74,0
+18,One Piece - Going Baseball Kaizoku Yakyuu,2004,Now Production,12,1.677,3.282,1.82,0.966,1.751,2.065,0.913,2.411,0.083,1.841,1.54,1.78,40,0
+19,Vattroller X,2004,Ganbarion,12,1.68,3.082,1.404,1.509,2.246,1.446,1.448,1.99,1.296,1.482,0.591,1.981,24,0
+20,Serious Sam Advance,2004,Climax Group,12,1.697,3.222,1.323,1.044,2.346,1.291,1.478,1.088,0.473,2.251,1.148,3.006,17,0
+21,One Piece - Nanatsu Shima no Daihihou,2002,cavia,12,1.729,3.141,1.961,1.187,1.615,1.747,1.387,1.719,1.287,2.924,0.92,1.133,33,0
+22,Nicktoons Racing,2002,Crawfish,10,1.742,3.155,1.806,1.391,1.932,1.792,1.36,3.16,0.368,1.032,1.679,1.489,21,0
+23,Superman - Countdown to Apokolips,2003,Mistic,12,1.745,3.272,1.782,1.133,1.932,1.856,2.027,2.0,1.139,1.012,1.606,1.437,11,0
+24,Sonic Pinball Party,2003,"Sonic Team, Jupiter",12,1.747,3.308,2.062,1.03,1.672,1.997,1.538,1.653,1.36,2.777,0.682,1.132,53,0
+25,Oriental Blue - Ao no Tengai,2003,Hudson,12,1.756,3.345,1.31,1.16,1.38,1.651,1.171,2.143,0.626,2.052,1.148,3.329,32,0
+26,Billy Hatcher - Hyper Shoot,2003,Sonic Team,1,1.769,3.043,2.024,1.409,1.976,2.197,2.905,1.686,0.241,2.145,0.697,1.133,5,0
+27,RPG Tsukuru Advance,2003,Enterbrain,12,1.775,3.117,1.487,1.142,1.581,2.031,1.942,1.185,2.329,2.866,0.754,1.086,12,0
+28,Mr. Driller A - Fushigi na Pacteria,2002,Namco,12,1.778,3.384,2.396,1.269,1.536,2.037,1.061,3.354,0.403,0.531,0.735,2.853,59,0
+29,No No No Puzzle Chailien,2005,Nintendo,12,1.785,2.915,2.667,1.296,1.669,2.611,1.36,2.252,0.469,0.795,1.131,2.468,21,0
+30,NiGHTS Into Dreams - Score Attack,2002,Sonic Team,1,1.793,3.272,1.898,1.789,2.242,1.584,1.826,1.571,1.31,2.546,0.551,1.134,11,0
+31,Kinniku Banzuke - Kongou-kun no Daibouken!,2001,KCE Studios,12,1.794,3.414,1.83,0.985,3.342,1.599,1.389,2.307,0.201,1.647,1.171,1.847,31,0
+32,Street Fighter Alpha 3 [Street Fighter Zero 3 Upper],2002,Capcom Production Studio 1,12,1.796,3.118,1.675,1.574,1.751,1.84,1.743,2.136,0.19,0.703,1.211,3.811,15,0
+33,Pinobee - Wings of Adventure [Pinobee no Daibouken - Quest of Heart],2001,Artoon,12,1.811,3.125,1.469,1.274,2.143,1.2,2.646,1.995,0.201,2.424,1.525,1.924,5,0
+34,Super Street Fighter II Turbo Revival [Super Street Fighter II X Revival],2001,Capcom Production Studio 3,12,1.818,3.324,1.645,1.185,2.982,0.856,1.645,3.298,1.36,1.641,1.351,0.708,17,0
+35,Scan Hunter - Sennen Kaigyo wo Oe!,2002,PCCW Japan,12,1.821,3.179,1.933,1.177,1.966,2.597,1.942,2.006,0.267,1.228,1.071,2.666,12,0
+36,Digimon - Battle Spirit 2,2003,Dimps,12,1.827,3.07,2.137,1.521,2.228,1.224,1.691,3.254,0.491,2.607,0.74,1.133,16,0
+37,Zatch Bell! - Electric Arena [Konjiki no Gashbell!! - Unare! Yuujou no Zakeru],2003,Dimps,12,1.829,3.12,3.074,1.316,1.917,3.34,0.195,1.778,0.381,1.43,2.329,1.234,36,0
+38,Granbo,2001,Capcom,12,1.829,2.98,1.756,1.5,1.932,2.261,1.387,0.879,1.332,2.891,0.99,2.207,32,0
+39,Summon Night - Swordcraft Story 2 [Summon Night - Craft Sword Monogatari 2],2004,Flight-Plan,12,1.831,2.915,1.68,1.318,1.941,1.363,0.879,2.395,1.652,2.81,0.72,2.461,61,0
+40,Castlevania - Harmony of Dissonance [Castlevania - Byakuya no Concerto],2002,KCE Tokyo,12,1.833,3.121,1.147,1.08,1.911,1.719,1.743,3.13,1.553,1.359,1.103,2.3,15,0
+41,Goemon New Age Shutsudou!,2002,KCE Tokyo,12,1.837,3.587,1.966,1.299,3.29,2.395,1.403,2.34,0.252,0.794,1.03,1.847,38,0
+42,Game & Watch Gallery 4 [Game & Watch Gallery Advance],2002,Tose,12,1.839,3.168,1.657,1.163,1.862,0.449,2.362,3.258,0.422,1.172,2.061,2.658,8,0
+43,Puku Puku Tennen Kairanban - Koi no Cupid Daisakusen,2004,Will,12,1.84,3.51,1.523,1.394,3.199,1.275,0.398,2.082,1.198,2.919,0.651,2.093,28,0
+44,Tekken Advance,2001,Eighting,10,1.841,2.734,2.381,1.428,1.654,2.203,1.55,1.153,0.392,2.845,1.826,2.079,54,0
+45,Gyakuten Saiban,2001,Capcom Production Studio 4,12,1.846,3.392,2.381,1.277,1.451,2.132,1.448,2.192,0.252,1.638,1.473,2.666,24,0
+46,Kotoba no Puzzle - Mojipittan Advance,2003,Namco,12,1.851,3.606,1.938,1.222,1.865,1.718,1.808,3.331,0.584,0.821,1.064,2.404,92,0
+47,Uchuu Daisakusen Chocovader - Uchuu kara no Shinryakusha,2002,Namco,12,1.879,3.322,2.418,1.102,1.811,2.381,0.487,3.131,0.693,1.559,1.241,2.523,23,0
+48,Kouchu Ouja Mushiking - Greatest Champion he no Michi,2005,"Mushiking Team, Intense",12,1.885,2.909,2.095,1.168,1.853,1.286,1.391,1.979,1.981,2.585,1.163,2.32,35,0
+49,Duel Masters,2003,A.I,12,1.899,3.49,2.688,1.236,0.301,3.568,0.785,1.503,0.495,2.962,2.519,1.337,24,0
+50,Mr. Driller 2,2001,Namco,4,1.899,3.006,1.947,1.035,1.932,1.355,2.689,3.572,1.651,1.534,1.117,1.048,6,0
+51,Croket! - Yume no Banker Survival!,2002,Konami,12,1.899,3.163,1.416,1.191,1.995,2.106,1.566,3.636,0.968,1.179,1.391,2.283,15,0
+52,Puku Puku Tennen Kairanban - Youkoso! Illusion Land he,2004,Will,12,1.904,3.51,1.759,0.96,2.546,1.444,0.287,2.094,1.684,3.006,0.814,2.841,39,0
+53,Pyuu to Fuku! Jaguar - Byoo to Deru! Megane-kun,2004,"KCE Japan, Intense",12,1.904,2.762,1.797,1.346,1.982,1.93,1.917,2.409,0.753,2.608,0.866,2.579,125,0
+54,Power Pro Kun Pocket 3,2001,Konami,12,1.91,3.486,1.741,1.376,2.15,1.899,0.174,2.25,1.15,2.665,1.888,2.234,29,0
+55,DK - King of Swing [Bura Bura Donkey],2005,Paon,12,1.917,2.995,2.893,1.399,1.813,2.387,1.396,2.267,0.446,1.84,2.114,1.531,29,0
+56,Sentouin Yamada Hajime,2004,Rokumendo,12,1.921,2.832,1.897,1.603,2.904,2.566,0.83,1.272,1.665,2.864,1.511,1.185,27,0
+57,Get Ride! Amdriver Shuggeki! Battle Party,2004,KCE Japan,12,1.922,2.762,1.768,1.361,2.506,1.836,1.607,2.342,0.643,2.877,1.103,2.342,59,0
+58,Initial D - Another Stage,2002,Sammy,10,1.926,3.081,2.78,1.396,1.616,2.248,1.402,2.569,1.429,1.709,1.043,1.908,28,0
+59,Ultimate Muscle - The Kinnikuman Legacy - The Path of the Superhero [Kinnikuman Nisei - Seigi Choujin he no Michi],2002,ShunDa,12,1.932,3.171,2.411,1.557,1.912,2.543,1.802,2.132,0.291,1.273,1.724,2.442,14,0
+60,Jurassic Park III - Park Builder [Jurassic Park III - Kyouryuu ni Ai ni Ikou!],2001,KCE Studios,10,1.937,3.447,1.507,1.31,2.031,0.968,1.743,2.872,0.542,2.939,0.927,3.019,15,0
+61,Bomberman Jetters - Densetsu no Bomberman,2002,A.I,12,1.948,3.197,1.531,1.13,2.226,2.04,1.387,3.214,0.889,1.863,1.449,2.505,33,0
+62,Licca-chan no Oshare Nikki,2004,Marvelous,12,1.949,3.308,2.803,1.185,2.242,2.32,1.63,2.17,1.1,2.826,0.697,1.154,61,0
+63,Croket! 3 - Granyuu Oukoku no Nazo,2003,"Will, KCE Studios",12,1.951,3.259,1.56,1.069,1.354,1.993,1.572,2.311,0.579,3.193,1.592,2.975,56,0
+64,Pinobee & Phoebee,2002,Artoon,12,1.961,3.158,1.996,1.307,1.636,1.291,1.285,3.073,1.779,2.747,1.545,1.758,27,0
+65,Hatena Satena,2001,Hudson,12,1.962,3.278,1.245,1.214,1.834,2.127,1.619,3.004,1.066,1.175,2.164,2.86,14,0
+66,e-Reader [Card e-Reader+],2002,Nintendo,12,1.965,2.817,3.005,1.499,1.694,1.991,1.376,3.305,1.597,1.786,1.413,1.133,17,0
+67,Mario Kart - Super Circuit [Mario Kart Advance],2001,Intelligent Systems,12,1.965,2.775,2.395,1.506,1.793,2.455,1.666,1.941,0.563,2.101,1.92,2.503,64,0
+68,Tantei Gakuen Q - Meitantei wa Kimi da!,2003,"KCE Japan, Intense",12,1.977,3.049,1.51,1.475,1.93,1.96,1.84,1.569,0.773,2.927,0.952,3.76,125,0
+69,Road Trip - Shifting Gears [Choro Q Advance 2] [Gadget Racers],2002,Eleca,12,1.982,3.376,1.752,1.77,2.565,0.914,1.858,1.898,0.736,2.233,1.455,3.247,9,0
+70,Breath of Fire II [Breath of Fire II - Shimei no Ko],2001,Capcom,12,1.987,3.458,2.185,1.35,1.777,1.44,1.538,2.431,0.364,1.886,1.429,4.001,20,0
+71,Croket! 2 - Yami no Bank to Banqueen,2003,KCE Studios,12,1.996,3.254,1.871,1.049,1.816,2.001,1.056,3.117,0.656,2.905,1.242,2.991,65,0
+72,Zettai Zetsumei Dangerous Jiisan - Shijou Saikyou no Dogeza,2003,Rokumendo,12,1.997,2.735,2.104,1.599,2.838,2.751,1.269,1.394,1.708,2.333,1.668,1.565,30,0
+73,Slime Mori Mori Dragon Quest - Shougeki no Shippo-dan,2003,Tose,12,1.997,3.232,2.336,1.231,1.717,1.741,0.799,1.557,1.438,2.916,1.577,3.419,58,0
+74,Shining Force - Resurrection of the Dark Dragon [Shining Force - Kuroki Ryuu no Fukkatsu],2004,"Amusement Vision, Climax",12,1.997,3.049,2.251,1.437,1.95,1.722,1.438,1.726,0.785,2.865,1.344,3.399,43,0
+75,Pawa Poke Dash,2006,Konami,12,1.999,3.455,1.908,1.22,2.104,2.123,1.883,1.672,0.902,2.924,1.851,1.943,36,0
+76,Ninja Five-O [Ninja Cop],2003,Hudson Studio,9,2.0,3.238,1.759,1.246,2.039,1.868,1.392,3.045,1.062,2.806,1.541,2.004,30,0
+77,Zettai Zetsumei Dangerous Jiisan Tsuu - Ikari no Oshioki Blues,2004,Rokumendo,12,2.004,2.817,1.762,1.793,3.087,3.386,1.551,1.153,1.546,1.308,1.926,1.717,24,0
+78,Black Black,2002,Capcom,12,2.005,3.149,2.925,2.636,1.932,2.085,1.391,1.488,1.929,2.788,0.595,1.134,35,0
+79,Tantei Gakuen Q - Kyuukyoku Trick ni Idome!,2004,"KCE Japan, Intense",12,2.008,3.049,1.905,1.541,2.069,2.392,1.449,1.422,0.757,2.863,1.139,3.505,92,0
+80,Gradius Galaxies [Gradius Generation] [Gradius Advance],2001,Mobile21,12,2.015,2.932,2.318,2.84,1.629,2.262,0.961,1.989,1.565,2.244,1.498,1.931,21,0
+81,Kuru Kuru Kururin,2001,Eighting,12,2.016,3.323,2.619,1.087,1.951,1.171,1.33,1.936,2.203,2.998,1.413,2.147,46,0
+82,Adventure of Tokyo Disney Sea,2001,KCE Studios,12,2.017,3.311,2.36,2.795,1.887,1.865,1.691,1.933,0.578,1.187,0.748,3.833,16,0
+83,Super Robot Taisen Original Generation 2,2005,Banpresto,12,2.017,2.831,1.597,1.29,2.372,2.176,1.851,1.755,0.93,2.823,1.281,3.281,80,0
+84,Card e-Reader,2001,Nintendo,12,2.021,2.817,3.106,1.381,2.161,2.342,1.951,3.287,1.426,1.23,1.396,1.133,14,0
+85,Power Pro Kun Pocket 7,2004,Konami,12,2.021,3.456,1.79,1.368,1.834,2.479,1.706,1.831,0.997,2.97,1.86,1.941,37,0
+86,Power Pro Kun Pocket 4,2002,Konami,12,2.025,3.486,1.675,1.2,1.751,2.826,0.546,1.787,1.553,2.889,2.168,2.39,25,0
+87,Kidou Gekidan Haro Ichiza - Haro no Puyo Puyo,2005,Sonic Team,12,2.028,3.246,1.76,1.731,2.513,2.468,1.605,1.975,0.24,1.031,3.209,2.525,18,0
+88,Kappa no Kai-kata - Kaatan Daibouken!,2005,"KCE Japan, Intense",12,2.029,2.762,1.796,1.538,2.467,1.63,1.372,3.095,0.507,2.614,1.364,3.175,88,0
+89,Shiren Monsters Netsal,2004,Chunsoft,12,2.034,3.143,1.831,1.188,3.287,1.032,1.373,1.986,2.351,2.337,0.555,3.294,19,0
+90,Sonic Battle,2003,Sonic Team,12,2.034,3.376,2.44,1.493,2.242,3.004,2.163,1.058,0.893,3.17,1.405,1.132,112,0
+91,Teenage Mutant Ninja Turtles 2 - Battle Nexus,2004,Hudson Studio,12,2.045,2.896,2.081,1.591,1.935,2.393,1.538,3.173,1.605,2.894,0.929,1.466,20,0
+92,Ochaken no Heya,2003,MTO,12,2.046,2.648,1.892,1.648,1.967,3.112,1.433,2.364,1.93,1.772,2.465,1.273,25,0
+93,Momotarou Matsuri,2001,Hudson,12,2.046,3.417,2.034,1.213,1.764,1.726,1.324,3.243,1.141,0.575,1.729,4.337,23,0
+94,Yoshi - Topsy-Turvy [Yoshi no Banyuu Inryoku] [Yoshi's Universal Gravitation],2004,Artoon,12,2.05,3.308,2.35,1.303,1.679,2.264,1.863,3.163,1.586,2.778,1.128,1.133,81,0
+95,Pokemon Emerald [Pocket Monsters Emerald],2004,Game Freak,12,2.062,3.127,1.859,1.308,2.174,2.405,1.338,1.821,1.751,3.042,1.55,2.305,51,0
+96,Zettai Zetsumei Dangerous Jiisan - Naki no 1-kai - Zettaifukujuu Violence Kouchou - Wagahai ga 1-ban Erainjai!!,2004,Rokumendo,12,2.065,2.735,2.176,1.765,2.755,2.952,0.83,2.088,1.673,2.116,1.867,1.763,42,0
+97,Wanko Mix - Chiwanko World,2004,TDK Core,8,2.068,3.51,2.138,1.016,2.16,2.287,1.398,2.093,1.74,3.012,1.047,2.342,37,0
+98,Kaeru B Back,2002,Kadokawa Shoten,12,2.068,3.439,2.342,1.505,2.181,1.992,1.387,2.236,1.772,2.79,1.594,1.513,32,0
+99,Magical Quest Starring Mickey and Minnie [Mickey to Minnie no Magical Quest],2002,Capcom Production Studio 3,12,2.073,3.081,2.392,2.676,1.779,1.65,1.486,2.514,2.415,2.809,0.704,1.297,22,0
+100,GT Advance 2 - Rally Racing [Advance Rally],2001,MTO,12,2.076,3.414,2.188,1.733,1.533,2.702,1.661,2.65,1.562,1.709,2.328,1.35,11,0
+101,Hime Kishi Monogatari - Princess Blue,2002,Will,12,2.084,3.51,1.243,1.624,2.608,1.898,1.217,2.396,2.696,2.867,0.705,2.16,16,0
+102,Baseball Advance [Greatest Nine],2002,Smilebit,12,2.084,3.364,1.82,1.881,2.211,2.286,1.569,1.527,1.646,3.145,2.311,1.166,19,0
+103,Tiny Chao Garden,2001,Sonic Team,3,2.088,3.032,2.91,1.238,2.211,2.417,2.276,3.245,1.633,2.258,0.577,1.169,7,0
+104,Power Pro Kun Pocket 5,2003,Konami,12,2.089,3.519,1.712,1.342,1.944,2.812,0.45,2.096,1.058,2.902,2.481,2.657,32,0
+105,Power Pro Kun Pocket 6,2003,Konami,12,2.089,3.456,2.085,1.278,1.767,2.304,1.81,2.249,0.909,2.889,2.323,1.911,38,0
+106,Mermaid Melody - Pichi Pichi Pitch - Pichi Pichi Party,2003,"KCE Japan, Atelier Double",12,2.089,3.044,2.306,1.621,1.916,1.9,1.392,2.54,1.649,2.782,1.363,2.471,30,0
+107,J-League Pocket,2001,"KCE Osaka, Major A",12,2.09,3.154,2.423,1.453,2.055,3.141,0.566,1.75,0.856,2.895,2.086,2.606,49,0
+108,Batman - Vengeance,2001,Ubisoft Montreal,12,2.092,3.277,3.52,2.748,2.072,2.045,1.402,2.175,0.247,1.001,0.736,3.787,28,0
+109,Klonoa - Empire of Dreams [Kaze no Klonoa - Yumemiru Teikoku],2001,Now Production,12,2.093,3.41,2.66,1.365,1.672,2.218,0.383,3.426,1.789,2.841,1.217,2.042,25,0
+110,Zettai Zetsumei Dangerous Jiisan 3 - Hateshinaki Mamonogatari,2004,Rokumendo,12,2.098,2.821,2.22,1.702,3.026,3.261,0.479,2.031,1.62,2.852,1.524,1.542,27,0
+111,Momotarou Dentetsu G - Gold Deck wo Tsukure!,2005,Hudson,12,2.1,3.398,2.369,1.241,1.762,2.127,1.748,2.131,0.616,2.888,1.881,2.944,91,0
+112,Mahjong Keiji,2001,Hudson,12,2.102,3.268,1.36,1.179,1.793,2.306,1.868,2.226,0.732,2.004,3.579,2.804,13,0
+113,SD Gundam Force,2004,Tom Create,12,2.103,2.735,1.663,1.613,2.755,2.491,1.942,2.235,1.718,2.62,1.741,1.618,12,0
+114,Youkaidou,2002,Fuuki,12,2.104,3.315,2.217,1.516,1.772,2.452,0.174,1.481,1.343,2.96,1.955,3.96,29,0
+115,Drill Dozer [Screw Breaker - Goushin Dorirurero],2005,Game Freak,12,2.106,3.289,1.917,1.53,2.095,2.187,1.318,1.881,1.834,3.024,1.521,2.57,58,0
+116,Jissen Pachi-Slot Hisshouhou! Juuou Advance,2002,Sammy,5,2.11,2.982,3.069,2.721,2.446,2.436,1.645,2.974,0.505,1.089,1.111,2.235,17,0
+117,Klonoa 2 - Dream Champ Tournament [Kaze no Klonoa G2 - Dream Champ Tournament],2002,Now Production,12,2.113,3.473,2.79,1.444,1.854,2.5,0.089,2.434,1.273,2.84,1.506,3.045,34,0
+118,Dragon Quest Characters - Torneko no Daibouken 2 Advance - Fushigi no Dungeon,2001,Chunsoft,12,2.114,3.186,2.626,1.164,1.701,2.752,0.5,2.365,2.531,2.896,1.176,2.361,35,0
+119,"Simple 2960 Tomodachi Series Vol. 4 - Trump, The - Minna de Asoberu 12 Shurui no Trump Game",2003,"Access, Agenda",11,2.114,3.414,3.047,2.678,2.016,2.758,1.691,1.756,0.394,0.909,0.673,3.923,16,0
+120,"Atelier Marie, Elie & Anis - Soyokaze kara no Dengon",2003,Gust,12,2.115,3.73,2.623,0.961,2.103,2.029,1.447,3.22,0.864,3.295,1.731,1.266,44,0
+121,Pokemon Mystery Dungeon - Red Rescue Team [Pokemon Fushigi no Dungeon - Aka no Kyuujotai],2005,Chunsoft,12,2.119,3.39,1.918,1.309,1.797,2.537,1.396,1.467,1.816,3.003,1.052,3.627,55,0
+122,Reign of Fire,2002,Crawfish,12,2.12,3.261,2.721,1.335,1.932,2.679,1.162,2.222,1.004,1.595,1.692,3.718,30,0
+123,Onmyou Taisenki - Zeroshiki,2004,Kamui,9,2.122,2.734,1.901,1.624,2.831,2.225,1.748,2.996,2.095,2.931,1.136,1.126,12,0
+124,Mobile Pro Yakyuu - Kantoku no Saihai,2001,Mobile21,12,2.123,2.858,3.362,2.709,2.242,2.633,0.742,1.628,1.282,2.263,1.72,1.911,19,0
+125,Gakuen Alice - Dokidoki Fushigi Taiken,2004,Rokumendo,12,2.124,2.817,1.923,1.765,2.915,3.436,1.373,1.445,1.677,2.923,1.882,1.214,19,0
+126,Contra Advance - The Alien Wars EX [Contra - Hard Spirits],2002,Konami,12,2.13,2.898,1.68,1.284,2.471,1.873,1.391,3.159,2.304,2.616,0.851,2.902,35,0
+127,Power Pro Kun Pocket 1&2,2004,Konami,12,2.137,3.456,1.983,1.631,1.854,2.473,1.918,2.109,1.084,2.853,2.179,1.965,40,0
+128,Shin Bokura no Taiyou - Gyakushuu no Sabata,2005,Konami,12,2.143,3.632,1.5,1.379,1.602,2.427,1.783,2.089,1.954,2.209,1.096,3.906,74,0
+129,Razor Freestyle Scooter [Freestyle Scooter],2001,Crawfish,9,2.144,3.311,2.322,2.696,2.211,2.107,1.758,2.095,0.791,1.059,1.47,3.761,9,0
+130,Little Buster Q,2002,Amedio,12,2.149,3.158,1.805,1.308,3.397,1.55,0.621,2.247,1.243,2.859,1.476,3.974,51,0
+131,Legendz - Sign of Necrom,2005,BEC,12,2.153,3.246,2.974,2.807,1.511,3.368,0.293,2.323,0.677,2.875,2.471,1.133,31,0
+132,Kamaitachi no Yoru Advance,2002,Chunsoft,12,2.154,3.415,2.141,1.268,1.817,1.481,0.295,3.109,2.924,2.994,0.976,3.272,27,0
+133,Duel Masters 2 - Invincible Advance,2004,A.I,12,2.154,3.473,2.759,1.529,2.211,4.184,0.807,1.635,0.235,3.041,2.561,1.258,29,0
+134,Naruto - Ninja Council [Naruto - Ninjutsu Zenkai! Saikyou Ninja Daikesshuu],2003,Aspect,12,2.156,3.395,1.682,1.419,2.211,1.025,2.512,3.639,2.246,1.953,1.59,2.041,7,0
+135,Monster Rancher Advance [Monster Farm Advance],2001,Tecmo,12,2.161,3.272,3.272,2.752,2.446,1.997,1.691,2.214,1.861,2.012,0.984,1.266,16,0
+136,Gyakuten Saiban 3,2004,"Capcom Production Studio 4, Value Wave",12,2.161,3.306,2.926,2.817,2.211,3.289,0.431,1.944,0.771,2.709,1.875,1.488,29,0
+137,Bomberman Max 2 - Red Advance [Bomberman Max 2 - Max Version],2002,Hudson,12,2.161,3.204,2.096,1.583,1.796,1.785,1.538,1.869,0.972,2.784,2.136,4.012,20,0
+138,"Legend of Zelda, The - A Link to the Past [Zelda no Densetsu - Kamigami no Triforce + Yotsu no Tsurugi]",2002,"Nintendo EAD, Flagship",5,2.165,3.138,2.857,1.345,1.649,2.261,1.868,2.456,2.734,3.362,0.729,1.419,13,0
+139,Puku Puku Tennen Kairanban,2002,Will,12,2.17,3.683,1.547,1.584,3.143,0.852,3.852,3.351,2.525,0.965,1.088,1.276,3,0
+140,Futari wa Pretty Cure - Arienaai! Yume no Sono wa Daimeikyuu,2004,Open Sesame,12,2.17,3.252,2.443,2.692,1.905,2.073,0.913,2.273,0.229,2.986,1.361,3.745,18,0
+141,Super Robot Taisen Original Generation,2002,Banpresto,12,2.175,3.078,1.84,1.275,3.45,1.769,1.561,1.59,0.98,2.915,1.301,4.163,55,0
+142,Bomberman Tournament [Bomberman Story],2001,"A.I, Amble",12,2.176,3.34,2.142,1.204,2.338,1.544,1.486,3.394,1.45,1.912,1.446,3.684,22,0
+143,Pokemon LeafGreen [Pocket Monsters LeafGreen],2004,Game Freak,12,2.177,3.304,2.219,1.353,2.278,2.223,1.892,1.938,1.418,3.265,1.46,2.601,45,0
+144,Densetsu no Starfy 2,2003,Tose,12,2.188,3.168,2.152,1.498,2.211,2.678,0.891,2.528,0.684,2.871,1.447,3.936,51,0
+145,Zen Nihon Shounen Soccer Taikai 2 - Mezase Nihon Ichi!,2002,"Boom, Kamui",12,2.195,2.928,2.746,2.651,1.974,2.132,1.569,2.935,1.579,2.666,1.114,1.857,19,0
+146,Densetsu no Starfy,2002,Tose,12,2.198,3.204,1.894,1.264,2.211,2.374,0.851,2.871,1.056,2.941,1.572,3.936,50,0
+147,K-1 Pocket Grand Prix 2,2002,"KCE Osaka, Daft",12,2.199,3.025,2.564,1.095,1.932,3.222,0.792,1.861,1.207,2.81,2.355,3.324,35,0
+148,World Advance Soccer - Shouri he no Michi,2001,Hands-On,5,2.201,3.168,1.58,1.068,1.902,0.876,3.798,3.408,0.323,2.137,1.728,4.221,2,0
+149,Super Mario Advance,2001,Nintendo RD2,12,2.206,3.272,2.754,1.801,2.174,2.624,1.645,3.169,1.279,2.748,0.762,2.035,17,0
+150,Futari wa Pretty Cure Max Heart - Maji Maji! Fight de IN Janai,2005,Open Sesame,12,2.206,3.39,3.224,2.871,2.337,2.865,0.808,2.09,0.201,3.112,1.467,1.9,18,0
+151,Harvest Moon - More Friends of Mineral Town [Bokujou Monogatari - Mineral Town no Nakama-tachi for Girls],2003,Tose,5,2.209,3.186,3.295,2.797,2.019,2.669,1.484,2.696,1.161,2.305,1.578,1.11,11,0
+152,ChuChu Rocket!,2001,Sonic Team,11,2.21,3.376,3.017,2.727,1.787,2.435,2.124,3.293,0.82,1.739,1.645,1.347,10,0
+153,Yggdra Union - We'll Never Fight Alone [Yggdra Union],2006,Sting,12,2.21,3.021,2.356,1.744,2.055,2.757,1.729,1.632,0.452,3.052,2.255,3.259,88,0
+154,Croket! 4 - Bank no Mori no Mamorigami,2004,KCE Studios,12,2.211,3.266,2.243,1.429,1.912,2.902,1.051,1.844,1.857,3.113,1.729,2.98,67,0
+155,Aladdin,2003,Capcom,12,2.215,3.275,2.403,1.253,1.784,1.995,0.487,3.727,1.878,3.05,0.967,3.542,23,0
+156,Woody Woodpecker in Crazy Castle 5,2002,Tantalus,12,2.216,2.845,3.465,2.794,4.082,3.003,0.885,2.398,0.451,1.191,2.354,0.912,17,0
+157,Legendz - Yomigaeru Shiren no Shima,2004,BEC,12,2.219,3.246,2.913,2.781,1.312,2.925,2.324,2.357,0.624,2.797,1.994,1.133,15,0
+158,Natural 2 -Duo-,2002,DreamSoft,12,2.22,3.506,2.411,1.169,1.912,1.477,1.396,2.201,2.202,2.977,1.386,3.778,29,0
+159,Gakkou wo Tsukurou!! Advance,2001,Groove Box Japan,12,2.223,2.915,2.621,1.73,2.419,2.265,1.802,2.064,2.107,2.876,0.912,2.737,14,0
+160,Bomberman Jetters - Game Collection,2003,Hudson,7,2.223,3.171,2.133,1.633,2.138,2.719,0.663,3.301,1.424,1.929,2.019,3.319,20,0
+161,Metalgun Slinger,2002,Open Sesame,12,2.223,3.378,2.552,2.708,1.779,2.185,1.743,1.51,0.623,2.555,1.669,3.748,15,0
+162,Puyo Pop [Minna de Puyo Puyo],2001,Sonic Team,12,2.224,3.286,2.481,1.16,1.75,1.604,0.604,3.405,3.541,2.863,0.963,2.807,21,0
+163,J-League Pocket 2,2002,"KCE Osaka, Major A",12,2.224,3.422,2.097,1.657,1.973,3.685,0.639,1.891,1.28,2.801,2.491,2.533,52,0
+164,Gadget Racers [Choro Q Advance] [Penny Racers],2001,Eleca,12,2.231,3.54,0.911,1.664,2.565,1.136,2.316,2.714,2.677,3.023,0.958,3.039,6,0
+165,Aozora to Nakama-tachi - Yume no Bouken,2002,MTO,12,2.231,3.381,2.679,1.779,1.98,2.15,1.688,2.165,1.194,2.861,1.334,3.335,20,0
+166,Shaman King - Chou Senjiryakketsu 2,2002,Studio Saizensen,12,2.232,2.777,2.649,2.655,2.251,2.695,1.983,3.205,1.104,2.201,0.754,2.275,13,0
+167,Yuujou no Victory Goal - 4V4 Arashi Get the Goal!!,2001,KCE Studios,12,2.232,2.856,2.243,1.683,1.614,2.515,1.538,3.189,2.11,3.034,2.316,1.453,20,0
+168,GetBackers Dakkanya - Jagan Fuuin!,2003,KCE Japan,12,2.242,3.049,1.712,1.487,2.145,2.255,1.856,2.367,1.011,3.186,1.279,4.314,90,0
+169,Airforce Delta Storm [Airforce Delta II] [Deadly Skies],2002,Mobile21,12,2.242,2.862,2.523,1.696,2.242,2.269,1.162,3.035,2.278,2.821,1.525,2.253,26,0
+170,Pokemon Sapphire [Pocket Monsters Sapphire],2002,Game Freak,12,2.244,3.307,2.562,1.555,2.187,2.986,1.596,2.128,1.614,2.855,1.636,2.263,36,0
+171,Isseki Hacchou - Kore 1-pon de 8 Shurui!,2002,Konami,10,2.245,3.118,1.885,1.568,2.24,2.15,1.743,3.208,2.198,2.309,2.012,2.265,15,0
+172,Mario Party Advance,2005,Hudson,12,2.245,3.272,2.253,1.527,1.954,2.722,1.493,3.142,0.517,3.003,1.404,3.411,54,0
+173,Mini Moni. - Onegai Ohoshi-sama!,2002,Konami,12,2.261,3.237,2.162,1.246,1.789,2.598,1.43,3.219,1.094,3.074,1.634,3.383,49,0
+174,Konjiki no Gashbell!! - Makai no Bookmark,2004,Banpresto,12,2.263,3.246,3.011,2.829,1.749,3.495,1.392,2.45,0.33,2.904,2.358,1.132,30,0
+175,Steel Empire [Koutetsu Teikoku from HOT-B],2004,Hot-B,12,2.264,2.735,2.418,2.849,2.508,2.779,1.466,2.778,1.609,2.736,1.592,1.435,23,0
+176,"Ed, Edd n Eddy - Jawbreakers!",2002,Climax Group,10,2.266,3.313,2.426,1.501,1.932,2.351,1.538,2.103,1.395,2.57,1.886,3.913,20,0
+177,Zero One,2003,Fuuki,12,2.268,3.456,1.593,1.541,2.054,2.102,1.247,2.006,2.521,2.962,1.466,3.997,22,0
+178,Bubble Bobble - Old & New,2002,Taito,11,2.274,2.938,3.808,3.635,1.932,3.156,1.049,1.205,2.311,2.821,1.024,1.133,23,0
+179,GetBackers Dakkanya - Metropolis Dakkan Sakusen!,2003,KCE Japan,12,2.274,3.049,1.87,1.683,3.41,2.303,1.256,1.908,1.055,2.893,1.658,3.935,50,0
+180,Magical Quest 3 Starring Mickey and Donald [Mickey to Donald no Magical Quest 3],2003,Capcom,12,2.275,3.272,2.834,1.324,2.211,2.933,1.259,1.564,1.908,3.036,1.344,3.343,19,0
+181,Zero One SP,2004,Fuuki,12,2.276,3.13,1.965,1.626,1.941,2.485,1.383,2.825,1.902,2.973,1.224,3.577,21,0
+182,Boktai 2 - Solar Boy Django [Zoku Bokura no Taiyou - Taiyou Shounen Django],2004,KCE Japan,12,2.278,3.308,2.564,1.426,1.679,2.937,1.311,2.857,1.585,2.73,1.156,3.503,56,0
+183,Kessakusen! Ganbare Goemon 1+2 - Yuki-hime to Magginesu,2005,Jupiter,12,2.278,3.181,3.06,2.804,2.008,3.368,1.438,1.556,1.711,2.904,1.773,1.255,43,0
+184,Mother 1+2,2003,"Ape, Pax Softnica, HAL Laboratory",12,2.278,2.927,2.97,1.835,1.932,1.26,1.448,3.428,1.649,2.757,0.821,4.032,24,0
+185,Shin Megami Tensei Devil Children - Messiah Riser,2004,Will,12,2.287,3.557,1.471,1.656,3.448,1.351,1.448,3.333,2.135,2.81,1.275,2.676,24,0
+186,Puyo Pop Fever [Puyo Puyo Fever],2004,Sonic Team,12,2.29,3.272,2.415,1.356,1.432,1.575,0.343,3.331,3.54,3.631,1.469,2.822,28,0
+187,Silent Scope,2002,KCE Tokyo,12,2.295,3.199,2.972,1.541,1.972,3.983,1.447,2.011,0.222,3.005,2.467,2.426,44,0
+188,Shaman King - Chou Senjiryakketsu 3,2002,Studio Saizensen,12,2.296,2.777,2.802,2.795,2.251,2.772,1.983,3.214,1.208,2.214,0.952,2.285,13,0
+189,Shantae Advance - Risky Revolution,2025,WayForward,12,2.3,3.458,2.464,1.277,2.8,2.614,1.403,3.222,1.904,1.766,2.315,2.079,38,0
+190,Elevator Action Old & New,2002,Taito,12,2.303,2.977,3.487,2.836,1.932,2.478,1.074,2.152,2.09,2.972,1.43,1.903,21,0
+191,Monster Gate - Ooinaru Dungeon - Fuuin no Orb,2003,KCE Studios,12,2.311,3.032,2.792,1.547,1.63,2.825,1.466,2.974,1.462,2.941,2.168,2.584,23,0
+192,Sengoku Kakumei Gaiden,2003,KCE Studios,12,2.314,3.232,2.473,1.534,1.687,2.747,1.277,2.779,1.197,2.871,2.376,3.276,31,0
+193,J.League Pro Soccer Club wo Tsukurou! Advance,2002,Smilebit,2,2.32,3.237,2.518,2.729,1.582,2.683,1.826,2.397,0.988,2.815,2.169,2.579,11,0
+194,Uchuu no Stellvia,2004,Studio Saizensen,12,2.321,2.818,1.535,1.394,1.932,1.78,2.443,3.647,3.55,2.298,1.237,2.895,6,0
+195,Tactics Ogre - The Knight of Lodis [Tactics Ogre Gaiden - The Knight of Lodis],2001,Quest,12,2.326,2.929,2.73,2.761,1.861,2.219,1.868,1.993,2.777,2.859,1.107,2.479,13,0
+196,Recca no Honoo - The Game,2001,KCE Studios,12,2.326,3.414,2.174,1.319,1.702,2.285,1.942,3.322,0.775,3.127,1.314,4.21,12,0
+197,Kiss x Kiss - Seirei Gakuen,2004,Kamui,12,2.33,2.858,1.856,1.789,2.589,3.587,1.519,3.168,2.057,2.805,1.827,1.578,16,0
+198,W.I.T.C.H.,2005,Climax,12,2.335,2.958,2.684,1.526,2.377,3.521,1.389,2.173,1.39,2.916,2.146,2.606,34,0
+199,Dragon Quest Characters - Torneko no Daibouken 3 Advance  - Fushigi no Dungeon,2004,Chunsoft,12,2.338,3.381,3.528,2.759,1.811,2.657,0.551,2.286,1.953,2.984,1.366,2.446,36,0
+200,Meitantei Conan - Akatsuki no Monument,2005,Banpresto,12,2.341,3.246,3.117,2.782,2.192,3.087,1.802,2.373,0.619,2.874,2.181,1.484,14,0
+201,Zooo [Minna no Soft Series - Zooo],2003,Success,9,2.342,3.683,2.886,2.732,1.84,2.37,1.642,1.657,1.262,2.882,1.116,3.692,62,0
+202,One Piece - Mezase! King of Berry,2003,Banpresto,12,2.344,3.288,2.263,1.459,2.559,2.421,2.48,1.998,1.621,2.695,1.116,3.879,6,0
+203,F-Zero - Maximum Velocity [F-Zero],2001,NdCUBE,12,2.346,3.005,2.887,2.775,1.942,2.645,1.619,2.663,1.068,2.843,1.783,2.574,60,0
+204,Tweety and the Magic Gems [Tweety to Hearty Party],2001,Kemco,12,2.348,3.215,3.734,3.6,5.0,3.469,1.569,0.918,0.854,0.664,1.537,1.264,19,0
+205,Card Party,2002,NdCUBE,12,2.35,3.232,3.073,2.821,2.211,2.508,1.802,2.799,1.582,2.358,2.316,1.145,14,0
+206,Gakuen Senki Muryou,2003,MTO,9,2.351,3.381,2.278,1.687,2.083,2.679,1.686,2.59,1.559,2.895,1.592,3.436,22,0
+207,Kururin Paradise,2002,Eighting,12,2.352,2.977,3.224,2.692,1.932,2.56,1.168,1.963,2.281,3.061,1.459,2.552,72,0
+208,Miracle! Panzou - 7-tsu no Hoshi no Uchuu Kaizoku,2005,Atlus,12,2.359,3.381,2.53,1.638,2.081,2.899,1.392,2.028,1.645,2.789,2.012,3.55,30,0
+209,Meitantei Conan - Nerawareta Tantei,2003,Fortyfive,12,2.361,3.674,2.696,1.301,2.96,2.855,1.942,2.287,1.771,2.685,2.042,1.761,12,0
+210,Dragon Quest Monsters - Caravan Heart,2003,Tose,12,2.364,3.232,3.186,2.739,1.707,2.965,0.909,1.826,1.656,2.893,1.374,3.522,63,0
+211,Wanko de Kururin! Wancle,2004,MTO,12,2.368,3.381,2.208,1.873,2.022,2.643,2.044,2.474,1.41,2.793,1.532,3.669,18,0
+212,Naruto - Ninja Council 2 [Naruto - Saikyou Ninja Daikesshuu 2],2004,Tomy,12,2.371,3.311,2.547,2.649,1.982,1.722,2.512,3.377,0.27,2.632,1.907,3.175,7,0
+213,Pokemon Pinball - Ruby & Sapphire,2003,Jupiter,12,2.375,3.3,3.173,1.535,2.007,2.936,1.423,2.55,1.949,3.013,2.22,2.019,41,0
+214,Harvest Moon - Friends of Mineral Town [Bokujou Monogatari - Mineral Town no Nakama-tachi],2003,Tose,12,2.377,3.222,3.342,1.248,2.173,2.531,1.1,2.883,2.286,3.305,1.663,2.4,16,0
+215,Dan Doh!! - Tobase! Shouri no Smile Shot!!,2004,Takara,12,2.389,3.232,3.106,2.775,2.006,3.07,1.486,2.278,0.181,3.241,1.279,3.619,22,0
+216,Konjiki no Gashbell!! - Unare! Yuujou no Zakeru 2,2004,Dimps,12,2.389,2.999,3.323,2.936,1.928,3.839,0.787,2.081,1.854,2.873,2.084,1.571,41,0
+217,ESPN Final Round Golf 2002 [JGTO Kounin Golf Master - Japan Golf Tour Game] [ESPN Final Round Golf],2001,KCE Nagoya,12,2.392,3.24,2.305,2.638,3.799,2.838,1.885,1.993,1.793,2.949,0.959,1.911,83,0
+218,Mega Man & Bass [Rockman & Forte],2002,Capcom,12,2.394,3.274,2.176,1.19,3.436,1.235,1.498,3.765,1.951,3.168,0.879,3.766,12,0
+219,Breath of Fire [Breath of Fire - Ryuu no Senshi],2001,Capcom,12,2.397,3.458,1.647,1.467,1.813,1.772,1.942,3.093,3.577,2.247,1.71,3.641,12,0
+220,Nyan Nyan Nyanko no NyanCollection,2005,MTO,12,2.397,3.381,2.592,1.525,2.282,3.017,1.499,2.175,1.447,2.83,1.826,3.796,44,0
+221,Surf's Up,2007,Ubisoft,8,2.397,3.557,2.027,1.279,2.211,2.986,1.51,1.998,2.436,2.943,1.311,4.114,21,0
+222,GT Advance 3 - Pro Concept Racing [Advance GT2],2002,MTO,12,2.4,3.138,2.573,1.862,3.229,2.262,1.456,2.634,1.737,3.398,2.601,1.507,14,0
+223,Gensou Maden Saiyuuki - Hangyaku no Toushin Taishi,2003,Digital Kids,12,2.402,3.381,2.73,1.799,2.086,2.693,0.917,2.656,1.719,2.906,1.766,3.773,17,0
+224,Angel Collection - Mezase! Gakuen no Fashion Leader,2003,MTO,12,2.405,3.381,2.375,1.671,2.085,2.706,2.285,2.503,1.265,2.802,1.648,3.731,16,0
+225,"Pinball of the Dead, The",2002,WOW,10,2.41,2.858,3.402,2.933,2.292,3.008,1.391,2.243,0.335,3.123,1.918,3.011,35,0
+226,Driven,2001,Crawfish,9,2.412,3.311,3.32,2.66,2.211,2.925,0.718,2.333,0.308,3.125,1.761,3.858,21,0
+227,Boktai - The Sun is in Your Hand [Bokura no Taiyou - Taiyou Action RPG],2003,KCE Japan,12,2.413,3.505,2.695,2.539,1.738,2.385,1.709,3.078,1.836,2.541,0.818,3.703,51,0
+228,Minna no Shiiku Series - Boku no Kabuto - Kuwagata,2003,MTO,12,2.415,3.381,2.64,1.667,1.979,2.817,2.026,2.536,1.251,2.877,1.809,3.586,19,0
+229,Dogz - Fashion [Oshare Wanko],2004,MTO,12,2.417,3.381,2.259,1.753,1.983,2.606,2.222,2.586,1.545,2.809,1.556,3.884,18,0
+230,Pro Yakyuu Team wo Tsukurou! Advance,2002,Smilebit,12,2.424,2.963,0.978,1.1,1.712,1.864,2.904,2.989,3.55,2.533,3.146,2.928,4,0
+231,Tales of Phantasia,2003,Wolfteam,12,2.434,2.836,3.525,2.894,2.224,3.878,0.807,2.527,0.801,2.806,2.434,2.038,55,0
+232,Croket! Great - Toki no Boukensha,2004,"Jupiter, Future Creates, KCE Studios",12,2.436,3.118,3.371,2.855,2.565,4.258,1.394,1.48,0.82,3.065,2.676,1.195,36,0
+233,Famista Advance,2002,Namco,12,2.44,3.372,3.839,3.697,1.932,3.656,1.486,1.769,1.188,1.398,2.59,1.911,22,0
+234,Kawa no Nushi Tsuri 5 - Fushigi no Mori kara,2002,Victor,10,2.441,3.381,2.455,1.936,1.991,2.574,1.691,2.844,1.767,2.804,1.76,3.65,16,0
+235,Kidou Tenshi Angelic Layer - Misaki to Yume no Tenshi-tachi,2001,Epoch,12,2.442,3.311,3.025,2.825,2.211,3.29,1.691,2.126,0.538,1.964,1.995,3.879,16,0
+236,Jimmy Neutron - Boy Genius,2001,Human Soft,12,2.446,3.282,2.781,1.486,2.428,3.145,1.569,3.376,1.589,2.842,2.559,1.844,19,0
+237,Silk to Cotton,2002,KiKi,12,2.454,3.282,3.493,2.899,1.921,2.921,1.561,1.856,2.036,2.973,1.167,2.882,55,0
+238,Minna no Soft Series - Shanghai,2003,Access,8,2.455,3.414,3.399,2.895,2.242,3.072,1.074,1.521,1.519,2.979,1.195,3.697,21,0
+239,Tales of Phantasia (USA),2003,Wolfteam,12,2.458,2.836,3.465,2.895,1.979,3.641,1.958,2.4,0.848,2.845,2.463,1.709,29,0
+240,Lufia - The Ruins of Lore [Chinmoku no Iseki - Estpolis Gaiden],2002,Atelier Double,12,2.461,3.311,3.013,1.723,1.613,3.104,1.389,2.525,1.541,2.827,2.199,3.824,31,0
+241,Dan Doh!! Xi,2002,GameVillage,12,2.464,3.232,2.63,2.838,1.932,2.892,1.416,3.033,1.153,2.88,1.704,3.394,40,0
+242,Ochaken no Bouken-jima - Honwaka Yume no Island,2005,MTO,12,2.465,3.272,2.699,1.573,2.159,2.925,1.766,2.592,1.62,2.899,2.239,3.368,34,0
+243,Bouken-Ou Beet - Busters Road,2005,Bandai,12,2.468,3.171,2.974,2.771,2.211,2.453,2.124,1.753,1.579,2.555,1.616,3.936,10,0
+244,Final Fantasy V Advance,2006,Square,12,2.474,3.358,3.516,2.709,2.618,2.286,0.646,2.448,1.353,3.122,1.807,3.351,50,0
+245,Monster Summoner,2004,Think & Feel,12,2.478,3.096,3.039,2.887,1.74,3.331,1.423,3.248,0.668,3.279,1.261,3.281,41,0
+246,Battle x Battle - Kyodai Gyo Densetsu,2003,Starfish,12,2.483,3.215,3.424,2.711,2.513,2.794,2.358,1.813,2.221,3.091,1.079,2.096,10,0
+247,Hamster Paradise - Pure Heart,2003,Digital Kids,12,2.485,3.381,2.858,1.804,2.335,3.468,1.15,2.694,1.394,2.879,2.066,3.31,15,0
+248,"Three Stooges, The",2002,Cinemaware,6,2.488,3.311,3.47,2.742,2.242,2.088,2.027,1.797,1.5,2.874,1.101,4.221,11,0
+249,"Shikakui Atama wo Marukusuru Advance - Kokugo, Sansuu, Shakai, Rika",2004,IE Institute,12,2.488,3.205,2.075,1.555,2.211,2.64,2.905,3.747,1.935,0.885,2.279,3.936,5,0
+250,Onimusha Tactics,2003,Capcom,12,2.489,3.082,3.403,2.896,2.155,3.666,1.466,1.448,2.056,2.821,2.196,2.188,23,0
+251,DemiKids - Dark Version [Shin Megami Tensei Devil Children - Yami no Sho],2002,Multimedia Intelligence Transfer,12,2.489,2.984,3.575,2.936,1.925,3.174,0.801,2.999,2.114,2.861,1.406,2.604,26,0
+252,Ochaken no Yume Bouken,2005,MTO,12,2.49,3.272,2.826,1.599,2.101,3.224,1.534,2.132,1.743,2.834,2.252,3.875,42,0
+253,Ganbare! Dodge Fighters,2005,Kamui,8,2.496,2.858,2.562,1.872,2.045,3.337,2.512,3.39,1.49,2.618,2.183,2.589,7,0
+254,Field of Nine - Digital Edition 2001,2001,KCE Tokyo,12,2.504,3.118,4.036,3.676,2.513,3.241,1.942,2.41,0.87,2.514,2.102,1.119,12,0
+255,Pia Carrot he Youkoso!! 3.3,2004,F&C,12,2.507,3.206,2.903,1.737,2.211,3.366,1.402,2.207,1.719,2.856,2.139,3.829,28,0
+256,Guru Logi Champ,2001,Champ Team,11,2.508,3.456,2.888,1.434,1.919,2.854,1.677,3.326,1.412,2.864,1.956,3.797,65,0
+257,Eyeshield 21 - Devilbats Devildays,2006,Eighting,12,2.509,3.118,2.748,2.71,1.69,3.657,2.278,2.007,1.486,2.967,2.2,2.74,128,0
+258,Final Fantasy Tactics Advance,2003,Square,12,2.512,2.915,3.275,2.797,1.834,2.938,1.506,2.156,2.035,2.974,0.961,4.24,50,0
+259,Formation Soccer 2002,2002,Garden,8,2.513,3.081,3.196,3.597,5.0,2.997,1.942,3.121,0.196,1.602,1.571,1.343,12,0
+260,Turbo Turtle Adventure,2002,Iridion,12,2.52,3.311,3.57,2.728,2.292,3.432,1.448,2.488,0.555,3.108,0.974,3.819,24,0
+261,EX Monopoly,2001,Mobile21,12,2.527,3.227,3.502,2.712,2.329,3.079,2.818,2.845,1.602,2.844,0.84,1.993,8,0
+262,Domo-kun no Fushigi TV,2002,Suzak,12,2.527,3.178,3.454,2.826,1.932,2.696,0.276,3.313,1.657,3.176,1.771,3.512,27,0
+263,Jinsei Game Advance,2002,Takara,12,2.533,3.433,2.704,2.776,2.565,1.952,1.645,2.784,1.653,3.013,1.074,4.267,17,0
+264,Cubix - Robots for Everyone - Clash 'n Bash,2002,"Blitz, Human Soft",12,2.535,2.858,3.578,2.882,5.0,3.477,1.448,1.696,1.389,2.878,1.22,1.457,24,0
+265,Final Fantasy I & II - Dawn of Souls [Final Fantasy I & II Advance],2004,Square,12,2.537,3.266,3.363,2.891,1.63,2.951,1.947,2.201,1.432,3.045,1.786,3.393,109,0
+266,Teenage Mutant Ninja Turtles,2003,Hudson Studio,12,2.539,3.311,2.782,2.777,2.211,2.651,1.569,2.253,1.226,3.123,1.842,4.183,19,0
+267,Battle B-Daman [B-Densetsu! Battle B-Daman - Moero! B-Damashii!!],2004,Zero One,12,2.545,3.245,2.841,2.887,2.234,3.361,1.701,1.831,1.739,3.034,2.246,2.876,67,0
+268,Minna no Soft Series - Minna no Mahjong,2003,MTO,10,2.548,3.381,2.699,1.679,2.002,3.527,1.857,2.73,1.455,2.904,2.02,3.769,19,0
+269,Monster Gate,2002,KCE Studios,12,2.549,3.414,2.687,1.511,2.513,3.079,1.324,2.684,1.881,2.866,2.298,3.785,23,0
+270,Robot Wars - Advanced Destruction,2001,Crawfish,7,2.55,3.587,4.353,4.381,2.242,3.64,1.313,2.163,0.626,1.836,1.386,2.523,38,0
+271,Angel Collection 2 - Pichimo ni Narou,2004,MTO,12,2.551,3.381,2.765,1.604,2.211,3.889,1.72,2.304,1.587,2.827,2.456,3.317,29,0
+272,"Legend of Zelda, The - The Minish Cap [Zelda no Densetsu - Fushigi no Boushi]",2004,Flagship,12,2.555,3.226,3.949,3.657,1.932,3.446,1.391,2.271,1.643,3.253,0.937,2.402,35,0
+273,"Adventures of Jimmy Neutron Boy Genius vs. Jimmy Negatron, The",2002,Human Soft,12,2.558,2.858,3.405,2.793,5.0,3.425,1.743,1.542,1.799,2.7,1.606,1.269,15,0
+274,Magical Quest 2 Starring Mickey and Minnie [Mickey to Minnie no Magical Quest 2],2003,Capcom,12,2.564,3.081,2.507,2.766,2.061,2.766,1.421,3.727,1.856,2.919,1.381,3.715,14,0
+275,Shin Nihon Pro Wrestling Toukon Retsuden Advance,2002,Tomy,12,2.569,3.311,2.856,1.655,1.932,3.649,1.448,2.093,1.887,2.987,2.508,3.929,24,0
+276,Kawaii Pet Shop Monogatari 3,2002,PCCW Japan,12,2.57,3.683,2.715,2.761,2.565,1.819,1.691,3.082,1.797,2.942,0.869,4.347,16,0
+277,Harobots - Robo Hero Battling!!,2002,Sunrise,11,2.575,3.466,2.733,2.858,2.565,1.895,1.691,2.068,2.215,3.345,1.3,4.194,16,0
+278,"Wild, The",2006,Climax,12,2.576,3.081,4.041,3.846,5.0,3.66,1.748,1.657,0.252,2.398,1.377,1.276,71,0
+279,Tim Burton's The Nightmare Before Christmas - The Pumpkin King,2005,Tose,12,2.577,3.226,3.55,2.803,2.211,2.977,1.43,2.201,1.648,2.951,1.499,3.854,42,0
+280,Naruto RPG - Uketsugareshi Hi no Ishi,2004,Tomy,12,2.586,3.232,3.783,3.684,1.77,3.39,1.466,2.776,0.61,3.044,1.133,3.557,23,0
+281,Fire Pro Wrestling 2 [Final Fire Pro Wrestling - Yume no Dantai Unei!],2002,Spike,12,2.586,3.099,3.189,3.608,5.0,3.039,1.868,1.947,0.541,3.134,1.806,1.215,13,0
+282,Castlevania - Aria of Sorrow [Castlevania - Akatsuki no Minuet],2003,KCE Tokyo,12,2.586,2.817,3.958,3.719,3.393,3.072,1.495,2.237,1.723,3.142,1.757,1.133,49,0
+283,Star Wars Trilogy - Apprentice of the Force,2004,Ubisoft Montreal,12,2.593,3.277,3.54,2.897,2.342,4.062,1.414,1.723,0.09,3.168,2.499,3.515,62,0
+284,Custom Robo GX,2002,Noise,12,2.595,3.337,3.744,3.656,2.061,3.495,1.389,1.264,2.307,2.955,2.029,2.303,31,0
+285,Mother 3 (HQ Sound Mixing Hack),2006,"Brownie Brown, HAL Laboratory",12,2.598,3.278,3.664,2.922,2.139,3.543,2.164,2.304,1.192,2.878,1.938,2.554,95,0
+286,Puzzle League [Panel de Pon] [Multiboot],2003,Intelligent Systems,4,2.6,3.377,3.625,3.033,1.509,3.301,1.802,2.645,2.036,2.224,2.406,2.642,14,0
+287,Superman Returns - Fortress of Solitude (Prototype)(-)(EA Tiburon)(Electronic Arts)[GBA],,Superman Returns - Fortress of Solitude (Prototype)(-)(EA Tiburon)(Electronic Arts)[GBA],2,2.602,3.311,3.481,2.871,3.256,3.097,2.124,3.548,0.728,1.934,2.327,1.944,10,0
+288,Final Fantasy IV Advance,2005,Square,12,2.602,3.266,3.901,3.645,2.208,3.517,0.469,2.452,0.882,3.219,1.795,3.272,45,0
+289,Napoleon [L'Aigle de Guerre],2001,Genki,12,2.604,3.272,2.533,2.86,2.33,2.544,2.124,3.95,3.445,3.059,1.39,1.133,10,0
+290,Dai-mahjong.,2001,Success,9,2.606,3.575,3.014,2.885,1.767,2.896,1.51,1.825,2.072,2.968,2.413,3.739,21,0
+291,Narikiri Jockey Game - Yuushun Rhapsody,2001,Capcom,12,2.613,3.412,2.335,2.668,1.827,2.21,2.905,2.362,0.266,3.443,3.556,3.759,5,0
+292,Gyakuten Saiban 2,2002,"Capcom Production Studio 4, Value Wave",12,2.635,3.223,3.461,3.63,5.0,3.813,0.878,2.26,1.079,2.749,1.741,1.145,24,0
+293,Densetsu no Starfy 3,2004,Tose,12,2.647,3.295,2.837,2.774,2.211,3.728,1.083,2.444,1.386,2.885,2.618,3.855,55,0
+294,Boulder Dash EX,2002,Vision Works,12,2.656,3.311,2.942,2.75,2.243,3.201,2.234,2.174,0.269,3.169,2.821,4.107,9,0
+295,Dokodemo Taikyoku - Yakuman Advance,2001,NdCUBE,12,2.66,3.032,3.686,3.657,3.474,3.693,1.456,2.199,1.754,2.951,1.212,2.15,45,0
+296,Minna no Soft Series - Tetris Advance,2003,Access,5,2.666,3.414,3.822,3.668,3.256,3.035,1.074,1.249,0.27,3.076,2.034,4.425,21,0
+297,Riviera - The Promised Land [Riviera - Yakusoku no Chi Riviera],2004,Sting,12,2.666,3.166,3.218,2.97,2.552,3.923,1.044,2.142,1.939,2.874,2.152,3.346,51,0
+298,Konjiki no Gashbell!! - The Card Battle,2005,Banpresto,12,2.667,3.541,2.814,2.847,1.906,3.05,1.379,3.168,1.927,2.787,2.034,3.879,12,0
+299,Beast Shooter - Mezase Beast King!,2002,Hudson Studio,12,2.668,3.235,3.324,2.81,1.824,3.744,1.421,2.113,1.653,3.037,2.32,3.863,26,0
+300,GT Advance Championship Racing [Advance GTA],2001,MTO,6,2.673,3.311,3.335,2.807,5.0,2.577,1.486,1.654,1.266,3.007,2.437,2.518,22,0
+301,Shrek - Hassle at the Castle,2002,Tose,11,2.68,3.371,3.599,2.921,2.179,3.873,1.351,3.156,1.268,2.964,2.278,2.518,42,0
+302,Azumanga Daioh Advance,2003,King Records,12,2.685,3.168,3.028,2.9,2.211,3.865,1.402,2.837,1.264,2.785,2.166,3.913,28,0
+303,Battle B-Daman - Fire Spirits! [B-Densetsu! Battle B-Daman - Fire Spirits!],2005,Will,12,2.692,3.286,2.609,2.868,3.325,3.334,1.851,1.871,1.794,3.138,2.527,3.012,80,0
+304,Double Dragon Advance,2003,Million,12,2.693,3.493,4.225,3.91,2.337,4.38,1.41,2.698,0.944,2.88,2.394,0.958,27,0
+305,Gachasuta! Dino Device 2 - Dragon,2003,A.I,12,2.694,3.557,4.589,4.918,1.932,4.186,0.729,1.75,0.576,3.006,2.42,1.966,49,0
+306,Sugar Sugar Rune - Heart Ga Ippai! Moegi Gakuen,2005,Open Sesame,12,2.699,3.39,3.592,3.78,5.0,3.771,1.049,1.664,0.488,3.017,1.925,2.011,23,0
+307,Mother 3,2006,"Brownie Brown, HAL Laboratory",12,2.706,3.278,3.829,3.048,2.205,3.85,2.139,2.34,1.181,2.841,2.4,2.652,97,0
+308,Simple 2960 Tomodachi Series Vol. 1 - The Table Game Collection,2003,Access,12,2.711,3.579,2.238,1.816,2.972,2.579,2.362,2.513,2.294,3.106,2.413,3.946,8,0
+309,Samurai Evolution - Oukoku Geist,2002,TamTam,12,2.72,3.33,3.391,3.075,2.292,3.812,1.392,2.561,1.733,2.837,1.617,3.879,30,0
+310,Metal Max 2 Kai,2003,Data East,12,2.721,3.241,4.469,4.432,2.242,3.887,1.409,2.039,1.825,2.786,1.696,1.911,39,0
+311,CIMA - The Enemy [Frontier Stories],2003,Neverland,12,2.729,2.735,3.716,3.628,5.0,3.425,1.402,2.72,0.584,1.689,1.351,3.762,28,0
+312,Zero Tours,2001,Amedio,12,2.729,3.429,3.266,2.899,1.932,3.665,1.394,2.546,1.544,3.001,2.371,3.977,71,0
+313,Zoids Saga,2001,Amedio,12,2.731,3.429,2.819,2.934,1.924,3.342,1.977,2.602,1.69,2.942,2.114,4.27,52,0
+314,Final Fantasy VI Advance,2006,Square,12,2.733,3.266,4.205,3.794,1.849,3.62,1.426,1.842,1.071,3.062,2.418,3.512,83,0
+315,Zoids - Legacy [Zoids Saga II],2003,Amedio,12,2.736,3.429,2.914,2.897,1.915,2.993,2.152,2.831,1.689,3.087,1.993,4.191,50,0
+316,Doraemon - Dokodemo Walker,2002,Epoch,12,2.738,3.278,3.619,3.649,5.0,4.048,1.561,2.272,0.963,1.07,2.199,2.455,55,0
+317,Army Men Advance,2001,DC Studios,4,2.754,3.587,4.362,4.438,2.211,3.698,1.605,1.108,1.587,3.005,0.946,3.748,18,0
+318,Okuman Chouja Game - Nottori Daisakusen!,2001,Mobile21,12,2.763,2.858,4.272,4.405,5.0,4.351,0.28,1.946,1.243,2.143,1.87,2.022,31,0
+319,Ueki no Housoku - Jingi Sakuretsu! Nouryokusha Battle,2006,Dimps,12,2.763,2.999,3.719,3.632,5.0,3.577,1.707,2.353,2.107,2.883,1.264,1.156,17,0
+320,Sonic the Hedgehog - Genesis,2006,Sonic Team,10,2.77,3.276,3.838,3.707,5.0,4.173,1.486,1.788,0.711,2.869,2.4,1.225,22,0
+321,Crazy Chase,2003,Kemco,12,2.772,3.372,3.812,3.64,5.0,3.476,1.396,2.514,0.465,2.991,1.444,2.38,29,0
+322,Toukon Heat,2002,PCCW Japan,12,2.778,3.505,2.82,2.852,2.565,2.22,1.802,3.173,2.694,3.295,1.427,4.203,14,0
+323,Guru Logic Champ,2001,Compile,10,2.781,3.591,3.388,2.871,2.067,3.639,1.677,3.326,1.413,2.865,1.955,3.797,65,0
+324,Dynasty Warriors Advance [Shin Sangoku Musou Advance],2005,Koei,12,2.783,3.557,4.222,4.378,2.648,3.676,2.065,2.028,0.802,2.903,1.436,2.895,100,0
+325,Galaxy Angel - Moridakusan Tenshi no Full-Course - Okawari Jiyuu,2002,Marvelous,12,2.783,3.278,3.745,3.622,5.0,3.255,1.306,2.068,1.628,3.241,1.369,2.102,37,0
+326,Mahou Sensei Negima! - Private Lesson - Damedesuu Toshokan-jima,2005,Future Creates,12,2.785,3.515,4.462,4.463,1.932,4.444,1.398,2.158,1.301,3.081,2.744,1.139,37,0
+327,American Bass Challenge [Super Black Bass Advance],2001,Starfish,7,2.786,3.647,4.367,4.376,2.446,3.712,2.362,1.248,2.116,3.009,1.252,2.113,8,0
+328,Wagamama Fairy Mirumo de Pon! - Ougon Maracas no Densetsu,2002,"Jupiter, Future Creates",12,2.798,3.191,3.716,3.709,5.0,4.053,1.387,1.788,1.734,2.886,2.039,1.273,33,0
+329,Erementar Gerad - Tozasareshi Uta,2005,Jupiter,12,2.8,3.557,4.362,4.418,2.391,3.872,1.423,2.45,2.379,3.036,1.302,1.61,41,0
+330,International Superstar Soccer Advance [Jikkyou World Soccer Pocket 2],2002,"KCE Osaka, Major A",10,2.8,3.178,3.498,2.759,2.18,4.045,1.506,3.351,1.633,2.537,2.72,3.394,50,0
+331,Shining Soul II,2003,Grasshopper Manufacture,12,2.803,3.081,3.654,2.826,3.256,3.349,1.448,2.593,2.235,3.425,2.195,2.772,24,0
+332,Glucoboy,2007,Sensory Sweep Studios,12,2.806,3.278,3.924,3.74,2.242,3.601,1.409,2.995,1.83,3.238,1.946,2.661,39,0
+333,Boboboubo Boubobo - Maji de!! Shinken Shoubu,2003,Rokumendo,12,2.809,3.149,4.225,4.368,5.0,4.168,1.292,1.693,0.333,3.29,2.216,1.166,35,0
+334,Nakayoshi Mahjong - Kabu Richi,2001,KCE Tokyo,8,2.81,2.977,4.044,3.763,2.292,3.391,1.942,2.631,0.934,3.16,2.081,3.694,12,0
+335,Wagamama Fairy Mirumo de Pon! - Yume no Kakera,2004,KCE Studios,12,2.81,3.171,3.426,2.93,2.211,4.017,1.277,3.14,1.632,2.906,2.265,3.936,31,0
+336,Wagamama Fairy Mirumo de Pon! - 8 Nin no Toki no Yousei,2003,"KCE Studios, Jupiter",12,2.816,3.171,3.269,2.955,2.211,4.05,1.421,3.128,1.815,2.853,2.17,3.936,26,0
+337,Nicktoons Unite! [SpongeBob SquarePants and Friends Unite!],2005,Climax Group,12,2.82,3.308,4.445,4.426,2.546,4.209,1.465,1.49,0.857,2.6,1.994,3.676,46,0
+338,Minna no Soft Series - Minna no Shougi,2004,Success,8,2.827,3.227,4.334,4.371,5.0,3.851,1.51,3.003,0.405,2.806,1.37,1.215,21,0
+339,Ohanaya-san Monogatari GBA - Iyashikei Ohanaya-san Ikusei Game,2002,Ludic,9,2.827,3.672,3.208,3.594,5.0,3.032,2.362,1.98,2.289,3.098,1.106,1.756,8,0
+340,Wagamama Fairy Mirumo de Pon! - Nazo no Kagi to Shinjitsu no Tobira,2004,"Jupiter, KCE Studios",12,2.831,3.171,3.187,2.95,1.932,4.002,1.433,3.138,1.764,2.828,2.8,3.936,25,0
+341,Astro Boy - Omega Factor [Tetsuwan Atom - Atom Heart no Himitsu],2003,"Hitmaker, Treasure",12,2.831,3.153,4.303,4.379,5.0,4.21,1.748,1.186,0.208,2.969,1.398,2.588,71,0
+342,Koro Koro Puzzle - Happy Panechu!,2002,Mobile21,12,2.836,2.932,3.741,3.702,5.0,3.995,0.385,2.971,1.505,2.994,1.956,2.011,40,0
+343,Defender,2002,OutLook,2,2.848,3.099,4.202,4.404,5.0,3.784,2.124,3.75,0.549,1.906,1.243,1.27,10,0
+344,Scooby Doo 2 - Monsters Unleashed,2004,Altron,12,2.848,3.172,4.697,5.0,5.0,4.591,0.875,1.822,0.13,2.597,2.316,1.133,19,0
+345,Rebelstar - Tactical Command,2005,Codo Technologies,10,2.854,3.082,4.374,4.369,2.211,3.749,1.402,3.14,1.536,2.872,1.42,3.237,28,0
+346,Advance Wars 2 - Black Hole Rising,2003,Intelligent Systems,12,2.854,3.218,4.009,3.648,5.0,3.895,1.321,2.62,0.178,3.012,2.244,2.248,81,0
+347,K-1 Pocket Grand Prix,2002,"KCE Osaka, Daft",11,2.862,3.025,3.036,2.709,5.0,3.592,2.138,1.845,1.191,2.804,2.376,3.762,22,0
+348,"Simple 2960 Tomodachi Series Vol. 3 - Itsudemo Puzzle, The - Massugu Soroeru Straws",2003,Bee Works,12,2.866,3.683,3.467,2.838,2.211,2.409,1.691,3.529,2.255,3.102,2.426,3.913,16,0
+349,Gem Smashers [Pazunin - Uminin no Puzzle de Nimu],2003,Frame Studios,10,2.867,3.311,4.192,4.373,5.0,3.726,1.605,1.988,0.653,2.79,0.919,2.979,18,0
+350,Hamtaro - Ham Ham Heartbreak [Tottoko Hamtaro 3 - Love Love Daibouken Dechu],2002,Pax Softnica,12,2.868,3.15,3.932,3.777,5.0,3.529,1.43,2.161,1.656,2.87,2.288,1.75,42,0
+351,Dragon Ball - Advance Adventure,2004,Dimps,12,2.881,3.278,3.871,3.769,5.0,4.101,1.11,1.633,0.933,3.17,2.314,2.518,71,0
+352,Hamster Paradise Advanchu,2002,Digital Kids,12,2.883,3.381,2.614,1.462,2.391,2.805,2.901,3.342,4.086,2.807,2.796,3.128,5,0
+353,Army Men - Operation Green,2001,Pocket Studios,12,2.884,2.988,3.942,3.63,5.0,3.583,1.583,1.408,1.229,2.967,1.554,3.836,12,0
+354,Keroro Gunsou Taiketsu! Keroro Cart de Arimasu!!,2004,Sunrise,10,2.89,3.171,3.772,3.695,5.0,3.936,1.538,1.846,1.251,2.849,2.102,2.627,20,0
+355,Jurassic Park III - Island Attack [Jurassic Park III - Advanced Action] [Jurassic Park III - Dino Attack],2001,Mobile21,12,2.891,2.896,4.254,4.371,5.0,4.232,0.594,2.236,1.466,2.937,1.796,2.022,40,0
+356,Cinnamon Game Series 2 - Yume no Daibouken,2004,Imagineer,12,2.893,3.171,3.246,3.642,5.0,3.515,1.527,2.365,1.735,3.163,1.773,2.688,52,0
+357,Phalanx,2001,Zoom,12,2.894,3.557,3.921,3.582,5.0,3.804,1.538,2.198,0.571,3.098,1.709,2.851,20,0
+358,Gunstar Super Heroes [Gunstar Future Heroes],2005,Treasure,12,2.894,3.081,4.159,4.349,5.0,4.411,1.335,1.591,0.078,3.075,2.478,2.28,68,0
+359,Little Patissier - Cake no Oshiro,2004,MTO,12,2.895,3.381,2.86,2.793,5.0,3.736,1.471,2.447,1.175,2.847,2.358,3.773,39,0
+360,Hello! Idol Debut - Kids Idol Ikusei Game,2004,TDK Core,12,2.904,2.932,4.273,4.507,5.0,3.782,1.537,2.369,1.922,2.779,0.928,1.911,22,0
+361,"Simpsons, The - Road Rage",2003,Altron,12,2.914,3.172,4.697,5.0,5.0,5.0,0.487,1.955,0.214,2.87,2.393,1.27,23,0
+362,Nicktoons - Freeze Frame Frenzy [SpongeBob SquarePants and Friends in Freeze Frame Frenzy],2004,Altron,12,2.927,3.172,4.697,5.0,5.0,5.0,0.591,1.999,0.358,2.791,2.493,1.092,27,0
+363,Ashita no Joe - Makka ni Moeagare!,2003,KCE Japan,12,2.929,3.376,4.36,4.385,5.0,4.509,1.402,1.288,1.61,2.492,2.287,1.509,28,0
+364,Danny Phantom - The Ultimate Enemy,2005,Altron,12,2.939,3.172,4.697,5.0,5.0,5.0,1.086,1.6,0.21,2.807,2.596,1.16,20,0
+365,Ochaken Kururin - Honwaka Puzzle de Hottosho,2004,MTO,12,2.94,3.381,3.214,2.74,5.0,3.62,1.383,2.116,1.699,2.938,2.356,3.898,39,0
+366,Shingata Medarot - Kabuto+Kuwagata Version,2004,Natsume,12,2.944,3.171,3.542,3.66,5.0,3.62,1.806,2.007,1.447,3.03,2.472,2.626,76,0
+367,Super Bust-A-Move [Super Puzzle Bobble Advance],2001,Taito,8,2.946,3.246,4.697,5.0,5.0,5.0,0.986,1.744,0.201,2.952,2.423,1.159,19,0
+368,Tiny Toon Adventures - Scary Dreams [Tiny Toon Adventures - Buster's Bad Dream],2002,Treasure,12,2.947,3.587,3.926,3.688,5.0,3.799,1.619,1.364,0.34,3.115,2.39,3.587,60,0
+369,Elemix!,2003,SIMS,12,2.95,3.515,3.756,3.718,5.0,3.565,1.942,1.833,0.229,3.146,1.449,4.293,12,0
+370,Hey Arnold! The Movie,2002,Altron,12,2.951,3.237,4.697,5.0,5.0,5.0,0.606,2.58,0.116,2.736,2.298,1.195,22,0
+371,Nakayoshi Youchien - Sukoyaka Enji Ikusei Game,2002,TDK Core,12,2.954,3.315,4.181,4.384,5.0,4.415,0.63,1.554,2.193,2.789,2.121,1.911,23,0
+372,Hot Wheels - Burnin' Rubber [Hot Wheels Advance],2001,Altron,12,2.954,3.376,4.697,5.0,5.0,5.0,0.631,2.083,0.363,2.712,2.497,1.138,32,0
+373,Shin Megami Tensei Devil Children - Puzzle de Call!,2003,Suzak,12,2.955,2.992,4.246,4.37,5.0,4.2,0.323,1.908,1.36,2.997,1.617,3.497,29,0
+374,Danny Phantom - Urban Jungle,2006,Altron,12,2.958,3.172,4.697,5.0,5.0,5.0,0.459,2.065,0.436,2.992,2.581,1.133,24,0
+375,WTA Tour Tennis [WTA Tour Tennis Pocket] [Pro Tennis WTA Tour],2002,KCE Osaka,9,2.959,3.409,3.892,3.785,5.0,4.476,1.569,2.028,0.662,2.809,2.435,2.481,19,0
+376,NASCAR Heat 2002,2002,Crawfish,3,2.964,3.375,4.205,4.369,5.0,4.08,1.569,2.335,0.899,3.142,2.346,1.289,19,0
+377,Finding Nemo - The Continuing Adventures [Finding Nemo - Aratanaru Bouken],2004,Altron,12,2.975,3.408,4.697,5.0,5.0,5.0,0.785,2.02,0.343,2.939,2.302,1.233,24,0
+378,Pocky & Rocky with Betty [Kiki KaiKai Advance],2001,Taito,12,2.978,3.246,4.697,5.0,5.0,5.0,0.924,1.708,0.541,2.943,2.569,1.133,29,0
+379,Monster! Bass Fishing,2003,Ignition,7,2.981,3.73,4.697,5.0,5.0,5.0,1.569,1.812,0.213,1.89,2.44,1.436,19,0
+380,Boboboubo Boubobo - 9 Kyoku Senshi Gag Yuugou,2004,Rokumendo,12,2.985,3.191,4.697,5.0,5.0,4.443,1.459,1.907,0.11,3.31,2.539,1.179,62,0
+381,Wolfenstein 3D,2002,id,12,2.987,3.099,4.283,4.408,5.0,3.808,1.43,3.681,0.616,1.733,0.755,4.038,42,0
+382,"Fairly OddParents!, The - Enter the Cleft",2002,Altron,12,2.99,3.205,4.697,5.0,5.0,5.0,0.694,2.207,0.657,2.893,2.394,1.138,22,0
+383,Hi Hi Puffy Ami Yumi - Puffy Ami Yumi and the Manga Madman! (Beta) (200X-01-23)(Altron)(D3 Publisher)[GBA],,Hi Hi Puffy Ami Yumi - Puffy Ami Yumi and the Manga Madman! (Beta) (200X-01-23)(Altron)(D3 Publisher)[GBA],12,2.99,3.205,4.697,5.0,5.0,5.0,1.605,1.38,0.288,2.855,2.555,1.303,18,0
+384,Kunio-kun Nekketsu Collection 1,2005,Technos Japan,12,2.994,3.081,4.433,4.446,5.0,4.595,1.51,2.125,0.766,2.817,2.436,1.726,21,0
+385,River City Ransom EX [Downtown Nekketsu Monogatari EX],2004,Million,12,2.994,3.081,4.433,4.446,5.0,4.595,1.486,2.134,0.766,2.816,2.45,1.732,22,0
+386,Diadroids World - Evil Teikoku no Yabou,2001,Epoch,12,2.995,3.375,3.647,3.619,5.0,3.67,2.234,2.129,2.159,3.297,1.963,1.85,9,0
+387,Pinky Monkey Town,2001,Starfish,12,2.995,3.558,3.709,3.628,5.0,3.597,2.358,2.024,2.202,3.166,1.872,1.832,10,0
+388,All Grown Up! - Express Yourself,2004,Altron,12,2.996,3.172,4.697,5.0,5.0,5.0,0.73,2.471,0.455,2.821,2.474,1.133,22,0
+389,Dokapon [Dokapon Q - Monster Hunter!],2001,Tycoon,12,3.004,3.364,3.687,3.685,5.0,4.07,1.654,1.955,0.515,2.826,2.328,3.96,63,0
+390,Tanbi Musou - Meine Liebe,2001,Mobile21,12,3.006,3.227,4.205,4.374,5.0,4.134,0.899,2.246,1.497,2.99,2.599,1.892,35,0
+391,Shanghai Advance,2001,Sunsoft,5,3.006,3.559,3.315,2.741,1.932,2.332,1.743,3.416,3.985,3.474,2.353,4.217,15,0
+392,Yu Yu Hakusho - Ghost Files - Spirit Detective,2003,Sensory Sweep,11,3.008,3.376,4.697,5.0,5.0,5.0,1.341,1.352,0.322,2.744,2.419,1.842,22,0
+393,"Hobbit, The [Hobbit no Bouken - Lord of the Rings Hajimari no Monogatari]",2003,Saffire,12,3.013,3.528,4.697,5.0,5.0,5.0,0.508,1.85,0.837,3.254,2.327,1.145,28,0
+394,Hi Hi Puffy AmiYumi - Kaznapped! [Hi Hi Puffy AmiYumi],2005,Altron,12,3.014,3.205,4.697,5.0,5.0,5.0,0.736,2.573,0.291,2.879,2.632,1.141,19,0
+395,Mangaka Debut Monogatari - Akogare! Mangaka Ikusei Game!,2002,TDK Core,11,3.015,2.932,4.305,4.408,5.0,4.466,0.955,2.003,1.903,2.764,2.562,1.87,20,0
+396,Flushed Away,2006,Altron,12,3.015,3.172,4.697,5.0,5.0,5.0,0.885,2.382,0.397,2.86,2.7,1.077,17,0
+397,Yu Yu Hakusho — Ghost Files – Spirit Detective,2003,Sensory Sweep Studios & Screaming Games,11,3.022,3.376,4.697,5.0,5.0,5.0,1.486,1.352,0.322,2.744,2.419,1.842,22,0
+398,Advance Guardian Heroes,2004,Treasure,12,3.025,3.393,4.697,5.0,5.0,5.0,1.389,0.955,0.224,2.992,2.446,2.184,63,0
+399,Virtua Tennis,2002,Altron,12,3.026,3.138,4.697,5.0,5.0,5.0,0.942,2.398,0.283,3.033,2.479,1.314,21,0
+400,Mahou Sensei Negima! - Private Lesson 2 - Ojamashimasuu Parasite de Chuu,2006,Natsume,12,3.026,3.232,3.266,3.66,5.0,3.561,1.595,2.079,2.028,3.069,2.046,3.75,58,0
+401,Chobits - Atashi Dake no Hito,2002,Marvelous,12,3.039,3.205,3.87,3.68,5.0,4.274,1.392,2.438,1.556,3.029,2.345,2.644,30,0
+402,Justice League - Injustice For All,2002,Saffire,5,3.043,3.439,4.697,5.0,5.0,5.0,1.569,1.774,0.211,3.38,2.267,1.133,19,0
+403,Rocket Power - Zero Gravity Zone,2003,Altron,12,3.045,3.138,4.697,5.0,5.0,5.0,0.591,2.259,1.4,2.82,2.443,1.141,30,0
+404,Hamster Monogatari 2 GBA,2001,Yumenosuke Project,12,3.051,3.587,3.302,3.639,5.0,3.458,2.044,1.711,2.614,2.134,1.918,4.149,18,0
+405,SpongeBob's Atlantis SquarePantis,2007,Altron,12,3.051,3.209,4.697,5.0,5.0,5.0,1.743,2.072,0.327,2.887,2.375,1.255,15,0
+406,Hamster Monogatari Collection,2003,Yumenosuke Project,12,3.053,3.683,3.571,3.648,5.0,3.524,2.008,1.806,2.182,2.789,1.341,4.031,49,0
+407,Yumemi-chan no Naritai Series 3 - Watashi no Make Salon,2002,Ludic,6,3.057,2.858,4.395,4.412,5.0,4.481,1.691,1.974,1.792,2.781,2.328,1.911,16,0
+408,Konjiki no Gashbell!! - Yuujou no Zakeru Dream Tag Tournament,2005,Dimps,12,3.058,3.227,4.193,4.421,5.0,4.431,1.116,2.066,1.088,3.182,2.39,2.519,53,0
+409,Peter Pan - The Motion Picture Event,2003,Saffire,7,3.059,3.528,4.697,5.0,5.0,5.0,0.988,1.834,0.67,3.345,2.277,1.309,23,0
+410,Koinu to Issho - Aijou Monogatari + WanWan Puzzle,2003,Culture Brain,12,3.059,3.683,3.676,3.614,5.0,3.489,1.728,1.988,2.223,2.81,1.413,4.031,30,0
+411,ATV - Quad Power Racing,2002,Tantalus,5,3.062,3.416,4.697,5.0,5.0,5.0,1.079,1.881,0.351,3.258,2.836,1.164,15,0
+412,Kawaii Pet Game Gallery 2,2004,Culture Brain,12,3.064,3.683,3.737,3.664,5.0,3.599,1.513,1.83,2.177,2.884,1.533,4.079,41,0
+413,Britney's Dance Beat,2002,Art,6,3.065,3.191,4.247,4.385,5.0,4.57,1.41,1.534,2.47,2.816,2.259,1.829,59,0
+414,Pac-Man Pinball Advance,2005,Human Soft,9,3.072,3.175,4.697,5.0,5.0,5.0,1.175,3.091,1.743,1.647,2.336,0.933,24,0
+415,Gekitou Densetsu Pro Wrestling Noah - Dream Management,2003,GameVillage,12,3.073,3.473,4.365,4.437,3.012,4.234,1.389,2.402,1.617,2.891,2.398,3.582,31,0
+416,Aleck Bordon Adventure - Tower & Shaft Advance,2004,Nagi-P,12,3.074,3.172,4.697,5.0,5.0,5.0,1.396,2.695,0.424,2.847,2.454,1.133,29,0
+417,Twin Series 6 - Wan Nyan Idol Gakuen + Koinu to Issho Special,2004,Yumenosuke Project,12,3.075,3.683,3.752,3.682,5.0,3.442,1.963,2.058,2.185,2.824,1.16,4.074,32,0
+418,Hanabi Hyakkei Advance,2004,Aruze,4,3.079,3.191,3.849,3.736,5.0,3.867,1.392,3.378,1.583,3.455,2.615,1.801,30,0
+419,Boboboubo Boubobo - Bakutou Hajike Taisen,2004,Rokumendo,12,3.081,3.468,4.697,5.0,5.0,5.0,1.592,1.85,0.27,3.396,2.479,1.133,68,0
+420,Yu Yu Hakusho - Tournament Tactics,2004,Sensory Sweep,12,3.083,3.477,4.697,5.0,5.0,5.0,1.538,2.38,0.178,2.246,2.368,2.033,20,0
+421,Backyard Baseball,2002,Game Brains,2,3.084,3.439,4.697,5.0,5.0,5.0,2.362,1.427,0.158,2.971,2.528,1.345,8,0
+422,Yuurei Yashiki no Nijuuyon Jikan,2002,Global A,10,3.086,3.376,4.697,5.0,5.0,5.0,0.293,2.107,1.918,2.839,2.445,1.266,40,0
+423,Kirby - Nightmare in Dream Land [Hoshi no Kirby - Yume no Izumi Deluxe],2002,"Flagship, HAL Laboratory",12,3.087,3.426,4.697,5.0,5.0,5.0,0.296,2.911,0.415,2.252,2.353,2.603,40,0
+424,Sylvanian Families - Fashion Designer ni Naritai! - Kurumi-risu no Onnanoko,2004,Epoch,12,3.088,3.52,4.697,5.0,5.0,5.0,0.775,1.818,0.434,3.108,2.35,2.264,19,0
+425,Sega Rally Championship,2002,"Sega Rosso, Dice",12,3.088,3.376,4.697,5.0,5.0,5.0,1.572,2.365,0.384,2.891,2.467,1.215,56,0
+426,"Hanafuda, Trump, Mahjong - Depachika Wayouchuu",2002,Global A,12,3.089,3.376,4.697,5.0,5.0,5.0,0.662,1.964,1.681,2.933,2.396,1.266,43,0
+427,Demon Driver - Time to Burn Rubber!,2003,Ignition,12,3.09,3.683,4.697,5.0,5.0,5.0,1.402,1.782,0.505,3.065,2.595,1.266,28,0
+428,Strike Force Hydra,2003,Ignition,6,3.091,3.683,4.697,5.0,5.0,5.0,1.41,1.547,0.505,2.893,2.395,1.877,27,0
+429,Dr. Sudoku [Minna no Soft Series - Numpla Advance],2006,Success,6,3.093,3.227,4.243,4.446,5.0,4.11,1.506,2.851,1.189,3.057,2.132,2.265,50,0
+430,Oddworld - Munch's Oddysee,2003,Art,12,3.096,3.502,4.051,3.663,5.0,3.608,1.645,2.524,2.717,3.785,1.34,2.223,17,0
+431,Twin Series 7 - Twin Puzzle - Kisekae Wanko EX + Nyaa to Chuu no Rainbow Magic 2,2004,Yumenosuke Project,12,3.096,3.683,3.761,3.645,5.0,3.499,2.13,2.078,2.152,2.794,1.288,4.031,47,0
+432,Hamster Monogatari 3 GBA + Hamster Uranai,2002,Yumenosuke Project,12,3.097,3.647,3.32,3.629,5.0,3.457,2.01,1.857,2.712,2.009,2.218,4.212,20,0
+433,Fushigi no Kuni no Alice,2003,Global A,12,3.1,3.477,4.697,5.0,5.0,5.0,0.434,2.065,1.946,2.881,2.331,1.266,42,0
+434,"Amazing Virtual Sea Monkeys, The [Prototype]",2005,Elo,11,3.109,3.139,4.697,5.0,5.0,5.0,1.743,2.388,0.104,0.849,2.268,4.007,15,0
+435,Shin Megami Tensei,2003,Atlus,12,3.11,3.322,4.697,5.0,5.0,5.0,0.163,2.228,2.201,2.829,2.5,1.265,30,0
+436,Cinnamoroll - Koko ni Iru yo,2003,A.I,10,3.111,3.557,4.697,5.0,5.0,5.0,0.661,2.187,1.028,2.936,2.243,1.911,47,0
+437,TMNT [TMNT - Teenage Mutant Ninja Turtles],2007,Ubisoft Montreal,12,3.111,3.33,4.697,5.0,5.0,5.0,0.296,1.793,0.58,2.866,2.376,3.284,40,0
+438,Sylvanian Families - Yousei no Stick to Fushigi no Ki - Marron-inu no Onnanoko,2003,Epoch,12,3.111,3.52,4.697,5.0,5.0,5.0,0.775,2.125,0.565,3.019,2.376,2.147,19,0
+439,Star Wars Episode III - Revenge of the Sith,2005,Ubisoft Montreal,12,3.116,3.556,4.697,5.0,5.0,5.0,1.114,1.721,0.121,2.734,2.376,2.96,42,0
+440,Minami no Umi no Odyssey,2002,Global A,12,3.116,3.477,4.697,5.0,5.0,5.0,0.482,2.081,1.968,2.87,2.415,1.291,38,0
+441,"Wild Thornberrys Movie, The",2002,Human Soft,12,3.117,3.175,4.697,5.0,5.0,5.0,1.691,1.168,1.672,3.232,2.383,1.266,16,0
+442,Ace Combat Advance,2005,Human Soft,7,3.123,3.175,4.697,5.0,5.0,5.0,1.456,2.606,0.243,3.006,2.385,1.786,14,0
+443,ESPN Winter X-Games Snowboarding 2002 [ESPN Winter X-Games Snowboarding 2],2001,KCE Osaka,8,3.123,3.473,4.697,5.0,5.0,5.0,1.642,1.098,1.38,2.789,2.368,1.911,62,0
+444,"Hamster Monogatari 3EX, 4",2003,Yumenosuke Project,12,3.124,3.683,3.709,3.657,5.0,3.543,2.071,2.007,2.252,2.792,1.67,3.976,34,0
+445,Daisuki Teddy,2002,Future Creates,12,3.126,3.473,4.697,5.0,5.0,5.0,1.416,1.9,0.948,2.746,2.302,1.903,40,0
+446,Genseishin Justirisers - Souchaku! Chikyuu no Senshi-tachi,2004,"KCE Japan, Winkysoft",12,3.127,3.587,3.92,3.76,5.0,4.442,1.056,1.619,1.5,3.1,2.668,3.741,65,0
+447,Top Gun - Combat Zones,2004,Titus,11,3.129,3.458,4.697,5.0,5.0,5.0,1.743,1.58,0.2,3.085,2.37,2.285,15,0
+448,Pinball Tycoon - Trigger Finger Challenge,2003,Ignition,7,3.13,3.311,4.697,5.0,5.0,4.331,1.486,2.605,0.284,2.974,0.988,3.748,22,0
+449,LEGO Bionicle,2001,Saffire,8,3.136,3.376,4.697,5.0,5.0,5.0,1.456,3.334,0.366,2.834,2.299,1.133,45,0
+450,Kawaii Pet Game Gallery,2003,Culture Brain,12,3.136,3.683,3.77,3.677,5.0,3.867,1.467,2.19,2.148,2.824,1.87,4.002,28,0
+451,Sweet Cookie Pie,2001,Yumenosuke Project,12,3.139,3.587,3.819,3.695,5.0,3.942,1.848,1.847,2.314,2.831,1.698,3.944,20,0
+452,One Piece,2005,Dimps,12,3.143,3.51,4.697,5.0,5.0,5.0,1.538,1.148,0.979,3.232,2.402,2.063,53,0
+453,Lunar Legend,2002,"Game Arts, Studio Alex",12,3.143,3.139,4.697,5.0,5.0,5.0,1.387,1.571,2.263,3.149,2.46,0.912,32,0
+454,Dragon Ball Z - Supersonic Warriors [Dragon Ball Z - Bukuu Tougeki],2004,"Arc System Works, cavia",12,3.144,3.332,4.697,5.0,5.0,5.0,1.55,1.608,0.635,3.043,2.43,2.294,54,0
+455,Boxing Fever,2001,digital Fiction,9,3.145,3.528,4.697,5.0,5.0,5.0,1.398,2.523,0.351,3.228,2.577,1.293,37,0
+456,Open Season,2006,Ubisoft Montreal,12,3.146,3.556,4.697,5.0,5.0,5.0,0.235,1.943,0.664,2.833,2.634,3.045,33,0
+457,Hajime no Ippo - The Fighting!,2002,Treasure,12,3.147,3.618,4.697,5.0,5.0,5.0,0.882,1.196,0.104,2.985,2.434,3.697,42,0
+458,Kong - The 8th Wonder of the World [King Kong - The Official Game of the Movie],2005,Ubisoft Montreal,12,3.147,3.556,4.697,5.0,5.0,5.0,1.333,2.303,0.648,2.926,2.389,1.763,51,0
+459,Cinnamon Game Series 3 - Fuwafuwa Daibouken,2005,Rocket Company,8,3.147,3.171,3.288,3.634,5.0,3.23,0.276,3.394,3.782,3.562,1.868,3.413,27,0
+460,Wario Land 4 [Wario Land Advance - Yooki no Otakara],2001,Nintendo RD1,12,3.15,3.118,4.452,4.437,5.0,4.448,2.68,2.19,1.986,2.95,1.547,1.843,175,0
+461,Zoids Saga - Fuzors,2004,Amedio,12,3.151,3.52,4.697,5.0,5.0,5.0,1.538,1.584,0.38,3.046,2.468,2.428,20,0
+462,Aka-chan Doubutsuen,2004,TDK Core,10,3.151,3.241,4.697,5.0,5.0,5.0,0.957,1.611,2.036,2.774,2.425,1.922,19,0
+463,Lode Runner,2003,Success,12,3.152,3.237,4.259,4.405,5.0,4.239,1.421,1.812,1.59,3.357,2.57,2.783,26,0
+464,Wagamama Fairy Mirumo de Pon! - Taisen Mahou-dama,2003,"KCE Studios, Jupiter, Future Creates",12,3.154,3.376,4.697,5.0,5.0,5.0,1.538,1.871,1.913,2.858,2.312,1.132,53,0
+465,Jurassic Park Institute Tour - Dinosaur Rescue,2003,Rocket Company,8,3.157,3.612,4.37,4.437,5.0,3.968,1.392,2.086,1.136,3.266,1.925,3.54,30,0
+466,Super Real Mahjong - Dousoukai,2004,Seta,12,3.159,3.332,4.697,5.0,5.0,5.0,1.43,2.053,0.828,2.97,2.41,2.027,42,0
+467,Duel Masters 3,2004,A.I,12,3.162,3.282,4.697,5.0,5.0,5.0,1.392,1.989,0.623,3.134,2.42,2.246,30,0
+468,"Berenstain Bears and the Spooky Old Tree, The",2005,Program-Ace,7,3.164,3.376,4.292,4.404,5.0,4.395,1.743,3.235,1.939,3.07,2.036,1.315,15,0
+469,Nobunaga Ibun,2002,Global A,12,3.165,3.477,4.697,5.0,5.0,5.0,1.327,1.788,1.97,2.846,2.429,1.275,27,0
+470,Ultra Keibitai - Monster Attack,2004,Rocket Company,12,3.165,3.332,4.697,5.0,5.0,5.0,1.398,2.134,0.483,2.804,2.354,2.611,37,0
+471,Shin Megami Tensei II,2003,Atlus,12,3.165,3.322,4.697,5.0,5.0,5.0,0.732,2.114,2.185,2.904,2.546,1.316,21,0
+472,Altered Beast - Guardian of the Realms,2002,3d6,12,3.165,3.587,4.697,5.0,5.0,5.0,1.31,1.132,1.5,2.857,2.366,2.367,45,0
+473,Smashing Drive,2004,Raylight,6,3.17,3.509,4.697,5.0,5.0,5.0,1.475,2.18,1.253,2.751,2.327,1.68,47,0
+474,Doubutsu-jima no Chobigurumi 2 - Tama-chan Monogatari,2004,Rocket Company,12,3.172,3.171,3.366,3.632,5.0,3.286,0.412,3.411,3.783,3.622,1.773,3.44,35,0
+475,Tales of the World - Narikiri Dungeon 3,2005,Alfa System,12,3.172,3.458,4.142,3.771,2.235,4.321,1.843,3.335,1.469,3.181,2.662,4.48,82,0
+476,Mega Man Battle Chip Challenge [Rockman EXE Battle Chip GP],2003,Inti Creates,12,3.173,3.52,4.697,5.0,5.0,5.0,1.691,1.973,0.306,3.231,2.444,2.036,16,0
+477,Naruto - Konoha Senki,2003,Tomy,12,3.176,3.52,4.697,5.0,5.0,5.0,1.486,2.348,0.394,3.073,2.371,2.044,22,0
+478,Toy Robo Force,2001,Global A,12,3.176,3.376,4.697,5.0,5.0,5.0,1.48,1.945,1.832,2.898,2.446,1.266,53,0
+479,Boboboubo Boubobo - Ougi 87.5 Bakuretsu Hanage Shinken,2002,Rokumendo,12,3.179,3.473,4.697,5.0,5.0,5.0,1.416,2.004,1.184,2.937,2.345,1.911,40,0
+480,Shining Soul,2002,"Nextech, Grasshopper Manufacture",12,3.182,2.858,4.379,4.364,5.0,3.748,2.027,1.992,1.81,2.981,1.688,4.154,11,0
+481,Gachinko Pro Yakyuu,2002,Now Production,12,3.183,3.375,4.215,4.373,5.0,4.024,1.403,3.201,1.472,2.129,2.069,3.748,38,0
+482,Bratz - Rock Angelz,2005,Altron,12,3.185,3.172,4.697,5.0,5.0,5.0,1.116,2.888,1.432,3.006,2.462,1.266,19,0
+483,World Championship Poker,2004,Sensory Sweep,5,3.187,3.477,4.697,5.0,5.0,5.0,1.411,3.259,0.71,2.761,2.306,1.436,19,0
+484,Prince of Persia - The Sands of Time,2003,Ubisoft Montreal,12,3.195,3.556,4.697,5.0,5.0,5.0,1.277,1.871,0.458,2.849,2.407,3.03,30,0
+485,Atlantis - The Lost Empire,2001,3d6,7,3.196,3.587,4.697,5.0,5.0,5.0,1.278,1.544,1.656,2.642,2.244,2.51,29,0
+486,Splinter Cell - Pandora Tomorrow,2004,Ubisoft,12,3.196,3.556,4.697,5.0,5.0,5.0,1.55,2.355,0.2,2.892,2.397,2.513,54,0
+487,Street Jam Basketball,2004,ProGraph Research,12,3.198,3.455,4.697,5.0,5.0,5.0,1.817,3.238,1.504,1.81,2.477,1.185,77,0
+488,Advance Wars,2001,Intelligent Systems,12,3.203,3.502,4.697,5.0,5.0,5.0,1.28,2.713,0.325,3.12,2.311,2.29,69,0
+489,Koukou Juken Advance Series - Eigo Koubun-hen 26 Units Shuuroku,2001,NdCUBE,4,3.211,3.561,4.697,5.0,5.0,5.0,0.917,2.284,0.95,3.168,2.605,2.135,17,0
+490,Around the World in 80 Days,2004,Saffire,5,3.213,3.528,4.697,5.0,5.0,5.0,1.486,2.05,1.908,3.311,2.384,0.975,22,0
+491,Wagamama Fairy Mirumo de Pon! - Dokidoki Memorial Panic,2005,Konami,12,3.215,3.171,3.599,3.704,5.0,4.252,1.402,3.183,1.649,3.014,2.458,3.936,28,0
+492,Disney's Party [Mickey to Pocket Resort],2003,Jupiter,12,3.215,3.246,4.697,5.0,5.0,5.0,1.416,2.212,2.098,2.951,2.392,1.359,40,0
+493,Daisenryaku,2001,SystemSoft Alpha,8,3.216,3.175,4.697,5.0,5.0,5.0,1.421,3.837,1.721,1.665,2.595,1.266,26,0
+494,Mario Golf - Advance Tour [Mario Golf - GBA Tour],2004,Camelot,12,3.217,3.417,4.697,5.0,5.0,5.0,0.738,1.914,0.872,3.065,2.75,2.931,23,0
+495,Fire Emblem - The Sacred Stones [Fire Emblem - Seima no Kouseki],2004,Intelligent Systems,12,3.22,3.377,4.697,5.0,5.0,5.0,0.964,2.196,1.481,3.039,2.504,2.165,63,0
+496,Metal Slug Advance,2004,Noise Factory,12,3.221,3.335,4.697,5.0,5.0,5.0,1.666,1.545,1.028,3.199,2.496,2.469,64,0
+497,Bakuten Shoot Beyblade 2002 - Ikuze! Gekitou! Chou Jiryoku Battle!,2002,A.I,12,3.224,3.205,4.697,5.0,5.0,5.0,1.679,2.273,1.36,2.916,2.338,1.996,41,0
+498,Fire Emblem [Fire Emblem - Rekka no Ken],2003,Intelligent Systems,12,3.224,3.377,4.697,5.0,5.0,5.0,0.741,2.182,1.607,3.018,2.449,2.398,55,0
+499,Animal Mania - Doki Doki Aishou Check,2002,Jupiter,12,3.226,3.311,4.185,4.364,5.0,3.894,1.391,3.672,1.612,2.827,1.352,3.879,35,0
+500,"Paperboy, Rampage",2005,"Atari Games, Bally Midway",2,3.227,3.393,4.697,5.0,5.0,5.0,2.689,2.164,0.096,2.651,2.488,2.319,6,0
+501,Petz - Vet [Himawari Doubutsu Byouin - Pet no Oishasan Ikusei Game],2004,TDK Core,12,3.231,3.241,4.697,5.0,5.0,5.0,1.958,1.692,1.994,2.61,2.393,1.95,28,0
+502,Batman - Rise of Sin Tzu,2003,Ubisoft,12,3.232,3.556,4.697,5.0,5.0,5.0,1.654,2.52,0.276,3.004,2.483,2.36,63,0
+503,Bakuten Shoot Beyblade - Gekitou! Saikyou Blade,2001,A.I,12,3.234,3.205,4.697,5.0,5.0,5.0,1.833,2.323,1.408,2.92,2.332,1.855,40,0
+504,Koukou Juken Advance Series - Eijukugo-hen 650 Phrases Shuuroku,2001,NdCUBE,2,3.245,3.561,4.697,5.0,5.0,5.0,1.484,2.077,0.8,3.382,2.51,2.188,11,0
+505,"Revenge of Shinobi, The",2002,3d6,12,3.247,3.587,4.697,5.0,5.0,5.0,1.162,2.24,2.558,3.068,2.359,1.05,26,0
+506,SpongeBob SquarePants - SuperSponge,2001,Climax Group,12,3.248,3.272,4.697,5.0,5.0,5.0,1.771,3.445,0.339,2.234,2.356,2.61,73,0
+507,Minna no Soft Series - Hyokkori Hyoutanjima - Don Gabacho Daikatsuyaku no Maki,2003,MTO,12,3.248,3.466,4.697,5.0,5.0,5.0,0.955,2.162,0.112,3.032,2.431,3.879,20,0
+508,Kidou Senshi Gundam Seed - Tomo to Kimi to Koko de.,2004,Denyu-Sha,12,3.25,3.51,4.697,5.0,5.0,5.0,1.55,2.301,0.923,3.079,2.493,2.202,54,0
+509,Dancing Sword - Senkou,2003,MTO,12,3.252,3.458,4.697,5.0,5.0,5.0,1.421,1.631,1.565,2.957,2.446,2.592,26,0
+510,Mega Man Zero 3 [Rockman Zero 3],2004,Inti Creates,12,3.255,3.466,4.697,5.0,5.0,5.0,0.53,2.287,1.253,2.819,2.401,3.352,42,0
+511,Koukou Juken Advance Series - Eitango-hen 2000 Words Shuuroku,2001,NdCUBE,4,3.256,3.561,4.697,5.0,5.0,5.0,1.026,2.748,0.435,3.403,2.706,2.245,16,0
+512,"Cheetah Girls, The",2006,Gorilla Systems,12,3.259,3.478,4.697,5.0,5.0,5.0,1.068,2.307,1.163,1.675,2.625,3.834,62,0
+513,Doki Doki Cooking Series 1 - Komugi-chan no Happy Cake,2002,MTO,12,3.26,3.466,4.697,5.0,5.0,5.0,0.343,1.912,0.917,3.235,2.408,3.879,28,0
+514,Wan Nyan Doubutsu Byouin - Doubutsu no Oishasan Ikusei Game,2003,TDK Core,12,3.261,3.241,4.697,5.0,5.0,5.0,1.959,1.713,2.074,2.673,2.403,2.11,27,0
+515,Hagane no Renkinjutsushi - Meisou no Rondo,2004,Tom Create,12,3.263,3.557,4.697,5.0,5.0,5.0,1.846,2.177,0.652,3.009,2.499,2.452,47,0
+516,Bakuten Shoot Beyblade 2002 - Gekisen! Team Battle!! Seiryuu no Shou Takao-hen,2002,A.I,12,3.263,3.205,4.697,5.0,5.0,5.0,1.777,2.378,1.243,3.09,2.439,2.061,35,0
+517,Pikapika Nurse Monogatari - Nurse Ikusei Game,2003,TDK Core,8,3.265,3.241,4.697,5.0,5.0,5.0,1.925,1.911,1.83,2.794,2.458,2.057,15,0
+518,Mario Pinball Land [Super Mario Ball],2004,Fuse,12,3.266,3.587,4.697,5.0,5.0,5.0,1.495,2.076,0.134,2.82,2.392,3.725,49,0
+519,Fire Emblem - Fuuin no Tsurugi,2002,Intelligent Systems,12,3.267,3.377,4.697,5.0,5.0,5.0,1.387,2.456,1.654,2.971,2.454,1.936,33,0
+520,Kirby & The Amazing Mirror [Hoshi no Kirby - Kagami no Daimeikyuu],2004,"Flagship, HAL Laboratory",12,3.269,3.52,4.697,5.0,5.0,5.0,1.011,2.75,0.943,3.23,2.261,2.55,61,0
+521,Combat Choro Q - Advance Daisakusen,2002,Access,12,3.27,3.683,4.697,5.0,5.0,5.0,0.797,1.808,0.894,3.06,2.385,3.642,28,0
+522,SD Gundam G Generation Advance,2003,Vanguard Works,12,3.272,3.557,4.697,5.0,5.0,5.0,1.63,2.094,0.945,3.05,2.393,2.625,61,0
+523,Puzzle & Tantei Collection,2003,Yumenosuke Project,12,3.274,3.647,4.213,4.429,5.0,4.133,1.705,2.08,2.135,2.811,1.701,4.165,27,0
+524,Slot! Pro 2 Advance - Go Go Juggler & New Tairyou,2002,Telenet Japan,12,3.275,3.528,4.697,5.0,5.0,5.0,1.942,1.697,1.729,3.082,2.532,1.816,12,0
+525,Sanrio Puroland - All Characters,2003,Zero One,12,3.275,3.466,4.697,5.0,5.0,5.0,1.402,2.647,0.07,2.594,2.27,3.879,28,0
+526,Sylvanian Families 4 - Meguru Kisetsu no Tapestry,2002,Epoch,12,3.275,3.032,4.283,4.365,5.0,4.339,1.51,3.384,2.207,3.056,2.474,2.378,21,0
+527,Kurohige no Golf Shiyouyo,2002,Inti Creates,12,3.278,3.41,4.697,5.0,5.0,5.0,1.743,3.154,1.214,3.16,2.341,1.334,15,0
+528,Hagane no Renkinjutsushi - Omoide no Sonata,2004,Tom Create,12,3.28,3.557,4.697,5.0,5.0,5.0,1.691,2.33,0.63,3.117,2.494,2.566,50,0
+529,Slot! Pro Advance - Takarabune & Ooedo Sakura Fubuki 2,2001,Telenet Japan,11,3.28,3.477,4.697,5.0,5.0,5.0,1.51,3.259,1.503,3.126,2.578,0.933,21,0
+530,Mario Tennis - Power Tour [Mario Tennis Advance] [Mario Power Tennis],2005,Camelot,12,3.282,3.417,4.697,5.0,5.0,5.0,0.955,2.18,0.908,3.057,2.842,3.044,20,0
+531,Kurohige no Kurutto Jintori,2002,Happy-Smile,12,3.285,3.308,4.697,5.0,5.0,5.0,1.456,2.576,1.71,2.945,2.337,2.105,45,0
+532,Lilo & Stitch 2 - Haemsterviel Havoc [Lilo and Stitch] [Lilo and Stitch 2],2004,Climax Group,9,3.287,3.587,4.697,5.0,5.0,5.0,2.018,2.284,0.612,1.852,2.377,3.732,9,0
+533,Brick Em' All [Simple 2960 Tomodachi Series Vol. 2 - The Block Kuzushi],2003,Access,6,3.288,3.683,4.697,5.0,5.0,5.0,1.679,1.575,0.49,2.985,2.368,3.689,13,0
+534,Monster Rancher Advance 2 [Monster Farm Advance 2],2002,"Tecmo, Graphic Research",12,3.288,3.458,4.697,5.0,5.0,5.0,1.41,1.997,1.697,2.957,2.402,2.549,27,0
+535,Disney Princess,2003,Art,12,3.29,3.502,4.697,5.0,5.0,5.0,0.367,1.87,2.616,3.09,2.398,2.645,30,0
+536,"Lord of the Rings, The - The Fellowship of the Ring",2002,Pocket Studios,12,3.291,3.557,4.697,5.0,5.0,5.0,1.321,1.776,1.231,2.859,2.587,3.172,17,0
+537,Elf - The Movie,2004,Jolliford Management,12,3.292,3.175,4.697,5.0,5.0,5.0,1.802,3.889,1.121,2.847,2.405,1.274,14,0
+538,Defender of the Crown,2002,Cinemaware,7,3.292,3.683,4.697,5.0,5.0,5.0,1.916,1.892,1.413,3.178,2.581,1.854,10,0
+539,Space Channel 5 - Ulula's Cosmic Attack,2003,Art,12,3.293,3.548,4.697,5.0,5.0,5.0,0.881,2.307,2.241,2.957,2.361,2.226,49,0
+540,NFL Blitz 20-02,2001,OutLook,4,3.293,3.393,4.697,5.0,5.0,5.0,1.448,3.683,0.674,2.895,2.695,1.736,24,0
+541,Tomb Raider - Legend,2006,Human Soft,12,3.295,3.175,4.697,5.0,5.0,5.0,1.486,2.708,2.638,3.115,2.353,1.071,22,0
+542,Backyard Baseball 2006,2005,Game Brains,3,3.295,3.683,4.697,5.0,5.0,5.0,1.402,1.855,0.565,3.247,2.374,3.422,28,0
+543,NHL 2002,2002,Budcat Creations,5,3.296,3.376,4.697,5.0,5.0,5.0,2.905,2.938,1.453,2.431,2.369,1.085,5,0
+544,Crayon Shin-chan - Densetsu wo Yobu Omake no Miyako Shockgaan! [Shin chan contra los Munecos de Shock Gahn],2006,Inti Creates,12,3.296,3.466,4.697,5.0,5.0,5.0,1.191,1.763,1.098,2.938,2.361,3.748,46,0
+545,Oshare Princess 2 + Doubutsu Kyaranabi Uranai,2002,Yumenosuke Project,12,3.297,3.647,4.187,4.401,5.0,4.152,1.686,2.359,2.355,2.831,1.805,3.845,21,0
+546,Love Hina Advance - Shukufuku no Kane wa Harukana,2001,Marvelous,12,3.303,3.557,4.697,5.0,5.0,5.0,1.41,2.561,1.665,2.966,2.386,2.086,27,0
+547,Sangokushi Eiketsuden,2005,Koei,12,3.304,3.683,4.697,5.0,5.0,5.0,1.256,2.412,1.199,2.875,2.431,2.787,50,0
+548,"Matchbox Missions - Air, Land and Sea Rescue",2006,Gravity-I,7,3.304,3.557,4.697,5.0,5.0,5.0,1.128,2.298,0.104,3.293,2.398,3.867,29,0
+549,Super Dodge Ball Advance [Bakunetsu Dodge Ball Fighters],2001,Million,10,3.306,3.308,4.697,5.0,5.0,5.0,1.398,2.434,1.561,3.282,2.498,2.184,37,0
+550,Ojarumaru - Gekkou Machi Sanpo de Ojaru,2003,MTO,12,3.306,3.466,4.697,5.0,5.0,5.0,1.399,2.166,0.07,3.189,2.499,3.879,15,0
+551,Tomato Adventure,2002,"Graphic Research, AlphaDream",12,3.307,3.426,4.697,5.0,5.0,5.0,1.41,2.063,1.934,2.963,2.362,2.518,27,0
+552,Alloy (Demo),2006,Black Hammer Game,3,3.307,3.456,4.697,5.0,5.0,5.0,1.51,3.224,0.269,1.933,2.535,3.748,21,0
+553,Thunderbirds,2004,Saffire,4,3.311,3.528,4.697,5.0,5.0,5.0,1.41,3.74,1.953,2.622,2.335,1.133,27,0
+554,Mezase! Koushien,2005,Aya Works,12,3.311,3.466,4.697,5.0,5.0,5.0,1.802,1.772,0.178,3.383,2.258,3.867,14,0
+555,Lizzie McGuire 3 - Homecoming Havoc,2005,Climax,12,3.314,3.647,4.697,5.0,5.0,5.0,1.486,1.653,0.929,2.99,2.287,3.766,22,0
+556,"King of Fighters EX2, The - Howling Blood",2003,Sun-Tec,12,3.316,3.308,4.697,5.0,5.0,5.0,1.666,2.465,1.307,2.921,2.603,2.512,64,0
+557,Shin Megami Tensei Devil Children - Koori no Sho,2003,Multimedia Intelligence Transfer,12,3.316,3.332,4.697,5.0,5.0,5.0,1.123,2.18,2.135,2.96,2.479,2.572,23,0
+558,"Barbie Diaries, The - High School Mystery",2006,Gorilla Systems,8,3.317,3.33,4.697,5.0,5.0,5.0,1.586,1.933,0.836,2.96,2.391,3.751,91,0
+559,Fantastic Maerchen - Cake-ya-san Monogatari + Doubutsu Chara Navi Uranai Kosei Shinrigaku,2002,Yumenosuke Project,12,3.319,3.587,4.198,4.406,5.0,4.177,2.155,1.961,2.313,2.832,1.717,4.158,21,0
+560,Whistle! - Dai-37-kai Tokyo-to Chuugakkou Sougou Taiiku Soccer Taikai,2003,"KCE Japan, Intense",12,3.32,3.683,4.697,5.0,5.0,5.0,1.561,2.224,0.048,3.123,2.433,3.748,55,0
+561,Oshare Princess,2002,Yumenosuke Project,12,3.32,3.587,4.204,4.422,5.0,4.198,2.044,2.079,2.321,2.87,1.667,4.125,18,0
+562,Chesty to Meigurumi-tachi no Mahou no Bouken - Kisekko Gurumi,2003,Future Creates,12,3.32,3.51,4.697,5.0,5.0,5.0,1.438,2.333,1.978,2.893,2.474,2.2,43,0
+563,Rayman 3,2003,Ubisoft Montreal,12,3.321,3.556,4.697,5.0,5.0,5.0,0.982,2.008,1.645,2.85,2.366,3.423,34,0
+564,Winning Post,2001,Koei,12,3.321,3.458,4.469,4.415,5.0,4.488,1.605,2.669,2.457,2.801,2.51,2.656,18,0
+565,Monster Maker 4 - Flash Card,2002,Success,12,3.322,3.477,4.697,5.0,5.0,5.0,1.43,2.005,1.937,2.913,2.434,2.647,42,0
+566,Lilliput Oukoku - Lillimoni to Issho Puni!,2004,Alpha Unit,12,3.323,3.478,4.697,5.0,5.0,5.0,0.631,1.582,1.931,2.943,2.426,3.861,32,0
+567,Animal Yokochou - Doki Doki Shinkyuu Shiken! no Maki,2006,Konami,12,3.329,3.557,4.697,5.0,5.0,5.0,1.806,2.244,0.8,3.075,2.54,2.895,76,0
+568,Strawberry Shortcake - Sweet Dreams,2006,Gorilla Systems,5,3.329,3.364,4.697,5.0,5.0,5.0,0.565,2.196,1.175,2.941,2.414,4.273,26,0
+569,Shin-chan - Aventura en Cineland [Crayon Shin-chan - Arashi wo Yobu Cinema-Land no Daibouken!],2004,Inti Creates,12,3.33,3.466,4.697,5.0,5.0,5.0,1.023,2.09,1.397,2.985,2.328,3.644,66,0
+570,Higanbana,2002,Athena,12,3.331,3.557,4.697,5.0,5.0,5.0,1.41,2.629,1.728,2.813,2.482,2.326,27,0
+571,Boukyaku no Senritsu,2004,Alpha Unit,12,3.331,3.478,4.697,5.0,5.0,5.0,0.351,1.849,1.982,2.946,2.541,3.801,29,0
+572,Hot Wheels - Velocity X,2002,Saffire,8,3.335,3.528,4.697,5.0,5.0,5.0,1.736,3.488,1.767,2.961,2.373,1.133,70,0
+573,Snap Kid's,2002,Game Kids,12,3.336,3.154,4.697,5.0,5.0,5.0,1.456,2.311,1.996,2.888,2.531,2.663,45,0
+574,Broken Sword - The Shadow of the Templars,2002,Revolution,12,3.339,3.618,4.697,5.0,5.0,5.0,1.691,2.454,2.064,3.439,2.334,1.427,16,0
+575,Mugenborg,2003,KCE Tokyo,12,3.34,3.175,4.697,5.0,5.0,5.0,1.41,2.248,1.739,3.053,2.438,2.975,27,0
+576,Taiketsu! Ultra Hero,2004,Jorudan,7,3.34,3.427,4.697,5.0,5.0,5.0,1.396,2.366,0.692,2.803,2.466,3.898,29,0
+577,Atomic Betty,2005,Big Blue Bubble,12,3.342,3.121,4.697,5.0,5.0,5.0,1.569,3.928,1.324,2.636,2.588,1.901,19,0
+578,"Little Mermaid, The - Magic in Two Kingdoms",2006,Gorilla Systems,9,3.347,3.427,4.697,5.0,5.0,5.0,0.535,2.035,1.75,2.933,2.466,3.975,39,0
+579,Ballistic - Ecks vs. Sever [Ecks vs Sever II - Ballistic],2002,Crawfish,5,3.348,3.683,4.697,5.0,5.0,5.0,1.478,2.069,0.351,3.185,2.434,3.936,17,0
+580,BB Ball,2004,Micott & Basara,12,3.348,3.477,4.697,5.0,5.0,5.0,1.569,3.48,1.927,2.949,2.283,1.45,19,0
+581,Inukko Club - Fukumaru no Daibouken,2002,Jorudan,11,3.349,3.466,4.697,5.0,5.0,5.0,1.083,2.092,0.399,3.14,2.698,4.268,19,0
+582,Peter Pan - Return to Neverland,2002,Crawfish,12,3.351,3.473,4.697,5.0,5.0,5.0,1.287,1.73,0.694,3.139,2.426,4.41,18,0
+583,Wizardry Summoner,2001,Fupac,12,3.352,3.612,4.697,5.0,5.0,5.0,1.691,1.682,1.239,2.789,2.485,3.672,16,0
+584,Golden Sun - The Lost Age [Ougon no Taiyou - Ushinawareshi Jidai],2002,Camelot,12,3.353,3.706,4.697,5.0,5.0,5.0,1.007,2.132,0.93,2.927,2.819,3.668,24,0
+585,Kim Possible - Revenge of Monkey Fist [Kim Possible],2002,Digital Eclipse,12,3.355,3.138,4.697,5.0,5.0,5.0,0.683,2.043,1.618,3.002,2.313,4.406,51,0
+586,Kingdom Hearts - Chain of Memories,2004,Jupiter,11,3.356,3.458,4.697,5.0,5.0,5.0,1.829,2.756,0.815,3.076,2.339,2.948,78,0
+587,Dual Blades,2002,Vivid Image,11,3.359,3.138,4.697,5.0,5.0,5.0,1.486,1.438,2.507,2.812,2.465,3.403,22,0
+588,Mega Man Zero 2 [Rockman Zero 2],2003,Inti Creates,12,3.361,3.466,4.697,5.0,5.0,5.0,0.835,2.466,1.713,2.867,2.398,3.525,43,0
+589,Mega Man Zero [Rockman Zero],2002,Inti Creates,12,3.361,3.466,4.697,5.0,5.0,5.0,0.933,1.987,2.217,2.966,2.347,3.356,30,0
+590,Deal or No Deal,2007,Gravity-I,12,3.361,3.683,4.697,5.0,5.0,5.0,2.075,2.063,0.827,3.125,2.514,2.985,101,0
+591,Doki Doki Cooking Series 2 - Gourmet Kitchen - Suteki na Obentou,2003,Avit-Niigata,12,3.361,3.466,4.697,5.0,5.0,5.0,1.51,2.649,0.177,3.181,2.412,3.879,21,0
+592,Splinter Cell,2003,Ubisoft Montreal,12,3.362,3.556,4.697,5.0,5.0,5.0,1.34,2.344,2.363,2.92,2.409,2.351,41,0
+593,F24 - Stealth Fighter,2007,Skyworks,3,3.363,3.557,4.697,5.0,5.0,5.0,1.396,1.894,0.999,3.108,2.316,4.024,29,0
+594,Sister Princess Re Pure,2003,Marvelous,12,3.364,3.557,4.697,5.0,5.0,5.0,1.322,3.144,1.785,2.904,2.245,2.354,39,0
+595,Prehistorik Man,2001,Titus,12,3.365,3.458,4.697,5.0,5.0,5.0,1.391,2.458,1.229,3.112,2.296,3.374,35,0
+596,Bleach Advance - Kurenai ni Somaru Soul Society,2005,Alpha Unit,12,3.366,3.575,4.697,5.0,5.0,5.0,1.398,2.029,1.641,2.935,2.619,3.128,37,0
+597,"Morning Adventure, The - Mañanitos Bollycao",2003,Bit Managers,3,3.366,3.226,4.697,5.0,5.0,5.0,1.605,2.427,1.372,3.323,2.451,2.922,18,0
+598,Dragon Drive - World D Break,2003,Zero One,12,3.367,3.466,4.697,5.0,5.0,5.0,1.389,2.817,0.2,3.277,2.535,3.654,31,0
+599,Kao the Kangaroo,2001,Titus,12,3.369,3.322,4.697,5.0,5.0,5.0,1.691,2.131,1.531,2.414,2.333,3.936,16,0
+600,Sabrina the Teenage Witch - Potion Commotion,2002,Ubisoft Montreal,12,3.369,3.556,4.697,5.0,5.0,5.0,1.175,2.338,1.688,3.14,2.451,3.012,24,0
+601,Card Captor Sakura - Sakura Card-hen - Sakura to Card to Otomodachi,2004,MTO,12,3.37,3.683,4.697,5.0,5.0,5.0,0.663,1.879,2.555,2.819,2.35,3.422,25,0
+602,"Marble Madness, Klax",2005,Atari Games,7,3.371,3.483,4.697,5.0,5.0,5.0,2.362,1.301,1.745,2.986,2.454,3.056,8,0
+603,Tantei Jinguuji Saburou - Shiroi Kage no Shoujo,2005,WorkJam,12,3.372,3.598,4.432,4.924,5.0,4.595,1.475,3.316,2.111,2.791,2.359,2.49,47,0
+604,Sangokushi Koumeiden,2005,Koei,12,3.374,3.683,4.697,5.0,5.0,5.0,1.376,2.495,1.296,3.009,2.674,2.885,57,0
+605,Ecks vs. Sever,2001,Crawfish,5,3.381,3.587,4.697,5.0,5.0,5.0,0.785,2.661,0.86,3.277,2.487,3.836,24,0
+606,Oshaberi Inko Club,2002,Alpha Unit,10,3.382,3.683,4.697,5.0,5.0,5.0,1.159,2.012,1.609,2.906,2.295,3.836,28,0
+607,Kerplunk! + Toss Across + Tip It,2007,Gravity-I,7,3.382,3.683,4.697,5.0,5.0,5.0,1.69,2.743,0.109,3.051,2.34,3.891,24,0
+608,Castlevania - Circle of the Moon [Akumajou Dracula - Circle of the Moon] [Castlevania],2001,KCE Kobe,12,3.386,3.528,4.697,5.0,5.0,5.0,1.76,2.692,1.158,2.976,2.455,2.984,72,0
+609,Stadium Games,2003,Ignition,10,3.387,3.51,4.697,5.0,5.0,5.0,2.689,3.611,0.729,3.249,2.508,1.266,6,0
+610,Droopy's Tennis Open,2002,Bit Managers,5,3.387,3.154,4.697,5.0,5.0,5.0,0.959,3.155,1.604,3.13,2.422,3.141,17,0
+611,Hello Kitty Collection - Miracle Fashion Maker,2001,Access,12,3.39,3.557,4.697,5.0,5.0,5.0,0.916,3.067,0.761,3.293,2.354,3.645,28,0
+612,"Proud Family, The",2005,Gorilla Systems,9,3.39,3.427,4.697,5.0,5.0,5.0,0.696,2.164,1.701,3.019,2.379,4.212,54,0
+613,Samsara Naga 1x2,2001,Groove Box Japan,12,3.392,3.647,4.42,4.407,5.0,4.278,2.124,1.983,2.188,2.986,2.647,3.63,10,0
+614,Nakayoshi Pet Advance Series 1 - Kawaii Hamster,2001,MTO,10,3.393,3.466,4.697,5.0,5.0,5.0,1.546,2.692,0.702,3.012,2.334,3.879,16,0
+615,Strawberry Shortcake - Ice Cream Island Riding Camp,2006,Gorilla Systems,10,3.393,3.295,4.697,5.0,5.0,5.0,0.587,2.54,1.101,2.947,2.504,4.657,47,0
+616,Yu-Gi-Oh! Destiny Board Traveler [Yu-Gi-Oh! - Sugoroku no Sugoroku],2004,KCE Japan,12,3.394,3.587,4.697,5.0,5.0,5.0,2.085,2.252,0.588,2.951,2.32,3.851,102,0
+617,Mega Man Zero 4 [Rockman Zero 4],2005,Inti Creates,12,3.395,3.466,4.697,5.0,5.0,5.0,2.025,2.176,1.443,2.931,2.376,3.234,108,0
+618,Dogz [Kawaii Koinu Wonderful],2004,MTO,12,3.395,3.515,4.697,5.0,5.0,5.0,1.055,1.549,2.466,3.021,2.513,3.533,15,0
+619,Car Battler Joe [Gekitou! Car Battler Go!!],2001,Ancient,12,3.395,3.246,4.697,5.0,5.0,5.0,1.701,2.784,2.505,2.819,2.28,2.317,67,0
+620,Spy Kids 3-D - Game Over,2003,Digital Eclipse,6,3.395,3.364,4.697,5.0,5.0,5.0,1.092,2.51,1.703,2.865,2.336,3.782,57,0
+621,Van Helsing,2004,Saffire,5,3.396,3.528,4.697,5.0,5.0,5.0,1.691,4.075,2.068,2.533,2.627,1.133,16,0
+622,"Fairly OddParents!, The - Clash with the Anti-World",2005,Razorback,9,3.4,3.683,4.697,5.0,5.0,5.0,1.942,3.262,1.006,3.018,2.375,2.417,12,0
+623,Yu-Gi-Oh! - The Sacred Cards [Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu],2002,KCE Japan,12,3.401,3.683,4.697,5.0,5.0,5.0,0.451,3.153,1.408,2.843,2.25,3.928,44,0
+624,Tokyo Majin Gakuen - Fuju Houroku,2004,"Shout! Designworks, Happy-Smile",12,3.406,3.477,4.697,5.0,5.0,5.0,1.806,2.66,2.052,2.981,2.399,2.399,76,0
+625,Mar Heaven - Knockin' on Heaven's Door,2005,Alpha Unit,12,3.407,3.332,4.697,5.0,5.0,5.0,1.178,2.318,3.031,3.433,2.435,2.053,33,0
+626,Tarzan - Return to the Jungle,2002,Digital Eclipse,8,3.411,3.364,4.697,5.0,5.0,5.0,1.29,2.95,1.457,2.883,2.419,3.457,60,0
+627,Spy Hunter,2002,Midway,5,3.412,3.456,4.697,5.0,5.0,5.0,1.389,3.049,2.041,2.794,2.585,2.518,31,0
+628,Inspector Gadget Racing,2003,Bit Managers,5,3.412,3.191,4.697,5.0,5.0,5.0,1.159,3.18,1.68,3.063,2.402,3.162,14,0
+629,bit Generations - Coloris,2006,Skip,12,3.413,3.311,4.697,5.0,3.636,3.959,1.538,3.999,2.041,2.728,2.887,3.748,53,0
+630,Get Ride! Amdriver - Senkou no Hero Tanjou!,2004,"KCE Japan, Winkysoft",12,3.415,3.674,4.697,5.0,5.0,5.0,1.387,1.693,1.448,3.233,2.436,3.999,90,0
+631,Play Novel - Silent Hill,2001,Will,8,3.416,3.581,4.697,5.0,5.0,5.0,2.027,2.343,2.278,3.467,2.313,1.876,11,0
+632,Hamster Club 4 - Shigetchi Daidassou,2003,Jorudan,8,3.421,3.466,4.697,5.0,5.0,5.0,1.239,2.38,0.896,2.97,2.78,4.207,16,0
+633,Hamepane Tokyo Mew Mew,2002,Winkysoft,8,3.423,3.648,4.697,5.0,5.0,5.0,1.291,1.811,1.494,3.111,2.431,4.173,31,0
+634,Tiger Woods PGA Tour 2004,2003,Digital Eclipse,2,3.424,3.364,4.697,5.0,5.0,5.0,0.553,3.704,2.172,2.914,2.441,2.823,27,0
+635,Catz [Nakayoshi Pet Advance Series 3 - Kawaii Koneko],2002,MTO,12,3.425,3.466,4.697,5.0,5.0,5.0,1.707,2.427,1.117,3.021,2.365,3.879,17,0
+636,Fancy Pocket,2002,Jorudan,11,3.428,3.466,4.697,5.0,5.0,5.0,0.549,2.56,1.71,3.1,2.543,4.084,22,0
+637,Major League Baseball 2K7,2007,Skyworks,1,3.43,3.612,4.697,5.0,5.0,5.0,2.905,3.676,0.667,1.139,3.082,2.955,5,0
+638,Ozzy & Drix,2003,Raylight,6,3.433,3.515,4.697,5.0,5.0,5.0,1.802,4.075,1.443,1.615,2.318,3.297,14,0
+639,Relaxuma na Mainichi,2005,Imagineer,10,3.433,3.557,4.697,5.0,5.0,5.0,1.398,3.229,1.186,2.607,2.272,3.822,37,0
+640,Matantei Loki Ragnarok - Gensou no Labyrinth,2003,J-Wing,9,3.434,3.587,4.697,5.0,5.0,5.0,1.802,3.702,0.358,2.706,2.484,3.436,14,0
+641,Tringo,2006,Crave,5,3.435,3.647,4.697,5.0,5.0,5.0,1.398,2.947,0.576,3.333,2.545,3.641,37,0
+642,F-Zero Climax,2004,Suzak,12,3.435,3.216,4.697,5.0,5.0,5.0,1.614,3.126,0.632,3.07,2.71,3.724,42,0
+643,V-Master Cross,2002,Birthday,12,3.437,3.52,4.697,5.0,5.0,5.0,1.41,2.251,2.908,3.043,2.274,2.709,27,0
+644,Spy Kids Challenger,2002,Game Titan,1,3.44,3.364,4.697,5.0,5.0,5.0,1.691,2.892,0.375,3.197,2.459,4.164,16,0
+645,Shaun Palmer's Pro Snowboarder,2001,Natsume,12,3.44,3.349,4.697,5.0,5.0,5.0,1.868,1.838,1.435,3.052,2.66,3.942,13,0
+646,Petz - Hamsterz Life 2 [Hamster Club 3],2002,Nekogumi,12,3.441,3.466,4.697,5.0,5.0,5.0,1.421,2.4,1.336,2.888,2.52,4.12,26,0
+647,Zone of the Enders - The Fist of Mars [Z.O.E 2173 - Testament],2001,Winkysoft,12,3.444,3.742,4.697,5.0,5.0,5.0,1.659,1.935,1.741,2.998,2.257,3.857,102,0
+648,Konchuu Monster - Battle Stadium,2005,Culture Brain,12,3.447,3.683,4.697,5.0,5.0,5.0,0.982,2.099,2.143,2.876,2.403,4.031,44,0
+649,"Smurfs, The - The Revenge of the Smurfs",2002,Bit Managers,12,3.45,3.392,4.697,5.0,5.0,5.0,1.743,2.425,1.389,3.12,2.387,3.8,15,0
+650,Sangokushi,2001,Koei,12,3.452,3.618,4.697,5.0,5.0,5.0,0.831,2.67,1.94,2.942,2.54,3.731,40,0
+651,Fantastic Children,2005,Inti Creates,12,3.453,3.466,4.697,5.0,5.0,5.0,1.41,2.693,1.797,3.215,2.395,3.306,27,0
+652,Golden Sun [Ougon no Taiyou – Hirakareshi Fuuin],2001,Camelot,12,3.454,3.587,4.697,5.0,5.0,5.0,1.222,2.298,1.779,2.913,2.665,3.834,18,0
+653,Boku wa Koukuu Kanseikan,2001,Graphic Research,8,3.454,3.477,4.697,5.0,5.0,5.0,1.51,3.329,1.719,2.937,2.431,2.896,21,0
+654,Iron Kid,2007,Bitmage,12,3.456,3.683,4.697,5.0,5.0,5.0,1.409,3.472,0.178,3.321,2.327,3.936,39,0
+655,InuYasha - Naraku no Wana! Mayoi no Mori no Shoutaijou,2003,Winkysoft,12,3.457,3.706,4.697,5.0,5.0,5.0,1.467,1.428,1.992,3.129,2.709,3.904,52,0
+656,Lilo & Stitch,2002,Digital Eclipse,12,3.458,3.252,4.697,5.0,5.0,5.0,0.823,3.582,1.672,2.956,2.492,3.561,48,0
+657,Nihon Pro Mahjong Renmei Kounin - Tetsuman Advance - Menkyo Kaiden Series,2002,Chat Noir,12,3.459,3.587,4.697,5.0,5.0,5.0,1.421,2.416,2.102,2.839,2.373,3.611,26,0
+658,Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game,2002,Kamui,12,3.461,3.587,4.697,5.0,5.0,5.0,1.645,1.651,2.427,2.88,2.453,3.731,17,0
+659,Derby Stallion Advance,2002,ParityBit,12,3.463,3.742,4.697,5.0,5.0,5.0,1.187,3.282,1.738,2.9,2.285,3.257,55,0
+660,Monster Force,2002,Digital Eclipse,12,3.464,3.364,4.697,5.0,5.0,5.0,0.879,3.214,1.747,2.835,2.42,3.943,62,0
+661,Majokko Cream-chan no Gokko Series 1 - Wannyan Idol Gakuen,2003,Yumenosuke Project,12,3.467,3.683,4.697,5.0,5.0,5.0,1.337,2.114,2.13,2.899,2.318,3.958,33,0
+662,Water Looper Mutsu,2001,Alpha Unit,8,3.468,3.612,4.697,5.0,5.0,5.0,1.41,2.517,2.325,2.896,2.263,3.426,27,0
+663,Speedball 2 - Brutal Deluxe,2002,Bitmap Brothers,4,3.468,3.41,4.697,5.0,5.0,5.0,2.234,4.075,2.041,2.572,2.65,1.468,9,0
+664,Card Captor Sakura - Sakura Card de Mini Game,2003,TDK Core,12,3.469,3.587,4.697,5.0,5.0,5.0,0.412,3.365,2.39,3.003,2.391,3.313,35,0
+665,Backyard Baseball 2007,2006,Game Brains,12,3.473,3.683,4.697,5.0,5.0,5.0,1.387,3.182,0.502,3.398,2.496,3.854,33,0
+666,Meet the Robinsons,2007,Climax,12,3.474,3.557,4.697,5.0,5.0,5.0,1.691,3.862,2.045,1.939,2.351,3.077,16,0
+667,Kaiketsu Zorori to Mahou no Yuuenchi - Ohimesama wo Sukue!,2004,Suzak,12,3.477,3.466,4.697,5.0,5.0,5.0,0.988,3.183,1.679,3.138,2.428,3.666,23,0
+668,Columns Crown,2001,"WOW, Will Link",12,3.48,3.73,4.697,5.0,5.0,5.0,1.403,2.207,1.91,3.084,2.404,3.844,38,0
+669,EZ-Talk,2001,NdCUBE,12,3.48,3.343,4.697,5.0,5.0,5.0,1.391,3.282,2.923,2.917,2.476,2.256,22,0
+670,Tetris Worlds,2001,"Blue Planet Software, 3d6",6,3.482,3.587,4.697,5.0,5.0,5.0,1.868,3.282,0.239,2.884,2.671,4.069,13,0
+671,Chocobo Land - A Game of Dice,2002,Square,12,3.485,3.51,4.697,5.0,5.0,5.0,1.394,1.944,2.292,2.913,2.391,4.194,36,0
+672,Majokko Cream-chan no Gokko Series 2 - Kisekae Angel Charisma Tennin Ikusei Game,2004,Yumenosuke Project,3,3.486,3.683,4.697,5.0,5.0,5.0,1.737,1.659,2.474,2.822,2.289,3.984,31,0
+673,Koinu to Issho 2 - Aijou Monogatari,2004,Yumenosuke Project,3,3.486,3.683,4.697,5.0,5.0,5.0,2.112,1.279,2.4,2.905,2.242,4.031,24,0
+674,Shrek - Reekin' Havoc,2003,Tose,12,3.487,3.415,4.697,5.0,5.0,5.0,1.697,2.871,1.756,3.119,2.403,3.394,70,0
+675,Pocket Dogs [Poke Inu],2004,Agatsuma,12,3.488,3.587,4.697,5.0,5.0,5.0,1.802,2.072,2.618,3.04,2.508,3.047,14,0
+676,Touhai Densetsu Akagi - Yami ni Maiorita Tensai,2006,Yumenosuke Project,10,3.488,3.683,4.697,5.0,5.0,5.0,1.596,1.805,2.465,2.889,2.378,3.86,36,0
+677,Santa Claus Saves the Earth,2002,Ivolgamus,9,3.493,3.587,4.697,5.0,5.0,5.0,1.398,3.673,1.504,2.541,2.279,3.748,37,0
+678,Top Gear GT Championship [Zen-Nippon GT Senshuken] [GT Championship],2001,Vision Works,12,3.495,3.683,4.697,5.0,5.0,5.0,1.743,3.712,0.414,2.842,3.015,3.34,15,0
+679,Fruits Mura no Doubutsu-tachi,2004,TDK Core,12,3.495,3.683,4.697,5.0,5.0,5.0,1.448,2.481,1.627,3.031,2.397,4.084,24,0
+680,R-Type III - The Third Lightning,2004,Irem,12,3.495,3.587,4.697,5.0,5.0,5.0,3.176,2.837,0.116,2.965,2.322,3.748,4,0
+681,Dogz 2,2007,Ubisoft,12,3.496,3.515,4.697,5.0,5.0,5.0,1.743,1.957,2.513,3.008,2.517,3.507,15,0
+682,Charlie and the Chocolate Factory,2005,Digital Eclipse,10,3.496,3.138,4.697,5.0,5.0,5.0,0.458,3.729,1.543,3.102,2.447,4.345,26,0
+683,Spyro - Season of Ice [Spyro Advance],2001,Digital Eclipse,12,3.497,3.364,4.697,5.0,5.0,5.0,1.101,3.587,1.694,2.962,2.444,3.621,73,0
+684,Tales of the World - Narikiri Dungeon 2,2002,Alfa System,12,3.501,3.458,4.697,5.0,5.0,5.0,1.722,3.237,1.42,3.149,2.444,3.378,72,0
+685,Nakayoshi Pet Advance Series 2 - Kawaii Koinu,2002,MTO,12,3.502,3.466,4.697,5.0,5.0,5.0,2.155,2.7,0.843,3.276,2.508,3.879,21,0
+686,Nakayoshi Pet Advance Series 4 - Kawaii Koinu Mini - Wanko to Asobou!! Kogata-ken,2003,MTO,12,3.502,3.466,4.697,5.0,5.0,5.0,2.155,2.7,0.843,3.276,2.508,3.879,21,0
+687,Black Matrix Zero,2002,Flight-Plan,12,3.502,3.557,4.697,5.0,5.0,5.0,1.433,2.849,1.714,2.916,2.526,3.836,25,0
+688,Don-chan Puzzle - Hanabi de Dohn! Advance,2004,Aruze,10,3.503,3.286,4.697,5.0,5.0,5.0,2.124,4.075,2.041,3.367,2.675,1.266,10,0
+689,Get! Boku no Mushi Tsukamaete,2003,Wizard,12,3.506,3.587,4.697,5.0,5.0,5.0,1.398,3.315,1.261,2.948,2.44,3.915,37,0
+690,Kiwame Mahjong Deluxe - Mirai Senshi 21,2001,Athena,12,3.507,3.683,4.697,5.0,5.0,5.0,1.246,3.18,1.482,3.09,2.371,3.827,60,0
+691,Super Chinese 1-2 Advance + SuChi Labyrinth - Youma Gundan no Gyakushuu,2004,Yumenosuke Project,12,3.508,3.683,4.697,5.0,5.0,4.466,2.071,2.024,2.304,2.919,2.354,4.069,32,0
+692,Oshare Princess 3 + Kisekae Wanko,2003,Culture Brain,12,3.509,3.683,4.697,5.0,5.0,5.0,1.699,2.144,2.142,2.85,2.297,4.084,26,0
+693,Gambler Densetsu Tetsuya - Yomigaeru Densetsu,2002,Athena,12,3.51,3.683,4.697,5.0,5.0,5.0,0.722,3.236,2.125,2.883,2.414,3.847,39,0
+694,Fushigi no Kuni no Angelique,2002,Koei,12,3.51,3.618,4.697,5.0,5.0,5.0,0.908,2.566,2.267,3.096,2.635,3.822,43,0
+695,Tom and Jerry Tales,2006,Sensory Sweep,9,3.511,3.683,4.697,5.0,5.0,5.0,1.645,3.436,0.232,3.205,2.848,3.879,17,0
+696,Konchuu no Mori no Daibouken - Fushigi na Sekai no Juunin-tachi,2005,Yumenosuke Project,10,3.512,3.683,4.697,5.0,5.0,5.0,1.584,2.118,2.301,2.864,2.307,4.084,51,0
+697,Grand Theft Auto III (Prototype),2002,Crawfish,1,3.513,3.587,4.697,5.0,5.0,5.0,1.743,3.037,1.156,2.933,2.37,4.12,15,0
+698,Mini Moni. - Mika no Happy Morning Chatty,2002,NdCUBE,12,3.514,3.377,4.697,5.0,5.0,5.0,1.533,3.087,3.063,2.899,2.472,2.526,21,0
+699,Yu-Gi-Oh! - Reshef of Destruction [Yu-Gi-Oh! Duel Monsters 8 - Hametsu no Daijashin],2003,KCE Japan,12,3.514,3.683,4.697,5.0,5.0,5.0,1.335,3.454,1.557,2.848,2.349,3.734,53,0
+700,Dr. Seuss' The Cat in the Hat [The Cat in the Hat],2003,Digital Eclipse,11,3.515,3.364,4.697,5.0,5.0,5.0,0.672,3.439,2.116,2.898,2.719,3.758,48,0
+701,Pro Mahjong Tsuwamono GBA,2005,Yumenosuke Project,12,3.516,3.683,4.697,5.0,5.0,5.0,1.698,2.063,2.348,2.845,2.371,3.973,74,0
+702,bit Generations - Orbital,2006,Skip,11,3.516,3.416,4.697,5.0,5.0,5.0,2.027,4.075,2.041,2.889,2.629,1.905,11,0
+703,Zidane Football Generation 2002,2002,Aqua Pacific,1,3.517,3.587,4.697,5.0,5.0,5.0,1.743,3.016,1.14,3.003,2.377,4.12,15,0
+704,Wanwan Meitantei,2003,Yumenosuke Project,12,3.517,3.683,4.697,5.0,5.0,5.0,1.513,1.86,2.313,2.88,2.691,4.05,41,0
+705,Morita Shougi Advance,2001,Yuki,4,3.518,3.587,4.355,4.451,1.928,3.71,3.798,4.167,4.412,2.283,2.927,3.082,2,0
+706,Spyro 2 - Season of Flame,2002,Digital Eclipse,12,3.519,3.364,4.697,5.0,5.0,5.0,0.95,3.59,1.604,3.05,2.552,3.9,55,0
+707,F-Zero - GP Legend [F-Zero - Falcon Densetsu],2003,Suzak,12,3.52,3.39,4.697,5.0,5.0,5.0,1.748,2.581,1.415,3.312,2.713,3.87,40,0
+708,Twin Series 2 - Oshare Princess 4 + Renai Uranai Daisakusen! + Sweet Life,2004,Yumenosuke Project,9,3.523,3.683,4.697,5.0,5.0,5.0,1.789,2.031,2.34,2.821,2.304,4.084,52,0
+709,Calciobit,2006,"ParityBit, JamsWorks",7,3.523,3.742,4.697,5.0,5.0,5.0,1.506,3.09,1.21,3.075,2.347,4.091,50,0
+710,Twin Series 4 - Ham Ham Monster EX - Hamster Monogatari RPG + Fantasy Puzzle Hamster Monogatari - Mahou no Meikyuu 1.2.3,2004,Yumenosuke Project,12,3.537,3.683,4.697,5.0,5.0,5.0,1.931,2.16,2.095,3.014,2.285,4.041,61,0
+711,Jajamaru Jr. Denshouki - Jalecolle mo Arisourou,2004,Rideon,7,3.538,3.427,4.697,5.0,5.0,5.0,1.466,2.653,1.854,3.485,2.583,3.756,23,0
+712,Moero!! Jaleco Collection,2004,"Tose, Aicom",7,3.538,3.427,4.697,5.0,5.0,5.0,1.466,2.653,1.854,3.485,2.583,3.756,23,0
+713,Twin Series 1 - Mezase Debut! Fashion Designer Monogatari + Kawaii Pet Game Gallery 2,2004,Yumenosuke Project,8,3.539,3.683,4.697,5.0,5.0,5.0,2.059,2.032,2.302,2.805,2.281,4.069,47,0
+714,Tokimeki Yume Series 1 - Ohanaya-san ni Narou!,2002,MTO,12,3.539,3.466,4.697,5.0,5.0,5.0,2.621,2.983,0.994,2.923,2.445,3.803,10,0
+715,Twin Series 5 - Wan Wan Meitantei EX + Mahou no Kuni no Cake-yasan Monogatari,2004,Yumenosuke Project,12,3.542,3.683,4.697,5.0,5.0,5.0,1.97,2.172,2.152,2.875,2.388,4.026,34,0
+716,Charlotte's Web,2006,Backbone Emeryville,10,3.542,3.138,4.697,5.0,5.0,5.0,1.569,3.452,1.603,2.966,2.755,3.787,19,0
+717,Konchuu Monster - Battle Master,2005,Yumenosuke Project,12,3.544,3.683,4.697,5.0,5.0,5.0,1.989,2.151,2.232,2.906,2.395,3.934,53,0
+718,Best Play Pro Yakyuu,2002,ParityBit,12,3.546,3.742,4.697,5.0,5.0,5.0,0.561,2.531,3.122,2.982,3.207,3.166,28,0
+719,Aliens (Prototype),2002,GameBrains,1,3.546,3.587,4.697,5.0,5.0,5.0,2.362,3.672,0.666,2.194,2.686,4.146,8,0
+720,Nobunaga no Yabou,2001,Koei,12,3.547,3.587,4.697,5.0,5.0,5.0,1.802,2.885,2.008,2.997,2.373,3.671,14,0
+721,Digimon - Battle Spirit,2003,Dimps,12,3.548,3.495,1.884,1.372,1.904,1.105,5.0,5.0,5.0,4.264,5.0,5.0,0,0
+722,Oshare Princess 5 + Nyaa to Chuu no Rainbow Magic 2,2005,Yumenosuke Project,12,3.549,3.683,4.697,5.0,5.0,5.0,1.994,2.211,2.291,2.83,2.25,4.084,58,0
+723,Koinu-chan no Hajimete no Osanpo - Koinu no Kokoro Ikusei Game,2003,TDK Core,12,3.551,3.587,4.697,5.0,5.0,5.0,1.096,3.209,2.293,3.013,2.415,3.748,17,0
+724,Twin Series 3 - Konchuu Monster - Ouja Ketteisen + Super Chinese Labyrinth,2004,Yumenosuke Project,11,3.556,3.683,4.697,5.0,5.0,5.0,2.008,2.192,2.206,2.884,2.416,4.031,49,0
+725,Superman Returns - Fortress of Solitude,2006,EA Tiburon,4,3.559,3.587,4.697,5.0,5.0,5.0,3.176,4.075,2.041,2.94,2.496,1.133,4,0
+726,Darius R,2002,Taito,12,3.564,3.647,4.697,5.0,5.0,5.0,1.466,2.533,2.047,3.165,2.723,3.924,23,0
+727,Virtual Kasparov,2002,Titus,8,3.573,3.52,4.697,5.0,5.0,5.0,1.389,3.276,2.404,3.029,2.257,3.727,34,0
+728,Space Hexcite - Maetel Legend EX,2001,"Gu, Landwarf",4,3.574,3.462,4.697,5.0,5.0,5.0,1.802,3.358,2.853,2.814,2.291,3.037,14,0
+729,Spyro - Attack of the Rhynocs [Spyro Adventure],2003,Digital Eclipse,12,3.578,3.364,4.697,5.0,5.0,5.0,1.651,3.512,1.988,2.827,2.641,3.682,57,0
+730,Sheep [Hitsuji no Kimochi.],2002,Capcom,12,3.581,3.515,4.697,5.0,5.0,5.0,1.569,2.28,3.19,2.923,2.453,3.762,19,0
+731,Shin Kisekae Monogatari,2003,Marvelous,12,3.586,3.647,4.697,5.0,5.0,5.0,1.868,2.559,2.56,2.789,2.451,3.879,13,0
+732,Super Ghouls 'n Ghosts [Chou Makaimura R],2002,Capcom,12,3.586,3.477,4.419,4.344,5.0,4.451,1.942,3.287,3.557,3.497,2.415,3.061,12,0
+733,Tales of the World - Summoner's Lineage,2003,Magical,12,3.604,3.683,4.697,5.0,5.0,5.0,1.569,2.027,2.855,3.472,2.543,3.794,19,0
+734,Dora the Explorer - Super Star Adventures!,2004,ImaginEngine,8,3.607,3.364,4.697,5.0,5.0,5.0,1.485,3.795,1.534,3.179,2.401,4.22,48,0
+735,Gensou Suikoden - Card Stories,2001,Will,12,3.644,4.004,1.493,1.326,3.016,0.985,5.0,5.0,5.0,4.264,5.0,5.0,0,0
+736,Mech Platoon [Kikaika Guntai - Mech Platoon],2001,Will,12,3.652,3.857,1.616,1.425,2.839,1.174,5.0,5.0,5.0,4.264,5.0,5.0,0,0
+737,J.League Winning Eleven Advance 2002,2002,KCE Tokyo,2,3.676,3.143,4.697,5.0,5.0,5.0,3.798,3.118,2.041,2.866,2.757,3.02,2,0
+738,March of the Penguins,2006,Skyworks,4,3.685,3.612,4.697,5.0,5.0,5.0,1.942,3.685,1.974,2.882,2.595,4.154,12,0
+739,Wing Commander - Prophecy,2003,Raylight,5,3.697,3.587,4.697,5.0,5.0,5.0,2.689,3.164,2.047,3.333,2.404,3.748,6,0
+740,Ghost Trap,2002,Artoon,9,3.709,3.121,4.697,5.0,5.0,5.0,3.176,3.105,2.36,2.988,2.356,4.0,4,0
+741,Yoshi Sample (SDK v3.0)(-)(Nintendo)[GBA],,Yoshi Sample (SDK v3.0)(-)(Nintendo)[GBA],2,3.736,3.523,4.697,5.0,5.0,5.0,2.905,3.464,2.235,2.994,2.348,3.934,5,0
+742,Mortal Kombat - Tournament Edition,2003,Criterion,8,3.753,3.456,4.697,5.0,5.0,5.0,2.027,3.746,3.819,2.904,2.687,2.945,11,0
+743,Mortal Kombat - Deadly Alliance,2002,Criterion,8,3.775,3.456,4.697,5.0,5.0,5.0,1.868,3.746,3.819,2.904,2.846,3.194,13,0
+744,"Crouching Tiger, Hidden Dragon",2003,Ubisoft Shanghai,8,3.777,3.456,4.697,5.0,5.0,5.0,2.362,3.746,3.819,2.904,2.709,2.855,8,0
+745,Kid's Cards,2006,Skyworks,3,3.783,3.39,4.697,5.0,5.0,5.0,3.532,4.075,2.041,2.857,2.623,3.394,3,0
+746,Dr. Mario [Multiboot],2005,Tose,4,3.792,3.721,1.983,1.633,2.292,2.813,5.0,5.0,5.0,4.264,5.0,5.0,0,0
+747,Texas Hold 'em Poker,2004,Skyworks,2,3.816,3.515,4.697,5.0,5.0,5.0,3.798,4.075,2.041,2.928,2.529,3.394,2,0
+748,Wings,2003,Cinemaware,12,3.821,3.587,4.697,5.0,5.0,5.0,1.748,2.975,3.67,3.633,2.521,4.202,12,0
+749,Madden NFL 2004,2003,Budcat Creations,2,3.844,3.393,4.697,5.0,5.0,5.0,3.552,3.741,3.819,2.904,2.318,2.865,2,0
+750,Ui-Ire - World Soccer Winning Eleven,2002,KCE Tokyo,1,3.858,3.143,4.697,5.0,5.0,5.0,3.798,3.742,3.819,2.904,2.519,2.822,1,0
+751,Desert Strike Advance,2002,Electronic Arts,5,3.86,3.324,4.697,5.0,5.0,5.0,2.905,3.746,4.288,2.904,2.727,2.865,5,0
+752,Donald Duck Advance,2001,Ubisoft Shanghai,6,3.871,3.519,4.697,5.0,5.0,5.0,2.689,3.746,3.819,2.904,3.353,2.855,6,0
+753,"Crouching Tiger, Hidden Dragon (Prototype)",2002,Ubisoft Shanghai,2,3.881,3.456,4.697,5.0,5.0,5.0,3.798,3.746,3.819,2.904,2.421,2.855,2,0
+754,Kien (Prototype)(P.M.)[GBA],,Kien (Prototype)(P.M.)[GBA],12,3.885,3.647,4.697,5.0,5.0,5.0,2.512,3.253,3.568,3.42,2.608,4.03,7,0
+755,Gakkou no Kaidan - Hyakuyobako no Fuuin,2004,TDK Core,4,3.893,3.291,4.697,5.0,5.0,5.0,3.176,4.442,3.819,2.9,2.697,2.803,4,0
+756,Madden NFL 2003,2002,Budcat Creations,1,3.898,3.393,4.697,5.0,5.0,5.0,3.798,3.742,3.819,2.904,2.666,2.865,1,0
+757,Madden NFL 2002,2001,Budcat Creations,2,3.9,3.393,4.697,5.0,5.0,5.0,3.552,3.753,3.819,2.904,2.922,2.865,2,0
+758,Sea Boy (Prototype),2003,Rival Dreams,2,3.919,3.41,4.697,5.0,5.0,5.0,2.689,4.098,3.537,2.89,2.411,4.378,6,0
+759,Kou Dai Yao Guai Zhi Hong Lan Dui(Bootleg)(200x)(Syntax)[GBA],,Kou Dai Yao Guai Zhi Hong Lan Dui(Bootleg)(200x)(Syntax)[GBA],4,3.964,3.683,4.697,5.0,5.0,5.0,3.532,4.142,3.607,2.156,2.622,4.167,3,0
+760,"Bible Game, The",2005,Crave,8,3.98,3.587,4.697,5.0,5.0,5.0,1.868,4.362,3.96,3.412,2.794,4.105,13,0
+761,Majesco's Rec Room Challenge - 3 Games in One - Darts + Roll-a-Ball + Shuffle Bowl,2005,Skyworks Technologies,1,4.076,3.612,4.697,5.0,5.0,5.0,3.798,4.442,3.819,2.904,2.789,3.78,1,0
+762,World Poker Tour,2005,Backbone Emeryville,1,4.154,3.224,4.697,5.0,5.0,5.0,3.798,4.379,3.819,3.151,2.623,5.0,2,0
+763,Greg Hastings' Tournament Paintball Max'd,2006,"WXP, Machineworks Northwest",1,4.172,3.587,4.697,5.0,5.0,5.0,3.798,4.442,3.819,2.908,3.473,4.167,1,0
+764,bit Generations - Boundish,2006,Skip,1,4.232,3.803,3.278,2.772,5.0,2.436,5.0,5.0,5.0,4.264,5.0,5.0,0,0

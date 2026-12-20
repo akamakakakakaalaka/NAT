@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Per-song driver statistics from one GSF track (Natsume GBA driver or MP2000).
+"""Per-song driver statistics from one GSF track (MP2000, or the Natsume, Quintet or Konami GUN driver).
 
 usage: extract.py <jobs.jsonl> <out.jsonl> [-j N] [--seconds S]
-jobs: {"group": "natsume"|"mp2000", "game": ..., "file": minigsf path, "length": s}. Resumable.
+jobs: {"group": ..., "game": ..., "file": minigsf path, "length": s,
+       optional "driver": "quintet" | "gun", and for "gun": "gun": {"base", "stride", "n"} (the mixer's channel
+       records in IWRAM)}. Resumable.
 
 Two emulator runs per song (tools/gsf2wav, mGBA core):
   1. --only pcm --deep : the DirectSound-only output, and a 1252-byte record per video frame
      (hardware registers, PSG state, DMA source addresses, FIFO levels, MP2000 SoundInfo and channel structs)
   2. --only psg        : the four PSG channels only
+  3. GUN only: --probe  : the software mixer's channel records, every frame
 Everything below is measured from those; nothing is taken from tags or documentation.
 """
 import json, os, sys, struct, hashlib, subprocess, tempfile, math, collections
@@ -145,6 +148,101 @@ def nat_sample(img, addr, cache):
         j -= 1
         if addr - st[j] > 0x40000: break
     cache[addr] = r
+    return r
+
+
+def qt_records(img):
+    """Quintet ("Ochiai") driver: samples are back-to-back records [u32 size incl. the 6-byte header][u16 rate]
+    [int8 data]. -> sorted arrays (header address, size, rate) of every record that sits in a chain of two or more"""
+    n2 = len(img) // 2
+    b = np.frombuffer(img[:2 * n2], '<u2')
+    n = n2 - 3
+    rate = b[2:n + 2]
+    c = np.nonzero((rate >= 2000) & (rate <= 44100))[0]
+    size = b[c].astype(np.int64) | (b[c + 1].astype(np.int64) << 16)
+    k = (size >= 64) & (size < 0x200000) & (size % 2 == 0)
+    c, size = c[k], size[k]
+    ok = np.zeros(n + 1, bool); ok[c] = True
+    nxt = c + size // 2
+    inb = nxt < n
+    follow = np.zeros(len(c), bool); follow[inb] = ok[nxt[inb]]
+    keep = np.zeros(n + 1, bool); keep[c[follow]] = True; keep[nxt[inb & follow]] = True
+    j = np.nonzero(keep)[0]
+    sz = b[j].astype(np.int64) | (b[j + 1].astype(np.int64) << 16)
+    base = getattr(img, 'base', 0x08000000)
+    return base + 2 * j, sz, b[j + 2].astype(np.int64)
+
+
+def qt_sample(img, addr, cache):
+    """the Quintet sample whose data holds addr (the driver queues the first 32 bytes of the note's window itself and
+    starts the DMA 32 bytes into it). Records outside a chain (a bank's only or last sample) are found from a DMA
+    start 38 bytes past a valid header, and then also cover later addresses in the same sample."""
+    if addr in cache: return cache[addr]
+    if '_qt' not in cache: cache['_qt'] = qt_records(img); cache['_qx'] = []
+    hd, sz, rt = cache['_qt']
+    base = getattr(img, 'base', 0x08000000)
+    hit = None
+    j = np.searchsorted(hd, addr, side='right') - 1
+    while j >= 0 and addr - hd[j] < 0x200000:
+        if hd[j] + 6 <= addr < hd[j] + sz[j] + 64: hit = (int(hd[j]), int(sz[j]), int(rt[j])); break
+        j -= 1
+    if hit is None:
+        hit = next((x for x in cache['_qx'] if x[0] + 6 <= addr < x[0] + x[1] + 64), None)
+    if hit is None:
+        h = rd(img, addr - 38, '<IH')
+        if h and 64 <= h[0] < 0x200000 and h[0] % 2 == 0 and 2000 <= h[1] <= 44100 and addr - 38 - base + h[0] <= len(img):
+            hit = (addr - 38, h[0], h[1]); cache['_qx'].append(hit)
+    r = None
+    if hit:
+        o = hit[0] - base
+        key = ('_qs', hit[0])
+        if key not in cache: cache[key] = describe(img[o + 6:o + hit[1]], False, 0, hit[2])
+        if cache[key]: r = dict(cache[key], hdr=hit[0], offset=int(addr - hit[0] - 6 - 32))
+    cache[addr] = r
+    return r
+
+
+def gun_maps(img, table):
+    """Konami GUN driver sample bounds. Builds from late 2001 on: a 12-byte header before the data, [u32 rate
+    (the mixer step that plays it at its own pitch)][u32 length][u32 loop offset, -1 = none]. The 2001 build
+    with 12-byte channels (table=True): instrument entries [u32 start][u32 params][u32 end].
+    -> arrays sorted by end: end, start, loop offset (-1 none), step"""
+    base = getattr(img, 'base', 0x08000000)
+    n = len(img) // 4
+    w = np.frombuffer(img[:4 * n], '<u4').astype(np.int64)
+    if not table:
+        rt, L, lp = w[0:n - 2], w[1:n - 1], w[2:n]
+        s = base + 4 * np.arange(1, n - 1) + 8
+        ok = (L >= 16) & (L < 0x400000) & ((lp == 0xFFFFFFFF) | (lp < L)) & (rt >= 64) & (rt < 0x10000) & (s - base + L <= len(img))
+        E, S, LP, RT = s[ok] + L[ok], s[ok], np.where(lp[ok] == 0xFFFFFFFF, -1, lp[ok]), rt[ok]
+    else:
+        x, e = w[0:n - 2], w[2:n]
+        ok = (x >= base) & (x < base + len(img)) & (e > x + 16) & (e - x < 0x400000) & (e <= base + len(img))
+        E, S = e[ok], x[ok]; LP = np.full(len(E), -1); RT = np.zeros(len(E), np.int64)
+    o = np.argsort(E, kind='stable')
+    return E[o], S[o], LP[o], RT[o]
+
+
+def gun_sample(img, end, first, cache, table=False):
+    """the GUN sample that ends at `end` (within 16 bytes for the 2001 build, which counts 16-byte blocks) and
+    holds `first` (the first read position seen for the note)"""
+    key = ('_gs', end, first)
+    if key in cache: return cache[key]
+    if '_gun' not in cache: cache['_gun'] = gun_maps(img, table)
+    E, S, LP, RT = cache['_gun']
+    slack = 16 if table else 0
+    i0, i1 = np.searchsorted(E, end - slack, 'left'), np.searchsorted(E, end + slack, 'right')
+    best = None
+    for i in range(i0, i1):
+        if S[i] <= first and (best is None or S[i] > S[best]): best = i
+    r = None
+    if best is not None:
+        st, e, lp, rt = int(S[best]), int(E[best]), int(LP[best]), int(RT[best])
+        o = st - getattr(img, 'base', 0x08000000)
+        k2 = ('_gd', st, e)
+        if k2 not in cache: cache[k2] = describe(img[o:o + e - st], lp >= 0, max(lp, 0), 0)
+        if cache[k2]: r = dict(cache[k2], start=st, end=e, step0=rt)
+    cache[key] = r
     return r
 
 
@@ -346,43 +444,127 @@ def mp2k_pcm(d, w0, img):
     return notes, cache, out
 
 
-def nat_pcm(d, w0, img):
-    """Natsume: each FIFO is one voice, streamed by DMA straight from the sample in ROM at a timer-set rate.
-    A note starts when the FIFO starts, when the DMA moves to another sample or back to the start of the same
-    one, or when the same start is re-armed (the DMA address jumps back). A loop is the DMA moved to the
-    sample's loop start."""
+def fifo_pcm(d, w0, img, kind):
+    """Natsume and Quintet: each FIFO is one voice, streamed by DMA straight from the sample in ROM at a
+    timer-set rate. A note starts when the FIFO starts, when the DMA moves to another sample, or when it is
+    re-armed (the DMA address jumps back). Natsume: a loop is the DMA moved to the sample's loop start (header).
+    Quintet: samples carry no loop flag (the song's E7 command sets a percent window); a re-arm of the same
+    sample at the same rate is a loop when the previous pass had reached the end of the sample, or when it
+    restarts past the note's own start point."""
     r = d[w0:]; N = len(r)
     cnth = r['hw'][:, 15].astype(int)
     notes = []; cache = {}
+    look = nat_sample if kind == 'natsume' else qt_sample
     act = np.zeros(N, int)
-    for k, (src, cur, cnt, rms, vbit) in enumerate((('d1src', 'd1cur', 'd1cnt', 'fa_rms', 2), ('d2src', 'd2cur', 'd2cnt', 'fb_rms', 3))):
+    for k, (src, cur, cnt, rms, vbit, tl) in enumerate((('d1src', 'd1cur', 'd1cnt', 'fa_rms', 2, 17), ('d2src', 'd2cur', 'd2cnt', 'fb_rms', 3, 19))):
         S = r[src].astype(np.int64); C = r[cur].astype(np.int64); E = (r[cnt].astype(int) & 0x8000) > 0
-        smp = [nat_sample(img, int(v), cache) if v else None for v in S]
+        TM = r['hw'][:, tl].astype(int)
+        smp = [look(img, int(v), cache) if v else None for v in S]
         playing = np.zeros(N, bool)
         for t in range(N):
             if not E[t]: continue
             m = smp[t]
-            playing[t] = (m['hdr'] + 16 <= C[t] <= m['hdr'] + 16 + m['size'] + 64) if m else (r[rms][t] > 0)
+            if m and kind == 'natsume': playing[t] = m['hdr'] + 16 <= C[t] <= m['hdr'] + 16 + m['size'] + 64
+            elif m: playing[t] = m['hdr'] + 6 <= C[t] <= m['hdr'] + 6 + m['size'] + 64
+            else: playing[t] = r[rms][t] > 0
         act += playing
         t = 0
         while t < N:
             if not playing[t]: t += 1; continue
-            t0 = t; t += 1; nloop = 0
+            t0 = t; t += 1; nloop = 0; loffs = []
             while t < N and playing[t]:
                 a, b = smp[t], smp[t0]
-                if S[t] != S[t - 1]:
-                    if not (a and b and a['hash'] == b['hash'] and b['loop'] and abs(a['offset'] - (b['ls'] or 0)) <= 32): break
-                    nloop += 1
-                elif C[t] < C[t - 1]: break
+                if S[t] != S[t - 1] or C[t] < C[t - 1]:
+                    if kind == 'natsume':
+                        if S[t] == S[t - 1] or not (a and b and a['hash'] == b['hash'] and b['loop'] and abs(a['offset'] - (b['ls'] or 0)) <= 32): break
+                        nloop += 1
+                    else:
+                        if not (a and b and a['hdr'] == b['hdr'] and TM[t] == TM[t - 1]): break
+                        adv = max(1, C[t - 1] - C[t - 2]) if t - 2 >= t0 and C[t - 1] > C[t - 2] else 256
+                        at_end = C[t - 1] + 2 * adv >= b['hdr'] + 6 + b['size']
+                        if not (at_end or a['offset'] > b['offset'] + 64): break
+                        nloop += 1; loffs.append(max(0, a['offset']))
+                elif kind != 'natsume' and t - 2 >= t0 and smp[t] and C[t] - C[t - 1] > 4 * max(1, C[t - 1] - C[t - 2]):
+                    break
                 t += 1
             lv = np.where((cnth[t0:t] >> vbit) & 1, 1.0, 0.5)
             tsel = (cnth[t0] >> (10 + 4 * k)) & 1
             rel = int(r['hw'][t0, 19 if tsel else 17]); pre = int(r['hw'][t0, 20 if tsel else 18]) & 3
             hz = 16777216 / max(1, 65536 - rel) / (1, 64, 256, 1024)[pre]
             notes.append(dict(k=k, t0=t0, t1=t, rel=None, wav=int(S[t0]), rom=bool(0x08000000 <= S[t0] < 0x0A000000),
-                              env=lv.tolist(), freq=hz, loops=nloop))
+                              env=lv.tolist(), freq=hz, loops=nloop, loffs=loffs))
     out = dict(voices_mean=float(act.mean()), voices_p95=float(np.percentile(act, 95)), voices_max=int(act.max()),
-               ge1=float((act >= 1).mean()), ge2=float((act >= 2).mean()), ge3=float((act >= 3).mean()))
+               ge1=float((act >= 1).mean()), ge2=float((act >= 2).mean()), ge3=float((act >= 3).mean()), cap=2)
+    return notes, cache, out
+
+
+def nat_pcm(d, w0, img):
+    return fifo_pcm(d, w0, img, 'natsume')
+
+
+def gun_fields(ram, stride):
+    """per-frame fields of each GUN mixer channel record (all builds: +0 read position in ROM)
+    12-byte (2001): +4 u16 blocks of 16 bytes left, +0xA flags (0x80 = on), +0xB volume; no resampling
+    16/20/24/28-byte: +4 bytes left, +8 low half = step, +0xE flags, +0xF volume (+0x10 L/R volume from 20 bytes)"""
+    w = stride // 4
+    n = ram.shape[1] // w
+    R = ram[:, :n * w].reshape(len(ram), n, w).astype(np.int64)
+    P = R[:, :, 0]
+    if stride == 12:
+        left = (R[:, :, 1] & 0xFFFF) * 16; step = np.zeros_like(P)
+        V = (R[:, :, 2] >> 24) & 0xFF; F = (R[:, :, 2] >> 16) & 0x80
+    else:
+        left = R[:, :, 1]; step = R[:, :, 2] & 0xFFFF
+        V = (R[:, :, 3] >> 24) & 0xFF; F = (R[:, :, 3] >> 16) & 0x80
+    return P, left, step, V, F
+
+
+def gun_pcm(d, w0, img, ram, stride):
+    """GUN: a software mixer in IWRAM mixes up to ~12 voices into a RAM buffer that DMA feeds to the FIFOs.
+    Each channel record holds the read position, bytes left to the sample's end, the resampling step and the
+    volume. A note: the channel switched on, or its read position jumped (another sample or a re-trigger).
+    A loop: the position went back while the end stayed and the previous frame had run out of sample."""
+    P, left, step, V, F = gun_fields(ram[w0:], stride)
+    N, K = P.shape
+    rom = (P >= 0x08000000) & (P < 0x0A000000)
+    on = (F > 0) & rom
+    adv = np.zeros_like(P); adv[1:] = P[1:] - P[:-1]
+    moving = on & (np.abs(adv) > 0)
+    real = moving.sum(0) >= 10                                # slots that are mixer channels in this song
+    end = P + left
+    cache = {}; notes = []
+    act = np.zeros(N, int)
+    slack = 16 if stride == 12 else 0
+    for k in np.nonzero(real)[0]:
+        play = on[:, k].copy()
+        act += play & (V[:, k] > 0)
+        t = 0
+        while t < N:
+            if not play[t]: t += 1; continue
+            t0 = t; t += 1; loops = 0; lofs = []; advs = []
+            while t < N and play[t]:
+                a = P[t, k] - P[t - 1, k]
+                if a < 0 or end[t, k] != end[t - 1, k] and abs(end[t, k] - end[t - 1, k]) > slack:
+                    pa = advs[-1] if advs else 256
+                    if a < 0 and abs(end[t, k] - end[t - 1, k]) <= slack and left[t - 1, k] <= 2 * pa:
+                        loops += 1; lofs.append((P[t, k], pa - left[t - 1, k])); t += 1; continue
+                    break
+                if a > 0:
+                    if advs and a > 4 * max(advs[-1], 16): break
+                    advs.append(int(a))
+                t += 1
+            if not advs: continue
+            adv_med = float(np.median(advs))
+            first = int(P[t0, k])                                  # the sample starts at or before the first position seen
+            s = gun_sample(img, int(end[t0, k]), first, cache, stride == 12)
+            st = int(np.median(step[t0:t, k])) if stride != 12 else 0
+            nat = (s['step0'] / st * adv_med * FPS) if (s and s['step0'] and st) else adv_med * FPS
+            loffs = [int(p - s['start'] - extra) for p, extra in lofs] if s else []
+            notes.append(dict(k=int(k), t0=t0, t1=t, rel=None, wav=int(end[t0, k]), first=first, freq=adv_med * FPS,
+                              native=nat, env=V[t0:t, k].astype(float).tolist(), loops=loops, loffs=loffs, s=s))
+    out = dict(voices_mean=float(act.mean()), voices_p95=float(np.percentile(act, 95)), voices_max=int(act.max()),
+               ge1=float((act >= 1).mean()), ge2=float((act >= 2).mean()), ge3=float((act >= 3).mean()),
+               cap=int(real.sum()), slots_seen=int(real.sum()))
     return notes, cache, out
 
 
@@ -393,21 +575,42 @@ def native_rate(n):
     return r if 1000 <= r <= 65535 else n.get('rate', 0)
 
 
-def pcm_stats(d, w0, img, is_mp2k):
-    notes, cache, out = (mp2k_pcm if is_mp2k else nat_pcm)(d, w0, img)
+def pcm_stats(d, w0, img, kind, ram=None, stride=0):
+    is_mp2k = kind == 'mp2000'
+    if is_mp2k: notes, cache, out = mp2k_pcm(d, w0, img)
+    elif kind == 'gun': notes, cache, out = gun_pcm(d, w0, img, ram, stride)
+    else: notes, cache, out = fifo_pcm(d, w0, img, kind)
     dur = (len(d) - w0) / FPS
+    for n in notes:
+        if is_mp2k: s = mp2k_wave(img, n['wav'], cache)
+        elif kind == 'natsume':
+            s = nat_sample(img, n['wav'], cache)
+            if s and s.get('offset', 0) > 64 and not s['loop']: s = None
+        elif kind == 'quintet': s = qt_sample(img, n['wav'], cache)
+        else: s = n.get('s')
+        n['s'] = s
+    if kind in ('quintet', 'gun'):
+        # Quintet samples (and the 2001 GUN build's) carry no loop flag: a sample some note looped on is a looping one
+        seen = collections.defaultdict(list)
+        for n in notes:
+            if n['s'] and n.get('loops'): seen[n['s']['hash']] += n.get('loffs') or [0]
+        for n in notes:
+            if not n['s']: continue
+            s = dict(n['s'])
+            if s['hash'] in seen and not s['loop']:
+                s['loop'] = True; s['ls'] = int(min(max(0, np.median(seen[s['hash']])), s['size'] - 1))
+            if kind == 'gun': s['rate'] = round(float(n['native']), 1)   # GUN headers hold a mixer step, not Hz
+            s['drum'] = bool((not s['loop']) and s['periodicity'] < 0.5)
+            n['s'] = s
     smp = {}
     groups = collections.defaultdict(list)
     for n in notes:
-        s = mp2k_wave(img, n['wav'], cache) if is_mp2k else nat_sample(img, n['wav'], cache)
-        if s and not is_mp2k and s.get('offset', 0) > 64: s = None if not s['loop'] else s
-        n['s'] = s
+        s = n['s']
         fr = n.get('freq', 0)
         n['rate'] = fr if 500 < fr < 400000 else (s['rate'] if s else 0)
         role = 'unknown' if not s else ('drum' if s['drum'] else 'melodic')
         n['role'] = role
-        lab = [f"v{n['k']}" if not is_mp2k else 'all', role, 'all']
-        for g in set([role, 'all'] + ([f"fifo{'AB'[n['k']]}"] if not is_mp2k else [])): groups[g].append(n)
+        for g in set([role, 'all'] + ([f"fifo{'AB'[n['k']]}"] if kind in ('natsume', 'quintet') else [])): groups[g].append(n)
         if s:
             e = smp.setdefault(s['hash'], dict({k: v for k, v in s.items()}, notes=0, roles=collections.Counter(), chans=collections.Counter(), play=[]))
             e['notes'] += 1; e['chans'][n['k']] += 1; e['play'].append(n['rate'])
@@ -445,9 +648,9 @@ def pcm_stats(d, w0, img, is_mp2k):
         o['keys_med'] = float(np.median([n['key'] for n in lst])) if is_mp2k and lst else None
         out[g] = o
     if not is_mp2k:
-        out['rom_dma'] = float(np.mean([n['rom'] for n in notes])) if notes else None
+        out['rom_dma'] = float(np.mean([n.get('rom', True) for n in notes])) if notes else None
         out['found_hdr'] = float(np.mean([n['s'] is not None for n in notes])) if notes else None
-    samples = [dict({k: v for k, v in e.items() if k not in ('roles', 'chans', 'play')}, chans=dict(e['chans']),
+    samples = [dict({k: v for k, v in e.items() if k not in ('roles', 'chans', 'play', 'start', 'end', 'step0', 'hdr', 'offset')}, chans={str(c): v for c, v in e['chans'].items()},
                     play_rate=float(np.median(e['play'])) if e['play'] else None) for e in smp.values()]
     return out, samples
 
@@ -525,10 +728,17 @@ def run(job):
             w0 = int(np.argmax(act))
             img = rom_image(job['file'])
             is_mp2k = bool((d['si'][w0:] != 0).mean() > 0.5)
-            out = dict(job, v=3, mp2k=is_mp2k, frames=len(d) - w0)
+            kind = job.get('driver') or ('mp2000' if is_mp2k else 'natsume')
+            ram, stride = None, 0
+            if kind == 'gun':
+                gc = job['gun']; stride = gc['stride']; pr = os.path.join(td, 'r')
+                subprocess.run([G2W, '--probe', job['file'], pr, str(len(d)), '0', hex(gc['base']), '4', str(gc['n'] * stride // 4)],
+                               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+                ram = np.fromfile(pr, '<u4').reshape(len(d), -1)
+            out = dict(job, v=4, mp2k=is_mp2k, driver=kind, frames=len(d) - w0)
             out['hw'] = hw_stats(d, w0)
             out['psg'] = psg_stats(d, w0)
-            out['pcm'], out['samples'] = pcm_stats(d, w0, img, is_mp2k)
+            out['pcm'], out['samples'] = pcm_stats(d, w0, img, kind, ram, stride)
             # stems from the music start
             for nm, f in (('pcm_stem', a), ('psg_stem', b)):
                 import soundfile as sf

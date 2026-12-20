@@ -73,6 +73,33 @@ Closest game per category:
 
 The full list is in `ranking.csv`.
 
+## The Natsume games against their own average
+
+Each Natsume game against the Natsume average it is part of: how far the driver's own games spread, category by category.
+
+| game | overall | Hardware handling | PSG channel use | PSG ADSR | Wave-channel shape | PSG loudness | Shared PCM recordings | PCM loop patterns | PCM ADSR | PCM channel use | PCM loudness | PCM sample rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hachiemon | 0.43 | 0.24 | 0.66 | 0.44 | 0.42 | 0.36 | 0.60 | 0.50 | 0.23 | 0.49 | 0.47 | 0.36 |
+| Keitai Denjuu Telefang 2 | 0.51 | 0.68 | 0.44 | 0.37 | 0.37 | 0.42 | 0.78 | 0.49 | 0.15 | 0.78 | 0.62 | 0.48 |
+| WWE - Survivor Series | 0.53 | 0.22 | 0.80 | 0.89 | 0.87 | 0.85 | 0.35 | 0.41 | 0.26 | 0.29 | 0.26 | 0.66 |
+| Buffy the Vampire Slayer - Wrath of the Darkhul King | 0.53 | 0.68 | 0.66 | 0.47 | 0.32 | 0.33 | 0.58 | 0.38 | 0.58 | 0.81 | 0.53 | 0.52 |
+| WWE - Road to WrestleMania X8 | 0.54 | 0.32 | 0.85 | 1.01 | 0.37 | 0.60 | 0.55 | 0.58 | 0.19 | 0.34 | 0.53 | 0.58 |
+| Power Rangers - Dino Thunder | 0.55 | 0.40 | 0.73 | 0.65 | 1.07 | 0.64 | 0.42 | 0.56 | 0.18 | 0.46 | 0.33 | 0.56 |
+| Family Tennis Advance | 0.57 | 0.42 | 0.68 | 0.45 | 0.87 | 0.49 | 0.76 | 0.77 | 0.33 | 0.69 | 0.39 | 0.44 |
+| Medabots AX | 0.57 | 0.30 | 0.57 | 0.47 | 0.87 | 0.37 | 1.42 | 0.43 | 0.33 | 0.67 | 0.16 | 0.72 |
+| Medarot G | 0.58 | 0.30 | 0.57 | 0.47 | 0.87 | 0.37 | 1.42 | 0.43 | 0.33 | 0.67 | 0.23 | 0.72 |
+| Angelique | 0.60 | 0.24 | 0.88 | 0.66 | 0.87 | 0.79 | 0.69 | 0.43 | 0.28 | 0.71 | 0.74 | 0.29 |
+| WWF Road to Wrestlemania | 0.63 | 0.60 | 0.64 | 0.86 | 0.37 | 0.46 | 0.25 | 0.66 | 0.31 | 0.81 | 1.16 | 0.82 |
+| Medarot Navi | 0.65 | 0.66 | 1.13 | 0.67 | 0.87 | 0.53 | 0.37 | 0.64 | 0.29 | 0.73 | 1.01 | 0.22 |
+| Power Rangers Ninja Storm | 0.66 | 0.26 | 0.76 | 0.62 | 0.43 | 0.75 | 0.80 | 1.91 | 0.33 | 0.46 | 0.54 | 0.42 |
+| Monsters Inc. | 0.67 | 0.81 | 0.97 | 0.56 | 0.37 | 0.92 | 0.51 | 0.45 | 0.22 | 0.78 | 1.17 | 0.56 |
+| Samurai Deeper Kyo | 0.68 | 0.47 | 0.69 | 0.55 | 0.37 | 0.68 | 1.10 | 0.73 | 0.40 | 0.97 | 0.72 | 0.77 |
+| Harukanaru Toki no Naka de | 0.72 | 0.17 | 1.57 | 0.94 | 0.37 | 0.75 | 0.69 | 0.46 | 0.68 | 0.82 | 0.65 | 0.78 |
+| Power Rangers SPD | 0.73 | 0.33 | 0.83 | 0.80 | 0.72 | 1.28 | 1.58 | 0.59 | 0.32 | 0.37 | 0.66 | 0.58 |
+| Power Rangers Wild Force | 0.74 | 0.37 | 0.60 | 0.47 | 0.87 | 0.39 | 1.04 | 1.44 | 0.31 | 1.00 | 0.90 | 0.72 |
+| Kidou Senshi Gundam Seed Destiny | 1.25 | 0.99 | 2.07 | 2.57 | 0.80 | 1.72 | 1.11 | 1.07 | 0.62 | 1.16 | 0.93 | 0.71 |
+| Mobile Suit Gundam Seed Battle Assault | 1.49 | 0.91 | 2.07 | 2.60 | 1.52 | 1.84 | 2.31 | 1.21 | 0.91 | 1.22 | 1.01 | 0.73 |
+
 ## Natsume profile against MP2000, category by category
 
 Natsume = mean of the 20 games (± their spread). MP2000 = median over all MP2000 games. Last column: Final Fight One.

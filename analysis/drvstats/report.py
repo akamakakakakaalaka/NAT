@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write report.md (and wave_shapes.png) from rank.py's summary.json, the Natsume per-song stats and the
-catalog cross-check.
+"""Write report.md (and wave_shapes.png) from rank.py's summary.json, the target driver's per-song stats and
+(optionally) the catalog cross-check.
 
-usage: report.py <results dir> <natsume.jsonl> [<catalog_check.csv>]
+usage: report.py <results dir> <target.jsonl> [<catalog_check.csv>]   (driver name from summary.json's target_name)
 """
 import json, os, sys, csv, collections, math, re
 import numpy as np
@@ -40,18 +40,117 @@ def midi(m):
     m = round(m); return f'{NOTE[m % 12]}{m // 12 - 1}'
 
 
+DRIVER = {
+    'Natsume': dict(title='the Natsume GBA sound driver', fifo=True,
+                    samples='Natsume from the 16-byte header before the data the DMA streams (size, rate, root, loop flag, loop start)',
+                    hw='Some Natsume traits no MP2000 game can share (each FIFO streamed straight from ROM on its own timer, retuned per note).',
+                    fifo_text='Each FIFO is one voice: the driver points DMA 1 (FIFO A, timer 0) or DMA 2 (FIFO B, timer 1) at the sample in ROM and sets '
+                              'the timer to the pitch.'),
+    'Quintet': dict(title='the Quintet ("Ochiai") GBA sound driver', fifo=True,
+                    samples='Quintet from the sample record the DMA streams ([u32 size][u16 rate][data], the DMA starting 32 bytes into the '
+                            'note\'s window); its samples carry no loop flag (the song\'s E7 command sets a start/end/loop window in percent), so a '
+                            'sample counts as looping when a note in the song re-armed it at the same rate after reaching the end of the window',
+                    members='The Quintet games are the 13 JoshW sets of games the driver catalog lists as Quintet (Robopon 2 under its '
+                            'Japanese title, Robot Poncots 2; Super Robot Taisen D\'s [tagged] duplicate set dropped). A fingerprint of the '
+                            'executed driver code finds the same driver in all 13 and in none of the other JoshW sets that do not use MP2000.',
+                    hw='Some Quintet traits no MP2000 game can share (each FIFO streamed straight from ROM on its own timer, retuned per note; '
+                       'PCM volume only through the 50 %/100 % FIFO setting).',
+                    fifo_text='Each FIFO is one voice: the driver points DMA 1 (FIFO A) or DMA 2 (FIFO B) at the sample in ROM and sets that FIFO\'s '
+                              'timer to the pitch. There is no software mixer and no PCM volume envelope beyond the 50 %/100 % FIFO setting.'),
+    'GUN': dict(title='Konami\'s GUN GBA sound driver (KCE Japan)', fifo=False,
+                samples='GUN from the mixer\'s channel records in IWRAM (read position, bytes left, step, volume; found per game) and the '
+                        'sample header before the data ([u32 step at the sample\'s own pitch][u32 length][u32 loop offset or -1]; the 2001 '
+                        'build with 12-byte channels uses [start][params][end] instrument entries and no loop flag, so a loop is read from the '
+                        'channel going back to an earlier position after running out of sample). GUN headers hold a mixer step, not a rate in Hz, '
+                        'so a GUN sample\'s own rate is the rate it plays at when the step equals that value',
+                members='The GUN games are the 27 JoshW sets of games the driver catalog lists as Konami (KCEJ)/GUN, plus Animal '
+                        'Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki, which has no JoshW set and was ripped here from the ROM '
+                        '(see gun/README.md). The catalog\'s other GUN entries are other-region releases of these games. In each game the '
+                        'mixer\'s channel records were found in IWRAM from three songs (words pointing into ROM that advance every frame, at a '
+                        'fixed spacing): 12-byte records in the 2001 games (Dungeon Dice Monsters, GetBackers, Duel Monsters 5), 16 bytes in '
+                        'late 2001–2002, 20 bytes in Hikaru no Go 2, 28 bytes in 2003 and 24 or 28 bytes from late 2003 on.',
+                hw='GUN mixes in software like MP2000 (a RAM buffer DMA\'d to the FIFOs), so its hardware handling is directly comparable.',
+                fifo_text=''),
+    'GUN 2001–2003': None, 'GUN 2003–2006': None,
+
+}
+
+
+GUN_FAMILY = {
+    'GUN 2001–2003': 'The GUN driver is split in two families by its code: the Thumb code each game executes while two songs play '
+                     '(execute-only coverage), with address-only operands masked, compared in 6-instruction windows. Anchors: Captain '
+                     'Tsubasa and the two Rave games (old), Animal Yokochou, Minna no Ouji-sama and the two Mermaid Melody games (new). This '
+                     'family: Hikaru no Go, Yu-Gi-Oh! Duel Monsters 6, Captain Tsubasa, Groove Adventure Rave, Kami no Kijutsu, Tennis no '
+                     'Ouji-sama Genius Boys Academy, Hikaru no Go 2, Rave Master, Yu-Gi-Oh! The Eternal Duelist Soul and Worldwide Edition '
+                     '(30–62 % of windows shared with the old anchors, 3–10 % with the new; Rave Master is a transitional build at 19 % / '
+                     '20 % and goes with the Rave games), plus the three 2001 games on the earliest build (Dungeon Dice Monsters, GetBackers, '
+                     'Duel Monsters 5: 12-byte mixer channels, no resampling, sharing only 2–5 % of windows with either family). The '
+                     'ranking without those three is given at the end of the overall section.',
+    'GUN 2003–2006': 'The GUN driver is split in two families by its code: the Thumb code each game executes while two songs play '
+                     '(execute-only coverage), with address-only operands masked, compared in 6-instruction windows. Anchors: Captain '
+                     'Tsubasa and the two Rave games (old), Animal Yokochou, Minna no Ouji-sama and the two Mermaid Melody games (new). This '
+                     'family: Tennis no Ouji-sama Aim at the Victory (December 2002, already on the new code), Tennis no Ouji-sama 2003 '
+                     'and 2004, Hunter X Hunter, both Mermaid Melody games, Minna no Ouji-sama, Gegege no Kitarou, Yu-Gi-Oh! WCT 2004, '
+                     '7 Trials to Glory, GX Duel Academy and Ultimate Masters 2006, Shaman King 1 and 2, and Animal Yokochou: Doki Doki '
+                     'Kyuushutsu Daisakusen! no Maki (ripped here from the ROM, see gun/README.md; it has no JoshW set). They share 26–48 % '
+                     'of windows with the new anchors and 10–19 % with the old.',
+}
+
+
+def chan_table(w, by, groups, head):
+    w(f'| {head} | notes/s | drum notes | notes on looping samples | sample rate | playback rate | time busy |')
+    w('| --- | --- | --- | --- | --- | --- | --- |')
+    for f, lab in groups:
+        def gm(key):
+            vals = []
+            for songs in by.values():
+                x = [s['pcm'].get(f, {}).get(key) for s in songs if s['pcm'].get(f, {}).get(key) is not None]
+                if x: vals.append(np.median(x))
+            return float(np.mean(vals)) if vals else None
+        n = gm('notes_s'); d = gm('drum_share'); lp = gm('looped'); nr = gm('native_rate_med'); pr = gm('rate_med'); b = gm('busy')
+        P = lambda v: '–' if v is None else f'{v * 100:.0f}%'
+        K = lambda v: '–' if v is None else f'{v / 1000:.1f} kHz'
+        w(f"| {lab} | {'–' if n is None else f'{n:.1f}'} | {P(d)} | {P(lp)} | {K(nr)} | {K(pr)} | {P(b)} |")
+    w('')
+
+
 def main():
-    rd, natp = sys.argv[1:3]
-    catp = sys.argv[3] if len(sys.argv) > 3 else None
+    a = sys.argv[1:]
+    rd, natp = a[0], a[1]
+    catp = a[2] if len(a) > 2 else None
     S = json.load(open(os.path.join(rd, 'summary.json')))
+    N = S.get('target_name', 'Natsume')
+    PO = S.get('pcm_only')
+    global ORDER
+    ORDER = [c['key'] for c in S['categories']]
+    if PO:
+        D = dict(DRIVER.get(N.split()[0]) or DRIVER['Natsume'])
+        D['title'] = D['title'].replace(' (KCE Japan)', '') + ', in the songs it plays without the PSG'
+        used = PO['target_songs_used']; allc = PO['target_songs_all']
+        pcmc = collections.Counter(short(r['game']) for r in map(json.loads, open(natp))
+                                   if not r.get('error') and not (r.get('psg') or {}).get('channels_used'))
+        few = [g for g in allc if g not in used and pcmc[g]]
+        nopcm = [g for g in allc if g not in used and not pcmc[g]]
+        D['members'] = (f"PCM-only comparison: only the {N.split()[0]} songs in which no PSG channel plays a note, from every game with at least "
+                        f"{PO['min_songs']} such songs ({len(used)} games: " +
+                        ', '.join(f"{g} {used[g]} of {allc[g]}" for g in used) + '). '
+                        f"Against them, only the MP2000 games in which no PSG channel plays a note in any measured song: "
+                        f"{S['mp2000_games']} of the {PO['mp2000_all']} MP2000 games. Both sides are DirectSound only, so the four PSG "
+                        'categories and the two PSG hardware settings (PSG/DirectSound mix ratio, NR50 master volume) are left out; '
+                        f"the overall distance is the mean of the other {len(ORDER)} categories. " +
+                        (f"Left out with fewer such songs: " + ', '.join(f"{g} {pcmc[g]} of {allc[g]}" for g in few) + '. ' if few else '') +
+                        f"The other {len(nopcm)} {N.split()[0]} games use the PSG in every measured song.")
+    else:
+        D = DRIVER.get(N) or (dict(DRIVER['GUN'], title=f"Konami's GUN GBA sound driver, {N[4:]} family (KCE Japan)", members=GUN_FAMILY[N])
+                              if N.startswith('GUN') else DRIVER['Natsume'])
     ov = S['overall']; top = ov[0]
     L = []
     w = L.append
-    w('# Which MP2000 game is closest to the Natsume GBA sound driver?\n')
+    w(f"# Which MP2000 game is closest to {D['title']}?\n")
     w(f"**{top['game']}** ({top['year']}, {top['developer']}) is the closest of {S['mp2000_games']} MP2000 games, "
       f"overall distance **{top['overall']:.2f}**. Next: " + '; '.join(f"{r['game']} ({r['year']}) {r['overall']:.2f}" for r in ov[1:5]) + '.\n')
-    w('Distances are in units of "clearly different" (see *Method*): 0 is identical to the Natsume average, 1 is one clear step away, 5 is the cap. '
-      'For reference, the Natsume games themselves sit at ' +
+    w(f'Distances are in units of "clearly different" (see *Method*): 0 is identical to the {N} average, 1 is one clear step away, 5 is the cap. '
+      f'For reference, the {N} games themselves sit at ' +
       f"{min(r['overall'] for r in S['natsume_self']):.2f}–{max(r['overall'] for r in S['natsume_self']):.2f} from their own average.\n")
     w('Closest game per category:\n')
     w('| category | closest MP2000 game | distance | runner-up |')
@@ -61,25 +160,66 @@ def main():
         w(f"| {c['name']} | {t[0]['game']} ({t[0]['year']}) | {t[0]['d']:.2f} | {t[1]['game']} {t[1]['d']:.2f} |")
     w('')
     w('## Data\n')
-    w(f"* **Natsume driver:** {len(S['natsume_games'])} games, {S['natsume_songs']} songs. Each game counts once in the average, "
+    w(f"* **{N} driver:** {len(S['natsume_games'])} games, {S['natsume_songs']} songs. Each game counts once in the average, "
       'whatever its number of songs: ' + ', '.join(S['natsume_games']) + '.')
     w(f"* **MP2000:** {S['mp2000_games']} games, {S['mp2000_songs']} songs (up to 12 BGM tracks per game, spread over its track list; "
       'tracks of 25 s or more; the first 120 s of each).')
     w('* Every song was played on the mGBA core (`tools/gsf2wav`) twice: DirectSound only with a per-frame log (`--deep`: sound '
-      'registers, PSG state, DMA source addresses, FIFO levels, MP2000 SoundInfo and all channel structs), then PSG only. '
+      'registers, PSG state, DMA source addresses, FIFO levels, MP2000 SoundInfo and all channel structs), then PSG only' +
+      (', plus a third run logging the GUN mixer\'s channel records every frame (`--probe`)' if N.startswith('GUN') else '') + '. '
       'Everything below is measured from those runs.\n')
+    if D.get('members'): w(D['members'] + '\n')
     # overall table
     w('## Overall ranking (top 40)\n')
-    w('| # | game | year | developer | songs | overall | ' + ' | '.join(CATN[c] for c in ORDER) + ' | recordings shared with Natsume games |')
+    w('| # | game | year | developer | songs | overall | ' + ' | '.join(CATN[c] for c in ORDER) + f' | recordings shared with {N} games |')
     w('| ' + ' | '.join(['---'] * (7 + len(ORDER))) + ' |')
     for r in ov[:40]:
         w(f"| {r['rank']} | {r['game']} | {r['year']} | {r['developer']} | {r['songs']} | **{r['overall']:.2f}** | " +
           ' | '.join('–' if r[c] is None else f'{r[c]:.2f}' for c in ORDER) + f" | {r['shared_with_natsume']} |")
     w('\nThe full list is in `ranking.csv`.\n')
+    vp = os.path.join(rd, 'variant.json')
+    if os.path.exists(vp):
+        V = json.load(open(vp))
+        w(f"**{V['label']}:** closest " + '; '.join(f"{r['game']} ({r['year']}) {r['overall']:.2f}" for r in V['top'][:5]) + '.\n')
+    # the driver's own games against their average
+    SELF = S['natsume_self']
+    if SELF and 'hw' in SELF[0]:
+        w(f'## The {N} games against their own average\n')
+        w(f"Each {N} game against the {N} average it is part of: how far the driver's own games spread, category by category.\n")
+        w('| game | overall | ' + ' | '.join(CATN[c] for c in ORDER) + ' |')
+        w('| ' + ' | '.join(['---'] * (2 + len(ORDER))) + ' |')
+        for r in SELF:
+            w(f"| {r['game']} | {r['overall']:.2f} | " + ' | '.join('–' if r[c] is None else f'{r[c]:.2f}' for c in ORDER) + ' |')
+        w('')
+        PSGC = ('psg_use', 'psg_adsr', 'wave', 'psg_loud')
+        rest = [c for c in ORDER if c not in PSGC]
+        nopsg = [r for r in SELF if 'psg_adsr' in ORDER and all((r.get(c) or 0) >= 4.99 for c in ('psg_adsr', 'wave', 'psg_loud'))]
+        if nopsg:
+            def restd(r): return float(np.mean([r[c] for c in rest if r[c] is not None]))
+            others_rest = [restd(r) for r in SELF if r not in nopsg]
+            w(f"{' and '.join(r['game'] for r in nopsg)} play{'s' if len(nopsg) == 1 else ''} no PSG notes in any measured song, so "
+              f"{'its' if len(nopsg) == 1 else 'their'} PSG ADSR, wave-shape and PSG-loudness categories sit at the cap (5) and PSG use near it. "
+              f"Over the {len(rest)} other categories {'it is' if len(nopsg) == 1 else 'they are'} at " +
+              ' and '.join(f"{restd(r):.2f}" for r in nopsg) +
+              f", against {min(others_rest):.2f}–{max(others_rest):.2f} for the other {N} games. Most of the distance comes from "
+              "leaving the PSG unused; of the rest, the largest parts are " +
+              '; '.join(r['game'] + ': ' + ', '.join(f"{CATN[c]} {r[c]:.2f}" for c in sorted(rest, key=lambda c: -(r[c] or 0))[:2]) for r in nopsg) + '.\n')
+    if S.get('others'):
+        on = S.get('others_name') or 'other'; O = S['others']
+        w(f'## The {on} games against the {N} profile\n')
+        w(f"The same distances, for the {len(O)} {on} games (kept out of the {N} average). Median overall "
+          f"**{float(np.median([r['overall'] for r in O])):.2f}**, against {min(r['overall'] for r in S['natsume_self']):.2f}–"
+          f"{max(r['overall'] for r in S['natsume_self']):.2f} for the {N} games themselves and {ov[0]['overall']:.2f} for the closest MP2000 game. "
+          'Rank = where each would place among the MP2000 games.\n')
+        w('| game | year | overall | would rank | ' + ' | '.join(CATN[c] for c in ORDER) + ' |')
+        w('| ' + ' | '.join(['---'] * (4 + len(ORDER))) + ' |')
+        for r in O:
+            w(f"| {r['game']} | {r['year']} | {r['overall']:.2f} | {r['would_rank']} | " + ' | '.join('–' if r[c] is None else f'{r[c]:.2f}' for c in ORDER) + ' |')
+        w('')
     # feature tables per category
     feats = S['features']; td = S['top_detail']; tg = top['game']
-    w('## Natsume profile against MP2000, category by category\n')
-    w(f"Natsume = mean of the {len(S['natsume_games'])} games (± their spread). MP2000 = median over all MP2000 games. "
+    w(f'## {N} profile against MP2000, category by category\n')
+    w(f"{N} = mean of the {len(S['natsume_games'])} games (± their spread). MP2000 = median over " + ('the ranked MP2000 games (no PSG). ' if PO else 'all MP2000 games. ') +
       f"Last column: {tg}.\n")
     for c in ORDER:
         ks = [k for k, v in feats.items() if v['category'] == c]
@@ -87,7 +227,7 @@ def main():
         w(f'### {CATN[c]}\n')
         ct = next(x for x in S['categories'] if x['key'] == c)
         w('Closest: ' + ', '.join(f"{t['game']} {t['d']:.2f}" for t in ct['top'][:10]) + '.\n')
-        w(f'| measure | Natsume | ± | MP2000 median | {tg} |')
+        w(f'| measure | {N} | ± | MP2000 median | {tg} |')
         w('| --- | --- | --- | --- | --- |')
         for k in ks:
             v = feats[k]
@@ -98,41 +238,34 @@ def main():
         if c == 'wave':
             h = S['wave_natsume']['harmonics']
             if h:
-                w('Natsume\'s average wave-channel waveform (one period, phase-aligned, unit RMS) and its harmonics 1–8: ' +
+                w(f'{N}\'s average wave-channel waveform (one period, phase-aligned, unit RMS) and its harmonics 1–8: ' +
                   ', '.join(f'{x:.2f}' for x in h[:8]) + '. `wave_shapes.png` plots it against the closest games.\n')
-    # Natsume per FIFO
+    # the target driver's PCM channels
     nat = [json.loads(l) for l in open(natp)]
     nat = [r for r in nat if not r.get('error')]
+    if PO: nat = [r for r in nat if not (r.get('psg') or {}).get('channels_used') and short(r['game']) in PO['target_songs_used']]
     by = collections.defaultdict(list)
     for r in nat: by[r['game']].append(r)
-    w('## Natsume: how the two PCM channels are used\n')
-    w('Each FIFO is one voice: the driver points DMA 1 (FIFO A, timer 0) or DMA 2 (FIFO B, timer 1) at the sample in ROM and sets '
-      'the timer to the pitch. Game averages:\n')
-    w('| FIFO | notes/s | drum notes | notes on looping samples | sample rate | playback rate | time busy |')
-    w('| --- | --- | --- | --- | --- | --- | --- |')
-    for f in ('fifoA', 'fifoB'):
-        def gm(key):
-            vals = []
-            for songs in by.values():
-                x = [s['pcm'].get(f, {}).get(key) for s in songs if s['pcm'].get(f, {}).get(key) is not None]
-                if x: vals.append(np.median(x))
-            return float(np.mean(vals)) if vals else None
-        def gnat():
-            vals = []
-            for songs in by.values():
-                x = [s['pcm'].get(f, {}).get('native_rate_med') for s in songs if s['pcm'].get(f, {}).get('native_rate_med')]
-                if x: vals.append(np.median(x))
-            return float(np.mean(vals)) if vals else None
-        n = gm('notes_s'); d = gm('drum_share'); lp = gm('looped'); nr = gnat(); pr = gm('rate_med'); b = gm('busy')
-        P = lambda v: '–' if v is None else f'{v * 100:.0f}%'
-        K = lambda v: '–' if v is None else f'{v / 1000:.1f} kHz'
-        w(f"| {f[-1]} | {n:.1f} | {P(d)} | {P(lp)} | {K(nr)} | {K(pr)} | {P(b)} |")
-    w('')
+    w(f"## {N}: how the {'two ' if D['fifo'] else ''}PCM channels are used\n")
+    if D['fifo']:
+        w(D['fifo_text'] + ' Game averages:\n')
+        chan_table(w, by, [('fifoA', 'A'), ('fifoB', 'B')], 'FIFO')
+    else:
+        def gv(key):
+            vals = [np.median([s['pcm'][key] for s in songs if s['pcm'].get(key) is not None]) for songs in by.values()]
+            return float(np.mean(vals))
+        w('A software mixer in IWRAM mixes the voices into a RAM buffer that DMA streams to the FIFOs; each mixer channel record holds '
+          'the read position in ROM, the bytes left, the resampling step and a volume byte; PCM ADSR is read from that volume byte frame by frame. '
+          f"Game averages: {gv('voices_mean'):.2f} PCM voices sounding at once (95th percentile {gv('voices_p95'):.1f}, most {gv('voices_max'):.1f}); "
+          f"{gv('cap'):.1f} mixer channels used per song; PCM sounding {gv('ge1') * 100:.0f}% of the time, two or more voices "
+          f"{gv('ge2') * 100:.0f}%, three or more {gv('ge3') * 100:.0f}%.\n")
+        chan_table(w, by, [('melodic', 'melodic samples'), ('drum', 'drum samples'), ('all', 'all notes')], 'notes on')
     # roles by game
-    w('PSG roles per Natsume game (most common role of each channel over its songs):\n')
-    w('| game | square 1 | square 2 | wave | noise |')
-    w('| --- | --- | --- | --- | --- |')
-    for gmn, songs in sorted(by.items()):
+    if not PO:
+        w(f'PSG roles per {N} game (most common role of each channel over its songs):\n')
+        w('| game | square 1 | square 2 | wave | noise |')
+        w('| --- | --- | --- | --- | --- |')
+    for gmn, songs in (sorted(by.items()) if not PO else []):
         cells = []
         for c in range(1, 5):
             cnt = collections.Counter(s['psg'][f'ch{c}']['role'] for s in songs)
@@ -143,15 +276,15 @@ def main():
     # sharing
     ns = S['natsume_sharing']
     w('## Shared PCM recordings\n')
-    w(f"Across the Natsume games, **{ns['distinct']}** distinct recordings were heard. **{ns['in2plus']}** of them occur in two or more games "
+    w(f"Across the {N} games, **{ns['distinct']}** distinct recordings were heard. **{ns['in2plus']}** of them occur in two or more games "
       f"(the most widely used one in {ns['max_games']} games). Identical sample data, or the same length within 0.5% with matching "
       'envelope and spectrum, counts as the same recording.\n')
-    w('| Natsume game | recordings heard | shared with other Natsume games | share |')
+    w(f'| {N} game | recordings heard | shared with other {N} games | share |')
     w('| --- | --- | --- | --- |')
     for g, v in ns['per_game'].items(): w(f"| {g} | {v['recordings']} | {v['shared']} | {v['frac'] * 100:.0f}% |")
     w('\nMost shared pairs: ' + '; '.join(f"{p['a']} + {p['b']} ({p['shared']})" for p in ns['pairs'][:15]) + '.\n')
     w('For an MP2000 game the same measure is the share of its recordings that also occur in other games by the same developer. '
-      'MP2000 games with recordings identical to ones in Natsume games: ' +
+      f'MP2000 games with recordings identical to ones in {N} games: ' +
       ('; '.join(f"{x['game']} ({x['shared']} of {x['recordings']})" for x in S['nat_overlap'][:20]) or 'none') + '.\n')
     # catalog
     if catp and os.path.exists(catp):
@@ -185,26 +318,26 @@ def main():
     w('* **Loudness:** PSG per channel from the hardware state (envelope level × NR50 master × PSG ratio, wave scaled by its waveform RMS) as dB of one '
       'full-scale square; PSG and PCM output levels in dBFS from the two separate renders (DirectSound only, PSG only), "while playing" = 100 ms blocks above −60 dBFS.')
     w('* **PCM samples:** MP2000 from each DirectSound channel\'s WaveData (loop flag, loop start, size, rate = freq/1024, i.e. the rate at key 60); '
-      'Natsume from the 16-byte header before the data the DMA streams (size, rate, root, loop flag, loop start). Drum = not looping and no clear '
+      + D['samples'] + '. Drum = not looping and no clear '
       'period (autocorrelation peak after the first zero crossing below 0.5). Sample rate = the sample\'s own rate; playback rate = what it actually played at.')
-    w('* **Per game:** median over its songs. **Natsume profile:** mean over the Natsume games; spread = their standard deviation.')
-    w('* **Distance:** per measure |game − Natsume| ÷ max(a fixed "clearly different" step, the Natsume spread), capped at 5. A measure Natsume has and '
-      'the game lacks (a PSG channel it never uses) counts 5. Category = RMS of its measures; overall = mean of the 11 categories. '
+    w(f'* **Per game:** median over its songs. **{N} profile:** mean over the {N} games; spread = their standard deviation.')
+    w(f'* **Distance:** per measure |game − {N}| ÷ max(a fixed "clearly different" step, the {N} spread), capped at 5. A measure {N} has and '
+      'the game lacks (a PSG channel it never uses) counts 5. Category = RMS of its measures; overall = mean of the ' + f'{len(ORDER)} categories. '
       'Steps: 0.1–0.15 for shares of time/notes, ¼ octave for rates, ½ octave for pitch, 1–2 frames for envelope times, 0.12 for sustain levels, 3 dB for levels.')
-    w('* Some Natsume traits no MP2000 game can share (each FIFO streamed straight from ROM on its own timer, retuned per note). They count the same '
-      'for every MP2000 game, so they raise every hardware distance equally and do not change the order.')
+    w('* ' + D['hw'] + (' They count the same for every MP2000 game, so they raise every hardware distance equally and do not change the order.' if D['fifo'] else ''))
     w('* Nothing here contains ROM data, samples or audio; the scripts read GSF sets you supply.')
     open(os.path.join(rd, 'report.md'), 'w').write('\n'.join(L) + '\n')
     # wave plot
+    if PO: return
     try:
         import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(8, 4), dpi=100)
         x = np.arange(32)
-        ax.plot(x, S['wave_natsume']['shape'], lw=3, color='k', label='Natsume (average)')
+        ax.plot(x, S['wave_natsume']['shape'], lw=3, color='k', label=f'{N} (average)')
         for gname, v in list(S['top_wave'].items())[:5]:
             if v['shape']: ax.plot(x, v['shape'], lw=1.2, label=gname[:40])
         ax.set_xlabel('nibble (one period)'); ax.set_ylabel('level (unit RMS)'); ax.legend(fontsize=7); ax.grid(alpha=.3)
-        ax.set_title('Wave-channel shape: Natsume vs the five closest MP2000 games overall')
+        ax.set_title(f'Wave-channel shape: {N} vs the five closest MP2000 games overall')
         fig.tight_layout(); fig.savefig(os.path.join(rd, 'wave_shapes.png'))
     except Exception as e:
         print('plot skipped', e)

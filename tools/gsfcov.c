@@ -1,22 +1,25 @@
 /* gsfcov: play a minigsf for N seconds and record which ROM bytes the CPU executes or reads
    (loads, LDM, DMA, instruction fetch). The bitmap is OR-ed into cov.bin, so run it once per song.
    Bytes never touched can then be zeroed to make a minimal gsflib (see tools/gsfblank.py).
-   usage: gsfcov in.minigsf cov.bin seconds */
+   usage: gsfcov in.minigsf cov.bin seconds [exec]
+   With "exec" only executed instructions are marked (no data loads, no DMA reads): the code a song runs. */
 #define main gsf2wav_main
 #include "gsf2wav.c"
 #undef main
 #include <mgba/internal/arm/arm.h>
 static uint8_t *cov;
+static int exec_only;
 static uint32_t (*o32)(struct ARMCore*, uint32_t, int*), (*o16)(struct ARMCore*, uint32_t, int*), (*o8)(struct ARMCore*, uint32_t, int*);
 static uint32_t (*olm)(struct ARMCore*, uint32_t, int, enum LSMDirection, int*);
 static inline void mark(uint32_t a, int n) { for (int i = 0; i < n; i++) { uint32_t x = a + i; if (x >= 0x08000000 && x < 0x0E000000) cov[(x - 0x08000000) & (ROM_MAX - 1)] = 1; } }
-static uint32_t w32(struct ARMCore *c, uint32_t a, int *cc) { mark(a & ~3u, 4); return o32(c, a, cc); }
-static uint32_t w16(struct ARMCore *c, uint32_t a, int *cc) { mark(a & ~1u, 2); return o16(c, a, cc); }
-static uint32_t w8(struct ARMCore *c, uint32_t a, int *cc) { mark(a, 1); return o8(c, a, cc); }
+static uint32_t w32(struct ARMCore *c, uint32_t a, int *cc) { if (!exec_only) mark(a & ~3u, 4); return o32(c, a, cc); }
+static uint32_t w16(struct ARMCore *c, uint32_t a, int *cc) { if (!exec_only) mark(a & ~1u, 2); return o16(c, a, cc); }
+static uint32_t w8(struct ARMCore *c, uint32_t a, int *cc) { if (!exec_only) mark(a, 1); return o8(c, a, cc); }
 static uint32_t wlm(struct ARMCore *c, uint32_t b, int m, enum LSMDirection d, int *cc) {
-	int n = __builtin_popcount(m) * 4; mark((b & ~3u) - n, 2 * n + 4); return olm(c, b, m, d, cc); }
+	int n = __builtin_popcount(m) * 4; if (!exec_only) mark((b & ~3u) - n, 2 * n + 4); return olm(c, b, m, d, cc); }
 int main(int argc, char **argv) {
-	if (argc < 4) { fprintf(stderr, "usage: gsfcov in.minigsf cov.bin seconds\n"); return 1; }
+	if (argc < 4) { fprintf(stderr, "usage: gsfcov in.minigsf cov.bin seconds [exec]\n"); return 1; }
+	exec_only = argc > 4 && !strcmp(argv[4], "exec");
 	double secs = atof(argv[3]);
 	uint32_t romSize = loadGame(argv[1]);
 	cov = calloc(1, ROM_MAX);
