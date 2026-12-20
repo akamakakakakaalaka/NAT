@@ -182,6 +182,12 @@ def main():
                               if N.startswith('GUN') else dict(DRIVER['GAX'], title=f"Shin'en's GAX Sound Engine {N[4:]}")
                               if N.startswith('GAX') else DRIVER['Natsume'])
         if N.startswith('GAX') and GAX_MEMBERS.get(N): D = dict(D, members=GAX_MEMBERS[N])
+        if S.get('no_target_features'):
+            nm = [CATN[c] if CATN[c].startswith('PSG') else CATN[c][0].lower() + CATN[c][1:] for c in S['no_target_features']]
+            nm = ', '.join(nm[:-1]) + ' and ' + nm[-1] if len(nm) > 1 else nm[0]
+            D = dict(D, members=D['members'] + f" {N} plays no PSG note, so " + nm +
+                     ' have nothing to compare and are left out; PSG channel use and the hardware settings still count against games '
+                     f"that use the PSG, and the overall distance is the mean of the other {len(ORDER)} categories.")
     ov = S['overall']; top = ov[0]
     L = []
     w = L.append

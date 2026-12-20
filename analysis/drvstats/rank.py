@@ -358,6 +358,10 @@ def main():
             target[k] = np.mean(vs, 0)
         else:
             target[k] = float(np.mean(vs)); spread[k] = float(np.std(vs))
+    # categories in which the target has no feature at all have nothing to compare and are left out (GAX plays no PSG
+    # note, so nothing describes its PSG ADSR, wave channel or PSG loudness; PSG channel use still counts)
+    empty = [c for c, _ in CATS if not any(CAT.get(k) == c for k in target)]
+    CATS = [c for c in CATS if c[0] not in empty]
     # ---- distances
     def fdist(p, k):
         t = target[k]
@@ -403,7 +407,7 @@ def main():
         feat_rows[k] = dict(category=CAT[k], natsume=jsonable(target[k]), natsume_spread=spread.get(k),
                             mp2000_median=(float(np.median([prof[gm][k] for gm in mpr if k in prof[gm]])) if not isinstance(target[k], dict) and any(k in prof[gm] for gm in mpr) else None),
                             per_natsume_game={short(gm): jsonable(prof[gm].get(k)) for gm in sorted(natset)})
-    summary = dict(target_name=name, natsume_games=sorted(short(g) for g in natset), natsume_songs=sum(len(v) for v in nat.values()),
+    summary = dict(target_name=name, no_target_features=empty, natsume_games=sorted(short(g) for g in natset), natsume_songs=sum(len(v) for v in nat.values()),
                    mp2000_games=len(mpr), mp2000_songs=sum(len(mp[gm]) for gm in mpr),
                    with_psg=dict(min_songs=min_songs, mp2000_all=len(mp_all), mp2000_songs_all=sum(mp_all[gm] for gm in mpr),
                                  target_songs_all={short(k): nat_all[k] for k in sorted(nat_all)},

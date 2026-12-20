@@ -203,10 +203,10 @@ Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/R
 archive), ripped from the ROM by patching the game's startup to call its play-song and driver-update
 routines. The 37 songs have loop points found from the audio. Addresses and method: [`gun/`](gun/README.md).
 
-## Natsume, Quintet and GUN drivers against every MP2000 game
+## Natsume, Quintet, GUN and GAX drivers against every MP2000 game
 
 `analysis/drvstats/` plays every song on the mGBA core and logs the sound hardware frame by frame (`tools/gsf2wav --deep`, plus
-`--probe` for GUN's mixer). Each driver's games are averaged into one profile, with each game counting once. Every MP2000 game
+`--probe` for GUN's mixer and GAX's song-channel records). Each driver's games are averaged into one profile, with each game counting once. Every MP2000 game
 (764 games, 8,111 songs) is then ranked against that profile in 11 categories: hardware handling, PSG channel use, PSG ADSR,
 wave-channel shape, PSG loudness, shared PCM recordings, PCM loops, PCM ADSR, PCM channel use, PCM loudness and PCM sample rate.
 A distance of 1 is one clear step away, and 5 is the cap.
@@ -221,6 +221,11 @@ A distance of 1 is one clear step away, and 5 is the cap.
 | GUN 2001–2003, songs with PSG and PCM | 13 (435) | Mega Man Battle Network 0.74 | Tekken Advance 0.83, Sonic Advance 0.85 | 0.68–1.27 | `results_gun_2001_2003_psg_pcm/` |
 | GUN 2003–2006, songs with PSG and PCM | 12 (266) | Power Pro Kun Pocket 3 0.98 | Tekken Advance 0.98, Momotarou Dentetsu G 1.00 | 0.63–1.24 | `results_gun_2003_2006_psg_pcm/` |
 | GUN (both families), songs with PSG and PCM | 25 (701) | Tekken Advance 0.71 | Sonic Advance 3 0.84, Summon Night Craft Sword 0.85 | 0.64–1.34 | `results_gun_psg_pcm/` |
+| GAX (Shin'en), all builds | 124 (1,242) | Shin Megami Tensei Devil Children: Puzzle de Call! 0.79 | Fruits Mura no Doubutsu-tachi 0.90, Mario Golf: Advance Tour 0.91 | 0.36–1.75 | `results_gax/` |
+| GAX, against MP2000 games without PSG | 124 (1,242) | Strawberry Shortcake: Sweet Dreams 0.84 | Inspector Gadget Racing 0.86, SMT Devil Children: Koori no Sho 0.90 | 0.42–2.01 | `results_gax_pcm_only/` |
+| GAX 1.99 | 5 (42) | Backyard Baseball 2007 1.01 | The Pinball of the Dead 1.01, Fruits Mura no Doubutsu-tachi 1.02 | 0.46–0.71 | `results_gax_1_99/` |
+| GAX 2 | 31 (278) | SMT Devil Children: Puzzle de Call! 0.83 | Super Bust-A-Move 0.88, Koukou Juken Advance: Eigo Koubun-hen 0.93 | 0.39–1.71 | `results_gax_2/` |
+| GAX 3 | 88 (922) | SMT Devil Children: Puzzle de Call! 0.88 | Fruits Mura no Doubutsu-tachi 0.94, Strawberry Shortcake: Sweet Dreams 0.96 | 0.36–1.68 | `results_gax_3/` |
 
 Each report gives the closest game per category, the top 40, every measure against the MP2000 median, and the driver's own games
 against their average. `ranking.csv` has all the games.
@@ -258,6 +263,52 @@ at 0.63–1.24 instead of 0.57–2.46. Its top ten is mostly Konami's own MP2000
 (KCE Osaka, 4th and 5th), *Mermaid Melody: Pichi Pichi Party* (KCE Japan, December 2003, 6th) and Croket! 2 and 3 (KCE Studios). None of
 them shares a recording with the GUN games. Across the split, the new family's games score a median 1.24 against the old profile and
 the old family's games 1.70 against the new.
+
+**GAX.** Shin'en's GAX Sound Engine mixes every song channel in software into one RAM buffer, so the PSG plays no notes. `gaxrec.py`
+finds each set's song-channel records in work RAM from a `--probe` run. A record holds the pattern read pointer, the instrument, the
+sample position, the pitch, the envelope level and the channel volume. Three engine families come out of the record layouts:
+- **GAX 3** (0x48-byte records, builds 3.0–3.05B): 88 games. A tick counter marks each note-on.
+- **GAX 2** (0x58- or 0x5C-byte records, builds 1.99f–2.3B): 31 games. F-14 Tomcat's build 1.99f already has this layout. Most
+  builds mark a note with a byte that counts down from 0xFF. Bruce Lee, Treasure Planet, Santa Claus Junior and CT Special Forces use
+  the tick counter.
+- **GAX 1.99** (0x58-byte records with the pitch and countdown at other offsets): Fortress, European Super League, Tony Hawk's
+  Pro Skater 2, Iridion 3D and Earthworm Jim.
+
+The 124 games come from 45 of JoshW's GSF sets and 79 GSF rips of ROMs (`gax/gaxrip.py`, or `gaxrip_v1.py` for GAX 1.99). The rips are
+not in the repo. Where a rip has no length tag, `songlen.py` finds each song's length. GAX 1.99 rips boot the game first, so a `skip=`
+tag gives where the music starts. Records are found over the whole song, because some channels only start late.
+
+Left out:
+- Spy Kids Challenger: its GSF set runs MP2000.
+- Seven games whose music streams as long recordings, with no notes to read: Tony Hawk's Underground 2, Baldur's Gate: Dark Alliance,
+  Ghost Rider, Road Rash: Jailbreak, Harry Potter: Quidditch World Cup, Top Spin 2 and SSX 3.
+- Digital Eclipse's 2003 *The Cat in the Hat* and *Kim Possible: Revenge of Monkey Fist*, which are MP2000. The *Cat in the Hat* that
+  is measured is NewKidCo's 2005 game (BCTE, GAX 3.05).
+
+Iridion II's set holds 256 mixes of its title tune. It is measured from its own songs plus one of the mixes.
+
+No GAX game plays a PSG note, so PSG ADSR, wave-channel shape and PSG loudness have no GAX value to compare. `rank.py` drops a
+category when the target has no value in it, and the overall distance is then the mean of the other 8 categories. PSG channel use and
+the hardware settings still count against MP2000 games that play the PSG.
+
+Hardware handling is never close: the nearest MP2000 game is at 1.65 and the median at 2.60. Every GAX game routes its FIFO to both
+speakers, sets the PSG master volume (NR50) to 0 and sets the PSG/DirectSound mix to 25 %, and nearly all feed only one FIFO. GAX
+also plays its samples faster than MP2000: 19.2 kHz on average against an MP2000 median of 14.0 kHz, with 64 % of its distinct
+recordings at 16 kHz or more. GAX stores no sample rate, so the rate each sample is played at stands in for it.
+
+The PCM-only run (`--pcm-only 1`) ranks against the 341 MP2000 games with no PSG note and drops the two PSG hardware settings.
+Hardware handling then falls to 0.08 for the closest game.
+
+Family split, each ranked with `--others` set to the other two families:
+- **GAX 1.99:** its five games sit at 0.46–0.71 from their own average, but no MP2000 game comes closer than 1.01. The GAX 2 and
+  3 games score a median 1.19 against the GAX 1.99 profile.
+- **GAX 2 and GAX 3:** the games outside each family score a median 0.78 against the GAX 2 profile and 0.85 against the GAX 3
+  profile. Both profiles put *Shin Megami Tensei Devil Children: Puzzle de Call!* first.
+
+Rebuild GAX: `gaxrec.py <one song per set> --json gax_cfg.json`, `songlen.py <rip dirs> --json lengths.json`, then
+`mkjobs.py gax jobs.jsonl <set dirs> --driver gax --gax-records gax_cfg.json --lengths lengths.json`, `extract.py`, `rank.py`
+(`--pcm-only 1`, or `--others`) and `report.py`. `members.json` in each results folder holds the text of the report's members
+paragraph.
 
 Rebuild: `mkjobs.py` (with `--driver gun --gun-channels gun_channels.json` for GUN, or `--driver quintet`), then `extract.py`,
 `rank.py` and `report.py`. `gun_channels.json` gives each GUN game's mixer channel records in IWRAM; `gunfamily.py channels`
