@@ -36,11 +36,13 @@ def probe(mini, frames, base, words, tmp):
 # field offsets from the pattern pointer word, per engine family (GAX 2 record sizes differ between builds:
 # 0x58 in 2.02B, 0x5C in 2.3B; GAX 3.0x records are 0x48 bytes). GAX 1.99 (0x58) is GAX 2's record with the pitch
 # two bytes lower and, in place of a tick counter, a byte at -0x24 that falls by one a frame from 0xFF after each
-# note-on (cdown: the tick is 0xFF minus it)
+# note-on (cdown: the tick is 0xFF minus it); 'gax2c' is a GAX 2 build that marks notes the same way
 LAYOUTS = {
     'gax3': dict(pos=8, ins=-4, ord=4, pitch=0x14, tick=-8, env=-0x26, vol=-0x25),
     'gax2': dict(pos=4, ins=-4, ord=None, pitch=-0x1A, tick=-8, env=-0x2A, vol=-0x29),
     'gax1': dict(pos=4, ins=-4, ord=None, pitch=-0x1C, tick=None, cdown=-0x24, env=-0x2A, vol=-0x29),
+    # some GAX 2 builds (2.01C, 2.02C, and 2.11 in some games): GAX 2's record, notes marked by a countdown at -0x21
+    'gax2c': dict(pos=4, ins=-4, ord=None, pitch=-0x1A, tick=None, cdown=-0x21, env=-0x2A, vol=-0x29),
 }
 
 
@@ -121,7 +123,11 @@ def detect(mini, frames=750, skip=150, show=False, chunk=8192):
             a = probe(mini, frames, base + 4 * w0, w1 - w0, tmp)[skip:]
             j0 = i0 - w0
             fits = {fam: template_score(a, j0, st, n, L) for fam, L in LAYOUTS.items()}
-            fam = max(fits, key=fits.get); other = max(v for k, v in fits.items() if k != fam)
+            fam = max(fits, key=fits.get)
+            # families whose records differ only in how notes are marked (a tick counter or a countdown) both fit when
+            # a build keeps both; the margin is taken over the families with another layout
+            same = lambda f, g: all(LAYOUTS[f].get(x) == LAYOUTS[g].get(x) for x in ('pos', 'ins', 'pitch', 'env', 'vol'))
+            other = max([v for k, v in fits.items() if not same(k, fam)] or [0.0])
             rec = dict(base=int(base + 4 * i0), stride=int(4 * st), n=int(n), song=os.path.basename(mini),
                        family=fam if fits[fam] > 0.15 and fits[fam] > 3 * other else None, fits={k: round(v, 3) for k, v in fits.items()})
             if show: rec.update(layout(a, j0, st, n, False))
