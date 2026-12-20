@@ -72,8 +72,19 @@ DRIVER = {
                 hw='GUN mixes in software like MP2000 (a RAM buffer DMA\'d to the FIFOs), so its hardware handling is directly comparable.',
                 fifo_text=''),
     'GUN 2001–2003': None, 'GUN 2003–2006': None,
+    'GAX': dict(title='Shin\'en\'s GAX Sound Engine', fifo=False,
+                samples='GAX from the song-channel records in the engine\'s work RAM (found again in every song: the instrument pointer, the '
+                        'read position with 11 fraction bits, the pitch, the envelope level and the channel volume) and the instrument the '
+                        'record points to: its first sounding row names a slot (tuning, loop start and end, ping-pong flag) and a sample, '
+                        'read from the sample table of the song whose instrument table lists the instrument. GAX stores no sample rate, and games tune a sample either in its slot (tuning in 1/32 semitone) or in the instrument rows (most Vicarious Visions games leave every slot at 0), so a GAX sample\'s rate is the rate it is played at (the median over its notes), as for MP2000 samples whose header holds no usable rate. GAX 3 samples are unsigned 8-bit and are compared as signed data',
+                members='',
+                hw='GAX mixes in software like MP2000 (a RAM buffer DMA\'d to FIFO A), so its hardware handling is directly comparable.',
+                fifo_text=''),
 
 }
+
+
+GAX_MEMBERS = {}        # filled from gax_members.json next to the results when present
 
 
 GUN_FAMILY = {
@@ -120,6 +131,8 @@ def main():
     catp = a[2] if len(a) > 2 else None
     S = json.load(open(os.path.join(rd, 'summary.json')))
     N = S.get('target_name', 'Natsume')
+    gm = os.path.join(rd, 'members.json')
+    if os.path.exists(gm): GAX_MEMBERS[N] = json.load(open(gm))['text']
     PO = S.get('pcm_only'); PW = S.get('with_psg')
     global ORDER
     ORDER = [c['key'] for c in S['categories']]
@@ -131,7 +144,15 @@ def main():
                                    if not r.get('error') and not (r.get('psg') or {}).get('channels_used'))
         few = [g for g in allc if g not in used and pcmc[g]]
         nopcm = [g for g in allc if g not in used and not pcmc[g]]
-        D['members'] = (f"PCM-only comparison: only the {N.split()[0]} songs in which no PSG channel plays a note, from every game with at least "
+        if N.startswith('GAX'):
+            D['title'] = "Shin'en's GAX Sound Engine against the MP2000 games that play no PSG"
+            D['members'] = (f"PCM-only comparison: GAX plays no PSG, so every measured GAX song counts ({len(used)} games, "
+                            f"{sum(used.values())} songs). Against them, only the MP2000 games in which no PSG channel plays a note in any "
+                            f"measured song: {S['mp2000_games']} of the {PO['mp2000_all']} MP2000 games. With no PSG on either side, the four "
+                            'PSG categories and the two PSG hardware settings (PSG/DirectSound mix ratio, NR50 master volume) are left out; '
+                            f"the overall distance is the mean of the other {len(ORDER)} categories.")
+        else:
+            D['members'] = (f"PCM-only comparison: only the {N.split()[0]} songs in which no PSG channel plays a note, from every game with at least "
                         f"{PO['min_songs']} such songs ({len(used)} games: " +
                         ', '.join(f"{g} {used[g]} of {allc[g]}" for g in used) + '). '
                         f"Against them, only the MP2000 games in which no PSG channel plays a note in any measured song: "
@@ -158,7 +179,9 @@ def main():
                         'those songs alone. All 11 categories count.' + (' ' + GUN_FAMILY[fam] if fam else ''))
     else:
         D = DRIVER.get(N) or (dict(DRIVER['GUN'], title=f"Konami's GUN GBA sound driver, {N[4:]} family (KCE Japan)", members=GUN_FAMILY[N])
-                              if N.startswith('GUN') else DRIVER['Natsume'])
+                              if N.startswith('GUN') else dict(DRIVER['GAX'], title=f"Shin'en's GAX Sound Engine {N[4:]}")
+                              if N.startswith('GAX') else DRIVER['Natsume'])
+        if N.startswith('GAX') and GAX_MEMBERS.get(N): D = dict(D, members=GAX_MEMBERS[N])
     ov = S['overall']; top = ov[0]
     L = []
     w = L.append
@@ -182,7 +205,8 @@ def main():
       'tracks of 25 s or more; the first 120 s of each).')
     w('* Every song was played on the mGBA core (`tools/gsf2wav`) twice: DirectSound only with a per-frame log (`--deep`: sound '
       'registers, PSG state, DMA source addresses, FIFO levels, MP2000 SoundInfo and all channel structs), then PSG only' +
-      (', plus a third run logging the GUN mixer\'s channel records every frame (`--probe`)' if N.startswith('GUN') else '') + '. '
+      (', plus a third run logging the GUN mixer\'s channel records every frame (`--probe`)' if N.startswith('GUN') else
+       ', plus a third run logging the GAX song-channel records in the engine\'s work RAM every frame (`--probe`)' if N.startswith('GAX') else '') + '. '
       'Everything below is measured from those runs.\n')
     if D.get('members'): w(D['members'] + '\n')
     # overall table
@@ -272,10 +296,16 @@ def main():
         def gv(key):
             vals = [np.median([s['pcm'][key] for s in songs if s['pcm'].get(key) is not None]) for songs in by.values()]
             return float(np.mean(vals))
-        w('A software mixer in IWRAM mixes the voices into a RAM buffer that DMA streams to the FIFOs; each mixer channel record holds '
-          'the read position in ROM, the bytes left, the resampling step and a volume byte; PCM ADSR is read from that volume byte frame by frame. '
-          f"Game averages: {gv('voices_mean'):.2f} PCM voices sounding at once (95th percentile {gv('voices_p95'):.1f}, most {gv('voices_max'):.1f}); "
-          f"{gv('cap'):.1f} mixer channels used per song; PCM sounding {gv('ge1') * 100:.0f}% of the time, two or more voices "
+        if N.startswith('GAX'):
+            mix = ('The engine mixes every song channel into a RAM buffer that DMA streams to FIFO A; one record per song channel in its work '
+                   'RAM holds the read position, the instrument, the pitch, the envelope level and the channel volume; PCM ADSR is read from '
+                   'envelope level × channel volume frame by frame, and a note starts where the record\'s tick counter falls back (in GAX 1.99, '
+                   'where its note countdown restarts). ')
+        else:
+            mix = ('A software mixer in IWRAM mixes the voices into a RAM buffer that DMA streams to the FIFOs; each mixer channel record holds '
+                   'the read position in ROM, the bytes left, the resampling step and a volume byte; PCM ADSR is read from that volume byte frame by frame. ')
+        w(mix + f"Game averages: {gv('voices_mean'):.2f} PCM voices sounding at once (95th percentile {gv('voices_p95'):.1f}, most {gv('voices_max'):.1f}); "
+          f"{gv('cap'):.1f} {'song' if N.startswith('GAX') else 'mixer'} channels used per song; PCM sounding {gv('ge1') * 100:.0f}% of the time, two or more voices "
           f"{gv('ge2') * 100:.0f}%, three or more {gv('ge3') * 100:.0f}%.\n")
         chan_table(w, by, [('melodic', 'melodic samples'), ('drum', 'drum samples'), ('all', 'all notes')], 'notes on')
     # roles by game

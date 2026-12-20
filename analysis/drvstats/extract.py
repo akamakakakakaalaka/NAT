@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Per-song driver statistics from one GSF track (MP2000, or the Natsume, Quintet or Konami GUN driver).
+"""Per-song driver statistics from one GSF track (MP2000, or the Natsume, Quintet or Konami GUN driver, or Shin'en's GAX).
 
 usage: extract.py <jobs.jsonl> <out.jsonl> [-j N] [--seconds S]
 jobs: {"group": ..., "game": ..., "file": minigsf path, "length": s,
-       optional "driver": "quintet" | "gun", and for "gun": "gun": {"base", "stride", "n"} (the mixer's channel
-       records in IWRAM)}. Resumable.
+       optional "driver": "quintet" | "gun" | "gax", and for "gun": "gun": {"base", "stride", "n"} (the mixer's channel
+       records in IWRAM), for "gax": "gax": {"family", "stride", "region"} (gaxrec.py: the record layout and the
+       work-RAM span to log; the records themselves are found again in each song)}. Resumable.
 
 Two emulator runs per song (tools/gsf2wav, mGBA core):
   1. --only pcm --deep : the DirectSound-only output, and a 1252-byte record per video frame
      (hardware registers, PSG state, DMA source addresses, FIFO levels, MP2000 SoundInfo and channel structs)
   2. --only psg        : the four PSG channels only
-  3. GUN only: --probe  : the software mixer's channel records, every frame
+  3. GUN and GAX only: --probe : the software mixer's channel records (GAX: the engine's work RAM), every frame
 Everything below is measured from those; nothing is taken from tags or documentation.
 """
 import json, os, sys, struct, hashlib, subprocess, tempfile, math, collections
@@ -21,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 G2W = os.path.join(ROOT, 'tools', 'gsf2wav')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'trace'))
+sys.path.insert(0, HERE)
 from psf import load
 
 FPS = 16777216 / 280896
@@ -568,6 +570,127 @@ def gun_pcm(d, w0, img, ram, stride):
     return notes, cache, out
 
 
+# ------------------------------------------------------------------ GAX (Shin'en): song-channel records in work RAM
+def gax_tables(img):
+    """song info triples (pattern data, instrument table, sample table): three ROM pointers in a row, in both the
+    GAX 3 song header (+0x0C) and the GAX 2 song info block"""
+    base = getattr(img, 'base', 0x08000000)
+    W = np.frombuffer(img[:len(img) // 4 * 4], '<u4').astype(np.int64)
+    ok = (W >= base) & (W < base + len(img)) & (W % 4 == 0)
+    return W, np.nonzero(ok[:-2] & ok[1:-1] & ok[2:])[0], base
+
+
+def gax_instrument(img, ip, fam):
+    """slots (pitch in 1/32 semitone, ping-pong, start, loop start, loop end) and rows (rel, slot) of an instrument"""
+    base = getattr(img, 'base', 0x08000000); o = ip - base
+    if not 0 <= o < len(img) - 0x100: return None
+    b = img
+    sidx = list(b[o + 1:o + 5])
+    u32 = lambda q: struct.unpack_from('<I', b, q)[0]
+    if fam == 'gax3':
+        rowsptr, nrows = u32(o + 0x14), b[o + 0x11]
+        slot = lambda k: dict(pitch=struct.unpack_from('<h', b, o + 0x18 + 0x18 * k)[0], bidir=b[o + 0x1B + 0x18 * k],
+                              start=u32(o + 0x1C + 0x18 * k), ls=u32(o + 0x20 + 0x18 * k), le=u32(o + 0x24 + 0x18 * k))
+    else:
+        q0 = o + 12 + 28 * 4
+        rowsptr, nrows = u32(q0 + 12), b[q0 + 9]
+        slot = lambda k: dict(pitch=struct.unpack_from('<h', b, o + 12 + 28 * k + 26)[0], bidir=b[o + 13 + 28 * k],
+                              start=u32(o + 16 + 28 * k), ls=u32(o + 20 + 28 * k), le=u32(o + 24 + 28 * k))
+    rows = []
+    r0 = rowsptr - base
+    for r in range(min(nrows, 64)):
+        if not 0 <= r0 + 8 * r < len(b) - 8: break
+        rows.append((struct.unpack_from('<b', b, r0 + 8 * r)[0], b[r0 + 8 * r + 2], b[r0 + 8 * r + 1]))
+    return dict(sidx=sidx, slot=slot, rows=rows)
+
+
+def gax_sample(img, ip, fam, cache):
+    """the sample an instrument plays (the slot named by its first sounding row), via the sample table of the song
+    whose instrument table lists it; GAX 3 samples are unsigned, so they are hashed and described as signed.
+    Slot layouts: GAX 3 0x18 bytes from +0x18 (s16 tuning in 1/32 semitone, ping-pong flag at +3, start, loop start,
+    loop end); GAX 2 28 bytes from +12 (ping-pong at +1, start +4, loop start +8, loop end +12, tuning +26).
+    Rows (8 bytes): s8 transposition (0 = silent), fixed-pitch flag, slot number."""
+    key = ('_gx', ip)
+    if key in cache: return cache[key]
+    if '_gxt' not in cache: cache['_gxt'] = gax_tables(img)
+    W, trip, base = cache['_gxt']
+    r = None
+    ins = gax_instrument(img, ip, fam)
+    if ins:
+        rel, sl, fixed = next(((rl, s, fx) for rl, s, fx in ins['rows'] if rl), (1, 1, 0))
+        k = max(1, sl) - 1
+        if k < 4:
+            sl_ = ins['slot'](k); si = ins['sidx'][k]
+            for q in trip:
+                it = (W[q + 1] - base) // 4
+                if not (0 <= it < len(W)) or ip not in W[it:it + 256]: continue
+                st = (W[q + 2] - base) // 4 + 2 * si
+                if not 0 <= st < len(W) - 1: continue
+                sp, sn = int(W[st]), int(W[st + 1])
+                if not (base <= sp < base + len(img)) or not 16 < sn < 0x200000 or sl_['le'] > sn + 1: continue
+                raw = bytes(img[sp - base:sp - base + sn])
+                if fam == 'gax3': raw = bytes(np.frombuffer(raw, np.uint8) ^ 0x80)
+                loop = sl_['le'] > sl_['ls']
+                end = sl_['le'] if 0 < sl_['le'] <= sn else sn
+                s0 = min(sl_['start'], max(0, end - 16))
+                d = describe(raw, loop, 0, 0)
+                if not d: break
+                d.update(size=int(end - s0), loop=bool(loop), ls=int(sl_['ls'] - s0) if loop else None, pingpong=bool(sl_['bidir'] & 1),
+                         rate=0.0, slot_pitch=int(sl_['pitch']), row_rel=int(rel), fixed=bool(fixed))
+                # GAX stores no sample rate, and games tune a sample either in its slot or in the instrument rows (most
+                # Vicarious Visions games leave every slot at 0), so rate 0: the sample's rate is the rate it is played at
+                d['drum'] = bool((not loop) and d['periodicity'] < 0.5)
+                r = d; break
+    cache[key] = r
+    return r
+
+
+def gax_pcm(d, w0, img, ram, cfg):
+    """GAX: one record per song channel in the engine's work RAM, found again in each song (the engine allocates them
+    after mix buffers whose size follows the song's mixing rate). A note starts where the record's tick counter falls
+    back; it lasts until the next note, the end of a one-shot sample (the read position stops) or silence. The level
+    is the envelope byte times the channel volume byte; the playback rate is the read position's step per frame."""
+    import gaxrec
+    L = gaxrec.LAYOUTS[cfg['family']]; st = cfg['stride'] // 4
+    R = ram[w0:]
+    fr = gaxrec.find_records(R[:1200].astype(np.int64), cfg['stride'])
+    if not fr: return [], {}, dict(voices_mean=0.0, voices_p95=0.0, voices_max=0, ge1=0.0, ge2=0.0, ge3=0.0, cap=0, slots_seen=0)
+    i0, n = fr
+    cols = lambda off: np.stack([R[:, i0 + k * st + off // 4] for k in range(n) if 0 <= i0 + k * st + off // 4 < R.shape[1]], 1).astype(np.int64)
+    byte = lambda off: (cols(off - off % 4) >> (8 * (off % 4))) & 0xFF
+    P, I, T = cols(L['pos']), cols(L['ins']), gaxrec.tick(cols, L)
+    E, V = byte(L['env']), byte(L['vol'])
+    po = L['pitch']; PI = (cols(po - po % 4) >> (8 * (po % 4))) & 0xFFFF
+    n = P.shape[1]
+    N = len(P)
+    dP = np.zeros_like(P); dP[1:] = P[1:] - P[:-1]
+    lvl = E * V / 255.0
+    sounding = (dP != 0) & (lvl > 0) & (I >= 0x08000000) & (I < 0x0A000000)
+    on = np.zeros_like(P, bool); on[1:] = (T[1:] < T[:-1]) & (T[1:] <= 2)
+    on |= sounding & ~np.r_[np.zeros((1, n), bool), sounding[:-1]]
+    cache = {}; notes = []
+    act = sounding.sum(1)
+    for k in range(n):
+        starts = list(np.nonzero(on[:, k])[0]) + [N]
+        for a, b in zip(starts[:-1], starts[1:]):
+            seg = sounding[a:b, k]
+            if not seg.any(): continue
+            last = a + int(np.nonzero(seg)[0][-1]) + 1
+            steps = np.abs(dP[a + 1:last, k]); steps = steps[steps > 0]
+            if not len(steps): continue
+            rate = float(np.median(steps)) / (1 << gaxrec.FRAC) * FPS
+            ip = int(np.median(I[a:last, k]))
+            s = gax_sample(img, ip, cfg['family'], cache)
+            back = int(((dP[a + 1:last, k] < 0)).sum())
+            notes.append(dict(k=int(k), t0=int(a), t1=int(last), rel=None, wav=ip, freq=rate,
+                              pitch=int(np.median(PI[a:last, k])), env=lvl[a:last, k].tolist(), loops=back, s=s))
+    song_ch = (np.diff(cols(0), axis=0) != 0).sum(0) >= 3          # song channels step through patterns; FX voices do not
+    out = dict(voices_mean=float(act.mean()), voices_p95=float(np.percentile(act, 95)), voices_max=int(act.max()),
+               ge1=float((act >= 1).mean()), ge2=float((act >= 2).mean()), ge3=float((act >= 3).mean()),
+               cap=int(song_ch.sum()), slots_seen=int((sounding.sum(0) > 0).sum()))
+    return notes, cache, out
+
+
 def native_rate(n):
     """the sample's own rate: MP2000 WaveData rate (freq/1024, i.e. the rate at key 60), Natsume header rate;
     a header value outside 1-65.5 kHz (some fixed-frequency MP2000 drums) gives way to the rate it is played at"""
@@ -575,10 +698,11 @@ def native_rate(n):
     return r if 1000 <= r <= 65535 else n.get('rate', 0)
 
 
-def pcm_stats(d, w0, img, kind, ram=None, stride=0):
+def pcm_stats(d, w0, img, kind, ram=None, stride=0, cfg=None):
     is_mp2k = kind == 'mp2000'
     if is_mp2k: notes, cache, out = mp2k_pcm(d, w0, img)
     elif kind == 'gun': notes, cache, out = gun_pcm(d, w0, img, ram, stride)
+    elif kind == 'gax': notes, cache, out = gax_pcm(d, w0, img, ram, cfg)
     else: notes, cache, out = fifo_pcm(d, w0, img, kind)
     dur = (len(d) - w0) / FPS
     for n in notes:
@@ -726,19 +850,26 @@ def run(job):
             act = (h[:, 0:4].sum(1) > 0) | (d['fa_rms'] > 0) | (d['fb_rms'] > 0)
             if act.sum() < 60: return dict(job, error='silent')
             w0 = int(np.argmax(act))
+            if job.get('skip'): w0 = max(w0, int(job['skip'] * FPS))      # GAX 1.99 rips: the game boots first
             img = rom_image(job['file'])
             is_mp2k = bool((d['si'][w0:] != 0).mean() > 0.5)
             kind = job.get('driver') or ('mp2000' if is_mp2k else 'natsume')
+            if kind == 'gax' and is_mp2k: return dict(job, error='mp2000 running')
             ram, stride = None, 0
             if kind == 'gun':
                 gc = job['gun']; stride = gc['stride']; pr = os.path.join(td, 'r')
                 subprocess.run([G2W, '--probe', job['file'], pr, str(len(d)), '0', hex(gc['base']), '4', str(gc['n'] * stride // 4)],
                                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
                 ram = np.fromfile(pr, '<u4').reshape(len(d), -1)
+            elif kind == 'gax':
+                gc = job['gax']; pr = os.path.join(td, 'r'); rb, rw = gc['region']
+                subprocess.run([G2W, '--probe', job['file'], pr, str(len(d)), '0', hex(rb), '4', str(rw)],
+                               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+                ram = np.fromfile(pr, '<u4').reshape(len(d), -1)
             out = dict(job, v=4, mp2k=is_mp2k, driver=kind, frames=len(d) - w0)
             out['hw'] = hw_stats(d, w0)
             out['psg'] = psg_stats(d, w0)
-            out['pcm'], out['samples'] = pcm_stats(d, w0, img, kind, ram, stride)
+            out['pcm'], out['samples'] = pcm_stats(d, w0, img, kind, ram, stride, job.get('gax'))
             # stems from the music start
             for nm, f in (('pcm_stem', a), ('psg_stem', b)):
                 import soundfile as sf
