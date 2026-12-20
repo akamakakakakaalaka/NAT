@@ -2,10 +2,14 @@
 """Aggregate per-song driver statistics (extract.py) per game, average the Natsume-driver games into one
 profile, and rank every MP2000 game by its distance from that profile, per category and overall.
 
-usage: rank.py <target.jsonl> <mp2000.jsonl> <out dir> [--name Natsume] [--others other.jsonl --others-name NAME] [--pcm-only [N]]
+usage: rank.py <target.jsonl> <mp2000.jsonl> <out dir> [--name Natsume] [--others other.jsonl --others-name NAME]
+              [--pcm-only [N] | --with-psg [N]]
 --pcm-only: keep only the target songs that play no PSG note (and target games with at least N such songs, default 3), rank only
 the MP2000 games that play no PSG note in any measured song, and drop the four PSG categories and the two PSG hardware settings
 (PSG/DirectSound mix ratio, NR50): both sides are DirectSound only, so the overall distance is the mean of the 7 other categories.
+--with-psg: keep only the songs in which a PSG channel plays a note and PCM plays too, on both sides: target games and MP2000
+games with at least N such songs (default 3), each game's profile built from those songs alone; all 11 categories count.
+Either option filters the --others games' songs the same way.
 --others: games of another driver (e.g. the other GUN family), scored against the target profile but kept out of it and
 out of the MP2000 ranking; summary.json 'others' gives each one's distance and where it would rank among the MP2000 games.
 The target driver defaults to Natsume; --name Quintet / --name GUN label the outputs for those drivers
@@ -34,6 +38,11 @@ PSG_HW = ('PSG/DirectSound mix ratio', 'PSG master volume (NR50)')
 def psg_used(s):
     """True when any PSG channel plays a note in the song"""
     return bool((s.get('psg') or {}).get('channels_used'))
+
+
+def pcm_used(s):
+    """True when the song plays any PCM note"""
+    return ((s.get('pcm') or {}).get('n_notes') or 0) > 0
 
 
 def lg(x, eps=0.0):
@@ -229,11 +238,14 @@ def main():
     othp, othname = None, None
     if '--others' in a: i = a.index('--others'); othp = a[i + 1]; del a[i:i + 2]
     if '--others-name' in a: i = a.index('--others-name'); othname = a[i + 1]; del a[i:i + 2]
-    pcm_only, min_songs = False, 3
-    if '--pcm-only' in a:
-        i = a.index('--pcm-only'); pcm_only = True
-        if i + 1 < len(a) and a[i + 1].isdigit(): min_songs = int(a[i + 1]); del a[i + 1]
-        del a[i]
+    mode, min_songs = None, 3
+    for flag, m in (('--pcm-only', 'pcm'), ('--with-psg', 'psg')):
+        if flag in a:
+            i = a.index(flag); mode = m
+            if i + 1 < len(a) and a[i + 1].isdigit(): min_songs = int(a[i + 1]); del a[i + 1]
+            del a[i]
+    pcm_only = mode == 'pcm'
+    keep = {'pcm': lambda s: not psg_used(s), 'psg': lambda s: psg_used(s) and pcm_used(s)}.get(mode)
     global CATS
     if pcm_only: CATS = [c for c in CATS if c[0] not in PSG_CATS]
     natp, mpp, outd = a[:3]
@@ -242,8 +254,8 @@ def main():
     mp = {k: [s for s in v if s['mp2k']] for k, v in mp.items()}
     mp = {k: v for k, v in mp.items() if v}
     nat_all = {k: len(v) for k, v in nat.items()}
-    if pcm_only:
-        nat = {k: [s for s in v if not psg_used(s)] for k, v in nat.items()}
+    if keep:
+        nat = {k: [s for s in v if keep(s)] for k, v in nat.items()}
         nat = {k: v for k, v in nat.items() if len(v) >= min_songs}
     # the same game dumped twice (e.g. a "[tagged]" re-release of a set, or one credited differently) counts once:
     # keep the set with the most measured songs, then the shorter name
@@ -253,10 +265,18 @@ def main():
     for k in dup: del mp[k]
     if dup: print('duplicate sets dropped:', len(dup), file=sys.stderr)
     oth = load(othp) if othp else {}
+    if keep:
+        oth = {k: [s for s in v if keep(s)] for k, v in oth.items()}
+        oth = {k: v for k, v in oth.items() if len(v) >= min_songs}
     othset = set(oth)
+    mp_all = {k: len(v) for k, v in mp.items()}
+    if mode == 'psg':       # each MP2000 game's PSG+PCM songs only
+        mp = {k: [s for s in v if keep(s)] for k, v in mp.items()}
+        mp = {k: v for k, v in mp.items() if v}
     games = dict(nat); games.update(mp); games.update(oth)
-    # the MP2000 games that are ranked: all, or (--pcm-only) those with no PSG note in any measured song
-    mpr = {gm for gm in mp if not pcm_only or not any(psg_used(s) for s in mp[gm])}
+    # the MP2000 games that are ranked: all; (--pcm-only) those with no PSG note in any measured song;
+    # (--with-psg) those with at least min_songs PSG+PCM songs
+    mpr = {gm for gm in mp if (not pcm_only or not any(psg_used(s) for s in mp[gm])) and (mode != 'psg' or len(mp[gm]) >= min_songs)}
     # ---- per game: medians of song features
     prof, meta = {}, {}
     for gm, songs in games.items():
@@ -385,6 +405,9 @@ def main():
                             per_natsume_game={short(gm): jsonable(prof[gm].get(k)) for gm in sorted(natset)})
     summary = dict(target_name=name, natsume_games=sorted(short(g) for g in natset), natsume_songs=sum(len(v) for v in nat.values()),
                    mp2000_games=len(mpr), mp2000_songs=sum(len(mp[gm]) for gm in mpr),
+                   with_psg=dict(min_songs=min_songs, mp2000_all=len(mp_all), mp2000_songs_all=sum(mp_all[gm] for gm in mpr),
+                                 target_songs_all={short(k): nat_all[k] for k in sorted(nat_all)},
+                                 target_songs_used={short(k): len(v) for k, v in sorted(nat.items())}) if mode == 'psg' else None,
                    pcm_only=dict(min_songs=min_songs, mp2000_all=len(mp),
                                  target_songs_all={short(k): nat_all[k] for k in sorted(nat_all)},
                                  target_songs_used={short(k): len(v) for k, v in sorted(nat.items())}) if pcm_only else None,

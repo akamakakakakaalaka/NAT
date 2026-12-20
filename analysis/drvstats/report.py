@@ -120,7 +120,7 @@ def main():
     catp = a[2] if len(a) > 2 else None
     S = json.load(open(os.path.join(rd, 'summary.json')))
     N = S.get('target_name', 'Natsume')
-    PO = S.get('pcm_only')
+    PO = S.get('pcm_only'); PW = S.get('with_psg')
     global ORDER
     ORDER = [c['key'] for c in S['categories']]
     if PO:
@@ -140,6 +140,22 @@ def main():
                         f"the overall distance is the mean of the other {len(ORDER)} categories. " +
                         (f"Left out with fewer such songs: " + ', '.join(f"{g} {pcmc[g]} of {allc[g]}" for g in few) + '. ' if few else '') +
                         f"The other {len(nopcm)} {N.split()[0]} games use the PSG in every measured song.")
+    elif PW:
+        fam = next((k for k in GUN_FAMILY if N.startswith(k)), None)
+        D = dict(DRIVER.get(N.split()[0]) or DRIVER['Natsume'])
+        D['title'] = (f"Konami's GUN GBA sound driver, {fam[4:]} family" if fam else D['title'].replace(' (KCE Japan)', '')) + \
+            ', in the songs it plays with both PSG and PCM'
+        used = PW['target_songs_used']; allc = PW['target_songs_all']
+        bothc = collections.Counter(short(r['game']) for r in map(json.loads, open(natp)) if not r.get('error')
+                                    and (r.get('psg') or {}).get('channels_used') and (r['pcm'].get('n_notes') or 0) > 0)
+        few = [g for g in allc if g not in used]
+        D['members'] = (f"PSG+PCM comparison: on both sides only the songs in which a PSG channel plays a note and PCM plays too. "
+                        f"{N}: the {len(used)} games with at least {PW['min_songs']} such songs (" +
+                        ', '.join(f"{g} {used[g]} of {allc[g]}" for g in used) + '). ' +
+                        ('Left out: ' + ', '.join(f"{g} ({bothc[g]} of {allc[g]})" for g in few) + '. ' if few else '') +
+                        f"MP2000: the {S['mp2000_games']} of the {PW['mp2000_all']} MP2000 games with at least {PW['min_songs']} such songs, "
+                        f"{S['mp2000_songs']} of their {PW['mp2000_songs_all']} measured songs; every game's profile, on both sides, is built from "
+                        'those songs alone. All 11 categories count.' + (' ' + GUN_FAMILY[fam] if fam else ''))
     else:
         D = DRIVER.get(N) or (dict(DRIVER['GUN'], title=f"Konami's GUN GBA sound driver, {N[4:]} family (KCE Japan)", members=GUN_FAMILY[N])
                               if N.startswith('GUN') else DRIVER['Natsume'])
@@ -219,7 +235,7 @@ def main():
     # feature tables per category
     feats = S['features']; td = S['top_detail']; tg = top['game']
     w(f'## {N} profile against MP2000, category by category\n')
-    w(f"{N} = mean of the {len(S['natsume_games'])} games (± their spread). MP2000 = median over " + ('the ranked MP2000 games (no PSG). ' if PO else 'all MP2000 games. ') +
+    w(f"{N} = mean of the {len(S['natsume_games'])} games (± their spread). MP2000 = median over " + ('the ranked MP2000 games (no PSG). ' if PO else 'the ranked MP2000 games (their PSG+PCM songs). ' if PW else 'all MP2000 games. ') +
       f"Last column: {tg}.\n")
     for c in ORDER:
         ks = [k for k, v in feats.items() if v['category'] == c]
@@ -244,6 +260,8 @@ def main():
     nat = [json.loads(l) for l in open(natp)]
     nat = [r for r in nat if not r.get('error')]
     if PO: nat = [r for r in nat if not (r.get('psg') or {}).get('channels_used') and short(r['game']) in PO['target_songs_used']]
+    if PW: nat = [r for r in nat if (r.get('psg') or {}).get('channels_used') and (r['pcm'].get('n_notes') or 0) > 0
+                  and short(r['game']) in PW['target_songs_used']]
     by = collections.defaultdict(list)
     for r in nat: by[r['game']].append(r)
     w(f"## {N}: how the {'two ' if D['fifo'] else ''}PCM channels are used\n")

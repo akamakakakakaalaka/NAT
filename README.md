@@ -218,6 +218,9 @@ A distance of 1 is one clear step away, and 5 is the cap.
 | GUN 2001–2003 | 13 (445) | Mega Man Battle Network 0.74 | Tekken Advance 0.82, Sonic Advance 0.85 | 0.68–1.27 | `results_gun_2001_2003/` |
 | GUN 2003–2006 | 15 (422) | J-League Pocket 0.95 | Tekken Advance 0.96, Momotarou Dentetsu G 0.99 | 0.57–2.46 | `results_gun_2003_2006/` |
 | GUN, songs without PSG | 10 (158) | The Barbie Diaries: High School Mystery 0.81 | Yu-Gi-Oh! Destiny Board Traveler 0.84 | 0.43–0.99 | `results_gun_pcm_only/` |
+| GUN 2001–2003, songs with PSG and PCM | 13 (435) | Mega Man Battle Network 0.74 | Tekken Advance 0.83, Sonic Advance 0.85 | 0.68–1.27 | `results_gun_2001_2003_psg_pcm/` |
+| GUN 2003–2006, songs with PSG and PCM | 12 (266) | Power Pro Kun Pocket 3 0.98 | Tekken Advance 0.98, Momotarou Dentetsu G 1.00 | 0.63–1.24 | `results_gun_2003_2006_psg_pcm/` |
+| GUN (both families), songs with PSG and PCM | 25 (701) | Tekken Advance 0.71 | Sonic Advance 3 0.84, Summon Night Craft Sword 0.85 | 0.64–1.34 | `results_gun_psg_pcm/` |
 
 Each report gives the closest game per category, the top 40, every measure against the MP2000 median, and the driver's own games
 against their average. `ranking.csv` has all the games.
@@ -246,6 +249,15 @@ least three such songs. It ranks them against the 341 MP2000 games that play no 
 categories and the two PSG hardware settings. The GUN side includes both Mermaid Melody games (every song), WCT 2004 (11 of 12),
 7 Trials to Glory (22 of 27), Minna no Ouji-sama (22 of 32) and Kami no Kijutsu (7 of 37). Second place goes to KCE Japan's own MP2000
 game *Yu-Gi-Oh! Destiny Board Traveler*, which shares 7 recordings with these GUN games.
+
+**Songs with both PSG and PCM.** `rank.py --with-psg` keeps, on both sides, only the songs in which a PSG channel plays a note and
+PCM plays too. It scores all 11 categories, and every game's profile is built from those songs alone. That gives 3,400 songs from the
+347 MP2000 games with at least three such songs. The 2001–2003 result barely moves, since 435 of its 445 songs already use both.
+The 2003–2006 family loses both Mermaid Melody games and WCT 2004, which have fewer than three such songs, and its own games then sit
+at 0.63–1.24 instead of 0.57–2.46. Its top ten is mostly Konami's own MP2000 games: Power Pro Kun Pocket 3 (1st), J-League Pocket 1 and 2
+(KCE Osaka, 4th and 5th), *Mermaid Melody: Pichi Pichi Party* (KCE Japan, December 2003, 6th) and Croket! 2 and 3 (KCE Studios). None of
+them shares a recording with the GUN games. Across the split, the new family's games score a median 1.24 against the old profile and
+the old family's games 1.70 against the new.
 
 Rebuild: `mkjobs.py` (with `--driver gun --gun-channels gun_channels.json` for GUN, or `--driver quintet`), then `extract.py`,
 `rank.py` and `report.py`. `gun_channels.json` gives each GUN game's mixer channel records in IWRAM; `gunfamily.py channels`
