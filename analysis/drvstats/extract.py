@@ -653,7 +653,7 @@ def gax_pcm(d, w0, img, ram, cfg):
     import gaxrec
     L = gaxrec.LAYOUTS[cfg['family']]; st = cfg['stride'] // 4
     R = ram[w0:]
-    fr = gaxrec.find_records(R[:1200].astype(np.int64), cfg['stride'])
+    fr = gaxrec.find_records(R[::2].astype(np.int64), cfg['stride'])      # the whole song: some channels enter late
     if not fr: return [], {}, dict(voices_mean=0.0, voices_p95=0.0, voices_max=0, ge1=0.0, ge2=0.0, ge3=0.0, cap=0, slots_seen=0)
     i0, n = fr
     cols = lambda off: np.stack([R[:, i0 + k * st + off // 4] for k in range(n) if 0 <= i0 + k * st + off // 4 < R.shape[1]], 1).astype(np.int64)
