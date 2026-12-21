@@ -173,7 +173,36 @@ def check_loops(undo, before, after, log):
     return bad
 
 
-def level_fix(presets, prof, ref, limit=8.0, tol=3.0):
+def make_room(presets, prof, ref, most=5.0):
+    """dB to turn the whole font down so that presets whose samples are already at full scale can stand at their GM
+    loudness: what 19 in 20 of them lack, at most `most`. The drum kits keep their level: DS sets sit about 3 dB
+    low against the instruments compared with GM fonts, which this makes up."""
+    from playprofile import slot_key
+    F = {}; short = []
+    for p in presets:
+        if p.bank == 128 or (p.program >= 112 and p.bank): continue
+        f = slot_feats(prof['melodic'].get(slot_key(p.bank, p.program)) or {})
+        if f and not np.isnan(f['level']): F[id(p)] = (p, f)
+    if not F: return 0.0
+    ml = float(np.median([f['level'] for _, f in F.values()])); mp = float(np.median([f['peak'] for _, f in F.values()]))
+    for p, f in F.values():
+        r = ref.get(str(p.program), {})
+        if 'level' not in r or 'peak' not in r: continue
+        d = -(0.5 * (f['level'] - ml - r['level'][1]) + 0.5 * (f['peak'] - mp - r['peak'][1]))
+        short.append(max(0.0, d - min(_room(zn.sample) for ins, *_ in p.layers for zn in ins.zones)))
+    g = -float(np.clip(np.percentile(short, 95), 0, most))
+    if g > -0.5: return 0.0
+    memo = {}
+    for p in presets:
+        for ins, *_ in p.layers:
+            for zn in ins.zones:
+                k = id(zn.sample)
+                if k not in memo: memo[k] = (zn.sample, _gain(zn.sample, g))
+                zn.sample = memo[k][1] if zn.sample is memo[k][0] else zn.sample
+    return g
+
+
+def level_fix(presets, prof, ref, limit=8.0, tol=2.0):
     """per-program loudness against the references (each font relative to its own median; half the average level
     over the first 0.5 s, half the peak, so a short hit is not judged by its length alone): a preset more than `tol`
     dB away is moved to the reference median by sample gain, cuts freely, boosts within clipping headroom.

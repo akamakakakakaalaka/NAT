@@ -1,5 +1,6 @@
 """The final shortlist and the soundfont's sources as one Markdown report.
-usage: report.py <shortlist_final.json> <shortlist_working.json> <font_provenance.json> <verify.json> <out.md>"""
+usage: report.py <shortlist_final.json> <shortlist_working.json> <font_provenance.json> <verify.json> <out.md>
+       report.py grown <the 150-game shortlist_final.json> <font_provenance.json> <out.md>"""
 import sys, os, json, collections
 
 CRIT = {'dev': 'Dev', 'pub': 'Pub', 'plat2d': '2D', 'cute': 'Cute', 'robot': 'Robot', 'underrated': 'U',
@@ -58,5 +59,34 @@ def main(final_p, working_p, prov_p, ver_p, out_p):
     print('wrote', out_p)
 
 
+def grown(final_p, prov_p, out_p):
+    """the 150-game shortlist: every brief track with its one, two or three games, then the bench"""
+    F = json.load(open(final_p)); prov = json.load(open(prov_p)) if os.path.exists(prov_p) else []; use = collections.Counter(p['game'] for p in prov)
+    by = collections.defaultdict(list); n = collections.Counter(e['role'] for e in F)
+    for e in F:
+        if e['role'] != 'bench': by[e['for_slot']].append(e)
+    tag = lambda e: ''.join((' ✦' if e.get('new') else '', ' ★' if e.get('requested') else ''))
+    crit = lambda e: ' · '.join(CRIT.get(c, c) for c in e.get('criteria') or [])
+    cell = lambda e: f"**{esc(e['game'])}**{tag(e)}<br>{esc(e['track'])}"
+    L = [f"# Astro Bot DS: the {len(F)}-game shortlist", '',
+         f"- **{len(by)} tracks**, each with a main game and one specific track from it (the pairings of the 87-game list).",
+         f"- **{n['second']} tracks get a second game.** A track deserves one when its description has two sides that hardly ever meet in one piece of DS music "
+         "(measured over every track of the pool), and the second game's track brings a side the first lacks.",
+         f"- **1 track gets a third game**: {', '.join(e['astro_track'] for e in F if e['role'] == 'third')}, the one whose description still had the most left to cover.",
+         f"- **{n['bench']} bench games**, picked for how well their music captures the vibe of the soundtrack as a whole.", '',
+         '✦ = new on the list; ★ = asked for (Kirby Mass Attack, New Super Mario Bros., the Pokémon games). "Fit" is how well the track matches the description (0 to 1). '
+         '"Presets" counts the soundfont presets and drum keys that come from the game.', '',
+         '## Tracks', '', '| # | Astro Bot DS track | Main game | Fit | Second game | What it adds | Fit | Presets |', '|---|---|---|---|---|---|---|---|']
+    for b in sorted(by):
+        es = by[b]; more = es[1:]
+        L.append(f"| {b} | {esc(es[0]['astro_track'])} | {cell(es[0])} | {es[0]['fit']:.2f} | {'<br>'.join(('3rd: ' if e['role'] == 'third' else '') + cell(e) for e in more)} | "
+                 f"{'<br><br>'.join(', '.join(e.get('adds') or []) for e in more)} | {'<br><br>'.join(format(e['fit'], '.2f') for e in more)} | {' + '.join(str(use.get(e['game'], 0)) for e in es)} |")
+    L += ['', '## Bench', '', '| # | Game | Track that captures the vibe best | Vibe match | Criteria | Presets |', '|---|---|---|---|---|---|']
+    for e in F:
+        if e['role'] == 'bench': L.append(f"| {e['slot']} | **{esc(e['game'])}**{tag(e)} | {esc(e['track'])} | {e['fit']:.2f} | {crit(e)} | {use.get(e['game'], 0)} |")
+    open(out_p, 'w').write('\n'.join(L) + '\n'); print('wrote', out_p, dict(n))
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:6])
+    if sys.argv[1] == 'grown': grown(*sys.argv[2:5])
+    else: main(*sys.argv[1:6])

@@ -11,6 +11,7 @@ sounding than 97 % of the pool's tracks. A brief track's fit with a game track i
 track's tags (plus a little of the overall "fun and cool" vibe). One game per brief track: Hungarian assignment on
 0.75 x music fit + 0.25 x shortlist criteria; then 7 bench games.
 usage: vibetag.py <listen dir> <instcls dir> <scored_games.json> <catalog.json> <sets dir> <out dir>
+       vibetag.py expand <listen dir> <instcls dir> <scored_games.json> <the 87-game shortlist.json> <out dir> [150]
 """
 import sys, os, json, glob, collections, math, re
 import numpy as np
@@ -145,11 +146,8 @@ def eligible(tr):
 SHORTLIST_B = 0.15     # preference for the games on the (substituted) shortlist over the rest of the listened pool
 
 
-def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
-    from scipy.optimize import linear_sum_assignment
-    os.makedirs(out_dir, exist_ok=True)
-    scored = {g['path']: g for g in json.load(open(scored_p))}
-    onlist = {r['path']: r for r in json.load(open(sl_p))} if sl_p and os.path.exists(sl_p) else {}
+def survey(listen_dir, cls_dir, scored):
+    """every eligible track of the pool with its tag percentiles, and its fit with every brief track"""
     rows = []
     for f in sorted(glob.glob(os.path.join(listen_dir, '*.json'))):
         L = json.load(open(f))
@@ -169,11 +167,20 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
     idx = {n: i for i, n in enumerate(names)}
     briefs = [(nm, desc, [t for t in V.tags(tg) if t in idx]) for nm, desc, tg in V.TRACKS]
     over = [idx[t] for t in V.tags(V.OVERALL) if t in idx]
-    games = sorted({r['game'] for r in rows}); gi = {g: i for i, g in enumerate(games)}
     F = np.zeros((len(briefs), len(rows)))
     for b, (_, _, tg) in enumerate(briefs):
         ti = [idx[t] for t in tg]
         F[b] = P[:, ti].mean(1) * 0.85 + P[:, over].mean(1) * 0.15 if ti else P[:, over].mean(1)
+    return rows, names, P, idx, briefs, F
+
+
+def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
+    from scipy.optimize import linear_sum_assignment
+    os.makedirs(out_dir, exist_ok=True)
+    scored = {g['path']: g for g in json.load(open(scored_p))}
+    onlist = {r['path']: r for r in json.load(open(sl_p))} if sl_p and os.path.exists(sl_p) else {}
+    rows, names, P, idx, briefs, F = survey(listen_dir, cls_dir, scored)
+    games = sorted({r['game'] for r in rows}); gi = {g: i for i, g in enumerate(games)}
     best = np.full((len(briefs), len(games)), -1.0); bestt = np.zeros((len(briefs), len(games)), int)
     for j, r in enumerate(rows):
         g = gi[r['game']]
@@ -213,5 +220,84 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
         print(f"{x['slot']:2d} {x['astro_track'][:34]:34s} | {x['game'][:30]:30s} | {x['track'][:34]:34s} {x['fit']:.2f}")
 
 
+SIDES = -0.05         # two tags of a brief whose correlation over the pool is below this are two different sides
+
+
+def expand(listen_dir, cls_dir, scored_p, old_p, out_dir, n=150):
+    """the shortlist grown to n games. The 80 pairings stay. A brief track gets a second game when it has two sides, i.e.
+    two of its tags pull apart over the whole pool (hardly any DS track is both), and the second game's track is the one
+    that best supplies what the first lacks. The brief with the most sides left gets a third. All other places are bench:
+    the games whose music comes closest to the vibe of the whole soundtrack (every tag weighted by how many of the 80
+    briefs ask for it). Games the user asked for (knowledge.REQUESTED) and the old bench always have a place."""
+    from scipy.optimize import linear_sum_assignment
+    n = int(n); scored = {g['path']: g for g in json.load(open(scored_p))}; old = json.load(open(old_p))
+    rows, names, P, idx, briefs, F = survey(listen_dir, cls_dir, scored)
+    at = {(r['game'], r['file']): j for j, r in enumerate(rows)}; first = [at[(r['path'], r['file'])] for r in old[:len(briefs)]]
+    crit = lambda p: min(5.0, (scored.get(p) or {}).get('crit', 0.0)) / 5
+    req = {g['path'] for g in scored.values() if g.get('requested')}
+    R = np.corrcoef(P.T); sides = []
+    for _, _, tg in briefs:
+        ti = [idx[t] for t in tg]; c = R[np.ix_(ti, ti)]; k = np.unravel_index(np.argmin(c), c.shape); sides.append((float(c.min()), tg[k[0]], tg[k[1]]))
+    want = [b for b in range(len(briefs)) if sides[b][0] < SIDES]
+    keep = {r['path'] for r in old}; rows_ok = np.array([r['game'] in scored or r['game'] in keep for r in rows])      # one rip per game
+    used = {rows[j]['game'] for j in first}; have = {b: [first[b]] for b in range(len(briefs))}; cr = np.array([crit(r['game']) for r in rows])
+
+    def add(bs):
+        """the best free game for each of the briefs bs, one game each"""
+        free = [j for j, r in enumerate(rows) if r['game'] not in used and rows_ok[j]]; gs = sorted({rows[j]['game'] for j in free}); gi = {g: k for k, g in enumerate(gs)}
+        S = np.full((len(bs), len(gs)), -9.0); T = np.zeros((len(bs), len(gs)), int); fj = np.array(free); fg = np.array([gi[rows[j]['game']] for j in free])
+        for a, b in enumerate(bs):
+            ti = [idx[t] for t in briefs[b][2]]; cov = np.maximum(P[have[b]][:, ti].max(0), P[fj][:, ti]).mean(1)
+            v = 0.5 * cov + 0.35 * F[b, fj] + 0.15 * cr[fj]
+            for j, g, x in zip(fj, fg, v):
+                if x > S[a, g]: S[a, g] = x; T[a, g] = j
+        for a, g in zip(*linear_sum_assignment(-S)): have[bs[a]].append(int(T[a, g])); used.add(gs[g])
+
+    def lacks(b, j, before):
+        """the tags of brief b that track j has clearly more of than the tracks before it"""
+        d = [(float(P[j, idx[t]] - P[before, idx[t]].max()), t) for t in briefs[b][2]]
+        return [t for x, t in sorted(d, reverse=True) if x > 0.02]
+
+    while True:                                            # a second game that brings nothing new is not deserved
+        add(want); idle = [b for b in want if not lacks(b, have[b][1], have[b][:1])]
+        if not idle: break
+        for b in want: used.discard(rows[have[b].pop()]['game'])
+        want = [b for b in want if b not in idle]
+    left = {b: len(briefs[b][2]) * (1 - np.max(P[have[b]][:, [idx[t] for t in briefs[b][2]]], 0).mean()) for b in want}
+    three = max(left, key=left.get); add([three])
+    w = collections.Counter(t for _, _, tg in briefs for t in tg); W = np.array([w.get(t, 0) for t in names], float); W /= W.sum()
+    V_ = P @ W; vibe = (np.argsort(np.argsort(V_)) + 0.5) / len(V_); per = collections.defaultdict(list)
+    for j, r in enumerate(rows): per[r['game']].append(j)
+    game_v = {g: float(np.mean(sorted(V_[js], reverse=True)[:8])) for g, js in per.items()}
+    gv = sorted(game_v.values()); rank = lambda g: np.searchsorted(gv, game_v[g]) / len(gv)
+    must = req | keep; series = collections.Counter(); bench = []
+    for g in sorted((g for g in per if g not in used and rows_ok[per[g][0]]), key=lambda g: (g not in must, -(0.75 * rank(g) + 0.25 * crit(g)))):
+        k = rows[per[g][0]]['title'].split()[0].lower()
+        if g not in must and series[k] >= 2: continue      # two games of a series at most
+        series[k] += 1; bench.append(g)
+    out = []; prev = {r['path']: r for r in old}
+
+    def entry(j, **k):
+        r = rows[j]; g = scored.get(r['game']) or {}
+        return dict(k, game=r['title'], path=r['game'], track=r['track'], file=r['file'], criteria=[c for c, v in (g.get('criteria') or {}).items() if v], crit=g.get('crit'),
+                    backloggd=g.get('backloggd'), instruments=r['top'], bpm=r['bpm'], mode=r['mode'], requested=r['game'] in req, new=r['game'] not in prev)
+    for place, role in enumerate(('first', 'second', 'third')):
+        for b, js in have.items():
+            if len(js) > place:
+                j = js[place]; ti = [idx[t] for t in briefs[b][2]]
+                e = entry(j, slot=0, role=role, for_slot=b + 1, astro_track=briefs[b][0], astro_vibe=briefs[b][1], tags=briefs[b][2], fit=round(float(F[b, j]), 3),
+                          tag_pct={t: round(float(P[j, idx[t]]), 2) for t in briefs[b][2]})
+                if place: e['adds'] = lacks(b, j, js[:place])
+                elif b in want: e['sides'] = [sides[b][1], sides[b][2], round(sides[b][0], 2)]
+                out.append(e)
+    for g in bench[:n - len(out)]:
+        j = max(per[g], key=lambda j: V_[j]); out.append(entry(j, slot=0, role='bench', astro_track='(bench: overall vibe)', fit=round(float(vibe[j]), 3), game_vibe=round(float(rank(g)), 2)))
+    for k, e in enumerate(out): e['slot'] = k + 1
+    os.makedirs(out_dir, exist_ok=True); json.dump(out, open(os.path.join(out_dir, 'shortlist_final.json'), 'w'), indent=1)
+    c = collections.Counter(e['role'] for e in out); print(len(rows), 'tracks of', len(per), 'games;', dict(c)); print('left out although asked for:', [g for g in req if g not in {e['path'] for e in out}])
+    return out
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:8])
+    if sys.argv[1] == 'expand': expand(*sys.argv[2:8])
+    else: main(*sys.argv[1:8])

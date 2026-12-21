@@ -8,7 +8,7 @@ import sf2  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gm  # noqa: E402
 
-ALT_HOW = {'trace': 'traced from the sound channels (emulator)', 'xm': 'XM module instrument'}
+ALT_HOW = {'trace': 'traced from the sound channels (emulator)', 'xm': 'XM module instrument', 'dse': 'Procyon SWDL bank'}
 
 
 def upload_name(f):
@@ -48,7 +48,7 @@ def main(prov_p, sl_p, sf_p, alt_dir, md_p, csv_p):
     alt_paths = {}
     for p in glob.glob(os.path.join(alt_dir, '*', 'alt.json')):
         m = json.load(open(p)); alt_paths[m['path']] = ALT_HOW.get(m.get('source'), m.get('source'))
-    entry = {e['game']: e for e in SL}
+    entry = {e['game']: e for e in SL}; place = {'second': ' (2nd game)', 'third': ' (3rd game)'}
     alt = {g: alt_paths[e['path']] for g, e in entry.items() if e.get('path') in alt_paths}
     by_game = collections.defaultdict(list)
     for d in L: by_game[d['game']].append(d)
@@ -71,7 +71,7 @@ def main(prov_p, sl_p, sf_p, alt_dir, md_p, csv_p):
     out = ['# Astro Bot DS soundfont: source game of every preset', '',
            f'{sum(1 for d in L if d["bank"] != 128)} melodic presets and {sum(1 for d in L if d["bank"] == 128)} drum keys '
            f'(8 kits × 61 keys) from {len(by_game)} games. "Source" is the instrument inside the game: SDAT bank and '
-           'program (and key, for a drum), or for the four games without an SDAT, how the instrument was extracted. '
+           'program (and key, for a drum), or for the games without an SDAT, how the instrument was extracted. '
            'The same rows are in the CSV next to this file.', '',
            '## By game', '',
            '| Game | 2SF set | Picked for Astro Bot DS track | Its track | GM | GS var. | Drum keys | GM programs |',
@@ -80,7 +80,7 @@ def main(prov_p, sl_p, sf_p, alt_dir, md_p, csv_p):
     for g in order + [e['game'] for e in SL if e['game'] not in by_game]:
         ds = by_game.get(g, []); e = entry.get(g, {})
         gmp = sorted(d['program'] for d in ds if d['bank'] == 0)
-        out.append(f"| **{g}** | {os.path.basename(e.get('path', '')).rsplit('.', 1)[0]} | {e.get('astro_track', '')} | "
+        out.append(f"| **{g}** | {os.path.basename(e.get('path', '')).rsplit('.', 1)[0]} | {e.get('astro_track', '')}{place.get(e.get('role'), '')} | "
                    f"{e.get('track', '')} | {len(gmp)} | {sum(1 for d in ds if d['bank'] not in (0, 128))} | "
                    f"{sum(1 for d in ds if d['bank'] == 128)} | {', '.join(f'{p} {gm.GM[p]}' for p in gmp) or '—'} |")
     out += ['', '## Bank 0: General MIDI', '', '| Prg | Preset | Game | Source | Notes |', '|---|---|---|---|---|']

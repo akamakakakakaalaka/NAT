@@ -43,11 +43,11 @@ NOT2D = ['Super Mario 64 DS', 'Rayman DS', 'Rayman', 'Spyro', 'Crash - Mind Over
          'Where the Wild Things Are', 'Amazing Spider-Man', 'Spider-Man - Battle', 'Duke Nukem', 'Mr Bean', 'Tak -',
          'Barbie']
 
-# "Overrated or perfectly rated" games the brief leaves out (the Explorers of Time/Darkness pair shares Explorers of
-# Sky's soundtrack, so it goes too; Blue Rescue Team and the Rangers are not on the brief's list).
-OMIT = ['Mario Kart DS', 'Pokemon Mystery Dungeon - Explorers of Sky', 'Pokemon Mystery Dungeon - Explorers of Time',
-        'Pokemon Diamond', 'Pokemon Pearl', 'Pokemon Platinum', 'Pokemon Heart Gold', 'Pokemon HeartGold',
-        'Pokemon Black & White', 'Pokemon Black 2', 'Pokemon White', 'New Super Mario Bros.', 'Kirby - Mass Attack']
+# "Overrated or perfectly rated" games the brief leaves out. Kirby Mass Attack, New Super Mario Bros. and the Pokemon
+# games were on this list for the 87-game shortlist; the 150-game one lets them in and always gives them a place.
+OMIT = ['Mario Kart DS']
+REQUESTED = ['Kirby - Mass Attack', 'New Super Mario Bros.', 'Pokemon']
+SAME = {'Pokemon Black 2': 'Pokemon Black 2 & White 2'}      # another rip of the same game
 
 # Prior on each candidate's soundtrack style, from what the games are known for. Vibe vocabulary in vibes.py.
 MUSIC_PRIOR = {

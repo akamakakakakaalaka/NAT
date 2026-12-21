@@ -8,6 +8,7 @@ games get, so the classifier, the vibe matching and the SoundFont builder treat 
   <listen dir>/<slug>.json                     listen-style track analyses (score from the notes, audio from a
                                                FluidSynth render of the notes with the game's own instruments)
 usage: alt.py xm <set dir with .xm> <catalog path> <alt dir> <inst dir> <listen dir>
+       alt.py dse <2SF set dir> <catalog path> <alt dir> <inst dir> <listen dir>            (dse.py: Procyon SWDL / SMDL)
        alt.py trace <dstrace out dir> <catalog path> <alt dir> <inst dir> <listen dir>
 """
 import sys, os, json, glob, math, collections, tempfile, shutil, subprocess, wave
@@ -313,6 +314,9 @@ if __name__ == '__main__':
     if mode == 'xm':
         import xmmod
         meta, samples = xmmod.alt_from_xm(src)
+    elif mode == 'dse':
+        import dse
+        meta, samples = dse.alt_from_dse(src)
     else:
         import dstrace
         meta, samples = dstrace.alt_from_trace(src)

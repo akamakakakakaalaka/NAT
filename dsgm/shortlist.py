@@ -40,7 +40,7 @@ def score_sets(cat, bl):
     """one entry per game title (largest non-prototype set), with criteria and scores"""
     by = collections.defaultdict(list); qkey = {}
     for s in cat:                       # 'Kirby - Canvas Curse' and 'Kirby Canvas Curse' are one game: key on the
-        k = re.sub(r'[^a-z0-9]+', '', s['title'].lower())             # normalised title, merged through Wikidata
+        k = re.sub(r'[^a-z0-9]+', '', K.SAME.get(s['title'], s['title']).lower())      # normalised title, merged through Wikidata
         q = (s.get('wikidata') or {}).get('qid')
         if q: k = qkey.setdefault(q, k)
         by[k].append(s)
@@ -52,7 +52,8 @@ def score_sets(cat, bl):
             return float(m.group(1)) * u[m.group(2)] if m else 0
         s = max(ss, key=size); title = s['title']
         alls = [title] + list(s.get('alts') or [])
-        if any(has(t, K.OMIT) for t in alls) or SKIP.search(title): continue
+        req = has(title, K.REQUESTED)
+        if any(has(t, K.OMIT) for t in alls) or (SKIP.search(title) and not req): continue
         wd = s.get('wikidata') or {}
         devs = s['dev'] + (wd.get('wdev') or []); pubs = s['pub'] + (wd.get('wpub') or [])
         genres = wd.get('genres') or []
@@ -68,7 +69,7 @@ def score_sets(cat, bl):
         crit = sum(c[k] for k in ('dev', 'pub', 'plat2d', 'cute', 'robot', 'underrated')) + 0.5 * c['underrated_ost']
         crit += 0.15 * min(b['und'], 6) + 0.1 * min(b['mus'], 6)     # more lists, more weight (capped)
         games.append(dict(title=title, path=s['path'], fmt=s['fmt'], year=s['year'], dev=s['dev'], pub=s['pub'],
-                          size=s.get('size'), criteria=c, backloggd=b, crit=round(crit, 2), prior=sorted(prior(title))))
+                          size=s.get('size'), criteria=c, backloggd=b, crit=round(crit, 2), prior=sorted(prior(title)), requested=req))
     return games
 
 
