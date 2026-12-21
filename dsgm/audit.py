@@ -32,7 +32,7 @@ def _midi(events, path, tpq=480, bpm=60):
 
 
 def hold_render(sf, slots, work):
-    """{(bank, prog): dB at 2.3-2.8 s re peak} for a held note"""
+    """{(bank, prog): {late: dB at 2.3-2.8 s, early: at 0.7 s, mid: at 1.4 s} re peak} for a held note"""
     ev = []; plan = []; t = 0.0
     for b, p in slots:
         note = 48 if gm.family(p) == 4 else 60
@@ -49,8 +49,8 @@ def hold_render(sf, slots, work):
         seg = a[int(t0 * SR):int((t0 + HOLD_S) * SR)].astype(float)
         if len(seg) < SR or np.abs(seg).max() < 30: out[(b, p)] = None; continue
         env = np.sqrt(np.convolve(seg ** 2, np.ones(640) / 640, 'same')) + 1e-6
-        late = env[int(2.3 * SR):int(2.8 * SR)]
-        out[(b, p)] = float(20 * np.log10(late.mean() / env.max()))
+        at = lambda t0, t1: float(max(-120.0, 20 * np.log10(env[int(t0 * SR):int(t1 * SR)].mean() / env.max())))
+        out[(b, p)] = dict(late=at(2.3, 2.8), early=at(0.65, 0.75), mid=at(1.35, 1.45))
     return out
 
 
@@ -92,7 +92,7 @@ def drum_render(sf, kits, work):
 
 def melodic(sf, slots, Cl, work, hold=True):
     F = timbre.analyse(sf, slots, [], work)
-    H = hold_render(sf, [s for s in slots if gm.family(s[1]) in HOLD_FAM or gm.family(s[1]) == 4], work) if hold else {}
+    H = hold_render(sf, [s for s in slots if s[1] < 112], work) if hold else {}
     res = {}
     for b, p in slots:
         feats = {n: (F.get(f'mel:{b}:{p}:{n}') or {}).get('v') for n in (36, 60, 84)}
@@ -100,7 +100,12 @@ def melodic(sf, slots, Cl, work, hold=True):
         if lp is None: res[(b, p)] = dict(silent=True); continue
         pr = np.exp(lp - lp.max()); pr /= pr.sum(); f = gm.family(p)
         res[(b, p)] = dict(post=round(float(pr[p]), 4), rank=int((pr > pr[p]).sum()), fam=round(float(pr[8 * f:8 * f + 8].sum()), 3),
-                           top=int(pr.argmax()), hold=None if (b, p) not in H else (None if H[(b, p)] is None else round(H[(b, p)], 1)))
+                           top=int(pr.argmax()))
+        h = H.get((b, p))
+        if h:
+            res[(b, p)].update(hold_early=round(h['early'], 1), hold_mid=round(h['mid'], 1))
+            if gm.family(p) in HOLD_FAM or gm.family(p) == 4: res[(b, p)]['hold'] = round(h['late'], 1)
+        if 'hold' not in res[(b, p)]: res[(b, p)]['hold'] = None
     return res
 
 

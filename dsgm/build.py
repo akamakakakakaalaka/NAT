@@ -74,6 +74,9 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
     SL = json.load(open(sl_p)); Cl = classify.Classifier(model_p)
     HU = json.load(open(human_p)) if human_p and os.path.exists(human_p) else {}
     loud = json.load(open(loud_p)) if os.path.exists(loud_p) else {}
+    rp_p = os.path.join(os.path.dirname(os.path.abspath(loud_p)), 'ref_profile.json')
+    RP = json.load(open(rp_p)) if os.path.exists(rp_p) else {}         # how GM / DS GM fonts play (playprofile.py)
+    import playfix
     games = []
     for e in SL:
         g = load_game(e, inst_dir, cls_dir)
@@ -224,6 +227,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         for zn in ins.zones:
             if key in TOM: zn.gens['overridingRootKey'] = max(0, min(127, zn.gens['overridingRootKey'] - TOM[key]))
             if key in EXCL: zn.gens['exclusiveClass'] = EXCL[key]
+            if RP: playfix.drum_zone(zn, key, RP['drums'].get(str(key)))
         return list(ins.zones)
 
     def drum_prov(K, key, c, **extra):
@@ -268,6 +272,13 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             h = m.get('hold'); hr = HR.get(str(p_))
             if gm.family(p_) in audit.HOLD_FAM and h is not None and hr is not None and hr > -12 and h < -20:
                 why.append(f'held note dies ({h} dB)')
+            elif p_ < 112 and RP:
+                r_ = RP['melodic'].get(str(p_), {})
+                for f_, t_, lim in (('hold_early', 'at0.7', -20), ('hold_mid', 'at1.4', -35)):
+                    v_ = m.get(f_)
+                    # gone while 9 in 10 reference fonts still sound and most are not far down
+                    if v_ is not None and t_ in r_ and v_ < -55 and r_[t_][0] > -60 and r_[t_][1] > lim:
+                        why.append(f"note dies within {t_[2:]} s (GM fonts {r_[t_][1]:.0f} dB)"); break
             return why
 
         # ---- melodic: a GS variation that sounds off goes (players fall back to bank 0); a GM program takes the
@@ -349,7 +360,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
                 dl = d['rms'] - base[K] - ref['level']
                 if dl < -9: why.append(f'{dl:.0f} dB too quiet')
                 elif dl > 3: adj['atten'] = round(dl - 1, 1)
-            rl = ref.get('length')
+            rl = (RP.get('drums', {}).get(str(key)) or {}).get('length', ref.get('length'))
             if rl:
                 if rl > 0.2 and d['length'] < rl / 4: why.append(f"too short ({d['length']:.2f} s, GM {rl:.2f} s)")
                 elif rl < 0.2 and d['length'] > max(0.25, 3 * rl): adj['shorten'] = round(max(0.08, 1.5 * rl), 3)
@@ -463,7 +474,26 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
     for b, p_, zi, o, c in fixes: fx[(b, p_)].append(dict(zone=zi, octaves=o, cents=c))
     for d in prov:
         if d['bank'] != 128 and (d['bank'], d['program']) in fx and 'retuned' not in d: d['retuned'] = fx[(d['bank'], d['program'])]
-    level(presets, loud, os.path.dirname(os.path.abspath(out_p)))
+    if RP:
+        import playprofile, tempfile as tf_, shutil as sh_
+        wd = tf_.mkdtemp(dir=os.path.dirname(os.path.abspath(out_p)))
+        def prof_now():
+            tmp = os.path.join(wd, 'pf.sf2'); sf2.write(tmp, presets, 'profile')
+            return playprofile.profile(tmp, sorted((p_.bank, p_.program) for p_ in presets if p_.bank != 128), kits=())
+        try:
+            pf0 = prof_now(); plog, undo = playfix.melodic_fix(presets, pf0, RP['melodic'])
+            if undo: print('loops undone:', playfix.check_loops(undo, pf0, prof_now(), plog), flush=True)
+            print('play fixes:', len(plog), 'presets |', '; '.join(f'{k}: {", ".join(v)}' for k, v in sorted(plog.items())), flush=True)
+            level(presets, loud, os.path.dirname(os.path.abspath(out_p)))
+            lfix = playfix.level_fix(presets, prof_now(), RP['melodic'])
+            print('loudness re GM fonts:', lfix, flush=True)
+        finally: sh_.rmtree(wd, ignore_errors=True)
+        for d in prov:
+            k_ = playprofile.slot_key(d['bank'], d['program'])
+            if d['bank'] != 128 and k_ in plog: d['play_fix'] = plog[k_]
+            if d['bank'] != 128 and k_ in lfix: d['gain_db'] = lfix[k_]
+    else:
+        level(presets, loud, os.path.dirname(os.path.abspath(out_p)))
     info = dict(comment='Astro Bot DS GM/GS SoundFont: instruments sampled from the Nintendo DS games of the Astro Bot DS '
                         'shortlist (one per track of the fictional soundtrack). Pitch- and root-key normalised for GM.')
     sf2.write(out_p, presets, 'Astro Bot DS GM', info)
