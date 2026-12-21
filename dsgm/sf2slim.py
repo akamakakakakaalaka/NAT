@@ -16,9 +16,16 @@ def fetch(url, a, b, tries=5):
     for k in range(tries):
         try:
             rq = urllib.request.Request(url, headers={'Range': f'bytes={a}-{b - 1}', 'User-Agent': 'sf2slim/1.0'})
-            with urllib.request.urlopen(rq, timeout=120) as r:
+            with urllib.request.urlopen(rq, timeout=60) as r:
                 if r.status != 206: raise IOError(f'no range support ({r.status})')
-                d = r.read()
+                # an overall deadline too: the socket timeout restarts with every packet of a server that trickles
+                t_end = time.time() + 120 + (b - a) / 50e3; parts = []
+                while True:
+                    c = r.read(1 << 20)
+                    if not c: break
+                    parts.append(c)
+                    if time.time() > t_end: raise IOError('too slow')
+                d = b''.join(parts)
                 if len(d) != b - a: raise IOError('short read')
                 return d
         except IOError as e:
