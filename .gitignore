@@ -13,3 +13,11 @@ tools/gsfcov
 port/hachi_mp2k/drv/tables.h
 ghxa_showcases.zip
 *.zip
+# Astro Bot DS soundfont pipeline (dsgm/): rips, samples and soundfonts stay out of the repo
+*.sf2
+*.sdat
+*.mini2sf
+*.2sflib
+*.minincsf
+*.ncsflib
+dsgm/*.so
