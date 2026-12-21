@@ -231,6 +231,49 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             ins = sf2.Instrument(short(gm.KITS[K] + ' Kit'), zones); gain_zone(ins, loud.get('drum'))
             presets.append(sf2.Preset(short(gm.KITS[K]), 128, K, [(ins, 0, 127, {})]))
     normalise_samples(presets)
+    import verify, tempfile, shutil                                   # tune every zone by how it actually sounds
+    w = tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(out_p)))
+    try:
+        fixes = verify.repair(presets, w, sf2)
+        # a preset that still does not sound where it is played: a GS variation goes (players fall back to bank 0);
+        # a GM program takes the next candidate for it that does
+        def fails(prog, st):
+            if prog >= 112: return False
+            if st == 'silent': return True
+            if st in ('off', 'octave'): return prog not in (9, 14, 47, 55)
+            return st == 'unpitched' and prog < 96 and prog not in range(8, 16) and prog not in (47, 55)
+        status = verify.check(presets, w, sf2)
+        used = set(assign.values()) | set(vassign.values()); swapped = []; dropped = []; kept = []
+        for (b, pg), st in sorted(status.items()):
+            if not fails(pg, st): continue
+            i = next(k for k, x in enumerate(presets) if x.bank == b and x.program == pg)
+            if b != 0:
+                del presets[i]; prov[:] = [d for d in prov if not (d['bank'] == b and d['program'] == pg)]; dropped.append((b, pg, st)); continue
+            tried = []
+            pool = [int(j) for j in np.argsort(-S0[pg]) if int(j) not in used and not banned[pg, j]
+                    and per_game[cand[int(j)]['g']] < CAP_ALL]
+            for j in pool[:4]:
+                c = cand[j]; ins = inst_of(c, short(gm.GM[pg]))
+                if ins is None: continue
+                gain_zone(ins, loud.get(str(pg))); np_ = sf2.Preset(short(gm.GM[pg]), 0, pg, [(ins, 0, 127, {})])
+                normalise_samples([np_]); fx2 = verify.repair([np_], w, sf2, passes=2)
+                st2 = verify.check([np_], w, sf2).get((0, pg), 'silent'); tried.append((games[c['g']]['entry']['game'], st2))
+                if fails(pg, st2): continue
+                presets[i] = np_; used.add(j); per_game[cand[j]['g']] += 1; per_game[cand[assign[pg]]['g']] -= 1
+                for d in prov:
+                    if d['bank'] == 0 and d['program'] == pg:
+                        d.update(game=games[c['g']]['entry']['game'], sdat_bank=c['r']['bank'], ds_program=c['r']['prg'],
+                                 posterior=round(float(c['post'][pg]), 3), quality=round(c['q'], 2),
+                                 human=round(float(c['human'][pg]), 2), human_source=c['human_hits'][:1],
+                                 replaced=st, retuned=[dict(zone=z, octaves=o, cents=c_) for _, _, z, o, c_ in fx2])
+                swapped.append((pg, st, games[c['g']]['entry']['game'])); break
+            else: kept.append((pg, st, tried))
+        print('pitch check: swapped', swapped, '| dropped variations', dropped, '| no passing candidate', kept, flush=True)
+    finally: shutil.rmtree(w, ignore_errors=True)
+    fx = collections.defaultdict(list)
+    for b, p_, zi, o, c in fixes: fx[(b, p_)].append(dict(zone=zi, octaves=o, cents=c))
+    for d in prov:
+        if d['bank'] != 128 and (d['bank'], d['program']) in fx: d['retuned'] = fx[(d['bank'], d['program'])]
     level(presets, loud, os.path.dirname(os.path.abspath(out_p)))
     info = dict(comment='Astro Bot DS GM/GS SoundFont: instruments sampled from the Nintendo DS games of the Astro Bot DS '
                         'shortlist (one per track of the fictional soundtrack). Pitch- and root-key normalised for GM.')
