@@ -194,6 +194,13 @@ def alt_from_dse(set_dir):
             out = [z for z in out if z['lo'] <= z['hi']]
             I['o'] = o
         if not out: continue
+        if drum:                                           # each song's bank holds its part of one big kit: join parts that agree
+            new = {z['key']: z for z in out}
+            for K in instruments:
+                old = {z['key']: z for z in K['zones']} if K['kind'] == 'drum' else None
+                if old is None or len({**new, **old}) > 48 or not new.keys() & old.keys() or any(new[k]['s'] != old[k]['s'] for k in new.keys() & old.keys()): continue
+                K['zones'] = sorted({**new, **old}.values(), key=lambda z: z['key']); ident[sig] = K['id']; break
+            if sig in ident: continue
         ident[sig] = len(instruments); instruments.append(dict(id=len(instruments), name=f"dse p{I['prog']} {'kit' if drum else ''}"[:20].strip(), kind='drum' if drum else 'mel', zones=sorted(out, key=lambda z: z.get('key', z.get('lo'))), env=env))
     kits = {i['id']: {z['key'] for z in i['zones']} for i in instruments if i['kind'] == 'drum'}; tracks = []
     for num, nm, ev, bpm, loc in songs:

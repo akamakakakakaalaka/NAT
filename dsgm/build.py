@@ -589,6 +589,11 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             pf1 = prof_now(); print('whole font turned down', playfix.make_room([x for x in presets if x.bank != 128], pf1, RP['melodic']), 'dB to make room', flush=True)
             lfix = playfix.level_fix(presets, prof_now(), RP['melodic'])
             print('loudness re GM fonts:', lfix, flush=True)
+            # a GS sound-effect variation that can hardly be heard is worse than none (players then use bank 0's)
+            pf2 = prof_now()['melodic']; loudest = lambda b, p_: max([(v or {}).get('level', -99) for k_, v in (pf2.get(playprofile.slot_key(b, p_)) or {}).items() if k_ in ('48:100', '60:100', '72:100') and v] or [-99])
+            usual = float(np.median([loudest(0, p_) for p_ in range(112)])); faint = [(x.bank, x.program) for x in presets if x.bank not in (0, 128) and x.program >= 112 and loudest(x.bank, x.program) < usual - 16]
+            presets[:] = [x for x in presets if (x.bank, x.program) not in faint]; prov[:] = [x for x in prov if (x['bank'], x['program']) not in faint]
+            print('faint effect variations left out:', faint, flush=True)
         finally: sh_.rmtree(wd, ignore_errors=True)
         for d in prov:
             k_ = playprofile.slot_key(d['bank'], d['program'])
@@ -614,11 +619,11 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
     import polish
     print('polish:', polish.apply(presets), flush=True)
     info = dict(comment='Astro Bot DS GM/GS SoundFont: instruments sampled from the Nintendo DS games of the Astro Bot DS '
-                        'shortlist (one per track of the fictional soundtrack). Pitch- and root-key normalised for GM.')
+                        'shortlist (one to three per track of the fictional soundtrack, and a bench). Pitch- and root-key normalised for GM.')
     sf2.write(out_p, presets, 'Astro Bot DS GM', info)
     json.dump(prov, open(os.path.splitext(out_p)[0] + '_provenance.json', 'w'), indent=1)
     gs_ = collections.Counter(x['game'] for x in prov)
-    print(f'wrote {out_p}: {len(presets)} presets ({len(assign)} GM, {len(vassign)} GS variations, {len(kits)} kits),'
+    print(f'wrote {out_p}: {len(presets)} presets ({len(assign)} GM, {sum(x.bank not in (0, 128) for x in presets)} GS variations, {len(kits)} kits),'
           f' {len(gs_)} games contribute')
 
 

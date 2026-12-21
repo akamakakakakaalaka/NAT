@@ -228,7 +228,7 @@ def expand(listen_dir, cls_dir, scored_p, old_p, out_dir, n=150):
     two of its tags pull apart over the whole pool (hardly any DS track is both), and the second game's track is the one
     that best supplies what the first lacks. The brief with the most sides left gets a third. All other places are bench:
     the games whose music comes closest to the vibe of the whole soundtrack (every tag weighted by how many of the 80
-    briefs ask for it). Games the user asked for (knowledge.REQUESTED) and the old bench always have a place."""
+    briefs ask for it). Games the user asked for (knowledge.REQUESTED) always have a place, the old bench where it has the vibe."""
     from scipy.optimize import linear_sum_assignment
     n = int(n); scored = {g['path']: g for g in json.load(open(scored_p))}; old = json.load(open(old_p))
     rows, names, P, idx, briefs, F = survey(listen_dir, cls_dir, scored)
@@ -274,6 +274,7 @@ def expand(listen_dir, cls_dir, scored_p, old_p, out_dir, n=150):
     for g in sorted((g for g in per if g not in used and rows_ok[per[g][0]]), key=lambda g: (g not in must, -(0.75 * rank(g) + 0.25 * crit(g)))):
         k = rows[per[g][0]]['title'].split()[0].lower()
         if g not in must and series[k] >= 2: continue      # two games of a series at most
+        if g not in req and max(vibe[j] for j in per[g]) < 0.9: continue       # nothing on it that has the overall vibe
         series[k] += 1; bench.append(g)
     out = []; prev = {r['path']: r for r in old}
 
@@ -291,7 +292,8 @@ def expand(listen_dir, cls_dir, scored_p, old_p, out_dir, n=150):
                 elif b in want: e['sides'] = [sides[b][1], sides[b][2], round(sides[b][0], 2)]
                 out.append(e)
     for g in bench[:n - len(out)]:
-        j = max(per[g], key=lambda j: V_[j]); out.append(entry(j, slot=0, role='bench', astro_track='(bench: overall vibe)', fit=round(float(vibe[j]), 3), game_vibe=round(float(rank(g)), 2)))
+        own = [j for j in per[g] if not rows[j]['file'].endswith('.smd')] or per[g]         # songs the rip names (dse.py also reads the others)
+        j = max(own, key=lambda j: V_[j]); out.append(entry(j, slot=0, role='bench', astro_track='(bench: overall vibe)', fit=round(float(vibe[j]), 3), game_vibe=round(float(rank(g)), 2)))
     for k, e in enumerate(out): e['slot'] = k + 1
     os.makedirs(out_dir, exist_ok=True); json.dump(out, open(os.path.join(out_dir, 'shortlist_final.json'), 'w'), indent=1)
     c = collections.Counter(e['role'] for e in out); print(len(rows), 'tracks of', len(per), 'games;', dict(c)); print('left out although asked for:', [g for g in req if g not in {e['path'] for e in out}])

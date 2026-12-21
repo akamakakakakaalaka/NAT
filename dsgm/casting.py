@@ -77,7 +77,7 @@ def heard(cast_dir):
     return {(int(p), s, int(i)) for f in glob.glob(os.path.join(cast_dir, 'm_*.npz')) if '.tmp.' not in f for p, s, i in json.loads(str(np.load(f)['ids']))}
 
 
-def finalists(S, meta, n=10):
+def finalists(S, meta, n=8):
     """the best n of each program by the listener and by how much of a recording they are"""
     by = {}
     for (p, s, i), v in S.items():

@@ -60,30 +60,39 @@ def main(final_p, working_p, prov_p, ver_p, out_p):
 
 
 def grown(final_p, prov_p, out_p):
-    """the 150-game shortlist: every brief track with its one, two or three games, then the bench"""
+    """the 150-game shortlist: every brief track with its one, two or three games, then the bench; with how much of the
+    soundfont each game gives once there is a provenance file"""
     F = json.load(open(final_p)); prov = json.load(open(prov_p)) if os.path.exists(prov_p) else []; use = collections.Counter(p['game'] for p in prov)
     by = collections.defaultdict(list); n = collections.Counter(e['role'] for e in F)
     for e in F:
         if e['role'] != 'bench': by[e['for_slot']].append(e)
     tag = lambda e: ''.join((' ✦' if e.get('new') else '', ' ★' if e.get('requested') else ''))
     crit = lambda e: ' · '.join(CRIT.get(c, c) for c in e.get('criteria') or [])
-    cell = lambda e: f"**{esc(e['game'])}**{tag(e)}<br>{esc(e['track'])}"
+    cell = lambda e: f"**{esc(e['game'])}**{tag(e)}"
+    col = lambda h, v: f' {h if v is None else v} |' if prov else ''
     L = [f"# Astro Bot DS: the {len(F)}-game shortlist", '',
          f"- **{len(by)} tracks**, each with a main game and one specific track from it (the pairings of the 87-game list).",
          f"- **{n['second']} tracks get a second game.** A track deserves one when its description has two sides that hardly ever meet in one piece of DS music "
          "(measured over every track of the pool), and the second game's track brings a side the first lacks.",
          f"- **1 track gets a third game**: {', '.join(e['astro_track'] for e in F if e['role'] == 'third')}, the one whose description still had the most left to cover.",
          f"- **{n['bench']} bench games**, picked for how well their music captures the vibe of the soundtrack as a whole.", '',
-         '✦ = new on the list; ★ = asked for (Kirby Mass Attack, New Super Mario Bros., the Pokémon games). "Fit" is how well the track matches the description (0 to 1). '
-         '"Presets" counts the soundfont presets and drum keys that come from the game.', '',
-         '## Tracks', '', '| # | Astro Bot DS track | Main game | Fit | Second game | What it adds | Fit | Presets |', '|---|---|---|---|---|---|---|---|']
+         '✦ = new on the list; ★ = you asked for it. "Fit" is how well the track matches the description, from 0 to 1.'
+         + (' "Presets" counts the soundfont presets and drum keys that come from the game.' if prov else ''), '',
+         '**Criteria:** Dev = Dimps / Indies Zero / Natsume; Pub = Konami / Nintendo / Sega; 2D = 2D platformer; Cute / Robot = main character; '
+         'U / U-OST = on Backloggd underrated / underrated-soundtrack lists.', '',
+         '## Tracks with more than one game', '', '| # | Astro Bot DS track | Game | Track picked | Fit | What it brings |' + col('Presets', None), '|---|---|---|---|---|---|' + ('---|' if prov else '')]
+    nth = {'first': 'main', 'second': '2nd', 'third': '3rd'}
     for b in sorted(by):
-        es = by[b]; more = es[1:]
-        L.append(f"| {b} | {esc(es[0]['astro_track'])} | {cell(es[0])} | {es[0]['fit']:.2f} | {'<br>'.join(('3rd: ' if e['role'] == 'third' else '') + cell(e) for e in more)} | "
-                 f"{'<br><br>'.join(', '.join(e.get('adds') or []) for e in more)} | {'<br><br>'.join(format(e['fit'], '.2f') for e in more)} | {' + '.join(str(use.get(e['game'], 0)) for e in es)} |")
-    L += ['', '## Bench', '', '| # | Game | Track that captures the vibe best | Vibe match | Criteria | Presets |', '|---|---|---|---|---|---|']
+        if len(by[b]) < 2: continue
+        for e in by[b]:
+            what = ', '.join(e.get('adds') or []) if e['role'] != 'first' else 'the main match'
+            L.append(f"| {b if e['role'] == 'first' else ''} | {esc(e['astro_track']) if e['role'] == 'first' else ''} | {nth[e['role']]}: {cell(e)} | {esc(e['track'])} | {e['fit']:.2f} | {what} |" + col('', use.get(e['game'], 0)))
+    L += ['', '## Tracks with one game', '', '| # | Astro Bot DS track | Game | Track picked | Fit | Criteria |' + col('Presets', None), '|---|---|---|---|---|---|' + ('---|' if prov else '')]
+    for b in sorted(by):
+        if len(by[b]) == 1: e = by[b][0]; L.append(f"| {b} | {esc(e['astro_track'])} | {cell(e)} | {esc(e['track'])} | {e['fit']:.2f} | {crit(e)} |" + col('', use.get(e['game'], 0)))
+    L += ['', '## Bench', '', '| # | Game | Track that captures the vibe best | Vibe match | Criteria |' + col('Presets', None), '|---|---|---|---|---|' + ('---|' if prov else '')]
     for e in F:
-        if e['role'] == 'bench': L.append(f"| {e['slot']} | **{esc(e['game'])}**{tag(e)} | {esc(e['track'])} | {e['fit']:.2f} | {crit(e)} | {use.get(e['game'], 0)} |")
+        if e['role'] == 'bench': L.append(f"| {e['slot']} | {cell(e)} | {esc(e['track'])} | {e['fit']:.2f} | {crit(e)} |" + col('', use.get(e['game'], 0)))
     open(out_p, 'w').write('\n'.join(L) + '\n'); print('wrote', out_p, dict(n))
 
 
