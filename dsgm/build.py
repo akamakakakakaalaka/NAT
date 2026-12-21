@@ -594,8 +594,11 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             usual = float(np.median([loudest(0, p_) for p_ in range(112)])); faint = [(x.bank, x.program) for x in presets if x.bank not in (0, 128) and x.program >= 112 and loudest(x.bank, x.program) < usual - 16]
             presets[:] = [x for x in presets if (x.bank, x.program) not in faint]; prov[:] = [x for x in prov if (x['bank'], x['program']) not in faint]
             print('faint effect variations left out:', faint, flush=True)
+            tmp = os.path.join(wd, 'df.sf2'); sf2.write(tmp, presets, 'drums'); kp_n = sorted(x.program for x in presets if x.bank == 128)
+            dfix = playfix.drum_fix(presets, playprofile.profile(tmp, [], kits=kp_n)['drums'], RP['drums']); print('drum keys levelled re GM kits:', dfix, flush=True)
         finally: sh_.rmtree(wd, ignore_errors=True)
         for d in prov:
+            if d['bank'] == 128 and f"{d['program']}:{d['key']}" in dfix: d['gain_db'] = dfix[f"{d['program']}:{d['key']}"]
             k_ = playprofile.slot_key(d['bank'], d['program'])
             if d['bank'] != 128 and k_ in plog: d['play_fix'] = plog[k_]
             if d['bank'] != 128 and k_ in lfix: d['gain_db'] = lfix[k_]

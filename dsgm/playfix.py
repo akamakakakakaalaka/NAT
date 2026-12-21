@@ -233,6 +233,35 @@ def level_fix(presets, prof, ref, limit=8.0, tol=2.0):
     return out
 
 
+def drum_fix(presets, prof, ref, over=4.0, under=6.0, limit=10.0):
+    """each drum key's peak, relative to the median of its kit, against the GM fonts: a key that sticks out by more than
+    `over` dB is turned down to +2, one more than `under` dB too soft is raised to -3 within clipping headroom.
+    `prof`: playprofile's 'drums'. Returns {'kit:key': dB applied}."""
+    out = {}; memo = {}
+    for p in presets:
+        if p.bank != 128: continue
+        D = {k: prof.get(f'{p.program}:{k}') for k in range(27, 88)}; pk = [d['peak'] for d in D.values() if d]
+        if len(pk) < 10: continue
+        m = float(np.median(pk))
+        for ins, *_ in p.layers:
+            by = {}
+            for zn in ins.zones: by.setdefault(zn.keylo, []).append(zn)
+            for k, zones in by.items():
+                r = ref.get(str(k)) or {}
+                if not D.get(k) or r.get('peak') is None: continue
+                d = D[k]['peak'] - m - r['peak']
+                if d > over: g = max(-limit, 2.0 - d)
+                elif d < -under: g = min(limit, -3.0 - d, min(_room(zn.sample) for zn in zones))
+                else: continue
+                if abs(g) < 0.5: continue
+                for zn in zones:
+                    q = (id(zn.sample), round(g, 2))
+                    if q not in memo: memo[q] = (zn.sample, _gain(zn.sample, g))
+                    zn.sample = memo[q][1]
+                out[f'{p.program}:{k}'] = round(g, 1)
+    return out
+
+
 LIMIT = 5.0                 # dB of peak limiting allowed on a sample's attack to make room for a boost
 
 
