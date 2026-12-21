@@ -108,6 +108,8 @@ def features(seg, f0_hint=None):
 
 def analyse(sf_path, slots, drums, work, chunk=100):
     """features of every melodic slot (bank, program) at C4/C2/C6 and every drum key of the given kits"""
+    if not reffeat.loads(sf_path):                    # else FluidSynth would measure its default font instead
+        raise RuntimeError('FluidSynth cannot load ' + os.path.basename(sf_path))
     out = {}
     for i in range(0, len(slots), chunk):
         out.update(_run(sf_path, slots[i:i + chunk], [], work))

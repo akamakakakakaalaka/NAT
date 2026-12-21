@@ -148,7 +148,11 @@ def write(path, presets, name='KCEO GM', info=None):
         b = v.encode('latin-1', 'replace') + b'\0'
         return b + (b'\0' if len(b) & 1 else b'')
     inf = ck(b'ifil', struct.pack('<HH', 2, 1)) + ck(b'isng', zstr('EMU8000')) + ck(b'INAM', zstr(name))
-    for k, v in (info or {}).items(): inf += ck(k.encode(), zstr(v))
+    IDS = {'comment': 'ICMT', 'copyright': 'ICOP', 'software': 'ISFT', 'engineer': 'IENG', 'date': 'ICRD', 'product': 'IPRD'}
+    for k, v in (info or {}).items():
+        cid = IDS.get(k, k)
+        if len(cid) != 4: raise ValueError(f'INFO chunk id must be 4 characters: {k!r}')
+        inf += ck(cid.encode(), zstr(v))
     pdta = (ck(b'phdr', ph) + ck(b'pbag', pbag) + ck(b'pmod', pmod) + ck(b'pgen', pgen) + ck(b'inst', inst_b) +
             ck(b'ibag', ibag) + ck(b'imod', imod) + ck(b'igen', igen) + ck(b'shdr', sh))
     body = b'sfbk' + lst(b'INFO', inf) + lst(b'sdta', ck(b'smpl', bytes(smpl))) + lst(b'pdta', pdta)

@@ -110,3 +110,18 @@ def main(sf_path, outp):
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
+
+
+def loads(sf):
+    """True when FluidSynth loads the soundfont itself; on a failed load it plays its default font instead, silently"""
+    import tempfile, os, mido
+    w = tempfile.mkdtemp(prefix='ld')
+    try:
+        mf = mido.MidiFile(); tr = mido.MidiTrack(); mf.tracks.append(tr)
+        tr.append(mido.Message('note_on', note=60, velocity=1, time=0)); tr.append(mido.Message('note_off', note=60, time=10))
+        mf.save(os.path.join(w, 'l.mid'))
+        r = subprocess.run(['fluidsynth', '-ni', '-r', str(SR), '-F', os.path.join(w, 'l.wav'), sf, os.path.join(w, 'l.mid')],
+                           capture_output=True, text=True)
+        return 'Failed to load' not in (r.stdout + r.stderr)
+    finally:
+        import shutil; shutil.rmtree(w, ignore_errors=True)

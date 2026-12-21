@@ -134,7 +134,9 @@ def slim(url, out, max_banks=None):
     pd = b''.join(ck(t, bytes(shdr) if t == b'shdr' else sub[t]) for t in
                   (b'phdr', b'pbag', b'pmod', b'pgen', b'inst', b'ibag', b'imod', b'igen', b'shdr'))
     name = urllib.parse.unquote(url.rsplit('/', 1)[-1])[:60]
-    info = ck(b'ifil', struct.pack('<HH', 2, 1)) + ck(b'isng', b'EMU8000\0') + ck(b'INAM', (name.encode('latin-1', 'replace') + b'\0').ljust(len(name) + 2 - (len(name) + 1) % 2, b'\0'))
+    nb = name.encode('latin-1', 'replace')[:250] + b'\0'
+    nb += b'\0' * (len(nb) & 1)                       # FluidSynth rejects an INFO string of odd size
+    info = ck(b'ifil', struct.pack('<HH', 2, 1)) + ck(b'isng', b'EMU8000\0') + ck(b'INAM', nb)
     body = b'sfbk' + ck(b'LIST', b'INFO' + info) + ck(b'LIST', b'sdta' + ck(b'smpl', bytes(smpl))) + ck(b'LIST', b'pdta' + pd)
     open(out, 'wb').write(b'RIFF' + struct.pack('<I', len(body)) + body)
     return dict(presets=len(P['phdr']) - 1, samples=len(P['shdr']) - 1, fetched=len(need), ranges=len(merged),

@@ -159,7 +159,8 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
         for i, tr in enumerate(L['tracks']):
             if not eligible(tr): continue
             D, rl = track_instruments(tr, cls)
-            rows.append(dict(game=L['path'], title=L['title'], track=tr['title'], file=tr['file'], tags=raw_tags(tr, D, rl),
+            title = L.get('title') or (scored.get(L['path']) or {}).get('title') or L['path']
+            rows.append(dict(game=L['path'], title=title, track=tr['title'], file=tr['file'], tags=raw_tags(tr, D, rl),
                              top=[(gm.GM[int(p)], round(float(D[p]), 3)) for p in np.argsort(-D)[:4] if D[p] > 0.03],
                              bpm=tr['score']['bpm'], mode=tr['score']['mode']))
     names = sorted(rows[0]['tags'])
@@ -195,7 +196,8 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
                         alternates=[dict(track=t, fit=round(float(v), 3)) for v, t in alts],
                         initial=(onlist.get(games[g]) or {}).get('slot'), replaces=(onlist.get(games[g]) or {}).get('replaces')))
     rest = [g for g in range(len(games)) if g not in used]
-    bench = sorted(rest, key=lambda g: -(0.5 * best[:, g].max() + 0.5 * crit[g] + SHORTLIST_B * (games[g] in onlist)))[:7]
+    # the bench: the shortlist's games that got no track first (instrument donors / alternates), then the pool
+    bench = sorted(rest, key=lambda g: (games[g] not in onlist, -(0.5 * best[:, g].max() + 0.5 * crit[g])))[:7]
     for k, g in enumerate(bench):
         b = int(np.argmax(best[:, g])); j = bestt[b, g]; sg = scored.get(games[g]) or {}
         out.append(dict(slot=len(briefs) + k + 1, astro_track='(bench: instrument donor / alternate for ' + briefs[b][0] + ')',

@@ -55,6 +55,7 @@ def pitch_of(seg):
 
 
 def main(sf, prov_p, out_p):
+    if not reffeat.loads(sf): raise SystemExit('FluidSynth cannot load ' + sf)
     prov = json.load(open(prov_p))
     mel = sorted({(p['bank'], p['program']) for p in prov if p['bank'] != 128})
     kk = {}
