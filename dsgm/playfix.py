@@ -216,10 +216,12 @@ def level_fix(presets, prof, ref, limit=8.0, tol=2.0):
     for p in presets:
         if p.bank == 128: continue
         slot = slot_key(p.bank, p.program); f = F.get(slot); r = ref.get(str(p.program), {})
-        if not f or np.isnan(f['level']) or 'level' not in r or (p.program >= 112 and p.bank != 0): continue
+        if not f or np.isnan(f['level']) or 'level' not in r: continue
+        effect = p.program >= 112 and p.bank != 0           # another sound than bank 0's: only raised when far too soft
         d = (f['level'] - ml) - r['level'][1]
         if 'peak' in r: d = 0.5 * d + 0.5 * ((f['peak'] - mp) - r['peak'][1])
-        if abs(d) <= tol: continue
+        if abs(d) <= tol or (effect and d > -6): continue
+        if effect: d += 4
         g = float(np.clip(-d, -limit, limit))
         zones = [zn for ins, *_ in p.layers for zn in ins.zones]
         if g > 0:                                           # boost: as far as the loudest sample allows, after

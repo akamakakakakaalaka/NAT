@@ -594,11 +594,8 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             usual = float(np.median([loudest(0, p_) for p_ in range(112)])); faint = [(x.bank, x.program) for x in presets if x.bank not in (0, 128) and x.program >= 112 and loudest(x.bank, x.program) < usual - 16]
             presets[:] = [x for x in presets if (x.bank, x.program) not in faint]; prov[:] = [x for x in prov if (x['bank'], x['program']) not in faint]
             print('faint effect variations left out:', faint, flush=True)
-            tmp = os.path.join(wd, 'df.sf2'); sf2.write(tmp, presets, 'drums'); kp_n = sorted(x.program for x in presets if x.bank == 128)
-            dfix = playfix.drum_fix(presets, playprofile.profile(tmp, [], kits=kp_n)['drums'], RP['drums']); print('drum keys levelled re GM kits:', dfix, flush=True)
         finally: sh_.rmtree(wd, ignore_errors=True)
         for d in prov:
-            if d['bank'] == 128 and f"{d['program']}:{d['key']}" in dfix: d['gain_db'] = dfix[f"{d['program']}:{d['key']}"]
             k_ = playprofile.slot_key(d['bank'], d['program'])
             if d['bank'] != 128 and k_ in plog: d['play_fix'] = plog[k_]
             if d['bank'] != 128 and k_ in lfix: d['gain_db'] = lfix[k_]
@@ -617,6 +614,15 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         prov[:] = [x for x in prov if not (x['bank'] == 128 and x['program'] == 48 and 41 <= x['key'] <= 53)]
         prov += [dict(bank=128, program=48, key=k, name='Timpani', game=src0['game'], sdat_bank=src0['sdat_bank'], ds_program=src0['ds_program'],
                       ds_key=k, role='timpani', human=False) for k in range(41, 54)]
+    if RP:                                                             # with the timpani in place: they are part of the kit's balance
+        import playprofile, tempfile as tf3_, shutil as sh3_
+        wd = tf3_.mkdtemp(dir=os.path.dirname(os.path.abspath(out_p)))
+        try:
+            tmp = os.path.join(wd, 'df.sf2'); sf2.write(tmp, presets, 'drums'); kp_n = sorted(x.program for x in presets if x.bank == 128)
+            dfix = playfix.drum_fix(presets, playprofile.profile(tmp, [], kits=kp_n)['drums'], RP['drums']); print('drum keys levelled re GM kits:', dfix, flush=True)
+        finally: sh3_.rmtree(wd, ignore_errors=True)
+        for d in prov:
+            if d['bank'] == 128 and f"{d['program']}:{d['key']}" in dfix: d['gain_db'] = dfix[f"{d['program']}:{d['key']}"]
     gaps = {(p_.bank, p_.program): holes(p_) for p_ in presets if p_.bank != 128 and holes(p_)}
     if gaps: raise SystemExit(f'presets with silent keys: {gaps}')
     import polish

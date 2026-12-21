@@ -102,12 +102,20 @@ def rate(sl_p, inst_dir, cls_dir, sets_dir, human_p, cast_dir, shard='0/1', firs
     finally: shutil.rmtree(w, ignore_errors=True)
 
 
-def ratings(cast_dir):
-    """{(program, slug, id): enjoyment relative to the program's finalists' median}"""
+def gm_ratings(cast_dir, *fonts):
+    """how the same phrases rate on good GM fonts: {program: enjoyment}, kept as gm_ratings.json"""
+    A = ear.Aesthetics(1); n = range(120); r = [[float(x['CE']) for x in A(ear.render(f, [(0, p, p) for p in n]))] for f in fonts]
+    json.dump({str(p): round(float(np.mean([q[p] for q in r])), 3) for p in n}, open(os.path.join(cast_dir, 'gm_ratings.json'), 'w'))
+
+
+def ratings(cast_dir, over=0.3):
+    """{(program, slug, id): enjoyment relative to the program's finalists' median}. Enjoyment counts up to what good GM
+    fonts reach on that program (+ `over`): guitar harmonics or a goblin pad are not meant to please, and past that level
+    being the right instrument matters more"""
     import glob
-    R = {}
+    R = {}; gp = os.path.join(cast_dir, 'gm_ratings.json'); G = json.load(open(gp)) if os.path.exists(gp) else {}
     for f in sorted(glob.glob(os.path.join(cast_dir, 'rate_*.json'))):
-        for k, v in json.load(open(f)).items(): p, s, i = k.split('|'); R[(int(p), s, int(i))] = v[0]
+        for k, v in json.load(open(f)).items(): p, s, i = k.split('|'); R[(int(p), s, int(i))] = min(v[0], G.get(p, 99) + over)
     med = {p: float(np.median([v for k, v in R.items() if k[0] == p])) for p in {k[0] for k in R}}
     return {k: v - med[k[0]] for k, v in R.items()}
 
@@ -171,4 +179,4 @@ def drums(sl_p, inst_dir, cls_dir, sets_dir, human_p, prof_p, out, *fonts):
     for k in KS: print('kit', k, [(r['game'][:26], r['cov'], round(r['sim'][str(k)], 3)) for r in sorted(rows, key=lambda r: -r['sim'][str(k)])[:5]])
 
 
-if __name__ == '__main__': {'drums': drums, 'rate': rate}[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ('drums', 'rate') else main(*sys.argv[1:])
+if __name__ == '__main__': {'drums': drums, 'rate': rate, 'gmrate': gm_ratings}[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ('drums', 'rate', 'gmrate') else main(*sys.argv[1:])
