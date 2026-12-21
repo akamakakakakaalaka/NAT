@@ -238,8 +238,8 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         # a preset that still does not sound where it is played: a GS variation goes (players fall back to bank 0);
         # a GM program takes the next candidate for it that does
         def fails(prog, st):
-            if prog >= 112: return False
             if st == 'silent': return True
+            if prog >= 112: return False
             if st in ('off', 'octave'): return prog not in (9, 14, 47, 55)
             return st == 'unpitched' and prog < 96 and prog not in range(8, 16) and prog not in (47, 55)
         status = verify.check(presets, w, sf2)

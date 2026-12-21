@@ -168,6 +168,7 @@ def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2):
                 for zi, zn in enumerate(ins.zones):
                     lo, hi = max(zn.keylo, 24), min(zn.keyhi, 108)
                     if lo > hi: lo, hi = zn.keylo, zn.keyhi
+                    lo = max(lo, min(44, hi - 6))      # below ~G#2 the octave of a rendered note is hard to hear
                     c = min(max((lo + hi) // 2, min(hi, 48)), max(lo, 72))
                     for k in sorted({max(lo, min(hi, c + d)) for d in (-7, 0, 7)}):
                         notes.append((p.bank, p.program, k)); where.append((pi, zi))
@@ -183,7 +184,9 @@ def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2):
         for (pi, zi), hs in res.items():
             if len(hs) < 2: continue
             octs = {h[0] for h in hs}; cs = [h[1] for h in hs]
-            if len(octs) != 1 or max(cs) - min(cs) > 30 or any(abs(c) > 50 for c in cs): continue
+            # a zone up to a semitone and a half out is corrected only when every test is clearly periodic
+            lim = 150 if max(h[2] for h in hs) <= 0.2 else 50
+            if len(octs) != 1 or max(cs) - min(cs) > 30 or any(abs(c) > lim for c in cs): continue
             o = octs.pop(); c = float(np.median(cs))
             if o == 0 and abs(c) < 20: continue
             zn = presets[pi].layers[0][0].zones[zi]; g = zn.gens
