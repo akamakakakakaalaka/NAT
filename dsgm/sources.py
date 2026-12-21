@@ -26,7 +26,9 @@ def ds_ref(d, alt):
 
 def notes(d):
     n = []
-    if d.get('replaced'): n.append(f"swapped in: the first pick failed the tuning check ({d['replaced']})")
+    if d.get('replaced'): n.append(f"swapped in: the first pick sounded off ({d['replaced']})")
+    if d.get('attenuated_db'): n.append(f"{d['attenuated_db']:g} dB quieter to sit in the kit")
+    if d.get('shortened_to_s'): n.append(f"faded out after about {d['shortened_to_s']:g} s")
     for r in d.get('retuned') or []:
         if r['octaves']: n.append(f"zone {r['zone']} root moved {r['octaves']:+d} oct")
         if abs(r['cents']) >= 5: n.append(f"zone {r['zone']} tuned {r['cents']:+d} c")

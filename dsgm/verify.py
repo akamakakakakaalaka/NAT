@@ -155,7 +155,98 @@ def heard(seg, key):
     return (o, c, ap)
 
 
-def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2):
+# programs whose GM sound reads an octave or two away from the key by the lowest-clear-peak rule in good GM
+# soundfonts too (FluidR3, TimGM6mb): organs (16' stops), bells and mallets, guitar harmonics, timpani, orchestra hit.
+# Only their cents are corrected, never their octave.
+OCT_FREE = frozenset(set(range(8, 24)) | {31, 47, 55})
+
+
+def _test_keys(zn):
+    """up to three test keys inside a zone's range, around C4"""
+    lo, hi = max(zn.keylo, 24), min(zn.keyhi, 108)
+    if lo > hi: lo, hi = zn.keylo, zn.keyhi
+    lo = max(lo, min(44, hi - 6))      # below ~G#2 the octave of a rendered note is hard to hear
+    c = min(max((lo + hi) // 2, min(hi, 48)), max(lo, 72))
+    return sorted({max(lo, min(hi, c + d)) for d in (-7, 0, 7)})
+
+
+def raw_pitch(s):
+    """midi pitch of a sample's recording at its own rate (the waveform period: YIN on its steady part, or the
+    autocorrelation peak when YIN finds it too noisy), or None"""
+    x = np.asarray(s.pcm, np.float64); loop = s.loop[0] if s.loop else 0
+    seg = octv_mod.steady(x, s.rate, loop, s.loop is not None)
+    if len(seg) < 1024: seg = x[len(x) // 8:]
+    if len(seg) < 1024: return None
+    seg = seg[:4096] if len(seg) >= 4096 else np.tile(seg, 4096 // len(seg) + 1)[:4096]
+    f0, ap = yin(seg, s.rate, fmin=25, fmax=min(4000, s.rate / 4))
+    if not f0 or ap > 0.35:
+        y = seg - seg.mean(); ac = np.correlate(y, y, 'full')[len(y) - 1:]
+        mn, mx = int(s.rate / 2000), int(s.rate / 40)
+        if mx <= mn + 2 or ac[0] <= 0: return None
+        lag = mn + int(np.argmax(ac[mn:mx]))
+        if ac[lag] < 0.3 * ac[0]: return None
+        f0 = s.rate / lag
+    return 69 + 12 * math.log2(f0 / 440.0)
+
+
+def _set_root(zn, new):
+    r = int(round(new))
+    if not 0 <= r <= 127: return False
+    g = zn.gens; g['overridingRootKey'] = r; ft = int(round((r - new) * 100)) - zn.sample.corr
+    if ft: g['fineTune'] = ft
+    else: g.pop('fineTune', None)
+    return True
+
+
+def _eff_root(zn):
+    g = zn.gens
+    return g.get('overridingRootKey', zn.sample.root) - (g.get('fineTune', 0) + zn.sample.corr) / 100.0
+
+
+def _fails(hs, oct_free):
+    """test results of one zone fail: octaves disagree or are off, or a test is more than 50 cents out"""
+    octs = {h[0] for h in hs}
+    if len(octs) != 1 or (not oct_free and octs != {0}): return True
+    return any(abs(h[1]) > 50 for h in hs)
+
+
+def rescue(presets, work, sf2mod, stuck, oct_free=OCT_FREE):
+    """zones the test-note repair could not settle (tests that disagree, octaves off): try the root the sample's own
+    waveform gives (the DS root or dsbank's octave guess can be far off for short, noisy, unlooped recordings) and
+    keep it only when every test note then sounds at its key. Returns [(bank, prog, zone, old root, new root)]."""
+    trial = {}
+    for pi, zi in stuck:
+        zn = presets[pi].layers[0][0].zones[zi]; p = raw_pitch(zn.sample)
+        if p is None: continue
+        old = _eff_root(zn)
+        if presets[pi].program in oct_free: p += 12 * round((old - p) / 12)   # keep their octave (16' stops, bells)
+        if abs(p - old) < 0.3 or not _set_root(zn, p): continue
+        trial[(pi, zi)] = (old, p)
+    if not trial: return []
+    notes = []; where = []
+    for (pi, zi) in trial:
+        p = presets[pi]
+        for k in _test_keys(p.layers[0][0].zones[zi]): notes.append((p.bank, p.program, k)); where.append((pi, zi))
+    tmp = os.path.join(work, 'rs.sf2'); sf2mod.write(tmp, presets, 'rescue')
+    mid = os.path.join(work, 'rs.mid'); wav = os.path.join(work, 'rs.wav')
+    plan = _plan_keys(notes, mid); a = reffeat.render(tmp, mid, wav)
+    res = {}
+    for (b, p, k, t), w in zip(plan, where):
+        s = int((t + 0.05) * SR); h = heard(a[s:s + int(NOTE_S * SR)], k)
+        if h: res.setdefault(w, []).append(h)
+    kept = []
+    for (pi, zi), (old, new) in trial.items():
+        hs = res.get((pi, zi), []); zn = presets[pi].layers[0][0].zones[zi]
+        if len(hs) >= 2 and not _fails(hs, presets[pi].program in oct_free):
+            cs = [h[1] for h in hs]
+            if max(cs) - min(cs) <= 30: new += float(np.median(cs)) / 100.0; _set_root(zn, new)
+            kept.append((presets[pi].bank, presets[pi].program, zi, round(old, 2), round(new, 2)))
+        else: _set_root(zn, old)
+    print(f'rescue: {len(trial)} stuck zones tried with their waveform pitch, {len(kept)} kept', flush=True)
+    return kept
+
+
+def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2, oct_free=OCT_FREE):
     """play every melodic zone of the built presets at up to three keys inside its range and correct its root key:
     whole octaves when every pitched test agrees on one, cents when the tests agree within 30 cents. Returns the
     corrections [(bank, prog, zone index, octaves, cents)]."""
@@ -166,11 +257,7 @@ def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2):
             if p.bank == 128 or p.program in skip_programs: continue
             for li, (ins, *_r) in enumerate(p.layers[:1]):
                 for zi, zn in enumerate(ins.zones):
-                    lo, hi = max(zn.keylo, 24), min(zn.keyhi, 108)
-                    if lo > hi: lo, hi = zn.keylo, zn.keyhi
-                    lo = max(lo, min(44, hi - 6))      # below ~G#2 the octave of a rendered note is hard to hear
-                    c = min(max((lo + hi) // 2, min(hi, 48)), max(lo, 72))
-                    for k in sorted({max(lo, min(hi, c + d)) for d in (-7, 0, 7)}):
+                    for k in _test_keys(zn):
                         notes.append((p.bank, p.program, k)); where.append((pi, zi))
         if not notes: break
         tmp = os.path.join(work, 'rp.sf2'); sf2mod.write(tmp, presets, 'repair')
@@ -180,26 +267,26 @@ def repair(presets, work, sf2mod, skip_programs=range(112, 128), passes=2):
         for (b, p, k, t), w in zip(plan, where):
             s = int((t + 0.05) * SR); h = heard(a[s:s + int(NOTE_S * SR)], k)
             if h: res.setdefault(w, []).append(h)
-        moved = 0
+        moved = 0; stuck = []
         for (pi, zi), hs in res.items():
+            if _fails(hs, presets[pi].program in oct_free): stuck.append((pi, zi))
             if len(hs) < 2: continue
             octs = {h[0] for h in hs}; cs = [h[1] for h in hs]
+            if presets[pi].program in oct_free: octs = {0}
             # a zone up to a semitone and a half out is corrected only when every test is clearly periodic
             lim = 150 if max(h[2] for h in hs) <= 0.2 else 50
             if len(octs) != 1 or max(cs) - min(cs) > 30 or any(abs(c) > lim for c in cs): continue
             o = octs.pop(); c = float(np.median(cs))
             if o == 0 and abs(c) < 20: continue
-            zn = presets[pi].layers[0][0].zones[zi]; g = zn.gens
-            eff = g.get('overridingRootKey', zn.sample.root) - g.get('fineTune', 0) / 100.0
-            new = eff + 12 * o + c / 100.0
-            r = int(round(new))
-            if not 0 <= r <= 127: continue
-            g['overridingRootKey'] = r; ft = int(round((r - new) * 100))
-            if ft: g['fineTune'] = ft
-            else: g.pop('fineTune', None)
+            zn = presets[pi].layers[0][0].zones[zi]
+            if not _set_root(zn, _eff_root(zn) + 12 * o + c / 100.0): continue
+            if (pi, zi) in stuck: stuck.remove((pi, zi))
             fixes.append((presets[pi].bank, presets[pi].program, zi, o, round(c))); moved += 1
         print(f'repair pass: {len(notes)} test notes, {moved} zones retuned', flush=True)
         if not moved: break
+    if notes and stuck:
+        for b, p, zi, old, new in rescue(presets, work, sf2mod, stuck, oct_free):
+            o = int(round((new - old) / 12)); fixes.append((b, p, zi, o, round((new - old - 12 * o) * 100)))
     return fixes
 
 

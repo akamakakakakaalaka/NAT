@@ -15,7 +15,7 @@ Human labels (samplematch.py, optional --human): when an instrument plays the ve
 of a DS soundfont (the uploads, DSoundfont Ultimate), that slot gets a strong bonus, and drum keys follow the key the
 person mapped the sample to.
 Every pitched zone keeps dsbank's measured root key, so key 60 sounds middle C. Samples are peak-normalised and each
-preset's level is set to the GM reference loudness of its program (initialAttenuation).
+preset's level is set to the GM reference loudness of its program (in the sample data, see scale_zone).
 usage: build.py loudness <out.json> <gm.sf2> [gm.sf2 ...]
        build.py <shortlist_final.json> <inst dir> <instcls dir> <classifier.joblib> <sets dir> <ref loudness.json> <out.sf2>
                 [--human <samplematch.json>]
@@ -208,72 +208,260 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
                          sdat_bank=c['r']['bank'], ds_program=c['r']['prg'], posterior=round(float(c['post'][p]), 3)))
     TOM = {41: -7, 43: -5, 45: -3, 47: -1, 48: 1, 50: 3}
     EXCL = {42: 1, 44: 1, 46: 1, 71: 2, 72: 2, 73: 3, 74: 3, 78: 4, 79: 4, 80: 5, 81: 5, 86: 6, 87: 6}
+
+    def drum_zones(c, key):
+        """the zones of drum candidate c placed on GM key `key` (same sound as in the game)"""
+        G = games[c['g']]; r = c['r']
+        if r.get('sdat') == 'alt':
+            A = alt_of(r); ai = A.instrument(r['prg'])
+            ins = A.sf2_instrument(dict(ai, zones=[zz for zz in ai['zones'] if zz['key'] == c['key']]), 'k', drum_map={c['key']: key})
+        else:
+            bank, cache = src.get(G['slug'], r['sdat'], r['bank'])
+            ds = dsbank.read_instrument(bank.sbnk, r['prg'])
+            sub = dsbank.DSInstrument('drum', [zz for zz in ds.zones if zz['key'] == c['key']])
+            ins, _ = dsbank.sf2_instrument(sub, cache, 'k', drum_map={c['key']: key})
+        if ins is None: return []
+        for zn in ins.zones:
+            if key in TOM: zn.gens['overridingRootKey'] = max(0, min(127, zn.gens['overridingRootKey'] - TOM[key]))
+            if key in EXCL: zn.gens['exclusiveClass'] = EXCL[key]
+        return list(ins.zones)
+
+    def drum_prov(K, key, c, **extra):
+        G = games[c['g']]; r = c['r']
+        return dict(bank=128, program=K, key=key, name=gm.DRUMS[key], game=G['entry']['game'], sdat_bank=r['bank'],
+                    ds_program=r['prg'], ds_key=c['key'], role=gm.ROLE[key], human=c.get('human', False), **extra)
+
     for K, mp in kits.items():
         zones = []
         for key, i in sorted(mp.items()):
-            c = dc[i]; G = games[c['g']]; r = c['r']
-            if r.get('sdat') == 'alt':
-                A = alt_of(r); ai = A.instrument(r['prg'])
-                ins = A.sf2_instrument(dict(ai, zones=[zz for zz in ai['zones'] if zz['key'] == c['key']]), 'k', drum_map={c['key']: key})
-            else:
-                bank, cache = src.get(G['slug'], r['sdat'], r['bank'])
-                ds = dsbank.read_instrument(bank.sbnk, r['prg'])
-                sub = dsbank.DSInstrument('drum', [zz for zz in ds.zones if zz['key'] == c['key']])
-                ins, _ = dsbank.sf2_instrument(sub, cache, 'k', drum_map={c['key']: key})
-            if ins is None: continue
-            for zn in ins.zones:
-                if key in TOM: zn.gens['overridingRootKey'] = max(0, min(127, zn.gens['overridingRootKey'] - TOM[key]))
-                if key in EXCL: zn.gens['exclusiveClass'] = EXCL[key]
-                zones.append(zn)
-            prov.append(dict(bank=128, program=K, key=key, name=gm.DRUMS[key], game=G['entry']['game'], sdat_bank=r['bank'],
-                             ds_program=r['prg'], ds_key=c['key'], role=gm.ROLE[key], human=c.get('human', False)))
+            zs = drum_zones(dc[i], key)
+            if not zs: continue
+            zones += zs; prov.append(drum_prov(K, key, dc[i]))
         if zones:
             ins = sf2.Instrument(short(gm.KITS[K] + ' Kit'), zones); gain_zone(ins, loud.get('drum'))
             presets.append(sf2.Preset(short(gm.KITS[K]), 128, K, [(ins, 0, 127, {})]))
     normalise_samples(presets)
-    import verify, tempfile, shutil                                   # tune every zone by how it actually sounds
+    import verify, audit, tempfile, shutil                            # tune every zone by how it actually sounds
+    ra_p = os.path.join(os.path.dirname(os.path.abspath(loud_p)), 'ref_audit.json')
+    RA = json.load(open(ra_p)) if os.path.exists(ra_p) else {}
+    HR = RA.get('hold', {}); RD = RA.get('drums', {})
     w = tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(out_p)))
     try:
         fixes = verify.repair(presets, w, sf2)
-        # a preset that still does not sound where it is played: a GS variation goes (players fall back to bank 0);
-        # a GM program takes the next candidate for it that does
+
         def fails(prog, st):
             if st == 'silent': return True
             if prog >= 112: return False
-            if st in ('off', 'octave'): return prog not in (9, 14, 47, 55)
+            if st == 'octave': return prog not in verify.OCT_FREE
+            if st == 'off': return prog not in (9, 14, 47, 55)
             return st == 'unpitched' and prog < 96 and prog not in range(8, 16) and prog not in (47, 55)
-        status = verify.check(presets, w, sf2)
+
+        def mel_bad(p_, m):
+            """why a rendered preset would sound off as program p_: pitch (verify.py), timbre or a held note that
+            dies (audit.py) where the GM sound holds"""
+            if not m or m.get('silent'): return ['silent']
+            why = []
+            st = m.get('pitch', 'silent')
+            if fails(p_, st): why.append('pitch: ' + st)
+            if p_ < 112 and 'rank' in m and (m['rank'] >= 15 or (m['rank'] >= 5 and m['fam'] < 0.1)):
+                why.append('timbre: closer to ' + gm.GM[m['top']])
+            h = m.get('hold'); hr = HR.get(str(p_))
+            if gm.family(p_) in audit.HOLD_FAM and h is not None and hr is not None and hr > -12 and h < -20:
+                why.append(f'held note dies ({h} dB)')
+            return why
+
+        # ---- melodic: a GS variation that sounds off goes (players fall back to bank 0); a GM program takes the
+        # first of its next candidates that passes every check
+        M = audit.eval_presets(presets, Cl, w, sf2)
+        bad = {k: mel_bad(k[1], m) for k, m in M.items()}; bad = {k: v for k, v in bad.items() if v}
         used = set(assign.values()) | set(vassign.values()); swapped = []; dropped = []; kept = []
-        for (b, pg), st in sorted(status.items()):
-            if not fails(pg, st): continue
-            i = next(k for k, x in enumerate(presets) if x.bank == b and x.program == pg)
-            if b != 0:
-                del presets[i]; prov[:] = [d for d in prov if not (d['bank'] == b and d['program'] == pg)]; dropped.append((b, pg, st)); continue
-            tried = []
-            pool = [int(j) for j in np.argsort(-S0[pg]) if int(j) not in used and not banned[pg, j]
-                    and per_game[cand[int(j)]['g']] < CAP_ALL]
-            for j in pool[:4]:
-                c = cand[j]; ins = inst_of(c, short(gm.GM[pg]))
-                if ins is None: continue
-                gain_zone(ins, loud.get(str(pg))); np_ = sf2.Preset(short(gm.GM[pg]), 0, pg, [(ins, 0, 127, {})])
-                normalise_samples([np_]); fx2 = verify.repair([np_], w, sf2, passes=2)
-                st2 = verify.check([np_], w, sf2).get((0, pg), 'silent'); tried.append((games[c['g']]['entry']['game'], st2))
-                if fails(pg, st2): continue
-                presets[i] = np_; used.add(j); per_game[cand[j]['g']] += 1; per_game[cand[assign[pg]]['g']] -= 1
-                for d in prov:
-                    if d['bank'] == 0 and d['program'] == pg:
-                        d.update(game=games[c['g']]['entry']['game'], sdat_bank=c['r']['bank'], ds_program=c['r']['prg'],
-                                 posterior=round(float(c['post'][pg]), 3), quality=round(c['q'], 2),
-                                 human=round(float(c['human'][pg]), 2), human_source=c['human_hits'][:1],
-                                 replaced=st, retuned=[dict(zone=z, octaves=o, cents=c_) for _, _, z, o, c_ in fx2])
-                swapped.append((pg, st, games[c['g']]['entry']['game'])); break
-            else: kept.append((pg, st, tried))
-        print('pitch check: swapped', swapped, '| dropped variations', dropped, '| no passing candidate', kept, flush=True)
+        for (b, pg), why in sorted(bad.items()):
+            if b == 0: continue
+            presets[:] = [x for x in presets if not (x.bank == b and x.program == pg)]
+            prov[:] = [d for d in prov if not (d['bank'] == b and d['program'] == pg)]; dropped.append((b, pg, why))
+        pending = sorted(p_ for (b, p_) in bad if b == 0); tried = {pg: [] for pg in pending}; seen = {pg: set() for pg in pending}
+        for depth in (6, 12):                       # the next 6 candidates, then 12 more for a program none of them fit
+            trial = []
+            for pg in pending:
+                pool = [int(j) for j in np.argsort(-S0[pg]) if int(j) not in used and int(j) not in seen[pg]
+                        and not banned[pg, j] and per_game[cand[int(j)]['g']] < CAP_ALL][:depth]
+                seen[pg] |= set(pool)
+                for j in pool:
+                    ins = inst_of(cand[j], short(gm.GM[pg]))
+                    if ins is None: continue
+                    gain_zone(ins, loud.get(str(pg)))
+                    trial.append((pg, j, sf2.Preset(short(gm.GM[pg]), 100 + len(trial) % 27, pg, [(ins, 0, 127, {})])))
+            if not trial: break
+            for x in range(0, len(trial), 27):      # banks 100-126 hold one batch of trial presets
+                tb = trial[x:x + 27]; tp = [t[2] for t in tb]; normalise_samples(tp)
+                fx2 = verify.repair(tp, w, sf2)
+                TM = audit.eval_presets(tp, Cl, w, sf2)
+                for pg in sorted({t[0] for t in tb}):
+                    if pg not in pending: continue
+                    for _, j, pr in [t for t in tb if t[0] == pg]:
+                        if j in used: continue
+                        why = mel_bad(pg, TM.get((pr.bank, pg)))
+                        tried[pg].append((games[cand[j]['g']]['entry']['game'], why))
+                        if why: continue
+                        rt = [dict(zone=z_, octaves=o, cents=c_) for b_, p_, z_, o, c_ in fx2 if (b_, p_) == (pr.bank, pg)]
+                        pr.bank = 0; i = next(k for k, x_ in enumerate(presets) if x_.bank == 0 and x_.program == pg)
+                        presets[i] = pr; used.add(j); per_game[cand[j]['g']] += 1; per_game[cand[assign[pg]]['g']] -= 1
+                        c = cand[j]
+                        for d in prov:
+                            if d['bank'] == 0 and d['program'] == pg:
+                                d.clear(); d.update(bank=0, program=pg, name=gm.GM[pg], game=games[c['g']]['entry']['game'],
+                                                    sdat_bank=c['r']['bank'], ds_program=c['r']['prg'], posterior=round(float(c['post'][pg]), 3),
+                                                    quality=round(c['q'], 2), human=round(float(c['human'][pg]), 2),
+                                                    human_source=c['human_hits'][:1], replaced='; '.join(bad[(0, pg)]), retuned=rt)
+                        swapped.append((pg, bad[(0, pg)], games[c['g']]['entry']['game'])); pending.remove(pg); break
+            if not pending: break
+        kept = [(pg, bad[(0, pg)], tried[pg]) for pg in pending]
+        print('melodic check: swapped', swapped, '| dropped variations', dropped, '| no passing candidate', kept, flush=True)
+
+        # ---- drum keys: the role the key should have, its level and length re GM soundfonts (audit.py)
+        def kit_render(kps):
+            tmp = os.path.join(w, 'dk.sf2'); sf2.write(tmp, kps, 'drums'); D = audit.drum_render(tmp, [x.program for x in kps], w)
+            out = {}
+            for (K, key), d in D.items():
+                if d is None: out[(K, key)] = None; continue
+                r_, _ = Cl.drum_hit(d['v']); out[(K, key)] = dict(d, p_role=float(r_.get(gm.ROLE[key], 0.0)),
+                                                                   top=max(r_, key=r_.get))
+            return out
+        kp = {x.program: x for x in presets if x.bank == 128}
+        DR = kit_render(list(kp.values()))
+
+        def balance(D):
+            """per kit the median of (key level - GM reference level of the key): the level the kit is balanced at"""
+            out = {}
+            for K in kp:
+                x = [D[(K, k)]['rms'] - RD[str(k)]['level'] for k in range(27, 88)
+                     if D.get((K, k)) and RD.get(str(k), {}).get('level') is not None]
+                if x: out[K] = float(np.median(x))
+            return out
+        base = balance(DR)
+
+        def drum_bad(K, key, d):
+            """(needs another sample: [why], adjustable: {'atten': dB, 'shorten': seconds})"""
+            if d is None: return ['silent'], {}
+            ref = RD.get(str(key), {}); why = []; adj = {}
+            if d['p_role'] < 0.3: why.append(f"sounds like {d['top']} (p {gm.ROLE[key]} {d['p_role']:.2f})")
+            if ref.get('level') is not None and K in base:
+                dl = d['rms'] - base[K] - ref['level']
+                if dl < -9: why.append(f'{dl:.0f} dB too quiet')
+                elif dl > 3: adj['atten'] = round(dl - 1, 1)
+            rl = ref.get('length')
+            if rl:
+                if rl > 0.2 and d['length'] < rl / 4: why.append(f"too short ({d['length']:.2f} s, GM {rl:.2f} s)")
+                elif rl < 0.2 and d['length'] > max(0.25, 3 * rl): adj['shorten'] = round(max(0.08, 1.5 * rl), 3)
+            return why, adj
+
+        def drum_score(c, K, role):
+            return c['role'].get(role, 0.0) + 0.5 * float(c['kit'].get(str(K), 0.0)) + 0.25 * c['q'] + 0.2 * games[c['g']]['w']
+
+        need = {}
+        for (K, key), d in DR.items():
+            why, adj = drum_bad(K, key, d)
+            if why: need[(K, key)] = why
+        # trial kits: trial n holds the n-th next candidate of every key that needs another sample
+        tsrc = {}
+        for (K, key) in sorted(need):
+            role = gm.ROLE[key]; cur = kits[K].get(key)
+            pool = sorted((i for i, c in enumerate(dc) if c['role'].get(role, 0.0) >= 0.2 and i != cur),
+                          key=lambda i: -drum_score(dc[i], K, role))[:5]
+            for n, i in enumerate(pool):
+                zs = drum_zones(dc[i], key)
+                if zs: tsrc[(n, K, key)] = i
+        dswap = []; dkept = []
+        if tsrc:
+            # trial kit per (n, kit): the n-th next candidate of each of that kit's keys
+            tps = []; where = {}
+            groups = sorted({(n, K) for (n, K, key) in tsrc})
+            free = [x for x in range(128) if x not in kp]                # MIDI programs the real kits leave free
+            for gi_, (n, K) in enumerate(groups):
+                zs = []
+                for (n2, K2, key), i in tsrc.items():
+                    if (n2, K2) == (n, K):
+                        z_ = drum_zones(dc[i], key); zs += z_; where[(n, K, key)] = free[gi_]
+                ins = sf2.Instrument('trial', zs); tps.append(sf2.Preset('trial', 128, free[gi_], [(ins, 0, 127, {})]))
+            normalise_samples(tps)
+            TR = kit_render(tps)
+            dbg = {f'{n}:{K}:{key}': dict(prog=where[(n, K, key)], game=games[dc[i]['g']]['entry']['game'], ds_key=dc[i]['key'],
+                                          p_role=None if TR.get((where[(n, K, key)], key)) is None else round(TR[(where[(n, K, key)], key)]['p_role'], 3))
+                   for (n, K, key), i in tsrc.items()}
+            for (K, key) in sorted(need):
+                done = False
+                for n in range(5):
+                    if (n, K, key) not in where: continue
+                    d = TR.get((where[(n, K, key)], key))
+                    why, adj = drum_bad(K, key, d)
+                    if why or d['p_role'] < 0.5: continue
+                    i = tsrc[(n, K, key)]; ins = kp[K].layers[0][0]
+                    ins.zones = [zn for zn in ins.zones if zn.keylo != key] + drum_zones(dc[i], key)
+                    kits[K][key] = i
+                    prov[:] = [x for x in prov if not (x['bank'] == 128 and x['program'] == K and x.get('key') == key)]
+                    prov.append(drum_prov(K, key, dc[i], replaced='; '.join(need[(K, key)])))
+                    dswap.append((K, key, gm.DRUMS[key], games[dc[i]['g']]['entry']['game'])); done = True; break
+                if not done: dkept.append((K, key, gm.DRUMS[key], need[(K, key)]))
+        # a variation kit key with no fitting sample of its own takes the Standard kit's (as GS variation kits do)
+        ok0 = {key for (K, key) in DR if K == 0 and (0, key) not in need} | {key for K, key, *_ in dswap if K == 0}
+        dstd = []
+        for K, key, nm, why in list(dkept):
+            i0 = kits[0].get(key)
+            if K == 0 or i0 is None or key not in ok0: continue
+            zs = drum_zones(dc[i0], key)
+            if not zs: continue
+            ins = kp[K].layers[0][0]; ins.zones = [zn for zn in ins.zones if zn.keylo != key] + zs; kits[K][key] = i0
+            prov[:] = [x for x in prov if not (x['bank'] == 128 and x['program'] == K and x.get('key') == key)]
+            prov.append(drum_prov(K, key, dc[i0], replaced='; '.join(why) + '; no fitting sample, the Standard kit\'s'))
+            dkept.remove((K, key, nm, why)); dstd.append((K, key, nm))
+        normalise_samples([kp[K] for K in kp])
+        # level and length, on the kits as they now are: attenuate keys that stand out of the kit's balance, fade out
+        # keys that ring far longer than a GM kit's
+        DR = kit_render(list(kp.values())); base = balance(DR); adjust = {}
+        if tsrc:
+            for K_, key_, *_ in dswap:
+                d_ = DR.get((K_, key_)); dbg[f'after:{K_}:{key_}'] = None if d_ is None else round(d_['p_role'], 3)
+            json.dump(dbg, open(os.path.splitext(out_p)[0] + '_drumtrial.json', 'w'), indent=0)
+        for (K, key), d in DR.items():
+            _, adj = drum_bad(K, key, d)
+            if adj: adjust[(K, key)] = adj
+        memo = {}
+        for (K, key), adj in sorted(adjust.items()):
+            ins = kp[K].layers[0][0]
+            for zn in ins.zones:
+                if zn.keylo != key: continue
+                if adj.get('atten'): scale_zone(zn, adj['atten'], memo)
+                if adj.get('shorten'):
+                    t = adj['shorten'] * 3.2                          # the volume envelope falls 96 dB over its decay
+                    zn.gens['decayVolEnv'] = sf2.timecents(t); zn.gens['sustainVolEnv'] = 1440
+                    zn.gens['holdVolEnv'] = sf2.timecents(0.001)
+                    zn.gens['releaseVolEnv'] = min(zn.gens.get('releaseVolEnv', sf2.timecents(t)), sf2.timecents(t))
+            for x in prov:
+                if x['bank'] == 128 and x['program'] == K and x.get('key') == key:
+                    if adj.get('atten'): x['attenuated_db'] = adj['atten']
+                    if adj.get('shorten'): x['shortened_to_s'] = adj['shorten']
+        # once levelled: a variation kit key that is still far too quiet or too short takes the Standard kit's, as levelled
+        DR = kit_render(list(kp.values())); base = balance(DR)
+        bad2 = {(K, key) for (K, key), d in DR.items() if any('quiet' in y or 'short' in y or y == 'silent' for y in drum_bad(K, key, d)[0])}
+        import copy
+        for (K, key) in sorted(bad2):
+            if K == 0 or (0, key) in bad2 or kits[0].get(key) is None or not DR.get((0, key)): continue
+            ins = kp[K].layers[0][0]
+            ins.zones = [zn for zn in ins.zones if zn.keylo != key] + \
+                        [sf2.Zone(zn.sample, zn.keylo, zn.keyhi, copy.deepcopy(zn.gens), zn.vello, zn.velhi)
+                         for zn in kp[0].layers[0][0].zones if zn.keylo == key]
+            why = drum_bad(K, key, DR[(K, key)])[0]; i0 = kits[0][key]; kits[K][key] = i0
+            prov[:] = [x for x in prov if not (x['bank'] == 128 and x['program'] == K and x.get('key') == key)]
+            src0 = next((x for x in prov if x['bank'] == 128 and x['program'] == 0 and x.get('key') == key), {})
+            prov.append(drum_prov(K, key, dc[i0], replaced='; '.join(why) + "; the Standard kit's",
+                                  **{k_: src0[k_] for k_ in ('attenuated_db', 'shortened_to_s') if k_ in src0}))
+            dstd.append((K, key, gm.DRUMS[key]))
+        print('drum check: swapped', dswap, '| from the Standard kit', dstd, '| no better sample', dkept, '| level/length adjusted', len(adjust), flush=True)
     finally: shutil.rmtree(w, ignore_errors=True)
     fx = collections.defaultdict(list)
     for b, p_, zi, o, c in fixes: fx[(b, p_)].append(dict(zone=zi, octaves=o, cents=c))
     for d in prov:
-        if d['bank'] != 128 and (d['bank'], d['program']) in fx: d['retuned'] = fx[(d['bank'], d['program'])]
+        if d['bank'] != 128 and (d['bank'], d['program']) in fx and 'retuned' not in d: d['retuned'] = fx[(d['bank'], d['program'])]
     level(presets, loud, os.path.dirname(os.path.abspath(out_p)))
     info = dict(comment='Astro Bot DS GM/GS SoundFont: instruments sampled from the Nintendo DS games of the Astro Bot DS '
                         'shortlist (one per track of the fictional soundtrack). Pitch- and root-key normalised for GM.')
@@ -303,9 +491,21 @@ def gain_zone(ins, target):
     ins.target = target
 
 
+def scale_zone(zn, db, memo):
+    """turn a zone down by `db` in its sample data. Levels are set in the samples, not with initialAttenuation:
+    FluidSynth applies 0.4 of that generator (EMU8000 compatibility) and players that follow the specification all of
+    it, so only sample gain sounds the same everywhere. A sample is copied before it is scaled (others may share it)."""
+    if db <= 0: return
+    s = zn.sample; k = (id(s), round(db, 2))
+    if k not in memo:
+        memo[k] = sf2.Sample(s.name, np.clip(np.round(s.pcm.astype(np.float64) * 10 ** (-db / 20)), -32768, 32767),
+                             s.rate, s.root, s.corr, s.loop)
+    zn.sample = memo[k]
+
+
 def level(presets, loud, workdir):
-    """render every preset (melodic: C4 for 1 s at velocity 100; kits: kick, snare, closed hat) and set its
-    instrument's initialAttenuation so it plays at the reference loudness of its GM program"""
+    """render every preset (melodic: C4 for 1 s at velocity 100; kits: kick, snare, closed hat) and turn its samples
+    down so it plays at the reference loudness of its GM program"""
     import reffeat, tempfile, shutil
     w = tempfile.mkdtemp(dir=workdir)
     try:
@@ -314,13 +514,14 @@ def level(presets, loud, workdir):
         meas = rms_of(tmp, mel, kits, w)
     finally:
         shutil.rmtree(w, ignore_errors=True)
+    memo = {}
     for p in presets:
         k = ('drum', p.program) if p.bank == 128 else ('mel', p.bank, p.program)
         m = meas.get(k); ins = p.layers[0][0]
         tgt = loud.get('drum') if p.bank == 128 else loud.get(str(p.program))
         if m is None or tgt is None: continue
-        att = int(round((m - tgt) * 10))                       # centibels
-        if att > 0: ins.gens['initialAttenuation'] = min(960, att)
+        db = min(60.0, m - tgt)
+        for zn in ins.zones: scale_zone(zn, db, memo)
 
 
 def rms_of(sf_path, mel, kits, w):
