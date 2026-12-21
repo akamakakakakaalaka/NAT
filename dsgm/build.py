@@ -441,11 +441,12 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
                     if adj.get('atten'): x['attenuated_db'] = adj['atten']
                     if adj.get('shorten'): x['shortened_to_s'] = adj['shorten']
         # once levelled: a variation kit key that is still far too quiet or too short takes the Standard kit's, as levelled
+        # (not in the Brush and Orchestra kits, whose brushes and concert drums are meant to sound unlike it)
         DR = kit_render(list(kp.values())); base = balance(DR)
         bad2 = {(K, key) for (K, key), d in DR.items() if any('quiet' in y or 'short' in y or y == 'silent' for y in drum_bad(K, key, d)[0])}
         import copy
         for (K, key) in sorted(bad2):
-            if K == 0 or (0, key) in bad2 or kits[0].get(key) is None or not DR.get((0, key)): continue
+            if K in (0, 40, 48) or (0, key) in bad2 or kits[0].get(key) is None or not DR.get((0, key)): continue
             ins = kp[K].layers[0][0]
             ins.zones = [zn for zn in ins.zones if zn.keylo != key] + \
                         [sf2.Zone(zn.sample, zn.keylo, zn.keyhi, copy.deepcopy(zn.gens), zn.vello, zn.velhi)
