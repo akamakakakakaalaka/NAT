@@ -68,7 +68,8 @@ def parse(path):
                 else:
                     x = (np.cumsum(np.frombuffer(raw, np.int8).astype(np.int64)).astype(np.int8).astype(np.int16) << 8)
                     ls, ll = h['ls'], h['ll']
-                loop = (ls, ls + ll) if (h['typ'] & 3) and ll > 2 else None
+                # a loop starting past the sample's end is switched off by XM players (some converters write one)
+                loop = (ls, min(ls + ll, len(x))) if (h['typ'] & 3) and ll > 2 and 0 <= ls < len(x) - 2 else None
                 if loop and (h['typ'] & 3) == 2:              # ping-pong loop: unfold it so a forward loop sounds the same
                     seg = x[ls:ls + ll]; x = np.concatenate([x[:ls + ll], seg[::-1][1:-1]]); loop = (ls, len(x))
                 elif loop: x = x[:ls + ll]

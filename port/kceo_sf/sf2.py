@@ -65,7 +65,11 @@ class Reader:
 class Sample:
     def __init__(self, name, pcm, rate, root=60, corr=0, loop=None):
         self.name = name[:20]; self.pcm = np.asarray(pcm, np.int16); self.rate = int(rate); self.root = int(root)
-        self.corr = int(corr); self.loop = loop
+        self.corr = int(corr)
+        if loop is not None:                     # a loop outside the sample: none (players would sanitise it anyway)
+            ls, le = int(loop[0]), min(int(loop[1]), len(self.pcm))
+            loop = (ls, le) if 0 <= ls < le - 1 else None
+        self.loop = loop
 
 
 class Zone:
