@@ -26,7 +26,11 @@ def ds_ref(d, alt):
 
 def notes(d):
     n = []
-    if d.get('replaced'): n.append(f"swapped in: the first pick sounded off ({d['replaced']})")
+    r = d.get('replaced') or ''
+    if "the Standard kit's" in r:
+        why = '; '.join(x for x in r.split('; ') if 'Standard kit' not in x)
+        n.append(f"the Standard kit's sound: this kit's own sounded off ({why})")
+    elif r: n.append(f"swapped in: the first pick sounded off ({r})")
     if d.get('attenuated_db'): n.append(f"{d['attenuated_db']:g} dB quieter to sit in the kit")
     if d.get('shortened_to_s'): n.append(f"faded out after about {d['shortened_to_s']:g} s")
     for r in d.get('retuned') or []:
