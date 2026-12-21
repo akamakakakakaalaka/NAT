@@ -10,7 +10,9 @@ VEL = 100
 
 
 def fetch(url, a, b, tries=5):
-    """bytes a..b-1 of url"""
+    """bytes a..b-1 of url (or of a local file)"""
+    if url.startswith('/'):
+        with open(url, 'rb') as f: f.seek(a); return f.read(b - a)
     for k in range(tries):
         try:
             rq = urllib.request.Request(url, headers={'Range': f'bytes={a}-{b - 1}', 'User-Agent': 'sf2slim/1.0'})

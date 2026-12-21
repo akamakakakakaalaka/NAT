@@ -113,6 +113,34 @@ def main(catp, blp, outd, n=87, pool_n=220):
     for r in rows: print(f"{r['slot']:2d} {r['track'][:34]:34s} | {r['game'][:44]:44s} {r['crit']:4.2f} {','.join(r['criteria'])}")
 
 
+def has_instruments(path, sets_dir, alt_dir):
+    """the rip has sequenced music with its own instrument data: an SDAT, or an XM / emulator-trace conversion"""
+    from fetch_sets import slug
+    s = slug(path)
+    return (os.path.exists(os.path.join(sets_dir, s, 'tracks.json')) or os.path.exists(os.path.join(alt_dir, s, 'alt.json')))
+
+
+def substitute(sl_p, scored_p, pool_p, sets_dir, alt_dir, out_p):
+    """the shortlist with every pre-mixed-audio game (streams only, no instruments) replaced by the next game in line
+    (by criteria score) that has instrument data; the replacement takes over the slot"""
+    SL = json.load(open(sl_p)); G = {g['path']: g for g in json.load(open(scored_p))}; pool = json.load(open(pool_p))
+    on = {r['path'] for r in SL}
+    nxt = sorted((p for p in pool if p not in on and has_instruments(p, sets_dir, alt_dir)),
+                 key=lambda p: -(G.get(p) or {}).get('crit', 0.0))
+    out = []; subs = []
+    for r in SL:
+        if has_instruments(r['path'], sets_dir, alt_dir): out.append(dict(r, source=('alt' if not os.path.exists(
+            os.path.join(sets_dir, __import__('fetch_sets').slug(r['path']), 'tracks.json')) else 'sdat'))); continue
+        p = nxt.pop(0); g = G[p]
+        out.append(dict(r, game=g['title'], path=p, crit=g['crit'], criteria=[k for k, v in g['criteria'].items() if v],
+                        prior=g['prior'], source='sdat', replaces=r['game']))
+        subs.append((r['slot'], r['game'], g['title']))
+    json.dump(out, open(out_p, 'w'), indent=1)
+    for s_, a_, b_ in subs: print(f'slot {s_:2d}: {a_} -> {b_}')
+    return subs
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[0] == 'substitute': substitute(*a[1:7]); sys.exit()
     main(a[0], a[1], a[2], int(a[3]) if len(a) > 3 else 87, int(a[4]) if len(a) > 4 else 220)

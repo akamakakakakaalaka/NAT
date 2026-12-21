@@ -14,6 +14,16 @@ import ndspy.soundArchive as sa
 import ndspy.soundSequence as ss
 import ndspy.soundBank as sb
 
+
+def _e0_fix():
+    """ndspy reads 0xE0 (modulation delay) with a 1-byte argument; the Nitro format gives it 16 bits, so a track that
+    uses it (Retro Game Challenge's do, at every track start) went out of step and failed on a bogus event"""
+    C = ss._EVENT_TYPES[0xE0]
+    C.dataLength = 3
+    C.fromData = classmethod(lambda cls, type, data, startOffset=0: cls(int.from_bytes(data[startOffset + 1:startOffset + 3], 'little')))
+    C.save = lambda self, eventsToOffsets=None: bytes([0xE0]) + int(self.value).to_bytes(2, 'little')
+_e0_fix()
+
 SR = 32728                                   # DS mixer output rate
 FRAME = 64 * 2728 / 33513982                 # seconds per sound-driver update (~5.2 ms)
 AMPL_MIN = -92544

@@ -136,14 +136,20 @@ def eligible(tr):
     if not s or s['n'] < 40 or s['dens'] < 0.8: return False
     ln = tr.get('length')
     if ln is not None and ln < 30: return False
-    if ln is None and tr.get('ended') and (tr.get('secs') or 0) < 25: return False
-    return not re.search(r'\b(se|sfx|jingle|fanfare|voice|sound effect)\b', tr['title'], re.I)
+    if tr.get('ended') and tr.get('loop_at') is None and (ln is None or ln < 45): return False      # a one-shot jingle
+    t = tr['title'] + ' ' + (tr.get('seq_name') or '')
+    return not re.search(r'(\bse\b|\bsfx|jingle|fanfare|\bvoice|sound effect|\blose\d?\b|_lose|game ?over|gameover|'
+                         r'level ?up|lvup|\bme_|_me_?\d|\bfail|_clear|\bclear\b|_win\b|\bwin\d?\b|get_item|_get\b)', t, re.I)
 
 
-def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir):
+SHORTLIST_B = 0.15     # preference for the games on the (substituted) shortlist over the rest of the listened pool
+
+
+def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir, sl_p=None):
     from scipy.optimize import linear_sum_assignment
     os.makedirs(out_dir, exist_ok=True)
     scored = {g['path']: g for g in json.load(open(scored_p))}
+    onlist = {r['path']: r for r in json.load(open(sl_p))} if sl_p and os.path.exists(sl_p) else {}
     rows = []
     for f in sorted(glob.glob(os.path.join(listen_dir, '*.json'))):
         L = json.load(open(f))
@@ -172,7 +178,7 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir):
         g = gi[r['game']]
         upd = F[:, j] > best[:, g]; best[upd, g] = F[upd, j]; bestt[upd, g] = j
     crit = np.array([min(5.0, (scored.get(g) or {}).get('crit', 0.0)) / 5 for g in games])
-    S = 0.75 * best + 0.25 * crit[None, :]
+    S = 0.75 * best + 0.25 * crit[None, :] + SHORTLIST_B * np.array([g in onlist for g in games], float)[None, :]
     S[best < 0] = -9
     ri, ci = linear_sum_assignment(-S)
     out = []; used = set()
@@ -186,9 +192,10 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir):
                         crit=sg.get('crit'), backloggd=sg.get('backloggd'),
                         tag_pct={t: round(float(P[j, idx[t]]), 2) for t in briefs[b][2]},
                         instruments=r['top'], bpm=r['bpm'], mode=r['mode'],
-                        alternates=[dict(track=t, fit=round(float(v), 3)) for v, t in alts]))
+                        alternates=[dict(track=t, fit=round(float(v), 3)) for v, t in alts],
+                        initial=(onlist.get(games[g]) or {}).get('slot'), replaces=(onlist.get(games[g]) or {}).get('replaces')))
     rest = [g for g in range(len(games)) if g not in used]
-    bench = sorted(rest, key=lambda g: -(0.5 * best[:, g].max() + 0.5 * crit[g]))[:7]
+    bench = sorted(rest, key=lambda g: -(0.5 * best[:, g].max() + 0.5 * crit[g] + SHORTLIST_B * (games[g] in onlist)))[:7]
     for k, g in enumerate(bench):
         b = int(np.argmax(best[:, g])); j = bestt[b, g]; sg = scored.get(games[g]) or {}
         out.append(dict(slot=len(briefs) + k + 1, astro_track='(bench: instrument donor / alternate for ' + briefs[b][0] + ')',
@@ -205,4 +212,4 @@ def main(listen_dir, cls_dir, scored_p, cat_p, sets_dir, out_dir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:8])

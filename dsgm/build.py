@@ -11,10 +11,14 @@ ds), the classifier (GS/XG averages, drum models), the SDATs (fetch_sets.py).
              closest to the GS/XG average of that tone
   bank 128   GS drum sets (Standard, Room, Power, Electronic, TR-808, Jazz, Brush, Orchestra) from the DS drum-set
              keys, by drum role and kit style; toms tuned in steps, hi-hats in one exclusive class
+Human labels (samplematch.py, optional --human): when an instrument plays the very sample a person put into a GM slot
+of a DS soundfont (the uploads, DSoundfont Ultimate), that slot gets a strong bonus, and drum keys follow the key the
+person mapped the sample to.
 Every pitched zone keeps dsbank's measured root key, so key 60 sounds middle C. Samples are peak-normalised and each
 preset's level is set to the GM reference loudness of its program (initialAttenuation).
 usage: build.py loudness <out.json> <gm.sf2> [gm.sf2 ...]
        build.py <shortlist_final.json> <inst dir> <instcls dir> <classifier.joblib> <sets dir> <ref loudness.json> <out.sf2>
+                [--human <samplematch.json>]
 """
 import sys, os, json, glob, collections, math, re, hashlib
 import numpy as np
@@ -27,6 +31,7 @@ from fetch_sets import slug
 SUSTAINED = {2, 5, 6, 7, 8, 9, 10, 11}                 # families that hold notes: want a loop
 PITCHED_FAM = set(range(14)) - {14}
 CAP_BANK0 = 4; CAP_ALL = 8
+HUMAN_B = 0.8                                           # bonus for a program a person chose for the same sample
 
 
 def z(x, lo, hi): return float(np.clip((x - lo) / (hi - lo), 0, 1))
@@ -63,10 +68,11 @@ class Sources:
         return self.bank[k]
 
 
-def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
+def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None):
     from scipy.optimize import linear_sum_assignment
     import classify
     SL = json.load(open(sl_p)); Cl = classify.Classifier(model_p)
+    HU = json.load(open(human_p)) if human_p and os.path.exists(human_p) else {}
     loud = json.load(open(loud_p)) if os.path.exists(loud_p) else {}
     games = []
     for e in SL:
@@ -85,7 +91,12 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
             hows = [zz.get('how') for zz in r.get('zones') or []]
             pitched = any(h in ('ds-class', 'yin-class', 'psg') for h in hows)
             looped = r['quality']['looped'] > 0 or r['quality']['psg'] > 0
-            cand.append(dict(g=gi, id=iid, r=r, post=post, q=quality(r), pitched=pitched, looped=looped,
+            hu = HU.get(G['slug'], {}).get(str(iid), {}); hv = np.zeros(128); hd = 0
+            for k, n in (hu.get('mel') or {}).items(): hv[int(k)] += n
+            for k, rv in (hu.get('drum') or {}).items(): hd += sum(rv.values())
+            if hv.sum() + hd > 0: hv = hv / (hv.sum() + hd); hd = hd / (hd + hv.sum() * 0 + max(1, hd))
+            cand.append(dict(g=gi, id=iid, r=r, post=post, q=quality(r), pitched=pitched, looped=looped, human=hv,
+                             human_drum=float(hd > 0), human_hits=hu.get('hits', [])[:3],
                              in_track=tr_used in (r.get('tracks') or []), feats={int(k): (v['v'] if v else None)
                                                                                   for k, v in (r.get('features') or {}).items()}))
     print(len(games), 'games,', len(cand), 'melodic candidates')
@@ -95,6 +106,8 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
         if c['in_track']: s += 0.1
         if fam in SUSTAINED and not c['looped']: s -= 0.25
         if fam in PITCHED_FAM and not c['pitched']: s -= 0.3
+        s += HUMAN_B * c['human'][p]
+        if c['human_drum'] and fam in PITCHED_FAM: s -= 0.3            # a person used this sample as a drum hit
         return s
 
     # ---- bank 0: Hungarian with a per-game cap (iterated)
@@ -140,9 +153,14 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
             c = G['C'].get(iid)
             if r['kind'] != 'drum' or c is None: continue
             q = quality(r)
+            hu = (HU.get(G['slug'], {}).get(str(iid), {}) or {}).get('drum', {})
             for k, v in (c.get('keys') or {}).items():
-                dc.append(dict(g=gi, id=iid, key=int(k), role={n: p for p, n in v['role']}, kit=v['kit'], f0=v.get('f0'),
-                               q=q, r=r))
+                role = {n: p for p, n in v['role']}
+                h = hu.get(str(k))
+                if h:                                                  # the role a person gave this very sample
+                    tot = sum(h.values())
+                    role = {n: 0.5 * role.get(n, 0.0) + 0.5 * h.get(n, 0) / tot for n in set(role) | set(h)}
+                dc.append(dict(g=gi, id=iid, key=int(k), role=role, kit=v['kit'], f0=v.get('f0'), q=q, r=r, human=bool(h)))
     kits = {}
     for K in (0, 8, 16, 24, 25, 32, 40, 48):
         taken = set(); kits[K] = {}
@@ -158,8 +176,17 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
             if best: kits[K][key] = best[1]; taken.add((dc[best[1]]['g'], dc[best[1]]['id'], dc[best[1]]['key']))
     # ---- write
     src = Sources(sets_dir); presets = []; prov = []
+    alts = {}
+    def alt_of(r):
+        import alt
+        d = r['alt']
+        if not os.path.isabs(d) and not os.path.exists(d): d = os.path.join(os.path.dirname(os.path.abspath(inst_dir)), d)
+        if d not in alts: alts[d] = alt.Alt(d)
+        return alts[d]
     def inst_of(c, name):
         G = games[c['g']]; r = c['r']
+        if r.get('sdat') == 'alt':                                     # XM / emulator-trace source
+            A = alt_of(r); return A.sf2_instrument(A.instrument(r['prg']), name)
         bank, cache = src.get(G['slug'], r['sdat'], r['bank'])
         ds = dsbank.read_instrument(bank.sbnk, r['prg'])
         ins, info = dsbank.sf2_instrument(ds, cache, name)
@@ -170,7 +197,8 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
         gain_zone(ins, loud.get(str(p)))
         presets.append(sf2.Preset(short(gm.GM[p]), 0, p, [(ins, 0, 127, {})]))
         prov.append(dict(bank=0, program=p, name=gm.GM[p], game=games[c['g']]['entry']['game'], sdat_bank=c['r']['bank'],
-                         ds_program=c['r']['prg'], posterior=round(float(c['post'][p]), 3), quality=round(c['q'], 2)))
+                         ds_program=c['r']['prg'], posterior=round(float(c['post'][p]), 3), quality=round(c['q'], 2),
+                         human=round(float(c['human'][p]), 2), human_source=c['human_hits'][:1]))
     for (b, p), j in sorted(vassign.items()):
         c = cand[j]; nm = short(vnames.get((b, p)) or gm.GM[p]); ins = inst_of(c, nm)
         if ins is None: continue
@@ -184,17 +212,21 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p):
         zones = []
         for key, i in sorted(mp.items()):
             c = dc[i]; G = games[c['g']]; r = c['r']
-            bank, cache = src.get(G['slug'], r['sdat'], r['bank'])
-            ds = dsbank.read_instrument(bank.sbnk, r['prg'])
-            sub = dsbank.DSInstrument('drum', [zz for zz in ds.zones if zz['key'] == c['key']])
-            ins, _ = dsbank.sf2_instrument(sub, cache, 'k', drum_map={c['key']: key})
+            if r.get('sdat') == 'alt':
+                A = alt_of(r); ai = A.instrument(r['prg'])
+                ins = A.sf2_instrument(dict(ai, zones=[zz for zz in ai['zones'] if zz['key'] == c['key']]), 'k', drum_map={c['key']: key})
+            else:
+                bank, cache = src.get(G['slug'], r['sdat'], r['bank'])
+                ds = dsbank.read_instrument(bank.sbnk, r['prg'])
+                sub = dsbank.DSInstrument('drum', [zz for zz in ds.zones if zz['key'] == c['key']])
+                ins, _ = dsbank.sf2_instrument(sub, cache, 'k', drum_map={c['key']: key})
             if ins is None: continue
             for zn in ins.zones:
                 if key in TOM: zn.gens['overridingRootKey'] = max(0, min(127, zn.gens['overridingRootKey'] - TOM[key]))
                 if key in EXCL: zn.gens['exclusiveClass'] = EXCL[key]
                 zones.append(zn)
             prov.append(dict(bank=128, program=K, key=key, name=gm.DRUMS[key], game=G['entry']['game'], sdat_bank=r['bank'],
-                             ds_program=r['prg'], ds_key=c['key'], role=gm.ROLE[key]))
+                             ds_program=r['prg'], ds_key=c['key'], role=gm.ROLE[key], human=c.get('human', False)))
         if zones:
             ins = sf2.Instrument(short(gm.KITS[K] + ' Kit'), zones); gain_zone(ins, loud.get('drum'))
             presets.append(sf2.Preset(short(gm.KITS[K]), 128, K, [(ins, 0, 127, {})]))
@@ -298,4 +330,7 @@ def normalise_samples(presets):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'loudness': print(reference_loudness(sys.argv[3:], sys.argv[2]))
-    else: main(*sys.argv[1:8])
+    else:
+        a = sys.argv[1:]; hp = None
+        if '--human' in a: i = a.index('--human'); hp = a[i + 1]; del a[i:i + 2]
+        main(*a[:7], human_p=hp)

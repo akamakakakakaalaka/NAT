@@ -84,33 +84,69 @@ def name_agrees(name, prog):
 
 _GENERIC = {'acoustic', 'electric', 'synth', 'lead', 'pad', 'fx', 'guitar', 'bass', 'piano', 'drum', 'drums', 'organ',
             'strings', 'string', 'ensemble', 'sax'}
-_ALIAS = {r'\bvibes?\b': 11, r'\bglock': 9, r'\bj-?bass|jazz ?bass': 33, r'poly ?bass': 38, r'\berhu': 110,
+# names that are not a melodic GM program at all (drum hits, kits, SFX, placeholders): never used as a label
+_SKIP = re.compile(r'scratch|\bsfx\b|drum ?kit|\bkit\b|\bperc(ussion)?\b|perc\b|unkn|unused|\bwip\b|^p\) |\brim\b|snare|'
+                   r'\bkick|bass ?drum|hi-?hat|\bhh\b|cym|shaker|tamb|conga|bongo|timbale|guiro|cowbell|\bclap|'
+                   r'cabasa|maraca|\bclaves?\b|vibraslap|triangle ?(mute|open)|^(synth|unused synth) ?\d*$|\bmix\b|'
+                   r'orchestra$|full orch|piano ?bass', re.I)
+_ABBR = [(r'\bgt\b\.?|\bgtr\b\.?|\bguit\b\.?', 'guitar '), (r'\bbs\b\.?', 'bass '), (r'-?\bstr\b\.?', ' strings '),
+         (r'\borg\b\.?', 'organ '), (r'\bpno\b\.?', 'piano '), (r'\bsyn\b\.?(?! ?vox)', 'synth '), (r'\bens\b\.?', 'ensemble '),
+         (r'\btpt\b\.?', 'trumpet '), (r'\btbn\b\.?', 'trombone '), (r'\bvln\b\.?', 'violin ')]
+_ABBR = [(re.compile(a, re.I), b) for a, b in _ABBR]
+_ALIAS = {r'revers': 119, r'gun ?shot': 127, r'syn ?vox|synth ?vo(x|ice)': 54, r'\bvox\b': 53,
+          r'tenor ?sax': 66, r'bari(tone)? ?sax': 67, r'soprano ?sax': 64, r'e\.? ?piano ?2|\bep ?2|e-piano ?2': 5,
+          r'steel-? ?strings?|steel ?guitar': 25, r'\bmetal': 93, r'\bvibes?\b': 11, r'\bglock': 9, r'\bj-?bass|jazz ?bass': 33, r'poly ?bass': 38, r'\berhu': 110,
           r'distort|\bdist\b': 30, r'overdr': 29, r'\bsquare': 80, r'\bsaw': 81, r'mute.*trumpet|trumpet.*mute': 59,
           r'brass ?(section|ens)': 61, r'\bsynth ?drum|\belec(tronic)? ?tom': 118, r'\btaiko': 116,
           r'hurdy': 110, r'\bpizz': 45, r'tremolo': 44, r'synth ?str|syn ?str': 50, r'slow ?str|strings? ?2': 49, r'\bharp\b': 46,
-          r'choir|aahs': 52, r'oohs|doo': 53, r'string ?section|strings?\b(?! ?(bass|lead))': 48,
-          r'\bsax\b': 65, r'\bnylon|classical ?g': 24, r'steel ?g|folk ?g|acoustic ?g': 25, r'clean ?g': 27,
-          r'jazz ?g': 26, r'mute(d)? ?g': 28, r'fretless': 35, r'slap': 36, r'pick(ed)? ?bass': 34,
+          r'choir|aahs': 52, r'oohs|doo|solo voice|\bvoice tenor': 53, r'string ?section|strings?\b(?! ?(bass|lead))': 48,
+          r'\bsax(ophone)?\b': 65, r'\bnylon|classical ?g': 24, r'steel ?g|folk ?g|acoustic ?g': 25, r'clean ?g': 27,
+          r'jazz ?g': 26, r'mute(d)? ?g|palm ?mute': 28, r'fretless': 35, r'slap': 36, r'pick(ed)? ?bass|bass\W*pick': 34,
           r'finger(ed)? ?bass|\belec(tric)? ?bass': 33, r'acoustic ?bass|upright|contrabass|double ?bass': 32,
-          r'synth ?bass|\bsyn ?bass': 38, r'e\.? ?piano|rhodes|\bep\b': 4, r'harpsi': 6, r'\bclav': 7}
+          r'synth ?bass|\bsyn ?bass': 38, r'e\.? ?piano|e-piano|rhodes|\bep\b|tine|fm ?e': 4, r'harpsi': 6, r'\bclav(inet|i)?\b': 7,
+          r'melodica|harmonica|blues ?harp': 22, r'accord': 21, r'bandoneon': 23, r'mandolin': 25,
+          r'wood ?block': 115, r'steel ?drum|steel ?pan': 114, r'\bkalimba|mbira': 108, r'music ?box': 10,
+          r'celest': 8, r'xylo': 13, r'marimba': 12, r'tubular|chimes?\b': 14, r'dulcimer|santur': 15,
+          r'bright.*piano|piano.*bright': 1, r'honky': 3, r'^(acoustic |grand |concert |stage |solo )?piano( \d+| extended)?$': 0,
+          r'\b(sine|triangle|tri)\b': 80, r'\bpulse\b': 80, r'\bocarina': 79, r'\bwhistle': 78, r'pan ?flute|pan ?pipe': 75,
+          r'piccolo(?! ?snare)': 72, r'recorder': 74, r'english ?horn': 69, r'french ?horns?|\bhorns?\b|horn section': 60,
+          r'orch(estra(l)?)? ?hit': 55, r'timpani': 47, r'bagpipe': 109, r'\bsitar': 104, r'\bbanjo': 105, r'shamisen': 106,
+          r'\bkoto\b': 107, r'shakuhachi': 77, r'\bfiddle': 110, r'violin': 40, r'viola': 41, r'cello': 42}
 _ALIAS = [(re.compile(k, re.I), v) for k, v in _ALIAS.items()]
 _PROG = []
 for i, n in enumerate(GM):
     base = re.sub(r'\(|\)', ' ', n.lower())
-    _PROG.append((i, [w for w in re.split(r'[^a-z0-9+]+', base) if w and w not in ('1', '2', '3')]))
+    _PROG.append((i, [w for w in re.split(r'[^a-z+]+', base) if w]))
+
+
+def _word_in(w, toks):
+    """a GM-name word appears among the preset name's tokens: whole word, plural, or an abbreviation of 4+ letters"""
+    for t in toks:
+        if t == w or t == w + 's' or t + 's' == w: return True
+        if len(t) >= 4 and w.startswith(t) and len(w) - len(t) <= 3: return True
+        if len(w) >= 5 and t.startswith(w) and len(t) - len(w) <= 3: return True
+    return False
 
 
 def name_program(name):
-    """best GM program for a free-form preset name, or None"""
-    n = re.sub(r'^[A-Z]\) ', '', name or '').lower()
+    """best GM program for a free-form preset name, or None (also None for drum hits, kits and SFX)"""
+    n = re.sub(r'^[A-Za-z]+\) ', '', name or '').strip().lower()
+    if re.search('revers', n): return 119
+    if not n or _SKIP.search(n) or _SKIP.search(name or ''): return None
+    for rx, b in _ABBR: n = rx.sub(b, n)
+    n = re.sub(r'\s+', ' ', n).strip()
     for rx, p in _ALIAS:
         if rx.search(n): return p
     fs = name_families(n)
+    toks = [t for t in re.split(r'[^a-z+]+', n) if t]
     best = (0.0, None)
     for i, words in _PROG:
         if fs and family(i) not in fs: continue
-        s = sum((0.5 if w in _GENERIC else 1.0) for w in words if re.search(r'\b' + re.escape(w[:5]), n))
-        s -= 0.05 * len(words)
+        hit = [w for w in words if _word_in(w, toks)]
+        if not hit: continue
+        if all(w in _GENERIC for w in hit) and len(hit) < len(words): continue    # 'Guitar', 'Synth Lead': family only
+        s = sum((0.5 if w in _GENERIC else 1.0) for w in hit)
+        s -= 0.05 * len(words) + 0.01 * i / 128              # ties go to the family's first (plain) program
         if s > best[0]: best = (s, i)
     if best[1] is None and len(fs) == 1: return min(fs) * 8
     return best[1]

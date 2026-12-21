@@ -7,6 +7,10 @@ Training data, one sample per rendered note:
            GM order (the uploaded PMD EoS set) are labelled from their preset names instead.
   drums    every key 27-87 of the GS kits that keep the GM drum map (Standard, Room, Power, Electronic, TR-808, Jazz,
            Brush); the label is the key's role (kick, snare, closed hat, tom...) and, separately, the kit.
+In-domain data: the soundfonts built from Nintendo DS samples (the uploaded DS soundfonts; the DSOUNDFONT family and
+DSoundfont Ultimate, despite the name, are general GM sets from CC / Freepats / SGM samples) carry DS_W times the weight
+of the others, so the networks learn what GM roles sound like through
+the DS's short, low-rate, looped samples.
 Models: a multilayer perceptron for the 128 programs, one for the drum roles and one for the kit style.
 The "aggregated average" of the GS / XG soundfonts: the mean (standardised) feature vector of every GS/XG slot
 (bank, program, note) over all GS/XG soundfonts, kept as class centroids. They back up the network (nearest-centroid
@@ -20,15 +24,22 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gm
 
 NOTES = {36: 0, 60: 1, 84: 2}
+DSDOM = re.compile(r'nintendo ds|\bnds\b|\(ds\)|\bds soundfont', re.I)
+DS_W = 4.0
+EVAL_SUB = float(os.environ.get('CLS_EVAL_SUB', '0.5') or 0.5)   # share of the non-DS soundfonts the evaluation fits use
 GSXG = re.compile(r'(\bgs\b|gs\d|\bxg\b|xg\d|xgm|sc-?55|sc-?88|sc-?8850|tyroland|mu-?\d+|yamaha|roland|gm2|natdr|'
                   r'sgm|charm|uber|bill90|hyper-?vsc|28mb|realistic|stain|risetriad|lightsolaris|wave ?paradise)', re.I)
 
 
 def load(featdir):
     mel = collections.defaultdict(list); drm = collections.defaultdict(list); fonts = []
-    for fi, f in enumerate(sorted(glob.glob(os.path.join(featdir, '*.json')))):
+    files = sorted(glob.glob(os.path.join(featdir, '*.json')))
+    rng = np.random.default_rng(0)
+    for fi, f in enumerate(files):
         d = json.load(open(f))
         if 'features' not in d: continue
+        dsd = d.get('coll') == 'ds_upload' or bool(DSDOM.search(d['name']))
+        if FAST and not dsd and rng.random() >= FAST: continue
         names = d.get('names') or {}
         b0 = [(k, n) for k, n in names.items() if k.startswith('0:')]
         agree = np.mean([gm.name_agrees(n, int(k.split(':')[1])) for k, n in b0]) if b0 else 1.0
@@ -37,7 +48,7 @@ def load(featdir):
         nb = len({k.split(':')[0] for k in names if not k.startswith('128:')})
         gsxg = bool(GSXG.search(d['name'])) or nb >= 8
         fid = len(fonts)
-        fonts.append(dict(name=d['name'], coll=d['coll'], gm_order=bool(gm_order), agree=float(agree), gsxg=gsxg, file=f))
+        fonts.append(dict(name=d['name'], coll=d['coll'], gm_order=bool(gm_order), agree=float(agree), gsxg=gsxg, ds=dsd, file=f))
         for k, x in d['features'].items():
             kind, bank, prog, note = k.split(':'); bank, prog, note = int(bank), int(prog), int(note)
             v = np.asarray(x['v'], np.float32)
@@ -51,10 +62,11 @@ def load(featdir):
                     if lab is None: continue
                 if note not in NOTES: continue
                 mel['X'].append(v); mel['note'].append(NOTES[note]); mel['y'].append(lab); mel['font'].append(fid)
-                mel['bank'].append(bank); mel['slot'].append(prog)
+                mel['bank'].append(bank); mel['slot'].append(prog); mel['w'].append(DS_W if dsd else 1.0)
             else:
                 if prog not in gm.ROLE_KITS + (48, 56) or note not in gm.ROLE: continue
                 drm['X'].append(v); drm['key'].append(note); drm['kit'].append(prog); drm['font'].append(fid)
+                drm['w'].append(DS_W if dsd else 1.0)
     mel = {k: np.asarray(v) for k, v in mel.items()}; drm = {k: np.asarray(v) for k, v in drm.items()}
     return mel, drm, fonts
 
@@ -64,10 +76,14 @@ def design(X, note):
     return np.hstack([X, oh])
 
 
-def _mlp(seed=0, hidden=(384, 192)):
+FAST = float(os.environ.get('CLS_FAST', '0') or 0)     # quick check: keep this share of the soundfonts, fewer epochs
+
+
+def _mlp(seed=0, hidden=(384, 192), quick=False):
     from sklearn.neural_network import MLPClassifier
     return MLPClassifier(hidden_layer_sizes=hidden, alpha=1e-4, batch_size=512, learning_rate_init=1e-3,
-                         max_iter=80, early_stopping=True, validation_fraction=0.08, n_iter_no_change=6, random_state=seed)
+                         max_iter=25 if FAST else (40 if quick else 80), early_stopping=True, validation_fraction=0.08,
+                         n_iter_no_change=4 if (FAST or quick) else 6, random_state=seed, verbose=False)
 
 
 def train(featdir, mdir, evaluate=False):
@@ -76,23 +92,37 @@ def train(featdir, mdir, evaluate=False):
     os.makedirs(mdir, exist_ok=True)
     mel, drm, fonts = load(featdir)
     nf = len(fonts)
-    print(f'{nf} soundfonts ({sum(f["gsxg"] for f in fonts)} GS/XG, {sum(not f["gm_order"] for f in fonts)} named-only);'
+    print(f'{nf} soundfonts ({sum(f["gsxg"] for f in fonts)} GS/XG, {sum(f["ds"] for f in fonts)} DS-sample,'
+          f' {sum(not f["gm_order"] for f in fonts)} named-only);'
           f' {len(mel["y"])} melodic notes, {len(drm["key"])} drum hits')
     sc = StandardScaler().fit(mel['X'])
     Xm = design(sc.transform(mel['X']), mel['note']); ym = mel['y']
     rep = {}
-    if evaluate:                                           # generalisation to unseen soundfonts
+    if evaluate:
         rng = np.random.default_rng(1)
-        test_f = set(rng.choice([i for i, f in enumerate(fonts) if f['coll'] != 'ds_upload'], max(5, nf // 7), replace=False))
-        test_f |= {i for i, f in enumerate(fonts) if f['coll'] == 'ds_upload'}
-        tr = ~np.isin(mel['font'], list(test_f))
-        m = _mlp().fit(Xm[tr], ym[tr])
-        for nm, sel in (('held-out soundfonts', np.isin(mel['font'], [i for i in test_f if fonts[i]['coll'] != 'ds_upload'])),
-                        ('DS soundfonts (uploads)', np.isin(mel['font'], [i for i in test_f if fonts[i]['coll'] == 'ds_upload']))):
-            P = _instrument_probs(m, Xm[sel], mel['font'][sel], mel['bank'][sel], mel['slot'][sel])
-            rep[nm] = _scores(P)
-            print(nm, rep[nm])
-    m = _mlp().fit(Xm, ym)
+        ups = [i for i, f in enumerate(fonts) if f['coll'] == 'ds_upload']
+        gen = [i for i, f in enumerate(fonts) if not f['ds']]
+        sub = set(rng.choice(gen, int(len(gen) * EVAL_SUB), replace=False)) | {i for i, f in enumerate(fonts) if f['ds']}
+        insub = np.isin(mel['font'], list(sub))
+        # (a) generalisation to unseen general-purpose soundfonts
+        test_f = set(rng.choice(sorted(sub - set(ups) - {i for i, f in enumerate(fonts) if f['ds']}), max(5, len(gen) // 7), replace=False))
+        te = np.isin(mel['font'], list(test_f)); tr = insub & ~te
+        m = _mlp(quick=True).fit(Xm[tr], ym[tr], sample_weight=mel['w'][tr])
+        rep['held-out soundfonts'] = _scores(_instrument_probs(m, Xm[te], mel['font'][te], mel['bank'][te], mel['slot'][te]))
+        print('held-out soundfonts', rep['held-out soundfonts'], flush=True)
+        # (b) in-domain: the uploaded DS soundfonts in two folds, each scored by a model that saw the other fold
+        rng.shuffle(ups); P = []; per = {}
+        for fold in (ups[0::2], ups[1::2]):
+            te = np.isin(mel['font'], fold); tr = insub & ~te
+            m = _mlp(quick=True).fit(Xm[tr], ym[tr], sample_weight=mel['w'][tr])
+            for fi in fold:
+                s1 = mel['font'] == fi
+                Pi = _instrument_probs(m, Xm[s1], mel['font'][s1], mel['bank'][s1], mel['slot'][s1]); P += Pi
+                per[fonts[fi]['name'][:40]] = _scores(Pi)
+        rep['DS soundfonts (uploads, 2-fold)'] = _scores(P); rep['per DS soundfont'] = per
+        print('DS soundfonts (uploads, 2-fold)', rep['DS soundfonts (uploads, 2-fold)'], flush=True)
+        for k, v in per.items(): print('   ', k, v, flush=True)
+    m = _mlp().fit(Xm, ym, sample_weight=mel['w'])
     # GS/XG aggregate: mean standardised vector per (bank, program, note) over the GS/XG soundfonts
     cent = collections.defaultdict(list)
     for i in np.where(np.isin(mel['font'], [i for i, f in enumerate(fonts) if f['gsxg'] and f['gm_order']]))[0]:
@@ -108,12 +138,12 @@ def train(featdir, mdir, evaluate=False):
         rng = np.random.default_rng(2)
         fs = np.unique(drm['font']); tf = set(rng.choice(fs, max(5, len(fs) // 7), replace=False))
         te = np.isin(drm['font'], list(tf)) & dsel; trd = ~np.isin(drm['font'], list(tf)) & dsel
-        md = _mlp(1, (256, 128)).fit(Xd[trd], roles[trd])
+        md = _mlp(1, (256, 128), quick=True).fit(Xd[trd], roles[trd], sample_weight=drm['w'][trd])
         rep['drum roles (held-out)'] = dict(top1=float((md.predict(Xd[te]) == roles[te]).mean()), n=int(te.sum()))
         print('drum roles', rep['drum roles (held-out)'])
-    md = _mlp(1, (256, 128)).fit(Xd[dsel], roles[dsel])
+    md = _mlp(1, (256, 128)).fit(Xd[dsel], roles[dsel], sample_weight=drm['w'][dsel])
     kit_sel = np.isin(drm['kit'], (0, 8, 16, 24, 25, 32, 40, 48))
-    mk = _mlp(2, (192, 96)).fit(Xd[kit_sel], drm['kit'][kit_sel])
+    mk = _mlp(2, (192, 96)).fit(Xd[kit_sel], drm['kit'][kit_sel], sample_weight=drm['w'][kit_sel])
     # drum centroids per (kit, key) for the GS kits, the drum side of the GS/XG aggregate
     dc = collections.defaultdict(list)
     for i in np.where(np.isin(drm['font'], [i for i, f in enumerate(fonts) if f['gsxg']]))[0]:

@@ -202,6 +202,7 @@ def main(setsdir, outdir, workers=2, seconds=25.0):
     import concurrent.futures as cf
     os.makedirs(outdir, exist_ok=True)
     ds = sorted(x for x in glob.glob(os.path.join(setsdir, '*')) if os.path.exists(os.path.join(x, 'tracks.json')))
+    if os.environ.get('REVERSE'): ds = ds[::-1]
     with cf.ProcessPoolExecutor(workers) as ex:
         futs = {ex.submit(one_set, d, outdir, seconds): d for d in ds}
         for i, f in enumerate(cf.as_completed(futs)):

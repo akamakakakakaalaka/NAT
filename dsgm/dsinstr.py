@@ -6,6 +6,8 @@ those SBNK instruments is turned into an SF2 instrument (dsbank.py: true root ke
 written into one analysis SoundFont, and timbre.analyse renders it exactly like the reference soundfonts (melodic:
 C2 / C4 / C6; drum sets: every used key, moved onto keys 27-87 with the same sound).
 Output <out>/<set>.json: the instruments with usage, sample quality, pitch analysis and features. No audio is kept.
+An output written with older features (feat_v < timbre.FEAT_V) is refreshed in place: its melodic instruments are
+rebuilt and rendered again, usage and drum features are kept.
 usage: dsinstr.py <sets dir> <out dir> [workers]
 """
 import sys, os, json, glob, tempfile, shutil, collections, signal
@@ -54,10 +56,46 @@ def quality(bank, ds):
                 zones=len(ds.zones), waves=len({z['src'] for z in ds.zones}))
 
 
+def refeature(d, out, old):
+    """melodic features again with the current renderer; everything else stays"""
+    import sdatplay as sp, dsbank, sf2, timbre
+    sdats = {}; caches = {}; presets = []; slots = []; recs = []
+    for r in old['instruments']:
+        if 'slot' not in r: continue
+        fn = r['sdat']
+        if fn not in sdats: sdats[fn] = sp.load_sdat(open(os.path.join(d, fn), 'rb').read())
+        key = (fn, r['bank'])
+        if key not in caches:
+            try: b = sp.Bank(sdats[fn], r['bank']); caches[key] = (b, dsbank.SampleCache(b))
+            except Exception: caches[key] = None
+        if caches[key] is None: continue
+        bank, cache = caches[key]
+        ds = dsbank.read_instrument(bank.sbnk, r['prg'])
+        if ds is None: continue
+        ins, info = dsbank.sf2_instrument(ds, cache, f'i{r["id"]}')
+        if ins is None: continue
+        b, p = r['slot']; presets.append(sf2.Preset(f'i{r["id"]}', b, p, [(ins, 0, 127, {})])); slots.append((b, p)); recs.append(r)
+    if presets:
+        work = tempfile.mkdtemp(prefix='di', dir=os.environ.get('DI_TMP'))
+        try:
+            sfp = os.path.join(work, 'a.sf2'); sf2.write(sfp, presets, 'analysis')
+            feats = timbre.analyse(sfp, slots, [], work)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        for r in recs:
+            b, p = r['slot']; r['features'] = {str(n): feats.get(f'mel:{b}:{p}:{n}') for n in (36, 60, 84)}
+    old['feat_v'] = timbre.FEAT_V
+    json.dump(old, open(out, 'w'))
+    return f'refeatured {len(recs)} melodic instruments'
+
+
 def one_set(d, outdir):
     import sdatplay as sp, dsbank, sf2, timbre
     out = os.path.join(outdir, os.path.basename(d) + '.json')
-    if os.path.exists(out): return 'have'
+    if os.path.exists(out):
+        old = json.load(open(out))
+        if old.get('feat_v', 1) >= timbre.FEAT_V: return 'have'
+        return refeature(d, out, old)
     meta = json.load(open(os.path.join(d, 'tracks.json')))
     sdats = {}
     for fn in {t['sdat_file'] for t in meta['tracks']}:
@@ -99,7 +137,7 @@ def one_set(d, outdir):
             mel_slots.append(slot); rec['slot'] = list(slot); rec['zones'] = info
         insts.append(rec)
     if not presets:
-        json.dump(dict(path=meta['path'], title=meta['title'], instruments=[]), open(out, 'w')); return '0 instruments'
+        json.dump(dict(path=meta['path'], title=meta['title'], instruments=[], feat_v=timbre.FEAT_V), open(out, 'w')); return '0 instruments'
     work = tempfile.mkdtemp(prefix='di', dir=os.environ.get('DI_TMP'))
     try:
         sfp = os.path.join(work, 'a.sf2'); sf2.write(sfp, presets, 'analysis')
@@ -117,7 +155,7 @@ def one_set(d, outdir):
                     f = feats.get(f'drum:128:{k["kit"]}:{g}')
                     if f: fd[str(dk)] = f
             r['features'] = fd
-    json.dump(dict(path=meta['path'], title=meta['title'], instruments=insts), open(out, 'w'))
+    json.dump(dict(path=meta['path'], title=meta['title'], instruments=insts, feat_v=timbre.FEAT_V), open(out, 'w'))
     return f'{len(insts)} instruments ({sum(r["kind"] == "drum" for r in insts)} drum sets)'
 
 
@@ -125,6 +163,7 @@ def main(setsdir, outdir, workers=2):
     import concurrent.futures as cf
     os.makedirs(outdir, exist_ok=True)
     ds = sorted(x for x in glob.glob(os.path.join(setsdir, '*')) if os.path.exists(os.path.join(x, 'tracks.json')))
+    if os.environ.get('REVERSE'): ds = ds[::-1]
     if len(sys.argv) > 4: ds = [x for x in ds if os.path.basename(x) in set(json.load(open(sys.argv[4])))]
     with cf.ProcessPoolExecutor(workers) as ex:
         futs = {ex.submit(one_set, d, outdir): d for d in ds}
