@@ -296,7 +296,15 @@ def alt_from_trace(outd):
         if not kits or len(kits[-1]['zones']) >= 48:
             kits.append(dict(id=len(instruments), name=f'trace kit {len(kits)}', kind='drum', zones=[], env=env)); instruments.append(kits[-1])
         return kits[-1], 36 + len(kits[-1]['zones'])
+    import hashlib
+    groups = {}                                       # the driver reloads a sample to a new address per track: merge copies
     for s in T['samples']:
+        h = (hashlib.md5(Z['s%d' % s['id']].tobytes()).hexdigest(), s['loop'])
+        if h not in groups: groups[h] = dict(s, ids=[s['id']], timers=collections.Counter(), env=[])
+        g = groups[h]
+        if s['id'] not in g['ids']: g['ids'].append(s['id'])
+        g['timers'].update({int(k): v for k, v in s['timers'].items()}); g['env'] = (g['env'] + s['env'])[:24]
+    for s in groups.values():
         x = Z['s%d' % s['id']]
         tm = collections.Counter({int(k): v for k, v in s['timers'].items()})
         r0 = rate_of(tm.most_common(1)[0][0]) if tm else 16000.0
@@ -310,11 +318,13 @@ def alt_from_trace(outd):
         env = _env(s['env'])
         if root is None:
             drum, k = drum_slot(env)
-            drum['zones'].append(dict(s=sid, key=k, root=float(k), env=env, r0=r0)); by_sample[s['id']] = (drum['id'], k, r0, None)
+            drum['zones'].append(dict(s=sid, key=k, root=float(k), env=env, r0=r0))
+            for i in s['ids']: by_sample[i] = (drum['id'], k, r0, None)
         else:
             ins = dict(id=len(instruments), name=f'trace s{s["id"]}', kind='mel', env=env,
                        zones=[dict(s=sid, lo=0, hi=127, root=root, env=env)])
-            instruments.append(ins); by_sample[s['id']] = (ins['id'], None, r0, root)
+            instruments.append(ins)
+            for i in s['ids']: by_sample[i] = (ins['id'], None, r0, root)
     psg = {}
     def psg_inst(kind):
         if kind in psg: return psg[kind]

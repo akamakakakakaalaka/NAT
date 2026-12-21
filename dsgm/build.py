@@ -89,7 +89,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             if r['kind'] == 'drum' or c is None or 'logp' not in c: continue
             lp = np.asarray(c['logp'], float); post = np.exp(lp - lp.max()); post /= post.sum()
             hows = [zz.get('how') for zz in r.get('zones') or []]
-            pitched = any(h in ('ds-class', 'yin-class', 'psg') for h in hows)
+            pitched = any(h in ('ds-class', 'yin-class', 'psg', 'yin') for h in hows)
             looped = r['quality']['looped'] > 0 or r['quality']['psg'] > 0
             hu = HU.get(G['slug'], {}).get(str(iid), {}); hv = np.zeros(128); hd = 0
             for k, n in (hu.get('mel') or {}).items(): hv[int(k)] += n

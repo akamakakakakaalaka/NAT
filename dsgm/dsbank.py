@@ -83,7 +83,10 @@ def true_pitch(x, rate, loop, ds_root):
     else:
         base = p; how = 'yin-class'
     k, inf = octv.octave_of(x.astype(np.float64), rate, loop if loop is not None else 0, loop is not None, round(base))
-    if inf.get('how') in ('peak', 'peak-octave-up'): base += 12 * k
+    if inf.get('how') in ('peak', 'peak-octave-up'):
+        if abs(k) > 2:                                          # a partial 3+ octaves away: noise, not the pitch;
+            return None, dict(how='octave-unclear', f0=round(float(f0), 2), ap=round(float(ap), 3), k=k)  # the DS root stands
+        base += 12 * k
     return float(base), dict(how=how, f0=round(float(f0), 2), ap=round(float(ap), 3), octave=inf.get('how'), k=k)
 
 

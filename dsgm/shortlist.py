@@ -140,7 +140,49 @@ def substitute(sl_p, scored_p, pool_p, sets_dir, alt_dir, out_p):
     return subs
 
 
+CRIT_MD = {'dev': 'Dev', 'pub': 'Pub', 'plat2d': '2D', 'cute': 'Cute', 'robot': 'Robot', 'underrated': 'U', 'underrated_ost': 'U-OST'}
+
+
+def working_md(work_p, scored_p, sets_dir, alt_dir, out_p):
+    """the substituted shortlist as Markdown (the same table as shortlist_initial.md)"""
+    from fetch_sets import slug
+    W = json.load(open(work_p)); G = {g['path']: g for g in json.load(open(scored_p))}
+    def ntracks(path):
+        t = os.path.join(sets_dir, slug(path), 'tracks.json'); a = os.path.join(alt_dir, slug(path), 'alt.json')
+        if os.path.exists(t): return len(json.load(open(t))['tracks'])
+        if os.path.exists(a): return len(json.load(open(a))['tracks'])
+        return 0
+    L = ['# Astro Bot DS: working shortlist (pre-mixed-audio games substituted)', '',
+         'The initial 87-game shortlist, with every game whose rip holds only pre-mixed audio streams (no instruments to '
+         'extract) replaced by the next game in line, by criteria score, that has sequenced music with instrument data. '
+         'Each replacement keeps the slot of the game it replaces. Four games without an SDAT stay, because their '
+         'instruments could be recovered another way (✚): GoPets from its XM modules, and Super Princess Peach, Bleach DS '
+         '2nd and Gurren Lagann by tracing the DS sound hardware while their music plays in an emulator.', '',
+         'Slots 1–80 are still the provisional, pre-listening pairing. The listening pass re-pairs games to tracks by how '
+         'their music actually sounds and names a specific track from each game.', '',
+         '**Criteria:** Dev = Dimps / Indies Zero / Natsume; Pub = Konami / Nintendo / Sega; 2D = 2D platformer; '
+         'Cute / Robot = main character; U / U-OST = on Backloggd underrated / underrated-soundtrack lists '
+         '(counts: lists the game appears on).', '',
+         '| # | Astro Bot DS track | Game | Year | Developer | Publisher | Criteria | Backloggd U / OST | Tracks | Note |',
+         '|---|---|---|---|---|---|---|---|---|---|']
+    for r in W:
+        g = G.get(r['path']) or {}; bl = g.get('backloggd') or {}
+        at = '*bench (instrument donor / alternate)*' if str(r['track']).startswith('(bench') else r['track'].replace('|', '/')
+        note = (f"🔁 replaces *{r['replaces']}*" if r.get('replaces') else
+                ('✚ ' + ('XM modules' if 'GoPets' in r['game'] else 'sound-hardware trace') if r.get('source') == 'alt' else ''))
+        nm = f"**{r['game']}**" + (' 🔁' if r.get('replaces') else (' ✚' if r.get('source') == 'alt' else ''))
+        L.append(f"| {r['slot']} | {at} | {nm} | {g.get('year', '')} | {', '.join(g.get('dev') or [])} | "
+                 f"{', '.join(g.get('pub') or [])} | {' · '.join(CRIT_MD.get(c, c) for c in r['criteria'])} | "
+                 f"{bl.get('und', 0)} / {bl.get('mus', 0)} | {ntracks(r['path'])} | {note} |")
+    subs = [r for r in W if r.get('replaces')]
+    L += ['', f'🔁 **{len(subs)} substitutions** (pre-mixed audio only, so no instruments):', '']
+    for r in subs: L.append(f"- slot {r['slot']} ({r['track']}): {r['replaces']} → **{r['game']}**")
+    open(out_p, 'w').write('\n'.join(L) + '\n')
+    return out_p
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'substitute': substitute(*a[1:7]); sys.exit()
+    if a[0] == 'md': print(working_md(*a[1:6])); sys.exit()
     main(a[0], a[1], a[2], int(a[3]) if len(a) > 3 else 87, int(a[4]) if len(a) > 4 else 220)

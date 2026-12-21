@@ -108,7 +108,7 @@ def train(featdir, mdir, evaluate=False):
         test_f = set(rng.choice(sorted(sub - set(ups) - {i for i, f in enumerate(fonts) if f['ds']}), max(5, len(gen) // 7), replace=False))
         te = np.isin(mel['font'], list(test_f)); tr = insub & ~te
         m = _mlp(quick=True).fit(Xm[tr], ym[tr], sample_weight=mel['w'][tr])
-        rep['held-out soundfonts'] = _scores(_instrument_probs(m, Xm[te], mel['font'][te], mel['bank'][te], mel['slot'][te]))
+        rep['held-out soundfonts'] = _scores(_instrument_probs(m, Xm[te], mel['font'][te], mel['bank'][te], mel['slot'][te], ym[te]))
         print('held-out soundfonts', rep['held-out soundfonts'], flush=True)
         # (b) in-domain: the uploaded DS soundfonts in two folds, each scored by a model that saw the other fold
         rng.shuffle(ups); P = []; per = {}
@@ -117,7 +117,7 @@ def train(featdir, mdir, evaluate=False):
             m = _mlp(quick=True).fit(Xm[tr], ym[tr], sample_weight=mel['w'][tr])
             for fi in fold:
                 s1 = mel['font'] == fi
-                Pi = _instrument_probs(m, Xm[s1], mel['font'][s1], mel['bank'][s1], mel['slot'][s1]); P += Pi
+                Pi = _instrument_probs(m, Xm[s1], mel['font'][s1], mel['bank'][s1], mel['slot'][s1], ym[s1]); P += Pi
                 per[fonts[fi]['name'][:40]] = _scores(Pi)
         rep['DS soundfonts (uploads, 2-fold)'] = _scores(P); rep['per DS soundfont'] = per
         print('DS soundfonts (uploads, 2-fold)', rep['DS soundfonts (uploads, 2-fold)'], flush=True)
@@ -156,13 +156,14 @@ def train(featdir, mdir, evaluate=False):
     print('saved;', len(C), 'GS/XG slot centroids,', len(DC), 'drum centroids')
 
 
-def _instrument_probs(m, X, font, bank, slot):
-    """sum note log-probabilities per instrument (font, bank, slot) -> list of (true program, log-prob vector)"""
+def _instrument_probs(m, X, font, bank, slot, y):
+    """sum note log-probabilities per instrument (font, bank, slot) -> list of (true program, log-prob vector); the
+    true program is the label (the slot in a GM-ordered font, the name's program in a named-only one)"""
     lp = np.log(np.clip(m.predict_proba(X), 1e-6, 1))
     full = np.full((len(X), 128), np.log(1e-6), np.float32); full[:, m.classes_] = lp
     g = collections.defaultdict(list)
     for i, k in enumerate(zip(font, bank, slot)): g[k].append(i)
-    return [(k[2], full[v].sum(0)) for k, v in g.items()]
+    return [(int(y[v[0]]), full[v].sum(0)) for k, v in g.items()]
 
 
 def _scores(P):

@@ -243,6 +243,52 @@ def finish(meta, samples):
     return meta
 
 
+def retune(meta, rounds=2, min_w=8.0, share=0.75, gain=0.2, after=0.85):
+    """band-consensus pitch class: a measured root that is off by a few semitones (YIN on a strong harmonic, a chord
+    sample) puts every note of that instrument outside the key the rest of the band plays in, in every track. When one
+    shift puts the instrument's notes back in that key across the tracks, the root (and the notes) move by it."""
+    MAJ = np.array([1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1], float)
+    kind = {i['id']: i['kind'] for i in meta['instruments']}; fixed = {}
+    for _ in range(rounds):
+        votes = collections.defaultdict(collections.Counter); weight = collections.Counter()
+        ntr = collections.defaultdict(collections.Counter)
+        for tr in meta['tracks']:
+            pcs = collections.defaultdict(lambda: np.zeros(12))
+            for n in tr['notes']:
+                if kind.get(n['inst']) != 'mel' or n.get('psg') == 'noise': continue
+                pcs[n['inst']][int(round(n['key'])) % 12] += min(1.0, n['dur'])
+            if not pcs: continue
+            tot = sum(pcs.values())
+            for i, h in pcs.items():
+                rest = tot - h
+                if h.sum() < 2 or rest.sum() < 5: continue
+                k = max(range(12), key=lambda k: np.dot(np.roll(MAJ, k), rest)); sc = np.roll(MAJ, k)
+                b = max(range(-6, 6), key=lambda s_: (np.dot(np.roll(h, s_), sc), -abs(s_)))
+                f0 = np.dot(h, sc) / h.sum(); fb = np.dot(np.roll(h, b), sc) / h.sum()
+                vb = b if fb - f0 >= gain and fb >= after else 0
+                votes[i][vb] += h.sum(); weight[i] += h.sum(); ntr[i][vb] += 1
+        moved = 0
+        for i, c in votes.items():
+            s_, w = c.most_common(1)[0]
+            # only the pitch classes a YIN harmonic / sub-harmonic lock gives: 3rd harmonic (a fifth), 5th (a major third),
+            # 7th / 9th (a whole tone); any other offset contradicts the measurement itself
+            if s_ not in (-5, -4, -2, 2, 4, 5) or weight[i] < min_w or w < share * weight[i]: continue
+            if ntr[i][s_] < 2 or i in fixed: continue                     # two tracks agree; one move per instrument
+            # the shifted notes must sit in the band's key overall, not merely less outside it
+            ins = meta['instruments'][i]
+            for z in ins['zones']:
+                if z.get('root') is not None: z['root'] += s_
+                sm = meta['samples'][str(z['s'])]
+                if sm.get('root') is not None: sm['root'] += s_; sm.setdefault('pitch', {})['retuned'] = sm.get('pitch', {}).get('retuned', 0) + s_
+            for tr in meta['tracks']:
+                for n in tr['notes']:
+                    if n['inst'] == i: n['key'] = round(n['key'] + s_, 2)
+            fixed[i] = fixed.get(i, 0) + s_; moved += 1
+        if not moved: break
+    meta['retuned'] = {str(k): v for k, v in fixed.items()}
+    return fixed
+
+
 def estimate_beat(times, lo=70, hi=190):
     """tempo (BPM) and phase of a list of onset times: autocorrelation of an onset train, then the best grid offset"""
     t = np.asarray(sorted(times))
@@ -271,6 +317,7 @@ if __name__ == '__main__':
         import dstrace
         meta, samples = dstrace.alt_from_trace(src)
     meta['path'] = cpath
+    print('retuned', retune(meta))
     meta = finish(meta, samples); save(d, meta, samples)
     A = Alt(d)
     print('instruments', write_inst(A, cpath, meta.get('title', ''), inst_dir))
