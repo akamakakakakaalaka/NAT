@@ -109,6 +109,7 @@ def melodic_fix(presets, prof, ref):
             for zn in zones: zn.gens.pop('pan', None)
             ch.append('centred')
         f = slot_feats(nd) if nd else None
+        if p.program >= 112 and p.bank != 0: f = None      # effect variations (Car-Crash, Footsteps...) are other sounds
         if f and 'release' in r and f['release'] is not None:
             lo, med, hi = r['release'][:3]
             if f['release'] < max(0.05, 0.6 * lo) or f['release'] > max(1.4 * hi, med + 0.15):
@@ -186,25 +187,52 @@ def level_fix(presets, prof, ref, limit=8.0, tol=3.0):
     for p in presets:
         if p.bank == 128: continue
         slot = slot_key(p.bank, p.program); f = F.get(slot); r = ref.get(str(p.program), {})
-        if not f or np.isnan(f['level']) or 'level' not in r: continue
+        if not f or np.isnan(f['level']) or 'level' not in r or (p.program >= 112 and p.bank != 0): continue
         d = (f['level'] - ml) - r['level'][1]
         if 'peak' in r: d = 0.5 * d + 0.5 * ((f['peak'] - mp) - r['peak'][1])
         if abs(d) <= tol: continue
         g = float(np.clip(-d, -limit, limit))
         zones = [zn for ins, *_ in p.layers for zn in ins.zones]
-        if g > 0:                                           # boost: as far as the loudest sample allows
-            head = min(20 * math.log10(32767.0 / max(1.0, float(np.abs(zn.sample.pcm).max()))) for zn in zones)
-            g = min(g, head)
+        if g > 0:                                           # boost: as far as the loudest sample allows, after
+            g = min(g, min(_room(zn.sample) for zn in zones))   # limiting its attack transient by up to LIMIT dB
             if g < 0.5: continue
         for zn in zones:
             k = (id(zn.sample), round(g, 2))
-            if k not in memo:
-                s = zn.sample
-                memo[k] = sf2.Sample(s.name, np.clip(np.round(s.pcm.astype(np.float64) * 10 ** (g / 20)), -32768, 32767),
-                                     s.rate, s.root, s.corr, s.loop)
+            if k not in memo: memo[k] = _gain(zn.sample, g)
             zn.sample = memo[k]
         out[slot] = round(g, 1)
     return out
+
+
+LIMIT = 5.0                 # dB of peak limiting allowed on a sample's attack to make room for a boost
+
+
+def _head(x): return 20 * math.log10(32767.0 / max(1.0, float(np.abs(x).max())))
+
+
+def _room(s):
+    """dB a sample can be raised: its headroom, plus up to LIMIT dB of limiting for a one-shot (a looped sample
+    is left unlimited, so its loop stays seamless)"""
+    return _head(s.pcm) + (0.0 if s.loop else LIMIT)
+
+
+def _gain(s, g):
+    """the sample raised by g dB; peaks that would clip are brought down by a look-ahead limiter (1.5 ms attack,
+    60 ms release), which only touches the attack transient of a percussive or plucked sound"""
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    x = s.pcm.astype(np.float64); G = 10 ** (g / 20); T = 32000.0 / G
+    gr = np.ones(len(x))
+    if np.abs(x).max() > T and not s.loop:
+        la = max(1, int(0.0015 * s.rate))
+        # the gain each sample needs, held over +-2 look-ahead windows so the smoothing below never lets a peak through
+        want = np.minimum(1.0, T / np.maximum(maximum_filter1d(np.abs(x), 4 * la + 1), 1.0))
+        idx = np.nonzero(want < 1.0)[0]; rel = math.exp(-1.0 / (0.06 * s.rate)); out = want.copy(); cur = 1.0
+        for i in range(int(idx[0]), len(want)):
+            w = want[i]; cur = w if w < cur else min(w, 1.0 - (1.0 - cur) * rel); out[i] = cur
+            if i > idx[-1] and cur > 0.99995: out[i:] = 1.0; break
+        gr = uniform_filter1d(out, 2 * la + 1)
+    y = np.clip(np.round(x * gr * G), -32768, 32767)
+    return sf2.Sample(s.name, y, s.rate, s.root, s.corr, s.loop)
 
 
 # ---------------------------------------------------------------- sustain for one-shot samples
