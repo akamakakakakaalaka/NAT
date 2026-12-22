@@ -214,6 +214,7 @@ Per the requester, these five carry the same music as a game rendered here, so t
 * Pitch slides count in 1/32 semitone, volume slides in 1/255, and both also run on the first tick of a row.
 * A sample at pitch p (1/32 semitone) is read at 440 * 2^((p/32 - 1)/12) samples a second.
 * A note without an instrument number is legato: only the pitch jumps, sample position and envelope go on. In the XM it is a tone portamento at full speed, one tick late.
+* A tone portamento (`3`) with an instrument number glides without restarting the note, but after a note-off the note starts again and glides from the old pitch.
 * Volume set by `C` lasts until the next note with an instrument.
 * A note-off cuts the sound at once when the envelope has no sustain point.
 * `D` ends a pattern, and the bytes after it are leftovers, not music.

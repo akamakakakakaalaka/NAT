@@ -107,7 +107,10 @@ class Chan:
                 elif note is not None:
                     if not ins:                                 # legato: only the pitch jumps
                         if note: c.base = c.target = (note + tr) * 32
-                    elif e == 3 and c.on and note: c.target = (note + tr) * 32
+                    elif e == 3 and c.on and note:
+                        if c.off is not None:                       # after a note-off: a new note that glides from the old pitch
+                            old = c.base; c.trigger(note, ins, tr); c.base = old; started = True
+                        c.target = (note + tr) * 32
                     else: c.trigger(note, ins, tr); started = True
         if c.delay and tick == c.delay[0]:
             _, note, ins, tr2 = c.delay; c.delay = None

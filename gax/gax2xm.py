@@ -170,7 +170,7 @@ class Instruments:
                 else: d = d[st:]
                 x['samples'].append(dict(data=d, loop=loop, rel=rel, ft=ft, vol=vol, name='sample %d' % sl['id'])); I.map[key] = (x, 0)
             else:
-                T = max([v for (a, b), v in I.need.items() if a == u and (fixed or max(0, min(95, int(round(b / 32)) + I.shift)) == note)] + [1])
+                T = max([v for (a, b), v in I.need.items() if a == u and (fixed or max(0, min(95, int(round(b / 32)) + I.shift)) == note)] or [v for (a, _), v in I.need.items() if a == u] + [1])
                 T = max(2, min(T + 2, CAP + 60)); b = (note - I.shift) * 32
                 data, q, edges = bake(ins, b, T, I.rate); loop = None
                 if T > 90:
@@ -221,7 +221,9 @@ def needs(s, od, cells):
             if not u and note != 1: continue                         # legato, or an empty cell
             if note == 1:
                 if cur and cur[3] is None: cur[3] = t
-            elif e == 3 and cur and note: pass
+            elif e == 3 and cur and note and cur[3] is None: pass
+            elif e == 3 and cur and note:                            # after a note-off: starts again at the old pitch
+                close(t); cur = [u, base, t, None]; base = (note + s['chans'][ch][p]['tr']) * 32
             else:
                 close(t)
                 if note: base = (note + s['chans'][ch][p]['tr']) * 32
@@ -277,15 +279,15 @@ def convert(s, title=None):
     I = Instruments(s, need, shift); level = {}; nch = s['nch']; pats = [[[None] * nch for _ in rows] for rows in od]
     for ch in range(nch):
         base = target = 0; vol = 255; xv = 64.0; on = None; err = 0.0; cut = True; sv = 255.0
-        fixed = True
+        fixed = True; off = aim = False
         for p, rows in enumerate(od):
             tr = s['chans'][ch][p]['tr']
             for ri, (r, sp) in enumerate(rows):
-                c = cells[ch][p].get(r); n = i = v = e = a = 0; jump = False
+                c = cells[ch][p].get(r); n = i = v = e = a = 0; jump = again = False
                 if c:
                     _, note, u, ef, pa = c; delay = ef == 14 and pa >> 4 == 13 and note is not None
                     if note == 1:
-                        env = s['inst'][on]['env'] if on in s['inst'] else None
+                        off = True; env = s['inst'][on]['env'] if on in s['inst'] else None
                         if on is not None and not cut:
                             if not env or env['sus'] == 255: n, v, cut = 97, 0x10, True
                             elif len(env['pts']) > 1: n = 97
@@ -294,11 +296,13 @@ def convert(s, title=None):
                             base = target = (note + tr) * 32
                             if not cut and not fixed:
                                 err = 0.0; n = max(1, min(96, note + tr + shift + 1)); jump = True
-                    elif note is not None and ef == 3 and on is not None and note:
-                        target = (note + tr) * 32; n = max(1, min(96, note + tr + shift + 1)) if not fixed else 0
+                    elif note is not None and ef == 3 and on is not None and note and not off:
+                        aim = False; target = (note + tr) * 32; n = max(1, min(96, note + tr + shift + 1)) if not fixed else 0
                     elif note is not None:
-                        if note: base = target = (note + tr) * 32
-                        vol = 255; err = 0.0; g = I.get(u, base) if u in s['inst'] else None; on = u if u in s['inst'] else None
+                        again = ef == 3 and on is not None and note  # after a note-off: a new note that starts at the old pitch
+                        if note: target = (note + tr) * 32; base = base if again else target
+                        aim = again; off = False
+                        vol = 255; err = 2.0 * (base - 32 * round(base / 32)); g = I.get(u, base) if u in s['inst'] else None; on = u if u in s['inst'] else None
                         if g: i, n, fixed, sv = g; cut = False; xv = min(64, round(64 * sv / 255))
                         else: fixed = True; n, v, cut = (97, 0x10, True) if not cut else (0, 0, True)
                     if delay: e, a = 14, 0xD0 | min(15, pa & 15)
@@ -308,7 +312,8 @@ def convert(s, title=None):
                         elif ef == 2: base -= pa * sp
                         else: base = min(target, base + pa * sp) if base < target else max(target, base - pa * sp)
                         if not cut and not fixed:
-                            if ef == 3:
+                            if ef == 3 and not again:
+                                if aim and b0 != target: n = max(1, min(96, target // 32 + shift + 1)); aim = False
                                 if b0 != target or n: e, a = 3, max(1, min(255, round(sp * pa / 2 / max(1, sp - 1)))) if pa else 0
                             else:
                                 want = 2 * (base - b0) + err; mag = abs(want); up = want > 0; f = 4 * max(1, sp - 1)   # 1/64 semitones
