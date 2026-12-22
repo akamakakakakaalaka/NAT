@@ -2,6 +2,7 @@
 play the program's phrase (ear.py) and are embedded by the independent listener. build.py picks from the result.
 usage: casting.py drums <shortlist.json> <inst dir> <cls dir> <sets dir> <human.json> <ref_profile.json> <out.json> <gm.sf2>...
        casting.py rate <shortlist.json> <inst dir> <cls dir> <sets dir> <human.json> <cast dir> [shard/shards] [number of the first shard]
+       casting.py solo <shortlist.json> <inst dir> <cls dir> <sets dir> <human.json> <cast dir> <gm.sf2>...      one player or a section?
        casting.py <shortlist.json> <inst dir> <cls dir> <sets dir> <human.json> <out prefix> [shard/shards] [per program] [programs, 0-111] [number of the first shard] [cast dir: skip what it holds]"""
 import os, sys, json, hashlib, tempfile, shutil
 import numpy as np
@@ -85,13 +86,14 @@ def finalists(S, meta, n=8):
     return [(p, meta[(s, i)]) for p in sorted(by) for _, s, i in sorted(by[p], key=lambda t: -t[0])[:n]]
 
 
-def rate(sl_p, inst_dir, cls_dir, sets_dir, human_p, cast_dir, shard='0/1', first='0'):
+def rate(sl_p, inst_dir, cls_dir, sets_dir, human_p, cast_dir, shard='0/1', first='0', also=''):
     """the finalists rated for how good they sound (Audiobox Aesthetics: content enjoyment, production quality); the ones
-    rated by an earlier run are skipped"""
+    rated by an earlier run are skipped. `also`: build.py's ..._finalists.json, the sounds it was choosing between"""
     import glob
     a, n = map(int, shard.split('/')); meta = {(x['s'], int(x['i'])): x for _, x in pool(sl_p, inst_dir, cls_dir, human_p, 60, range(128))}
     done = {k for f in glob.glob(os.path.join(cast_dir, 'rate_*.json')) for k in json.load(open(f))}
     F = [(p, x) for p, x in finalists(scores(cast_dir), meta) if f"{p}|{x['s']}|{x['i']}" not in done]
+    if also: F += [(p, meta[(s, i)]) for p, s, i in json.load(open(also)) if (s, i) in meta and f"{p}|{s}|{i}" not in done | {f"{q}|{x['s']}|{x['i']}" for q, x in F}]
     F = [x for k, x in enumerate(F) if (k // 32) % n == a]; mk = build.Maker(build.Sources(sets_dir), inst_dir); A = ear.Aesthetics(1); out = {}; w = tempfile.mkdtemp()
     try:
         for x in range(0, len(F), 32):
@@ -117,7 +119,75 @@ def ratings(cast_dir, over=0.3):
     for f in sorted(glob.glob(os.path.join(cast_dir, 'rate_*.json'))):
         for k, v in json.load(open(f)).items(): p, s, i = k.split('|'); R[(int(p), s, int(i))] = min(v[0], G.get(p, 99) + over)
     med = {p: float(np.median([v for k, v in R.items() if k[0] == p])) for p in {k[0] for k in R}}
-    return {k: v - med[k[0]] for k, v in R.items()}
+    R = {k: v - med[k[0]] for k, v in R.items()}; by = {}
+    for f in sorted(f for f in glob.glob(os.path.join(cast_dir, 'm_*.npz')) if '.tmp.' not in f):
+        z_ = np.load(f); X = z_['E'].astype(np.float32); X /= np.linalg.norm(X, axis=1, keepdims=True)
+        for (p, s, i), x in zip(json.loads(str(z_['ids'])), X): by.setdefault(int(p), {})[(int(p), s, int(i))] = x
+    for p, L in by.items():                                            # the same sound out of another game's bank rates the same
+        ok = [k for k in L if k in R]; no = [k for k in L if k not in R]
+        if not ok or not no: continue
+        M = np.array([L[k] for k in no]) @ np.array([L[k] for k in ok]).T
+        for k, m in zip(no, M):
+            if m.max() > 0.99: R[k] = R[ok[int(m.argmax())]]
+    return R
+
+
+RIVAL = {6: range(0, 6), 22: (21, 23)}                                 # a harpsichord must not pass for a piano, nor a harmonica for an accordion
+
+
+def rivals(cast_dir):
+    """{(program, slug, id): bonus or malus} for the programs of RIVAL: how much more a sound is like its own program than like
+    the nearest rival, against the same margin of good GM fonts"""
+    import glob
+    rp = os.path.join(cast_dir, 'ear_refs.npz')
+    if not os.path.exists(rp): return {}
+    E = np.load(rp)['E'].astype(np.float64); n = len(E); G = {}; out = {}
+    m = lambda x, p, R: float(np.mean([x @ e[p] for e in R]) - max(np.mean([x @ e[q] for e in R]) for q in RIVAL[p]))
+    for p in RIVAL: G[p] = np.percentile([m(E[a][p], p, [E[b] for b in range(n) if b != a]) for a in range(n)], (10, 50))
+    for f in glob.glob(os.path.join(cast_dir, 'm_*.npz')):
+        if '.tmp.' in f: continue
+        z_ = np.load(f); X = z_['E'].astype(np.float64); X /= np.linalg.norm(X, axis=1, keepdims=True)
+        for (p, s, i), x in zip(json.loads(str(z_['ids'])), X):
+            if p in RIVAL: v = m(x, p, E); out[(int(p), s, int(i))] = 2 * float(np.clip(v - G[p][1], -0.05, 0.1)) - 0.2 * float(np.clip((G[p][0] - v) / 0.01, 0, 1))
+    return out
+
+
+SOLO = (40, 41, 42, 43, 56, 57, 58, 59, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73)
+
+
+def beating(x, key):
+    """how much the strength of each partial wavers while the note is held: one player hardly does (about 0.005 for a GM
+    trumpet), two or more a little apart beat against each other (about 0.4 for a GM brass section)"""
+    from scipy.signal import butter, sosfiltfilt, hilbert
+    SR = ear.SR; f0 = 440 * 2 ** ((key - 69) / 12); x = x[int(.35 * SR):int(1.45 * SR)].astype(float); out = []; w = []
+    for h in range(1, 9):
+        if f0 * h * 1.05 > SR / 2: break
+        bw = min(f0 * .4, 40); y = sosfiltfilt(butter(2, [f0 * h - bw, f0 * h + bw], 'band', fs=SR, output='sos'), x)
+        e = np.abs(hilbert(y))[2000:-2000]; t = np.arange(len(e)); out.append(np.std(e / (np.polyval(np.polyfit(t, e, 2), t) + 1e-9))); w.append(np.sqrt(np.mean(y ** 2)))
+    return float(np.average(out, weights=np.array(w) + 1e-9))
+
+
+def solo(sl_p, inst_dir, cls_dir, sets_dir, human_p, cast_dir, *fonts):
+    """solo.json: the beating of the candidates of the solo instruments, and what GM fonts have on each program"""
+    import drumear
+    w = tempfile.mkdtemp(); K = (60, 67, 74); ref = {p: [] for p in SOLO}; S = scores(cast_dir); out = {}
+    meta = {(x['s'], int(x['i'])): x for _, x in pool(sl_p, inst_dir, cls_dir, human_p, 60, SOLO)}; mk = build.Maker(build.Sources(sets_dir), inst_dir)
+    try:
+        for f in fonts:
+            N = [(0, p, k, 1.6) for p in SOLO for k in K]; X = drumear.render(f, N, w)
+            for i, p in enumerate(SOLO): ref[p].append(float(np.median([beating(x, k) for x, k in zip(X[3 * i:3 * i + 3], K)])))
+        J = [(p, s, i) for p in SOLO for _, s, i in sorted(((v['score'], s, i) for (q, s, i), v in S.items() if q == p and (s, i) in meta), key=lambda t: -t[0])[:60]]
+        for x in range(0, len(J), 100):
+            ps = []; own = []
+            for p, s, i in J[x:x + 100]:
+                try: ins = mk.make(s, meta[(s, i)]['r'], 'x')
+                except Exception: ins = None
+                if ins is not None: ps.append(sf2.Preset('x', 0, len(ps), [(ins, 0, 127, {})])); own.append((p, s, i))
+            build.normalise_samples(ps); f = os.path.join(w, 's.sf2'); sf2.write(f, ps, 's'); X = drumear.render(f, [(0, q, k, 1.6) for q in range(len(ps)) for k in K], w)
+            for n, (p, s, i) in enumerate(own): out[f'{p}|{s}|{i}'] = round(float(np.median([beating(x_, k) for x_, k in zip(X[3 * n:3 * n + 3], K)])), 4)
+            print(len(out), 'of', len(J), flush=True)
+    finally: shutil.rmtree(w, ignore_errors=True)
+    json.dump(dict(ref={p: [round(float(v), 4) for v in np.percentile(r, (25, 50, 75))] for p, r in ref.items()}, beat=out), open(os.path.join(cast_dir, 'solo.json'), 'w'))
 
 
 def instruments(mk, cands, work):
@@ -179,4 +249,4 @@ def drums(sl_p, inst_dir, cls_dir, sets_dir, human_p, prof_p, out, *fonts):
     for k in KS: print('kit', k, [(r['game'][:26], r['cov'], round(r['sim'][str(k)], 3)) for r in sorted(rows, key=lambda r: -r['sim'][str(k)])[:5]])
 
 
-if __name__ == '__main__': {'drums': drums, 'rate': rate, 'gmrate': gm_ratings}[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ('drums', 'rate', 'gmrate') else main(*sys.argv[1:])
+if __name__ == '__main__': {'drums': drums, 'rate': rate, 'gmrate': gm_ratings, 'solo': solo}[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ('drums', 'rate', 'gmrate', 'solo') else main(*sys.argv[1:])

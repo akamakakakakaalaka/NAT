@@ -30,7 +30,7 @@ from fetch_sets import slug
 
 SUSTAINED = {2, 5, 6, 7, 8, 9, 10, 11}                 # families that hold notes: want a loop
 PITCHED_FAM = set(range(14)) - {14}
-CAP_BANK0 = 6; CAP_ALL = 14                            # presets one game may give bank 0 / the whole font
+CAP_BANK0 = 8; CAP_ALL = 14                            # presets one game may give bank 0 / the whole font
 HUMAN_B = 0.8                                           # bonus for a program a person chose for the same sample
 
 
@@ -123,6 +123,28 @@ class Maker:
 
 TOM = {41: -7, 43: -5, 45: -3, 47: -1, 48: 1, 50: 3}
 EXCL = {42: 1, 44: 1, 46: 1, 71: 2, 72: 2, 73: 3, 74: 3, 78: 4, 79: 4, 80: 5, 81: 5, 86: 6, 87: 6}
+# keys that belong together, and how one sample makes them all when no drum set has them as separate sounds:
+# {key: (semitones, cut short)}
+GROUPS = [{60: (0, 0), 61: (-5, 0)}, {63: (0, 0), 62: (0, 1), 64: (-4, 0)}, {65: (0, 0), 66: (-4, 0)}, {67: (0, 0), 68: (-4, 0)},
+          {72: (0, 0), 71: (0, 1)}, {74: (0, 0), 73: (0, 1)}, {76: (0, 0), 77: (-4, 0)}, {79: (0, 0), 78: (3, 1)}, {81: (0, 0), 80: (0, 1)},
+          {87: (0, 0), 86: (0, 1)}]
+# roles that a drum set may well fill with each other's sound
+NEAR = [{'hat_closed', 'hat_pedal'}, {'hat_open', 'crash', 'splash', 'china', 'ride', 'ride_bell'}, {'tom', 'surdo', 'kick'}, {'snare', 'rim', 'clap'}, {'sticks', 'click', 'rim', 'claves', 'woodblock'}, {'fx', 'scratch'}]
+OWN_STYLE = {24: ('electronic', 'tr808'), 25: ('tr808',)}                # the other kits are played on acoustic drums
+STYLE_ROLES = {'kick', 'snare', 'hat_closed', 'hat_open', 'hat_pedal', 'tom', 'clap', 'rim', 'cowbell', 'conga', 'claves'}
+SIB = [{0, 1, 2, 3}, {4, 5}, {11, 12, 13}, {16, 17, 18}, {19, 20}, {24, 25, 26, 27, 28}, {29, 30}, {32, 33, 34, 35}, {36, 37}, {38, 39}, {40, 41, 110}, {42, 43}, {44, 48, 49},
+       {50, 51}, {52, 53, 54}, {61, 62, 63}, {64, 65}, {66, 67}, {72, 73}, {74, 75, 76, 77, 78, 79}, {80, 81, 82, 83, 84, 85, 86, 87}, set(range(88, 96)), set(range(96, 104))]
+
+
+def disagree(c, p):
+    """0-1: how sure the timbre network, or a person who has used the very sample, is that it is another instrument"""
+    near = next((g for g in SIB if p in g), {p}); q = c['post']; o = int(np.argmax(q)); h = c['human']; w = 0.0
+    if q[p] < 0.2 and o != p: w = float(q[o]) * (1 - q[p] / 0.2) * (0.35 if o in near else 1.0)
+    if h.max() >= 0.5 and h[p] < 0.1: w = max(w, float(h.max()) * (0.35 if int(np.argmax(h)) in near else 1.0))
+    elif h[p] >= 0.5: w = 0.0
+    return w
+
+
 CORE = {'kick': 3, 'snare': 3, 'hat_closed': 3, 'hat_open': 2, 'hat_pedal': 1, 'tom': 2, 'crash': 2, 'ride': 1.5, 'rim': 0.5,
         'clap': 0.5, 'ride_bell': 0.3, 'splash': 0.3, 'china': 0.3, 'tambourine': 0.3, 'cowbell': 0.3}
 
@@ -186,8 +208,10 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
     RP = json.load(open(rp_p)) if os.path.exists(rp_p) else {}         # how GM / DS GM fonts play (playprofile.py)
     import playfix, casting, ear
     cast_dir = os.path.join(os.path.dirname(os.path.abspath(loud_p)), 'cast')       # casting.py: what the listener heard
-    EAR = casting.scores(cast_dir); RATE = casting.ratings(cast_dir); kp_ = os.path.join(cast_dir, 'kits.json')
+    EAR = casting.scores(cast_dir); RATE = casting.ratings(cast_dir); RIVALS = casting.rivals(cast_dir); MUSIC = {k: v for f in sorted(glob.glob(os.path.join(cast_dir, 'music_*.json'))) for k, v in json.load(open(f)).items()}; kp_ = os.path.join(cast_dir, 'kits.json')
     KITS_ = json.load(open(kp_))['kits'] if os.path.exists(kp_) else []
+    jl = lambda n: json.load(open(os.path.join(cast_dir, n))) if os.path.exists(os.path.join(cast_dir, n)) else {}
+    VERD = jl('drumear.json'); SOLO = jl('solo.json')                  # is it a drum, and which (drumear.py); one player or a section (casting.py)
     print(len(EAR), 'auditions,', len(KITS_), 'whole drum sets', flush=True)
     games = []
     for e in SL:
@@ -222,7 +246,12 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         if EAR and not (variation and p >= 112):                       # the listener decides, a real recording helps
             if e is None: return -3.0
             rec, cyc = recording(c['r'], ear.centre(p)); rt = RATE.get((p, games[c['g']]['slug'], int(c['id'])))
-            return (0.35 * float(np.clip(-0.6 if rt is None else rt, -1.5, 1.5)) * bool(RATE) + 1.2 * e['score'] + 0.45 * rec + 0.15 * c['q'] + 0.15 * c['post'][p] + 0.25 * c['human'][p] + 0.08 * fit
+            if p in casting.SOLO and SOLO:                             # a section does not make a solo instrument
+                bt = SOLO['beat'].get(f"{p}|{games[c['g']]['slug']}|{int(c['id'])}"); lim = max(0.05, SOLO['ref'][str(p)][2])
+                e = dict(e, score=e['score'] - (0.4 if bt is None else 1.0 * z(bt, lim, lim + 0.1)))
+            sure = 1 - (1 - c['post'][p]) * (1 - 0.7 * z(c['human'][p], 0.5, 1.0))  # a person's label counts like the classifier's word, and most where both agree
+            tried = 0.0 if variation else float(np.clip(MUSIC.get(f"{p}|{games[c['g']]['slug']}|{int(c['id'])}", 0.0), -0.25, 0.25))   # as the lead of songs (tryout.py)
+            return (tried + RIVALS.get((p, games[c['g']]['slug'], int(c['id'])), 0.0) + 0.3 * min(1.0, sure / 0.3) + 0.25 * sure - 1.0 * disagree(c, p) - 0.4 * z(e.get('rank', 0), 6, 16) + 0.35 * float(np.clip(-0.6 if rt is None else rt, -1.5, 1.5)) * bool(RATE) + 1.2 * e['score'] + 0.45 * rec + 0.15 * c['q'] + 0.15 * c['post'][p] + 0.08 * fit
                     + (0.05 if c['in_track'] else 0) - (0.1 if fam in SUSTAINED and not c['looped'] else 0))
         s = 1.0 * c['post'][p] + 0.35 * c['q'] + 0.25 * fit
         if c['in_track']: s += 0.1
@@ -234,6 +263,15 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
 
     # ---- bank 0: Hungarian with a per-game cap (iterated)
     S0 = np.array([[score(c, p) for c in cand] for p in range(128)])
+    if EAR:                                                            # the best different sounds of every program: casting.py rate hears the ones not rated yet
+        fin = []
+        for p in range(120):
+            seen = set()
+            for j in np.argsort(-S0[p] - [0.21 * ((p, games[c['g']]['slug'], int(c['id'])) not in RATE) for c in cand], kind='stable')[:60]:
+                if len(seen) >= 6 or S0[p, j] < 0: break
+                k = casting.distinct(cand[j]['r'])
+                if k not in seen: seen.add(k); fin.append((p, games[cand[j]['g']]['slug'], int(cand[j]['id'])))
+        json.dump(fin, open(os.path.splitext(out_p)[0] + '_finalists.json', 'w'))
     banned = np.zeros_like(S0, bool); assign = {}
     for it in range(12):
         S = np.where(banned, -9, S0)
@@ -249,38 +287,187 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         assign = {int(p): int(j) for p, j in zip(ri, ci)}
         if not over: break
     used = set(assign.values()); per_game = collections.Counter(cand[j]['g'] for j in used)
+    import chips
+    mk0 = Maker(Sources(sets_dir), inst_dir); PIN = chips.pinned(games, cand, lambda c, n: mk0.make(games[c['g']]['slug'], c['r'], n), cast_dir)
+    print('plain waves:', {k: (games[cand[j]['g']]['entry']['game'], cand[j]['r']['bank'], cand[j]['r']['prg']) for k, j in PIN.items()}, flush=True)
     # ---- GS / XG variation tones: the slots most GS/XG reference sets have
     nfont = sum(1 for f in Cl.fonts if f['gsxg'] and f['gm_order'])
     vslots = sorted({(b, p) for (b, p, n), (v, cnt) in Cl.centroids.items() if b not in (0, 128) and n == 1 and cnt >= 0.3 * nfont})
-    vnames = variation_names(Cl, vslots)
+    vslots = [v for v in vslots if v not in PIN]; vnames = variation_names(Cl, vslots + list(PIN))
     rows = []; cols = [k for k in range(len(cand)) if k not in used]
     SV = np.full((len(vslots), len(cols)), -9.0)
+    sig = [casting.distinct(c['r']) for c in cand]
     for a, (b, p) in enumerate(vslots):
         for k, j in enumerate(cols):
             c = cand[j]
+            if p in assign and sig[j] == sig[assign[p]]: continue      # the main sound once more is no variation
             if c['post'][p] < 0.02 and gm.family(int(np.argmax(c['post']))) != gm.family(p): continue
             if EAR and p < 112 and (p, games[c['g']]['slug'], int(c['id'])) not in EAR: continue
             d = Cl.gs_distance(c['feats'], b, p)
             SV[a, k] = score(c, p, True) - (0.02 * d if d is not None else 0.2)
     vassign = {}
     if len(vslots) and len(cols):
-        ri, ci = linear_sum_assignment(-SV)
-        for a, k in zip(ri, ci):
-            j = cols[k]
-            if SV[a, k] > (1.0 if EAR and vslots[a][1] < 112 else 0.45) and per_game[cand[j]['g']] < CAP_ALL:
-                vassign[vslots[a]] = j; per_game[cand[j]['g']] += 1
+        base_g = collections.Counter(per_game); low = [1.0 if EAR and p < 112 else 0.45 for _, p in vslots]; of = np.array([cand[j]['g'] for j in cols])
+        for _ in range(12):                                            # a game that has given its share makes room for the next best
+            ri, ci = linear_sum_assignment(-SV); got = collections.defaultdict(list); full = False
+            for a, k in zip(ri, ci):
+                if SV[a, k] > low[a]: got[int(of[k])].append((SV[a, k], a, k))
+            for g, L_ in got.items():
+                for _, a, k in sorted(L_, reverse=True)[max(0, CAP_ALL - base_g[g]):]: SV[a, of == g] = -9.0; full = True
+            if not full: break
+        for g, L_ in got.items():
+            for _, a, k in L_: vassign[vslots[a]] = cols[k]; per_game[g] += 1
+    for (b, p), j in sorted(vassign.items(), key=lambda t: -S0[t[0][1], t[1]]):           # the better of the two is the main one
+        if p in assign and S0[p, j] > S0[p, assign[p]] + 0.02: print('main', gm.GM[p], 'from bank', b, 'by', round(float(S0[p, j] - S0[p, assign[p]]), 2)); vassign[(b, p)], assign[p] = assign[p], j
+    vassign.update(PIN); vnames.update({(1, 80): 'Square', (8, 80): 'Sine Wave'})
     # ---- drum kits
     dc = drum_candidates(games, HU); direct = set()
     kits = {}; anchor = {}; by_set = collections.defaultdict(list); slug_g = {G['slug']: gi for gi, G in enumerate(games)}
     for i, c in enumerate(dc): by_set[(c['g'], c['id'])].append(i)
+    anch_keys = set(); mod = {}
+    if VERD:                                                           # what drumear.py makes of every sound, by sound
+        import drumear
+        snd = {}
+        for c in dc:
+            v = VERD.get(f"{games[c['g']]['slug']}|{c['id']}|{c['key']}")
+            if v: snd.setdefault(drumear._sound(c), {}).update(v)
+        for c in dc: c['heard'] = snd.get(drumear._sound(c))
+
+    def fits(c, key, K=None, near=False):
+        """how well the judge finds drum candidate c in its place on GM key `key` (0 = not at all); near: a kindred role will do"""
+        v = c.get('heard'); role = gm.ROLE[key]
+        if not v: return 0.0
+        mel, r_, st = v.get(str(key)) or v.get(role) or next(iter(v.values())); p_ = r_.get(role, 0.0)
+        if near: p_ = max(p_, 0.6 * sum(x for n, x in r_.items() if any(n in g and role in g for g in NEAR)))
+        if mel > 0.35 or p_ < (0.2 if near else 0.35): return 0.0
+        if str(key) not in v: p_ *= 0.8                                # heard, but not on this very key
+        if K is not None and role in STYLE_ROLES:                      # machine drums in the machine kits only
+            own = sum(st.get(n, 0.0) for n in OWN_STYLE.get(K, ('acoustic',)))
+            if own < 0.35 and role in ('kick', 'snare', 'clap'): return 0.0
+            p_ = p_ * (0.5 + 0.5 * own)
+        return p_ * (1 - mel)
+
+    def worth(c, key, K, near=False):
+        """the judge's opinion, a person's label, the key the game itself keeps it on, sample quality"""
+        f = fits(c, key, K, near); h = (HU.get(games[c['g']]['slug'], {}).get(str(c['id']), {}) or {}).get('drum', {}).get(str(c['key'])) or {}
+        return f and f + 0.3 * h.get(gm.ROLE[key], 0) / max(1, sum(h.values())) + (0.3 if c['key'] == key else 0) + 0.25 * c['q']
+
+    mkd = Maker(Sources(sets_dir), inst_dir); shapes = {}
+    LATE = {'bell_tree', 'shaker', 'jingle', 'scratch', 'fx', 'guiro', 'cuica', 'whistle'}                 # may well swell
+    def shape(c, key):
+        """0 for a hit that starts at once and rings about as long as on GM kits, down to -1 for one that cannot be that drum"""
+        role = gm.ROLE[key]; k_ = (drumear._sound(c), role)
+        if k_ not in shapes:
+            try: zs = mkd.drum_zones(games[c['g']]['slug'], c['r'], c['key'], key, None, True)
+            except Exception: zs = []
+            if not zs: shapes[k_] = None
+            else:
+                zn = zs[0]; x = zn.sample.pcm.astype(float); h = max(1, int(zn.sample.rate * 0.004)); n = max(1, len(x) // h); e = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) if len(x) >= h else np.array([np.abs(x).max()])
+                sp_ = 0.004 / playfix._ratio(zn, key); sec = lambda g_: 2 ** (zn.gens.get(g_, -12000) / 1200); on = int(np.argmax(e > 0.35 * e.max())); end = int(np.nonzero(e > 0.1 * e.max())[0][-1]) + 1
+                L_ = (end - on) * sp_
+                if zn.sample.loop and zn.gens.get('sampleModes', 1) in (1, 3): L_ = max(L_, 9.0)
+                if zn.gens.get('sustainVolEnv', 0) >= 400: L_ = min(L_, sec('attackVolEnv') + sec('decayVolEnv') * 0.2)
+                shapes[k_] = (sec('attackVolEnv'), on * sp_, L_)
+        v = shapes[k_]
+        if v is None or v[0] > 0.08: return -1.0
+        rl = (RP.get('drums', {}).get(str(key)) or {}).get('length'); p_ = 0.0
+        if rl: p_ = -0.4 * z(abs(math.log2(max(v[2], 0.005) / rl)), 1.0, 2.6)
+        return p_ - (0.25 * z(v[1], 0.015, 0.06) if role not in LATE else 0)
+
+    def finalists(n=10):
+        """[(slug, drum set, key, GM key)] of the best different sounds of every GM drum key: drumear.py hears them again, on that key"""
+        out = set()
+        for key, role in gm.ROLE.items():
+            for K in ((0, 24, 25) if role in STYLE_ROLES else (None,)):
+                for near in ((False, True) if role in ('sticks', 'click') else (False,)):
+                    seen = {}
+                    for v, i in sorted(((worth(c, key, K, near), i) for i, c in enumerate(dc) if fits(c, key, K, near)), reverse=True):
+                        if len(seen) >= 3 * n: break
+                        w_ = shape(dc[i], key)
+                        if w_ > -0.35: seen.setdefault((dc[i]['g'], shapes[(drumear._sound(dc[i]), role)]), (v + w_, i))
+                    out |= {(games[dc[i]['g']]['slug'], int(dc[i]['id']), dc[i]['key'], key) for _, i in sorted(seen.values(), reverse=True)[:n]}
+        return sorted(out)
+
+    def judged_kits():
+        """every key of every kit is a sound that the judge has heard as that drum. The kit's own drum set comes first; the
+        percussion no drum set has right is shared by all kits, as on a GS module"""
+        shared = {}
+        def best_one(key, K, not_like=(), near=False):
+            L = [(worth(c, key, K, near) + (0.25 if K is not None and c['g'] == slug_g[anchor[K]['slug']] else 0), i) for i, c in enumerate(dc) if fits(c, key, K, near) and drumear._sound(c) not in not_like]
+            top = None
+            for v, i in sorted(L, reverse=True):                       # the shape can only take away: stop when no other can win
+                if top and v <= top[0]: break
+                w_ = shape(dc[i], key)
+                if w_ > (-0.2 if near else -0.9) and (top is None or v + w_ > top[0]): top = (v + w_, i)
+            if gm.ROLE[key] in ('sticks', 'click') and not near and (top is None or shape(dc[top[1]], key) < -0.2):
+                return best_one(key, K, not_like, True)                # few games have them: a short rim, claves or wood block hit
+            return top and top[1]
+        def best_group(gr, K):
+            """[(key, candidate, semitones, cut)]: a drum set that has the keys as sounds of their own, else one sample for all"""
+            S_ = []
+            for (g, iid), ii in by_set.items():
+                ks = {dc[i]['key']: i for i in ii}
+                if all(k in ks and fits(dc[ks[k]], k, K) for k in gr) and len({drumear._sound(dc[ks[k]]) for k in gr}) == len(gr):
+                    sh_ = [shape(dc[ks[k]], k) for k in gr]
+                    if min(sh_) > -0.9: S_.append((float(np.mean([worth(dc[ks[k]], k, K) + w_ for k, w_ in zip(gr, sh_)])) + 0.15, [(k, ks[k], 0, 0) for k in gr]))
+            lead = next(iter(gr)); i = best_one(lead, None if K is None else K)
+            if i is not None: S_.append((worth(dc[i], lead, K) + shape(dc[i], lead), [(k, i, *gr[k]) for k in gr]))
+            return max(S_, key=lambda t: t[0])[1] if S_ else []
+        for gr in GROUPS:
+            for k, i, sh, cut in best_group(gr, 0 if gm.ROLE[next(iter(gr))] in STYLE_ROLES else None): shared[k] = (i, sh, cut)
+        single = [k for k in sorted(gm.ROLE) if not any(k in g for g in GROUPS)]
+        def share(k):
+            if k not in shared:
+                n_ = [drumear._sound(dc[shared[o][0]]) for o in shared if gm.ROLE[o] == gm.ROLE[k]]
+                j = best_one(k, 0, n_) if gm.ROLE[k] in STYLE_ROLES else None
+                if j is None: j = best_one(k, None, n_)
+                if j is not None: shared[k] = (j, 0, 0)
+            return k in shared
+        for k in sorted((k for k in single if gm.ROLE[k] == 'shaker'), key=lambda k: -max([worth(c, k, None) for c in dc if c['key'] == k] or [0])): share(k)
+        for K in KS:
+            own = dict(kits[K]); kits[K] = {}; like = {}
+            for k in single:
+                role = gm.ROLE[k]; i = own.get(k); core = role in ('kick', 'snare', 'tom', 'hat_closed', 'hat_open', 'hat_pedal', 'crash', 'ride')
+                ii = {dc[x]['key']: x for x in by_set[(slug_g[anchor[K]['slug']], anchor[K]['id'])]}
+                if core and k in ii and role != 'tom' and (i is None or dc[i]['key'] != k and not fits(dc[i], k, K)) and fits(dc[ii[k]], k, K, near=True): i = ii[k]
+                if k == 40 and i is not None and 38 in kits[K] and drumear._sound(dc[i]) == drumear._sound(dc[kits[K][38]]) and best_one(40, K, [drumear._sound(dc[i])]) is not None: i = None      # a second snare of its own
+                if i is not None and shape(dc[i], k) < -0.9: i = None
+                if i is not None and (fits(dc[i], k, K, near=core) if not core or dc[i]['key'] == k or role in ('tom', 'hat_pedal') else fits(dc[i], k, K) >= 0.45): kits[K][k] = i; continue
+                anch_keys.discard((K, k))
+                if not core and role not in ('splash', 'china', 'ride_bell', 'fx', 'scratch') and not (K in OWN_STYLE and role in STYLE_ROLES):
+                    if share(k): kits[K][k] = shared[k][0]; continue
+                if role == 'tom':                                      # one sample for every tom the set lacks, tuned in steps
+                    if 'tom' not in like: like['tom'] = best_one(45, K)
+                    if like['tom'] is not None: kits[K][k] = like['tom']; [direct.discard((dc[like['tom']]['g'], dc[like['tom']]['id'], dc[like['tom']]['key'], k))]
+                    continue
+                j = best_one(k, K, [drumear._sound(dc[kits[K][o]]) for o in kits[K] if gm.ROLE[o] == role and role != 'tom'])
+                if j is None and share(k): j = shared[k][0]
+                if j is not None: kits[K][k] = j
+                elif i is not None and drumear.spread(dc[i]['r']).get(drumear._sound(dc[i])[2], 1) < drumear.SPREAD: kits[K][k] = i; odd.append((K, k))
+            for gr in GROUPS:
+                if all(k in own and fits(dc[own[k]], k, K) and shape(dc[own[k]], k) > -0.3 for k in gr):
+                    for k in gr: kits[K][k] = own[k]
+                    continue
+                for k in gr: anch_keys.discard((K, k))
+                G_ = best_group(gr, K) if K in OWN_STYLE and gm.ROLE[next(iter(gr))] in STYLE_ROLES else []
+                for k, i, sh, cut in G_ or [(k, *shared[k]) for k in gr if k in shared]:
+                    kits[K][k] = i
+                    if sh or cut: mod[(K, k)] = (sh, cut)
+        return shared
+
     if KITS_:                                                          # the drum set each kit is built around, one game each
         KS = [0, 16, 24, 25, 32, 8, 40, 48]; free_ = {r['game'] for r in KITS_}
+        def amiss(r, K):
+            """what a drum set's main drums cost it: a missing one is filled in and a wrong one replaced, so not much"""
+            if not VERD: return 0.0
+            i_ = {dc[i]['key']: i for i in by_set[(slug_g[r['slug']], r['id'])]}; m = [i_.get(r['keys'].get(str(k))) for k in (36, 38, 42, 45, 46, 48, 49, 51)]
+            return sum(0.001 if i is None else 0.004 * (not fits(dc[i], k, K, near=True)) for i, k in zip(m, (36, 38, 42, 45, 46, 48, 49, 51)))
         for K in KS:
             best = max((r for r in KITS_ if r['game'] in free_ and r['slug'] in slug_g),
-                       key=lambda r: r['sim'][str(K)] + 0.004 * min(r['cov'], 20) + 0.01 * z(r['rate'], 11000, 32000))
+                       key=lambda r: r['sim'][str(K)] + 0.004 * min(r['cov'], 20) + 0.01 * z(r['rate'], 11000, 32000) - amiss(r, K))
             anchor[K] = best; free_.discard(best['game'])
         print('kits around:', {K: (r['game'], r['cov'], r['sim'][str(K)]) for K, r in anchor.items()}, flush=True)
-    anch_keys = set()
+    odd = []
     for K in (0, 8, 16, 24, 25, 32, 40, 48):
         taken = set(); kits[K] = {}; inkit = set()
         if K in anchor:
@@ -289,6 +476,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
                 if dk not in idx: continue
                 k = int(k); kits[K][k] = idx[dk]; anch_keys.add((K, k)); taken.add((g, r['id'], dk))
                 if k in r['direct']: direct.add((g, r['id'], dk, k))
+        if VERD: continue
         for key in sorted(gm.ROLE):
             if key in kits[K]: continue
             role = gm.ROLE[key]
@@ -300,6 +488,11 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
                 if (c['g'], c['id'], c['key']) in taken and role != 'tom': s -= 0.4
                 if best is None or s > best[0]: best = (s, i)
             if best: kits[K][key] = best[1]; inkit.add(dc[best[1]]['g']); taken.add((dc[best[1]]['g'], dc[best[1]]['id'], dc[best[1]]['key']))
+    if VERD and KITS_:
+        json.dump(finalists(), open(os.path.splitext(out_p)[0] + '_drumfinalists.json', 'w'))
+        before = {K: dict(v) for K, v in kits.items()}; judged_kits(); anch_keys |= {(K, k) for K in kits for k in kits[K]}      # judged by ear: only levelled below
+        print('drum keys of the kits\' own sets kept:', {K: sum(kits[K].get(k) == i for k, i in v.items()) for K, v in before.items()}, 'of', {K: len(v) for K, v in before.items()},
+              '| nothing fits:', [(K, k, gm.DRUMS[k]) for K in kits for k in sorted(gm.ROLE) if k not in kits[K]], '| kept though the judge doubts it:', odd, flush=True)
     # ---- write
     src = Sources(sets_dir); presets = []; prov = []
     mk = Maker(src, inst_dir); alt_of = mk.alt_of
@@ -319,9 +512,16 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         presets.append(sf2.Preset(nm, b, p, [(ins, 0, 127, {})]))
         prov.append(dict(bank=b, program=p, name=vnames.get((b, p)), game=games[c['g']]['entry']['game'],
                          sdat_bank=c['r']['bank'], ds_program=c['r']['prg'], posterior=round(float(c['post'][p]), 3)))
-    def drum_zones(c, key):
-        """the zones of drum candidate c placed on GM key `key` (same sound as in the game)"""
-        return mk.drum_zones(games[c['g']]['slug'], c['r'], c['key'], key, RP, direct=(c['g'], c['id'], c['key'], key) in direct)
+    def drum_zones(c, key, md=None):
+        """the zones of drum candidate c placed on GM key `key` (same sound as in the game). md: (semitones, cut short), for a key
+        made from the sample of the key next to it"""
+        zs = mk.drum_zones(games[c['g']]['slug'], c['r'], c['key'], key, RP, direct=(c['g'], c['id'], c['key'], key) in direct)
+        for zn in zs if md else ():
+            if md[0]: zn.gens['coarseTune'] = zn.gens.get('coarseTune', 0) + md[0]
+            if md[1]:
+                t = min(0.25, max(0.07, 1.5 * ((RP.get('drums', {}).get(str(key)) or {}).get('length') or 0.1))) * 3.2
+                zn.gens.update(decayVolEnv=sf2.timecents(t), sustainVolEnv=1440, holdVolEnv=sf2.timecents(0.001), releaseVolEnv=sf2.timecents(t))
+        return zs
 
     def drum_prov(K, key, c, **extra):
         G = games[c['g']]; r = c['r']
@@ -331,9 +531,9 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
     for K, mp in kits.items():
         zones = []
         for key, i in sorted(mp.items()):
-            zs = drum_zones(dc[i], key)
+            zs = drum_zones(dc[i], key, mod.get((K, key)))
             if not zs: continue
-            zones += zs; prov.append(drum_prov(K, key, dc[i]))
+            zones += zs; prov.append(drum_prov(K, key, dc[i], **({'semitones': mod[(K, key)][0], 'cut_short': bool(mod[(K, key)][1])} if (K, key) in mod else {})))
         if zones:
             ins = sf2.Instrument(short(gm.KITS[K] + ' Kit'), zones); gain_zone(ins, loud.get('drum'))
             presets.append(sf2.Preset(short(gm.KITS[K]), 128, K, [(ins, 0, 127, {})]))
@@ -380,7 +580,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         bad = {k: mel_bad(k[1], m) for k, m in M.items()}; bad = {k: v for k, v in bad.items() if v}
         used = set(assign.values()) | set(vassign.values()); swapped = []; dropped = []; kept = []
         for (b, pg), why in sorted(bad.items()):
-            if b == 0: continue
+            if b == 0 or (b, pg) in PIN: continue
             presets[:] = [x for x in presets if not (x.bank == b and x.program == pg)]
             prov[:] = [d for d in prov if not (d['bank'] == b and d['program'] == pg)]; dropped.append((b, pg, why))
         pending = sorted(p_ for (b, p_) in bad if b == 0); tried = {pg: [] for pg in pending}; seen = {pg: set() for pg in pending}
@@ -471,7 +671,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         tsrc = {}
         for (K, key) in sorted(need):
             role = gm.ROLE[key]; cur = kits[K].get(key)
-            pool = sorted((i for i, c in enumerate(dc) if c['role'].get(role, 0.0) >= 0.2 and i != cur),
+            pool = sorted((i for i, c in enumerate(dc) if c['role'].get(role, 0.0) >= 0.2 and i != cur and (not VERD or fits(c, key, K))),
                           key=lambda i: -drum_score(dc[i], K, role))[:5]
             for n, i in enumerate(pool):
                 zs = drum_zones(dc[i], key)
@@ -513,7 +713,7 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         for K, key, nm, why in list(dkept):
             i0 = kits[0].get(key)
             if K == 0 or i0 is None or key not in ok0: continue
-            zs = drum_zones(dc[i0], key)
+            zs = drum_zones(dc[i0], key, mod.get((0, key)))
             if not zs: continue
             ins = kp[K].layers[0][0]; ins.zones = [zn for zn in ins.zones if zn.keylo != key] + zs; kits[K][key] = i0
             prov[:] = [x for x in prov if not (x['bank'] == 128 and x['program'] == K and x.get('key') == key)]
@@ -531,20 +731,28 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
             _, adj = drum_bad(K, key, d)
             if adj: adjust[(K, key)] = adj
         memo = {}
-        for (K, key), adj in sorted(adjust.items()):
-            ins = kp[K].layers[0][0]
-            for zn in ins.zones:
-                if zn.keylo != key: continue
-                if adj.get('atten'): scale_zone(zn, adj['atten'], memo)
-                if adj.get('shorten'):
-                    t = adj['shorten'] * 3.2                          # the volume envelope falls 96 dB over its decay
-                    zn.gens['decayVolEnv'] = sf2.timecents(t); zn.gens['sustainVolEnv'] = 1440
-                    zn.gens['holdVolEnv'] = sf2.timecents(0.001)
-                    zn.gens['releaseVolEnv'] = min(zn.gens.get('releaseVolEnv', sf2.timecents(t)), sf2.timecents(t))
-            for x in prov:
-                if x['bank'] == 128 and x['program'] == K and x.get('key') == key:
-                    if adj.get('atten'): x['attenuated_db'] = adj['atten']
-                    if adj.get('shorten'): x['shortened_to_s'] = adj['shorten']
+        def cut(which):
+            for (K, key), adj in sorted(adjust.items()):
+                adj = {k_: v_ for k_, v_ in adj.items() if k_ == which}
+                if not adj: continue
+                ins = kp[K].layers[0][0]
+                for zn in ins.zones:
+                    if zn.keylo != key: continue
+                    if adj.get('atten'): scale_zone(zn, adj['atten'], memo)
+                    if adj.get('shorten'):
+                        t = adj['shorten'] * 3.2                          # the volume envelope falls 96 dB over its decay
+                        zn.gens['decayVolEnv'] = sf2.timecents(t); zn.gens['sustainVolEnv'] = 1440
+                        zn.gens['holdVolEnv'] = sf2.timecents(0.001)
+                        zn.gens['releaseVolEnv'] = min(zn.gens.get('releaseVolEnv', sf2.timecents(t)), sf2.timecents(t))
+                for x in prov:
+                    if x['bank'] == 128 and x['program'] == K and x.get('key') == key:
+                        if adj.get('atten'): x['attenuated_db'] = adj['atten']
+                        if adj.get('shorten'): x['shortened_to_s'] = adj['shorten']
+        cut('shorten'); DR = kit_render(list(kp.values())); base = balance(DR)      # a shorter hit is a softer one: level what is left
+        for (K, key), d in DR.items():
+            adj = drum_bad(K, key, d)[1]; adjust.setdefault((K, key), {}).pop('atten', None)
+            if adj.get('atten'): adjust[(K, key)]['atten'] = adj['atten']
+        cut('atten'); adjust = {k_: v_ for k_, v_ in adjust.items() if v_}
         # once levelled: a variation kit key that is still far too quiet or too short takes the Standard kit's, as levelled
         # (not in the Brush and Orchestra kits, whose brushes and concert drums are meant to sound unlike it)
         DR = kit_render(list(kp.values())); base = balance(DR)
@@ -574,6 +782,10 @@ def main(sl_p, inst_dir, cls_dir, model_p, sets_dir, loud_p, out_p, human_p=None
         bt = belltune.fix(presets, w2, sf2, os.path.join(cast_dir, 'bells.npz')); print('bells re-tuned (cents):', bt, flush=True)
         for d in prov:
             if (d['bank'], d['program']) in bt: d['bell_tuned_cents'] = bt[(d['bank'], d['program'])]
+        import parttune
+        pt = parttune.fix(presets, w2, sf2); print('zones re-tuned by their partials (cents):', pt, flush=True)
+        for d in prov:
+            if (d['bank'], d['program']) in pt: d['zones_tuned_cents'] = [list(t) for t in pt[(d['bank'], d['program'])]]
     finally: sh2_.rmtree(w2, ignore_errors=True)
     if RP:
         import playprofile, tempfile as tf_, shutil as sh_
