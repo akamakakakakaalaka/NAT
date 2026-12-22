@@ -223,7 +223,7 @@ Per the requester, these five carry the same music as a game rendered here, so t
 
 **Finding the songs** (`gaxsong.py`): a minigsf holds a pointer to its song, or a header of its own (the 1.99 rips), or only a song number. For the last kind the file is run, and the song is the one whose patterns the pointers in RAM walk through. Plain `.gsf` files with a whole ROM work too.
 
-**Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. Over a sample of 262 songs, two per set, the median correlation of the mel spectrum was 0.979 and of the pitch classes 0.995 (before the legato and echo fixes reached every set).
+**Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. The first 14 seconds of 2,025 songs from 135 sets: median correlation of the mel spectrum 0.979 and of the pitch classes 0.996; 98 songs are below 0.9 on the first. Most of those are short jingles, songs whose rip restarts or changes volume partway, and songs where the engine's low mixing rate adds brightness that a clean player does not.
 
 ## Notes on single games
 
