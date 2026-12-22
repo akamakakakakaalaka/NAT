@@ -200,6 +200,30 @@ Per the requester, these five carry the same music as a game rendered here, so t
 * Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (Japan): Crash Bandicoot Purple - Ripto's Rampage
 * Spyro Advance - Wakuwaku Tomodachi Daisakusen! (Japan): Spyro Orange - The Cortex Conspiracy
 
+## GAX to XM: `gax2xm.py`
+
+`gax2xm.py <GSF set folder> <out folder>` writes every song of a set as a FastTracker II module. It reads the song data itself, not a recording, and covers GAX 1.99, 2.x and 3.x. The struct layouts come from byvar's BinarySerializer.Audio.GBA (MIT), the library behind GaXM; what each effect does was then checked against the engine's own channel records, frame by frame (`gaxsim.py`).
+
+**What stays as the game has it:** order of positions, rows, channels, restart position, and for every instrument that holds one sample at one pitch and volume the 8-bit sample, its loop and its volume envelope.
+
+**What is folded into samples:** an instrument whose own macro switches samples, moves pitch, changes volume or walks its loop window through the sample (Iridion II does this a lot) has no XM counterpart. It is played tick by tick at the song's mixing rate into a 16-bit sample, one per note it is used on.
+
+**How the engine behaves**, where it differs from FastTracker II:
+
+* One tick is one GBA frame (59.7275 Hz). XM tempo 149 gives 59.6, so modules run 0.2 % slow. The default speed is 6.
+* Pitch slides count in 1/32 semitone, volume slides in 1/255, and both also run on the first tick of a row.
+* A sample at pitch p (1/32 semitone) is read at 440 * 2^((p/32 - 1)/12) samples a second.
+* A note without an instrument number is legato: only the pitch jumps, sample position and envelope go on. In the XM it is a tone portamento at full speed, one tick late.
+* Volume set by `C` lasts until the next note with an instrument.
+* A note-off cuts the sound at once when the envelope has no sustain point.
+* `D` ends a pattern, and the bytes after it are leftovers, not music.
+* GAX 1.99 and 2.x songs can have an echo in the mixer: the first n channels, a delay in ms and a strength in sixteenths. The XM gets extra channels that repeat those notes later and quieter.
+* The first GAX 3 builds (Tony Hawk's Pro Skater 4, Powerpuff Girls: Him and Seek) still use GAX 2's instrument records.
+
+**Finding the songs** (`gaxsong.py`): a minigsf holds a pointer to its song, or a header of its own (the 1.99 rips), or only a song number. For the last kind the file is run, and the song is the one whose patterns the pointers in RAM walk through. Plain `.gsf` files with a whole ROM work too.
+
+**Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. Over a sample of 262 songs, two per set, the median correlation of the mel spectrum was 0.979 and of the pitch classes 0.995 (before the legato and echo fixes reached every set).
+
 ## Notes on single games
 
 * Mortal Kombat Advance (GAX 2.01b): its work area is IWRAM from 0x03000000, where the RAM snapshot also caught engine state; that state is now left out (see above). `gaxrip.py` still test-renders the first song and rebuilds without the start-up image if it is silent, as a last resort. The songs are named only "03", "04" and so on inside the ROM.
@@ -207,5 +231,6 @@ Per the requester, these five carry the same music as a game rendered here, so t
 ## Files
 
 * `gaxrip.py`: the ripper (above).
+* `gax2xm.py`: songs to FastTracker II modules (above); `gaxsong.py` reads the song data, `gaxsim.py` models the player, `xmcheck.py` compares a module with the engine.
 * `gax_render.py`: renders GSF sets to tagged FLAC, flags near-silent tracks and packs zips under 100 MB.
 
