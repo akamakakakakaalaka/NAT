@@ -3,8 +3,8 @@
 
 usage: gax2xm.py <GSF set folder> <out folder>
 
-Song structure is kept: one XM pattern per order position, the same rows and channels, the same restart position, plus
-one extra channel that holds the speed changes. What an XM cannot express is folded into samples: an instrument whose
+Song structure is kept: one XM pattern per order position, the same rows and channels, the same restart position.
+Channels without a single note are left out. What an XM cannot express is folded into samples: an instrument whose
 macro switches samples, moves pitch or changes volume is played tick by tick at the song's own mixing rate into a new
 16-bit sample, one per note it is used on. All other instruments keep the game's 8-bit samples and loops untouched.
 """
@@ -141,6 +141,7 @@ class Instruments:
         ins = I.s['inst'][u]; env = ins['env']; pts = env['pts'] if env else [(0, 0, 255)]
         peak = max(p[2] for p in pts) or 1
         e = [(p[0] - pts[0][0], int(round(64 * p[2] / peak))) for p in pts][:12]
+        for k in range(1, len(e)): e[k] = (max(e[k][0], e[k - 1][0] + 1), e[k][1])    # two points at one time: an XM needs a tick between
         sus, lo = (env['sus'], env['loop']) if env else (255, (255, 255))
         x = dict(gax=u, name='GAX instrument %d%s' % (u, chr(97 + part) if part else ''), env=e if len(e) > 1 else [], peak=peak,
                  sus=sus if sus < len(e) else None, loop=lo if lo[0] < len(e) and lo[1] < len(e) else None,
@@ -343,16 +344,26 @@ def convert(s, title=None):
                 level[ch, p, ri] = 0 if cut else xv
                 if n or i or v or e or a: pats[p][ri][ch] = (n, i, v, e, a)
     if s['echo']: nch += echo(s, od, pats, level)
-    # speed channel
-    cur = s0 = min(31, od[0][0][1]); extra = 1 + (nch + 1) % 2
+    used = [c for c in range(nch) if any(row[c] for rows in pats for row in rows)] or [0]
+    pats = [[[row[c] for c in used] for row in rows] for rows in pats]; nch = len(used)          # channels without a note go
+    # speed changes: into free effect columns, and into a channel of their own only where a row has none
+    cur = s0 = min(31, od[0][0][1]); spare = []
     for p, rows in enumerate(od):
         for ri, (r, sp) in enumerate(rows):
-            x = [None] * extra; f = sp; d = 0
-            if sp > 31:
-                f, d = min(((f, d) for d in range(1, 16) for f in range(1, 32)), key=lambda z: (abs(z[0] * (z[1] + 1) - sp), z[1]))
-            if f != cur or (ri == 0 and p == s['loop']): x[0] = (0, 0, 0, 15, f); cur = f
-            if d: x[-1 if extra > 1 else 0] = (0, 0, 0, 14, 0xE0 | d) if extra > 1 or not x[0] else x[0]
-            pats[p][ri] += x
+            f = sp; d = 0; want = []
+            if sp > 31: f, d = min(((f, d) for d in range(1, 16) for f in range(1, 32)), key=lambda z: (abs(z[0] * (z[1] + 1) - sp), z[1]))
+            if f != cur or (ri == 0 and p == s['loop']): want.append((15, f)); cur = f
+            if d: want.append((14, 0xE0 | d))
+            row = pats[p][ri]
+            for c in sorted(range(nch), key=lambda c: row[c] is not None):
+                if want and not (row[c] and (row[c][3] or row[c][4])): row[c] = (row[c] or (0, 0, 0))[:3] + want.pop(0)
+            if want: spare.append((p, ri, want))
+    extra = max([len(w) for *_, w in spare] + [0]); extra += (nch + extra) % 2                    # FastTracker wants an even number
+    for rows in pats:
+        for row in rows: row += [None] * extra
+    for p, ri, w in spare:
+        for k, x in enumerate(w): pats[p][ri][nch + k] = (0, 0, 0) + x
+    I.nch = nch + extra; I.empty = extra - (extra > 0 and max([len(w) for *_, w in spare] + [0]))
     return write(title or s['name'] or 'GAX song', pats, min(s['loop'], s['npat'] - 1), s0, I, nch + extra), I
 
 
@@ -398,12 +409,15 @@ def clean(x): return re.sub(r'\s+', ' ', re.sub(r'[\\/:*?"<>|\x00-\x1f]', '_', x
 
 
 def main():
-    r = G.load_set(sys.argv[1]); os.makedirs(sys.argv[2], exist_ok=True)
+    """gax2xm.py <GSF set folder> <out folder> [--donors <GSF set folder>...]"""
+    a = sys.argv[1:]; pool = None
+    if '--donors' in a: k = a.index('--donors'); import gaxmend; pool = gaxmend.collect(a[k + 1:]); a = a[:k]
+    r = G.load_set(a[0], pool=pool); os.makedirs(a[1], exist_ok=True)
     for k, s in enumerate(r['songs']):
         if s.get('dup'): continue
         nm = clean(os.path.splitext(os.path.basename(s['file']))[0]) if s.get('file') else clean('%02d %s' % (k + 1, s['name']))
-        data, I = convert(s); open(os.path.join(sys.argv[2], nm + '.xm'), 'wb').write(data)
-        print('%-50s %2d channels %3d patterns %3d instruments %6d KB' % (nm[:50], s['nch'], s['npat'], len(I.xi), len(data) // 1024))
+        data, I = convert(s); open(os.path.join(a[1], nm + '.xm'), 'wb').write(data)
+        print('%-50s %2d channels %3d patterns %3d instruments %6d KB' % (nm[:50], I.nch, s['npat'], len(I.xi), len(data) // 1024))
 
 
 if __name__ == '__main__': main()

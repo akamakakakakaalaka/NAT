@@ -14,7 +14,7 @@ PLAYER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools',
 
 
 class Rom:
-    def __init__(s, b): s.b = b
+    def __init__(s, b, opt=False): s.b = b; s.opt = opt     # opt: an optimised rip, in which unread bytes are 0
     def u8(s, a): return s.b[a - ROM]
     def s8(s, a): return struct.unpack_from('<b', s.b, a - ROM)[0]
     def u16(s, a): return struct.unpack_from('<H', s.b, a - ROM)[0]
@@ -43,11 +43,13 @@ def image(path):
 
 # ---- patterns ------------------------------------------------------------------------------------------------------
 def pattern(R, a, nrows):
-    """[(row, note or None, instrument, effect, parameter)], end address. Note 1 is a note-off."""
+    """[(row, note or None, instrument, effect, parameter)], end address. Note 1 is a note-off.
+    In an optimised rip the rows that were never played are blank: reading stops there."""
     b = R.b; p = a - ROM; out = []
     if b[p]: return out, a + 1                              # 'empty track' flag
     p += 1; row = 0
     while row < nrows:
+        if R.opt and not any(b[p:p + 6]): R.gap = True; break
         f = b[p]; p += 1
         if f == 0x80: row += 1
         elif f == 0xFF: row += max(1, b[p]); p += 1
@@ -58,11 +60,11 @@ def pattern(R, a, nrows):
 
 
 def channel(R, table, seq, npat, nrows):
-    pats = []; end = 0
+    pats = []; end = 0; R.gap = False
     for k in range(npat):
         off, tr = R.u16(table + 4 * k), R.s8(table + 4 * k + 2)
         rows, e = pattern(R, seq + off, nrows); end = max(end, e)
-        pats.append(dict(off=off, tr=tr, rows=rows))
+        pats.append(dict(off=off, tr=tr, rows=rows, gap=R.gap)); R.gap = False
     return pats, end
 
 
@@ -213,13 +215,16 @@ def playing(f, R, songs, frames=240):
     return more[0] if len(more) == 1 else None
 
 
-def load_set(d, probe=True):
+def load_set(d, probe=True, pool=None, mend=True):
     """the songs of a set, each with the file that plays it.
-    A minigsf holds a pointer to its song, or a song header of its own; when it only holds a song number, run it and see."""
+    A minigsf holds a pointer to its song, or a song header of its own; when it only holds a song number, run it and see.
+    Samples of optimised sets are repaired (gaxmend.py), with the help of pool, the samples of other sets."""
+    import gaxmend
     ms = sorted(glob.glob(glob.escape(d) + '/**/*.minigsf', recursive=True)) or sorted(glob.glob(glob.escape(d) + '/**/*.gsf', recursive=True))
     libs = sorted(glob.glob(glob.escape(d) + '/**/*.gsflib', recursive=True), key=os.path.getsize)
     if not ms: return None
-    R = Rom(bytes(image(libs[-1]))) if libs else None; songs = []; lost = []; seen = {}
+    whole = lambda f: (lambda R: setattr(R, 'opt', gaxmend.optimised(R)) or R)(Rom(bytes(image(f))))
+    R = whole(libs[-1]) if libs else None; songs = []; lost = []; seen = {}
     for f in ms:
         x, t = program(f); s = None
         if len(x) >= 16 and R:
@@ -232,12 +237,13 @@ def load_set(d, probe=True):
                 if usable(s): break
                 s = None
             if not s and len(d2) >= 16:
-                M = Rom(bytes(image(f)))
+                M = whole(f)
                 try: s = song(M, ROM + (off & 0x1FFFFFF))
                 except Exception: s = None
                 if s and not usable(s): s = None
         elif not R:                                         # a gsf with a whole ROM in it
-            M = Rom(bytes(image(f))); a = scan(M, True); s = a[0] if len(a) == 1 else playing(f, M, a) if probe else None
+            M = whole(f); a = scan(M, True); s = a[0] if len(a) == 1 else playing(f, M, a) if probe else None
+            if s: s['opt'] = M.opt             # every file blanked on its own
         if s: songs.append((s, f, t))
         else: lost.append((f, t))
     named = bool(songs); every = scan(R, True) if R else []
@@ -249,4 +255,5 @@ def load_set(d, probe=True):
     for s, f, t in sorted(songs, key=lambda x: x[1]):
         s['file'] = f; s['tags'] = t; k = key(s); s['dup'] = seen.get(k); seen.setdefault(k, f); out.append(s)
     extra = [s for s in every if key(s) not in seen]        # in the ROM, played by no file
-    return dict(dir=d, lib=libs[-1] if libs else None, rom=R, songs=out or every, minis=len(ms), named=bool(out), lost=lost, extra=extra)
+    log = gaxmend.mend((out or every) + extra, R, pool) if mend else []
+    return dict(dir=d, mended=log, lib=libs[-1] if libs else None, rom=R, songs=out or every, minis=len(ms), named=bool(out), lost=lost, extra=extra)

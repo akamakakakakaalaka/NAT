@@ -202,7 +202,7 @@ Per the requester, these five carry the same music as a game rendered here, so t
 
 ## GAX to XM: `gax2xm.py`
 
-`gax2xm.py <GSF set folder> <out folder>` writes every song of a set as a FastTracker II module. It reads the song data itself, not a recording, and covers GAX 1.99, 2.x and 3.x. The struct layouts come from byvar's BinarySerializer.Audio.GBA (MIT), the library behind GaXM; what each effect does was then checked against the engine's own channel records, frame by frame (`gaxsim.py`).
+`gax2xm.py <GSF set folder> <out folder> [--donors <GSF set folder>...]` writes every song of a set as a FastTracker II module. It reads the song data itself, not a recording, and covers GAX 1.99, 2.x and 3.x. The struct layouts come from byvar's BinarySerializer.Audio.GBA (MIT), the library behind GaXM; what each effect does was then checked against the engine's own channel records, frame by frame (`gaxsim.py`).
 
 **What stays as the game has it:** order of positions, rows, channels, restart position, and for every instrument that holds one sample at one pitch and volume the 8-bit sample, its loop and its volume envelope.
 
@@ -220,6 +220,17 @@ Per the requester, these five carry the same music as a game rendered here, so t
 * `D` ends a pattern, and the bytes after it are leftovers, not music.
 * GAX 1.99 and 2.x songs can have an echo in the mixer: the first n channels, a delay in ms and a strength in sixteenths. The XM gets extra channels that repeat those notes later and quieter.
 * The first GAX 3 builds (Tony Hawk's Pro Skater 4, Powerpuff Girls: Him and Seek) still use GAX 2's instrument records.
+* A sample whose start lies at or past its loop end jumps straight into the loop.
+
+**Channels.** Channels in which a song never plays a note are left out. Speed changes go into free effect columns; only where a row has none does the module get a channel of its own for them, without sound. A channel may also be added to keep the number even, as FastTracker II wants.
+
+**Optimised GSF sets** (`gaxmend.py`): in most sets found online every ROM byte the emulator did not read while playing is zero, 83 to 99 % of the library. The rip itself sounds right, since the engine never touches those bytes, but a converter reads all of a sample. The engine steps over bytes on high notes, so single bytes inside samples are missing, and so is everything past the longest note. GAX 3 samples are unsigned, so a zero there is not silence but a full-scale spike. 42 of 48 sets had audible damage: 288 samples in 373 songs. The repair, in order:
+
+1. The same recording in another set, if every byte known in both agrees (`--donors <set folder>...`). With all sets as donors this gave back 83 % of the bytes missing inside samples.
+2. Gaps up to 24 bytes are interpolated from their neighbours, longer ones fade out.
+3. The blank tail is cut off.
+
+Two more things are blank in these sets. Envelope points later than the longest note are dropped. Pattern rows that the rip never played cannot be recovered: 28 songs, nearly all jingles or unused tunes, miss notes near the end of one or more channels, mostly for less than two seconds.
 
 **Finding the songs** (`gaxsong.py`): a minigsf holds a pointer to its song, or a header of its own (the 1.99 rips), or only a song number. For the last kind the file is run, and the song is the one whose patterns the pointers in RAM walk through. Plain `.gsf` files with a whole ROM work too.
 
@@ -232,6 +243,6 @@ Per the requester, these five carry the same music as a game rendered here, so t
 ## Files
 
 * `gaxrip.py`: the ripper (above).
-* `gax2xm.py`: songs to FastTracker II modules (above); `gaxsong.py` reads the song data, `gaxsim.py` models the player, `xmcheck.py` compares a module with the engine.
+* `gax2xm.py`: songs to FastTracker II modules (above); `gaxsong.py` reads the song data, `gaxmend.py` repairs optimised sets, `gaxsim.py` models the player, `xmcheck.py` compares a module with the engine.
 * `gax_render.py`: renders GSF sets to tagged FLAC, flags near-silent tracks and packs zips under 100 MB.
 
