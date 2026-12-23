@@ -13,6 +13,7 @@ import collections
 import numpy as np
 
 SHORT = 24                                                  # longest blank that is bridged from its neighbours
+TAIL = 48                                   # zeros between the last read byte and a loop's end that count as sound, not as a blank
 
 
 def optimised(rom):
@@ -111,8 +112,10 @@ def mend(songs, rom, pool=None):
                     F, far = bridge(E[:end], k[:end]); done[key] = F
                     if (~k0).any(): log.append(dict(id=sl['id'], len=len(D), blank=int((~k0).sum()), inside=int((~k0[:end]).sum()), donor=int((k & ~k0).sum()),
                                                     rest=int((~k[:end]).sum()), cut=len(D) - end, far=int(far), src=src, song=s))
-                F = done[key]; sl['data'] = F
-                if sl['le'] > sl['ls'] and sl['le'] > len(F) + 2: sl['ls'] = sl['le'] = 0        # a loop no note ever got to
+                F = done[key]; short = sl['le'] - len(F) if sl['le'] > sl['ls'] else 0
+                if 0 < short <= TAIL and sl['le'] <= len(D): F = np.concatenate([F, D[len(F):sl['le']]])    # real zeros before the loop's end
+                elif short > 2: sl['ls'] = sl['le'] = 0                                         # a loop no note ever got to
+                sl['data'] = F
     return log
 
 

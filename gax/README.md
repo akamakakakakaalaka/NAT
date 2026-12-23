@@ -234,7 +234,7 @@ Two more things are blank in these sets. Envelope points later than the longest 
 
 **Finding the songs** (`gaxsong.py`): a minigsf holds a pointer to its song, or a header of its own (the 1.99 rips), or only a song number. For the last kind the file is run, and the song is the one whose patterns the pointers in RAM walk through. Plain `.gsf` files with a whole ROM work too.
 
-**Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. The first 14 seconds of 2,025 songs from 134 sets: median correlation of the mel spectrum 0.979 and of the pitch classes 0.996; 98 songs are below 0.9 on the first. 43 of those are jingles shorter than 13 seconds. The longer ones looked at include songs whose rip restarts or changes volume partway, and songs where the engine's low mixing rate adds brightness that a clean player does not.
+**Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. The first 12 to 14 seconds of 2,025 songs from 134 sets: median correlation of the mel spectrum 0.980 and of the pitch classes 0.996; 81 songs are below 0.9 on the first (98 before the optimised GSF sets were repaired). 43 of those are jingles shorter than 13 seconds. The longer ones looked at include songs whose rip restarts or changes volume partway, and songs where the engine's low mixing rate adds brightness that a clean player does not.
 
 ## Notes on single games
 
