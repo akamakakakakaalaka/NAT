@@ -21,3 +21,8 @@ ghxa_showcases.zip
 *.minincsf
 *.ncsflib
 dsgm/*.so
+# SNES rips (spcrip/): ROMs and SPCs stay out of the repo
+*.spc
+*.sfc
+*.smc
+spcrip/build
