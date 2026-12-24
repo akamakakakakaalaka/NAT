@@ -108,7 +108,7 @@ def melodic(F, P, sh, T, sines, names, budget):
         med = u['med'] + s0; kq = min(KEYS, key=lambda x: abs(x - med)); want = BASE + (REF['level'][str(c)].get(str(kq)) or 0); name = names(p); zones = []
         if not p.macro:
             z = B.plain(ins, u['main'][0], u['fs'], u['pitch']['P']); shift = 12 * math.log2(z['exact'] / u['fs'])      # the stored rate against the rate of the middle note
-            root = med - shift; lev = loud(preview(z, -shift, 1.0, f)); k = min(10 ** ((want - lev) / 20), .98 / (np.abs(z['pcm']).max() + 1e-9))          # root: the key at which the stored rate is right
+            root = med + shift; lev = loud(preview(z, -shift, 1.0, f)); k = min(10 ** ((want - lev) / 20), .98 / (np.abs(z['pcm']).max() + 1e-9))          # root: the key at which the stored rate is right
             S = sf2.Sample(name, pcm16(z['pcm'], k), z['rate'], 60, 0, z['loop']); S.root, S.corr = keyed(root, (fine + t) if pitched else 0); zones.append(sf2.Zone(S)); n = len(z['pcm'])
         else:
             step = 1 if hi - lo <= 26 else 2; ks = list(range(lo, hi + 1, step)); ks += [a for a in range(lo - 3, 20, -3)] + [a for a in range(ks[-1] + 3, 109, 3)]; ks = sorted(set(a for a in ks if 12 <= a <= 115)); k = None; n = 0; Z = []
@@ -120,8 +120,13 @@ def melodic(F, P, sh, T, sines, names, budget):
             for i, (a, z) in enumerate(Z):
                 S = sf2.Sample('%s %d' % (name[:15], a), pcm16(z['pcm'], k), z['rate'], a, 0, z['loop']); S.root, S.corr = keyed(a, (fine + t) if pitched else 0); zones.append(sf2.Zone(S, edge[i], edge[i + 1] - 1)); n += len(z['pcm'])
         p.k = k; p.f = f; p.vib = vib; g = gens(f, vib); I = sf2.Instrument(name, zones, g, MODS); F.presets[p.slot] = sf2.Preset(name, p.slot[0], p.slot[1], [(I, 0, 127, {})]); p.inst = I; F.size += n * 2; p.keys = (lo, hi); p.loops = zones[0].sample.loop is not None
-        for kk, w in p.members: F.route[kk] = dict(slot=p.slot, sh=sh[kk][0], fine=sh[kk][1] - fine if sh[kk][2] and pitched else 0.0, k=k, gain=SH.fit(w['ins']['env'], 1.0)['gain'], hold=f['s'] < 40)
+        for kk, w in p.members: F.route[kk] = dict(slot=p.slot, sh=sh[kk][0], fine=sh[kk][1] - fine if sh[kk][2] and pitched else 0.0, k=k, gain=SH.fit(w['ins']['env'], 1.0)['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40)
         F.rows.append(dict(kind='macro' if p.macro else 'sample', slot=p.slot, name=name, patch=p, f=f, vib=vib, keys=(lo, hi), n=p.n, songs=len({s for _, w in p.members for s in w['songs']})))
+
+
+def level(u):
+    """volume the instrument's own macro sets (0-1); a baked macro has it in its samples, a plain recording gets it in the MIDI"""
+    return max([a[2] for a in R.segments(u['ins'], u['med'], 30) if a[4]] or [255]) / 255
 
 
 def keyed(root, tune):
@@ -321,7 +326,7 @@ def song_midi(F, H, EV, si, s, q, path, title):
     N = [(p, (a, z, key, [(t, x * G) for t, x in vc], bc)) for p, (a, z, key, vc, bc) in N]; D = [(t, key, a * G) for t, key, a in D]; e = s.get('echo'); rev = 0
     if e and e[2]: rev = int(min(100, 20 + 90 * e[2] / 16))
     names = {p: F.presets[(p[0], p[1])].name + (' %+dc' % p[2] if p[2] else '') for p, _ in N}; kn = F.kits[kit]['num'] if kit is not None else 0
-    routes = dict(name=lambda p: names[p], kit=kn, kitname='Drums', kitbank=0); r = MI.write(path, N, title, routes, D, clock, q['end'], q['loop'], rev); st.update(r); st['bpm'] = round(60e6 / clock.tempi()[0][1], 1); return dict(st)
+    routes = dict(name=lambda p: names[p], kit=kn, kitname='Drums', kitbank=0); r = MI.write(path, N, title, routes, D, clock, q['end'], q['loop'], rev); st.update(r); st['bpm'] = round(60e6 / clock.tempi()[0][1], 1); F.gain = G; return dict(st)
 
 
 def titles(songs):
