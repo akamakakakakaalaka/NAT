@@ -8,6 +8,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 import gaxsim as M
 import gax2xm as X
+import render as R
 FPS = M.FPS
 TOMS = (41, 43, 45, 47, 48, 50); TOMHZ = {41: 78, 43: 92, 45: 108, 47: 128, 48: 150, 50: 180}
 ROWS = [(TOMS, None), ((61, 60), None), ((64, 63), None), ((66, 65), None), ((68, 67), None), ((77, 76), None)]           # low to high
@@ -47,9 +48,14 @@ def moves(v, stop):
     return tuple(key), b, w
 
 
+def loud_of(u, note):
+    """energy of an instrument's hit by the engine's rules"""
+    return float(np.sqrt((R.play(u['ins'], note, 60, None, 22050) ** 2).sum()))
+
+
 def collect(notes, songs, of, classes, at=None, skip=()):
     """skip: (song, (set, ins)) pairs that are played as melodic parts. of: {(set, ins): patch}; at: {(set, ins): {note: class}} for instruments that are different drums on different notes -> (hits, events per song). hit: dict(p, k, note, cls, n, songs, ticks, bend, vols, durs, rp); event: (t, hit key, volume 0-1, (set, ins))"""
-    H = {}; EV = {}; nat = {}
+    H = {}; EV = {}; nat = {}; rel = {}
     for si, (s, q) in enumerate(zip(songs, notes)):
         if not q: continue
         ev = []
@@ -64,7 +70,11 @@ def collect(notes, songs, of, classes, at=None, skip=()):
                 if h is None: h = H[key] = dict(p=p, k=k, u=u, note=note, cls=cls, n=0, songs=collections.Counter(), bend=b, vols=w, durs=[], rp=rp, nat=nat[nk], best=-1, off=0)
                 h['n'] += 1; h['songs'][si] += 1; h['durs'].append(v['aud'] - v['t0']); h['off'] += v['off'] is not None
                 if (b is not None or w is not None) and v['aud'] - v['t0'] > h['best']: h.update(bend=b, vols=w, best=v['aud'] - v['t0'])
-                ev.append((v['t0'], key, v['vol'] / 255, k))
+                g = 1.0
+                if k != h['k']:                                                   # another instrument with the same drum: its own loudness
+                    if (k, h['k'], rp) not in rel: x, y = loud_of(u, note), loud_of(h['u'], h['note']); rel[(k, h['k'], rp)] = float(np.clip(x / y, .05, 20)) if x > 1e-5 and y > 1e-5 else 1.0
+                    g = rel[(k, h['k'], rp)]
+                ev.append((v['t0'], key, v['vol'] / 255 * g, k))
         EV[si] = ev
     for h in H.values():                                                          # how long the hit is heard
         d = float(np.percentile(h['durs'], 85)); h['ticks'] = h['nat'] if d >= .5 * h['nat'] or (h['cls'] - 128 in RING and d > .3 * h['nat'] and h['nat'] < 180) else int(max(2, round(d)) + 1)

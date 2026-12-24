@@ -42,13 +42,15 @@ def adsr(c, p):
     """soundfont envelope of a patch: the engine's own over the notes of the songs, completed the way a General MIDI preset of that kind behaves"""
     ref = REF['adsr'][str(c)]; env = p.u['ins']['env']; gate = np.concatenate([np.asarray(u['gate'], float) for _, u in p.members]) / FPS; span = float(np.clip(np.percentile(gate, 90), .25, 4)); f = SH.fit(env, span); holds = c in PA.SUSTAIN; note = []
     if not holds and f['s'] < 60:                                                 # struck and plucked sounds die away, also under a held key
-        lo, mid, hi = ref['decay']; end = SH.model((f['a'], f['h'], f['d'], f['s']), np.array([span]))[0]; drop = -20 * math.log10(max(end, 1e-3))
-        if drop < 3: d = max(min(max(mid, 100 * span / 3), 45), 2.0); f.update(d=d, s=100.0)
+        g = np.sort(gate); long = float(g[np.searchsorted(np.cumsum(g), .75 * g.sum())]); sp = max(span, long)       # three quarters of the sounding time is in notes up to this length
+        lo, mid, hi = ref['decay']; end = SH.model((f['a'], f['h'], f['d'], f['s']), np.array([sp]))[0]; drop = -20 * math.log10(max(end, 1e-3))
+        if f['s'] < 12 and long > 4: f['held'] = True                              # the engine holds it and so do the songs
+        elif drop < 3: d = max(min(max(mid, 100 * sp / 3), 45), 2.0); f.update(d=d, s=100.0)
         else:
-            d = 100 * max(span - f['a'] - f['h'], .05) / drop; t = np.linspace(0, span, 60); e = float(np.sqrt(((SH.model((f['a'], f['h'], d, 100), t) ** .5 - SH.model((f['a'], f['h'], f['d'], f['s']), t) ** .5) ** 2).mean()))
+            d = 100 * max(sp - f['a'] - f['h'], .05) / drop; t = np.linspace(0, sp, 60); e = float(np.sqrt(((SH.model((f['a'], f['h'], d, 100), t) ** .5 - SH.model((f['a'], f['h'], f['d'], f['s']), t) ** .5) ** 2).mean()))
             if e < .09: f.update(d=min(d, 45), s=100.0)
-            else: f['s'] = max(f['s'], 12.0) if span > 1 else f['s']
-        note.append('decays')
+            else: f['s'] = max(f['s'], 12.0) if sp > 1 else f['s']
+        note.append('held' if f.get('held') else 'decays')
     rel = SH.release(env); q = ref['release'][1]
     if rel is None: rel = float(np.clip(q * .5, .06, .6)); note.append('release added')
     f['r'] = float(np.clip(rel, .02, 8)); f['note'] = note; f['span'] = span; return f
@@ -125,13 +127,20 @@ def melodic(F, P, sh, T, sines, names, budget):
             fi = fi - fine if ok and pitched else 0.0
             if u.get('fs') and w.get('fs') and u['main'][0] == w['main'][0]:       # one recording, one pitch per key: the key that reads it at the rate this member wants
                 d = s + w['med'] - (med + 12 * math.log2(w['fs'] / u['fs'])); n0 = int(round(d)) if abs(d) > .75 else 0; s -= n0; fi = n0 - d
-            F.route[kk] = dict(slot=p.slot, sh=s, fine=fi if abs(fi) > .004 else 0.0, k=k, gain=SH.fit(w['ins']['env'], f['span'])['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40, at=w['med'] if w.get('fixed') else None)
+            F.route[kk] = dict(slot=p.slot, sh=s, fine=fi if abs(fi) > .004 else 0.0, k=k, gain=SH.fit(w['ins']['env'], f['span'])['gain'] * (1.0 if p.macro else level(w)) * ratio(w, u, p.macro), hold=f['s'] < 40, at=w['med'] if w.get('fixed') else None)
         F.rows.append(dict(kind='macro' if p.macro else 'sample', slot=p.slot, name=name, patch=p, f=f, vib=vib, keys=(lo, hi), n=p.n, songs=len({s for _, w in p.members for s in w['songs']})))
 
 
 def level(u):
     """volume the instrument's own macro sets (0-1); a baked macro has it in its samples, a plain recording gets it in the MIDI"""
     return max([a[2] for a in R.segments(u['ins'], u['med'], 30) if a[4]] or [255]) / 255
+
+
+def ratio(w, u, macro):
+    """loudness of one member's recording against that of the patch it shares"""
+    a, b = (x['ins']['slots'][min(x['main'][0], len(x['ins']['slots']) - 1)]['data'] for x in (w, u))
+    if a is b or len(a) == len(b) and np.array_equal(a, b): return 1.0
+    x, y = (float(np.sqrt((R.play(v['ins'], v['med'], 30, None, 22050, env=False, raw=not macro) ** 2).mean())) for v in (w, u)); return float(np.clip(x / y, .1, 10)) if x > 1e-5 and y > 1e-5 else 1.0
 
 
 def keyed(root, tune):
