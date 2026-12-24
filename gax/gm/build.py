@@ -44,15 +44,16 @@ def adsr(c, p):
     if not holds and f['s'] < 60:                                                 # struck and plucked sounds die away, also under a held key
         g = np.sort(gate); long = float(g[np.searchsorted(np.cumsum(g), .75 * g.sum())]); sp = max(span, long)       # three quarters of the sounding time is in notes up to this length
         lo, mid, hi = ref['decay']; end = SH.model((f['a'], f['h'], f['d'], f['s']), np.array([sp]))[0]; drop = -20 * math.log10(max(end, 1e-3))
-        if f['s'] < 12 and long > 4: f['held'] = True                              # the engine holds it and so do the songs
-        elif drop < 3: d = max(min(max(mid, 100 * sp / 3), 45), 2.0); f.update(d=d, s=100.0)
+        if f['s'] < 12 and long > 3: f['held'] = True                              # the engine holds it and so do the songs
+        elif drop < 3: d = max(min(max(mid, 100 * sp / 3), 100), 2.0); f.update(d=d, s=100.0)
         else:
             d = 100 * max(sp - f['a'] - f['h'], .05) / drop; t = np.linspace(0, sp, 60); e = float(np.sqrt(((SH.model((f['a'], f['h'], d, 100), t) ** .5 - SH.model((f['a'], f['h'], f['d'], f['s']), t) ** .5) ** 2).mean()))
-            if e < .09: f.update(d=min(d, 45), s=100.0)
+            if e < .09: f.update(d=min(d, 100), s=100.0)
             else: f['s'] = max(f['s'], 12.0) if sp > 1 else f['s']
         note.append('held' if f.get('held') else 'decays')
-    rel = SH.release(env); q = ref['release'][1]
-    if rel is None: rel = float(np.clip(q * .5, .06, .6)); note.append('release added')
+    q = ref['release'][1]; least = float(np.clip(q * .5, .06, .6)); own = SH.release(env); rel = SH.release(env, np.concatenate([np.asarray(u['dur'], float) - np.asarray(u['gate'], float) for _, u in p.members]))
+    if own is None: rel = least; note.append('release added')
+    else: rel = min(own, max(rel, least))                                          # tails that the next note cuts short in the songs do not ring on here
     f['r'] = float(np.clip(rel, .02, 8)); f['note'] = note; f['span'] = span; return f
 
 

@@ -79,13 +79,15 @@ def _fit(key, span):
     return out
 
 
-def release(env):
-    """seconds for 100 dB after the key goes up, or None when the engine cuts the note dead"""
+def release(env, tails=()):
+    """seconds for 100 dB after the key goes up, fitted to what is heard of it, or None when the engine cuts the note dead.
+    tails: for every note the ticks heard after its end; 0 where the next note of the channel cuts it"""
     if not env or env['sus'] == 255 or env['sus'] >= len(env['pts']): return None
-    o = env['pts'][env['sus']][0] + 1; y = np.array(M.env_levels(env, o + 900, o), float)[o:]; z = np.where(y <= 0)[0]
+    o = env['pts'][env['sus']][0] + 1; y = np.array(M.env_levels(env, o + 900, o), float)[o:]
     if y[0] <= 0: return .02
-    k = int(z[0]) if len(z) else 900; q = np.where(y < y[0] * .25)[0]; k12 = q[0] if len(q) else k          # time to fall 12 dB
-    return max(.03, (k12 + 1) / FPS * 100 / 12)
+    y = y / y[0]; x = np.arange(len(y)); s = np.sort(np.asarray(tails, float)) if len(tails) else None
+    if s is not None: y = y * (1 - np.searchsorted(s, x, side='right') / len(s))           # the share of the notes that still ring
+    R = np.geomspace(.03, 30, 90); e = [float(((np.exp(-11.5 * (x + .5) / FPS / r) - y) ** 2).sum()) for r in R]; return float(R[int(np.argmin(e))])
 
 
 def fit(env, span):
