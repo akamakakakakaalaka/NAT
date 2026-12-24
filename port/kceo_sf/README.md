@@ -1,6 +1,27 @@
 # KCEO GM: a General MIDI soundfont from the KCE Osaka MP2000-variant games
 
-## Version 2 (current)
+## KCEO GM Soundfont: the best sound of all games for every preset (current)
+
+One General MIDI soundfont of all ten games, made with the method of the GAX GM Soundfont (`gax/README.md`, last part): for each of the 128 programs and the drum keys 27-87 the best sound of any game. The soundfont itself, and every sample, stays out of this repository.
+
+* `gm/sounds.py`: the 435 different sounds of the games (373 recordings, 29 pulse and 32 noise settings, the triangle wave) with the envelopes, pitch bends and pitches the songs use. `gm/roots.json` holds root notes set by hand.
+* `gm/soundbank.py`: one soundfont per game from them, the source of the picks. Pitch slides of drums are in the samples.
+* `gm/onefont.json`: the picks. Build: `python3 gax/gm/onefont.py <folder of soundbank.py> <out> port/kceo_sf/gm/onefont.json`.
+
+**Choice.** Every sound was played at several keys and compared with 243 freely distributed General MIDI soundfonts, and then looked at; octaves, and semitones for drums, were tried around the pitch the games use. An instrument's own sound goes before a stand-in unless the stand-in is clearly closer. 66 programs and 23 drum keys have no usable sound of their own in any game and use the nearest one (marked `*` in the sound list).
+
+**No vibrato is built in.** No preset has vibrato, tremolo or a pitch envelope of its own. The modulation wheel (CC 1) adds vibrato at 5.5 Hz, some 40 cents deep at full wheel.
+
+**Effects made of game sounds.** The reverse cymbal is a crash played backwards. Bird, telephone, helicopter, guiros and bell tree are one hit of a game repeated at different pitches (`repeat` in the picks: seconds between hits, then the semitones).
+
+**Checks on the finished font**
+* File: no faults; all 128 programs and 61 drum keys sound.
+* Tuning: 989 notes with a clear pitch, median error 2 cents, 99.6 % within 15 cents.
+* Loudness against the reference fonts: every program within 1.5 dB, 97 % of the drum keys (the castanets are 4 dB quieter).
+* 24 songs play without clipping or silence.
+* Known limits: the pitch of Synth Brass 2 drifts by up to 16 cents in the recording, and the cuicas, tuba, shamisen, shanai and bagpipe are only roughly like the real ones.
+
+## Version 2
 
 Version 1 mapped every GM / GS / XG slot to the KCE Osaka instrument whose *rendered sound* was nearest to the
 reference soundfonts' preset. It sounded wrong, for two reasons this version fixes:

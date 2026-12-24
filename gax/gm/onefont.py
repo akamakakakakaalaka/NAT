@@ -100,22 +100,29 @@ def course(y):
     w = int(.02 * SR); e = np.convolve(y ** 2, np.ones(w) / w, 'same')[::110]; r = SR / 110; p = e[:int(r)].max() + 1e-12; k = int(np.argmax(e[:int(r)] >= p / 2)); return [-10 * math.log10((e[int((t - .04) * r):int((t + .04) * r)].mean() + 1e-9 * p) / p) for t in T] + [k / r]
 
 
-def fit(p, c):
+def fit(p, c, drop=None):
     """envelope of preset p as program c (from 0): the game's own where General MIDI fonts behave that way too, otherwise moved to the edge of what they do"""
     z0 = p['zones'][0]; f = env(z0['g']); q = REF['adsr'][str(c)]; keys = [36, 48] if 32 <= c < 40 else [48, 60, 72]; lo, md, hi = np.mean([RC['%d_%d' % (c, k)] for k in keys], 0); own = np.mean([course(sound(next(z for z in p['zones'] if z['lo'] <= k <= z['hi']), k)) for k in keys], 0)
     rise = own[4] + f['a'] * .6
     if rise < lo[4] * .8 and md[4] > .05: f['a'] = max(f['a'], (lo[4] + md[4]) / 2 / .7)
     elif rise > hi[4] * 1.4 + .03 and f['a'] > .03: f['a'] = max(.002, (hi[4] * 1.2 - own[4]) / .7)
-    f['h'] = min(f['h'], .5); t9 = float(fall(f, .9)); now = own[2] + t9; want = float(np.clip(now, (lo[2] + md[2]) / 2, (hi[2] + md[2]) / 2))
+    f['h'] = min(f['h'], .5); t9 = float(fall(f, .9)); now = own[2] + t9; want = float(np.clip(now, (lo[2] + md[2]) / 2, (hi[2] + md[2]) / 2)) if drop is None else drop
     if abs(want - now) > .75:
         need = max(0., want - own[2])
-        if c in PA.SUSTAIN or md[2] < 6: f['s'] = need; f['d'] = min(f['d'], 60 / max(need, .5)) if need > .5 else 1.
+        if drop is None and (c in PA.SUSTAIN or md[2] < 6): f['s'] = need; f['d'] = min(f['d'], 60 / max(need, .5)) if need > .5 else 1.
         else: f['s'] = 100.; f['d'] = min(100., 100 * max(.2, .9 - f['a'] - f['h']) / max(need, .5))
     f['r'] = float(np.clip(f['r'], q['release'][0] * .7, q['release'][2] * 1.3)); tc = sf2.timecents; p['f'] = f
     p['g'] = {**{k: v for k, v in z0['g'].items() if k not in (33, 34, 35, 36, 37, 38, 54)}, G['attackVolEnv']: tc(f['a']) if f['a'] > .0015 else -12000, G['holdVolEnv']: tc(f['h']) if f['h'] > .0015 else -12000, G['decayVolEnv']: tc(min(100, max(.002, f['d']))), G['sustainVolEnv']: int(min(1000, round(f['s'] * 10))), G['releaseVolEnv']: tc(f['r'])}
 
 
 # ---------------------------------------------------------------- presets and drums
+def pattern(y, rate, o):
+    """the hit played again every o[0] seconds, moved by the semitones of the other numbers (for effects no game has: a bird, a guiro, a bell tree); tails run into the next hits, at the end back into the start"""
+    n = int(round(o[0] * rate)); x = np.zeros(n * len(o[1:]) + len(y) * 4, np.float32); L = n * len(o[1:])
+    for i, s in enumerate(o[1:]): t = np.arange(0, len(y) - 1, 2 ** (s / 12)); h = np.interp(t, np.arange(len(y)), y); x[i * n:i * n + len(h)] += h
+    return x, L
+
+
 def gain(y, want): return 10 ** ((want - BD.loud(y)) / 20)
 
 
@@ -123,10 +130,14 @@ def program(p, c, o):
     """preset p as General MIDI program c (from 0)"""
     if o['slot'][0] == 128: p['zones'][0].update(lo=0, hi=127)
     for z in p['zones']:
-        if o.get('loop') and not z['loop']: z['pcm'], z['loop'] = autoloop(z['pcm'], z['rate'], 440 * 2 ** ((z['root'] - z['corr'] / 100 - 69) / 12))
+        if o.get('reverse'): y = z['pcm'][int(o.get('start', 0) * z['rate']):]; y = y * 10 ** (o['reverse'] * np.arange(len(y)) / z['rate'] / 20); z['pcm'], z['loop'] = (y / np.abs(y).max())[::-1].astype(np.float32), None          # the decay evened out by so many dB a second, then backwards
+        if o.get('repeat'): x, n = pattern(z['pcm'], z['rate'], o['repeat']); w = x[n:2 * n]; x[:len(w)] += w; z['pcm'], z['loop'] = np.concatenate([x[:n], x[:8]]), (0, n)
+        elif o.get('loop') and not z['loop']: z['pcm'], z['loop'] = autoloop(z['pcm'], z['rate'], 440 * 2 ** ((z['root'] - z['corr'] / 100 - 69) / 12))
         elif z['loop']: z['pcm'], z['loop'] = seam(z['pcm'], z['rate'], z['loop'])
-        z['root'] -= o.get('semis', 0)
-    p['zones'][0]['lo'] = 0; p['zones'][-1]['hi'] = 127; fit(p, c); keys = (36, 48, 60) if c in BD.LOW else (48, 60, 72); D = []
+        z['root'] -= o.get('semis', 0); z['corr'] += o.get('tune', 0)
+        if z['loop'] and len(z['pcm']) - z['loop'][1] < 8: a, b = z['loop']; z['pcm'] = np.concatenate([z['pcm'][:b], np.resize(z['pcm'][a:b], 8)])                 # players read a few points past the end of a loop
+        if z['loop'] and z['loop'][0] < 8: a, b = z['loop']; z['pcm'] = np.concatenate([np.resize(z['pcm'][a:b][::-1], 8)[::-1], z['pcm'][a:]]); z['loop'] = (8, b - a + 8)                              # and a few before it
+    p['zones'][0]['lo'] = 0; p['zones'][-1]['hi'] = 127; fit(p, c, o.get('fall')); keys = (36, 48, 60) if c in BD.LOW else (48, 60, 72); D = []
     for k in keys:
         y = sound(next(z for z in p['zones'] if z['lo'] <= k <= z['hi']), k, 1.0); D.append(BD.BASE + REF['level'][str(c)][str(k)] - BD.loud(y * 10 ** (-fall(p['f'], np.arange(len(y)) / SR) / 20)))
     p['k'] = 10 ** (float(np.mean(D)) / 20); return p
@@ -141,6 +152,7 @@ def drum(p, key, o):
         t = np.arange(int(min(3., e['a'] + e['h'] + e['d'] if e['s'] > 60 else 3.) * rate))
         if lp: a, b = lp; t = np.where(t >= b, a + (t - a) % (b - a), t)
         y = y[t[t < len(y)]]; y = y * 10 ** (-fall(e, np.arange(len(y)) / rate) / 20)
+    if o.get('repeat'): y, n = pattern(y, rate, o['repeat'])
     if o.get('ring'): y, (a, b) = autoloop(y, rate, 300.); t = np.arange(int(3 * rate)); y = y[np.where(t >= b, a + (t - a) % (b - a), t)]                 # rings on: its tail runs round a loop and dies away
     if o.get('decay'): y = y * 10 ** (-3 * np.arange(len(y)) / rate / o['decay'])
     if o.get('cut') and o['cut'] * rate < len(y): n = int(o['cut'] * rate); w = max(8, min(n // 3, int(.02 * rate))); y = y[:n]; y[-w:] *= np.linspace(1, 0, w)
@@ -184,10 +196,13 @@ def main(root, out, picks=H + '/onefont.json'):
 def changes(o):
     w = []
     if o.get('semis'): w.append('%+g semitones' % o['semis'])
+    if o.get('tune'): w.append('%+d cents' % o['tune'])
     if o.get('loop'): w.append('made to loop')
     if o.get('start'): w.append('from %g s' % o['start'])
     if o.get('cut'): w.append('cut to %g s' % o['cut'])
     if o.get('ring'): w.append('rings on')
+    if o.get('reverse'): w.append('played backwards')
+    if o.get('repeat'): w.append('%d hits, one every %g s' % (len(o['repeat']) - 1, o['repeat'][0]))
     return ', '.join(w)
 
 
