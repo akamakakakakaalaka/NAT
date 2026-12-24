@@ -1,0 +1,1812 @@
+{
+"programs": {
+"1": {
+"game": "Barbie in the 12 Dancing Princesses",
+"slot": [
+0,
+1
+],
+"sound": "Piano 2",
+"own": true
+},
+"2": {
+"game": "The Sims 2 - Pets",
+"slot": [
+1,
+0
+],
+"sound": "Piano 1 b1",
+"own": true
+},
+"3": {
+"game": "Comix Zone",
+"slot": [
+0,
+2
+],
+"sound": "El.Grand",
+"own": true
+},
+"4": {
+"game": "Foster's Home for Imaginary Friends",
+"slot": [
+1,
+3
+],
+"sound": "Honky-tonk b1",
+"own": true
+},
+"5": {
+"game": "Drake & Josh",
+"slot": [
+1,
+4
+],
+"sound": "E.Piano 1 b1",
+"own": true
+},
+"6": {
+"game": "Dr. Seuss' The Cat in the Hat (NewKidCo)",
+"slot": [
+1,
+5
+],
+"sound": "E.Piano 2 b1",
+"own": true
+},
+"7": {
+"game": "Monster House",
+"slot": [
+0,
+6
+],
+"sound": "Harpsichord",
+"own": true
+},
+"8": {
+"game": "Bibi und Tina - Ferien auf dem Martinshof",
+"slot": [
+0,
+7
+],
+"sound": "Clavinet",
+"own": true
+},
+"9": {
+"game": "Monster House",
+"slot": [
+0,
+8
+],
+"sound": "Celesta",
+"own": true
+},
+"10": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+1,
+9
+],
+"sound": "Glockenspiel b1",
+"own": true
+},
+"11": {
+"game": "SpongeBob SquarePants - Revenge of The Flying Dutchman",
+"slot": [
+0,
+10
+],
+"sound": "Music Box",
+"own": true,
+"loop": 1
+},
+"12": {
+"game": "SpongeBob SquarePants - Creature from the Krusty Krab",
+"slot": [
+1,
+11
+],
+"sound": "Vibraphone b1",
+"own": true
+},
+"13": {
+"game": "Finding Nemo",
+"slot": [
+0,
+12
+],
+"sound": "Marimba",
+"own": true
+},
+"14": {
+"game": "Dr. Seuss' The Cat in the Hat (NewKidCo)",
+"slot": [
+0,
+13
+],
+"sound": "Xylophone",
+"own": true
+},
+"15": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+0,
+14
+],
+"sound": "Tubular Bells",
+"own": true
+},
+"16": {
+"game": "Crash Bandicoot - The Huge Adventure",
+"slot": [
+1,
+15
+],
+"sound": "Dulcimer b1",
+"own": true
+},
+"17": {
+"game": "Crash Bandicoot 2 - N-Tranced",
+"slot": [
+0,
+16
+],
+"sound": "Organ 1",
+"own": true
+},
+"18": {
+"game": "The Powerpuff Girls - Him and Seek",
+"slot": [
+0,
+17
+],
+"sound": "Perc.Organ",
+"own": true
+},
+"19": {
+"game": "Jazz Jackrabbit",
+"slot": [
+0,
+18
+],
+"sound": "Rock Organ",
+"own": true
+},
+"20": {
+"game": "Die Wilden Fussball-Kerle - Entscheidung im Teufelstopf",
+"slot": [
+0,
+19
+],
+"sound": "Church Organ",
+"own": true
+},
+"21": {
+"game": "Maya the Bee - The Great Adventure",
+"slot": [
+9,
+81
+],
+"sound": "Saw Lead b9",
+"own": false
+},
+"22": {
+"game": "An American Tail - Fievel's Gold Rush",
+"slot": [
+0,
+21
+],
+"sound": "Accordion",
+"own": true
+},
+"23": {
+"game": "Maya the Bee - The Great Adventure",
+"slot": [
+1,
+22
+],
+"sound": "Harmonica b1",
+"own": true
+},
+"24": {
+"game": "Scooby-Doo! - Mystery Mayhem",
+"slot": [
+0,
+21
+],
+"sound": "Accordion",
+"own": false
+},
+"25": {
+"game": "Cabbage Patch Kids - The Patch Puppy Rescue",
+"slot": [
+0,
+24
+],
+"sound": "Nylon Guitar",
+"own": true
+},
+"26": {
+"game": "Die Wilden Fussball-Kerle - Gefahr im Wilde Kerle Land",
+"slot": [
+0,
+25
+],
+"sound": "Steel Guitar",
+"own": true
+},
+"27": {
+"game": "SpongeBob SquarePants - Revenge of The Flying Dutchman",
+"slot": [
+0,
+26
+],
+"sound": "Jazz Guitar",
+"own": true
+},
+"28": {
+"game": "Teen Titans 2",
+"slot": [
+4,
+27
+],
+"sound": "Clean Guitar b4",
+"own": true
+},
+"29": {
+"game": "Die Wilden Fussball-Kerle - Gefahr im Wilde Kerle Land",
+"slot": [
+0,
+28
+],
+"sound": "Muted Guitar",
+"own": true
+},
+"30": {
+"game": "Ford Racing 3",
+"slot": [
+0,
+29
+],
+"sound": "Overdrive Gt",
+"own": true
+},
+"31": {
+"game": "The Suite Life of Zack & Cody - Tipton Caper",
+"slot": [
+14,
+30
+],
+"sound": "Distortion Gt b14",
+"own": true
+},
+"32": {
+"game": "Unfabulous",
+"slot": [
+0,
+31
+],
+"sound": "Gt Harmonics",
+"own": true,
+"semis": -2,
+"loop": 1
+},
+"33": {
+"game": "Dr. Seuss' The Cat in the Hat (NewKidCo)",
+"slot": [
+0,
+32
+],
+"sound": "Acoustic Bass",
+"own": true
+},
+"34": {
+"game": "Tony Hawk's American Sk8land",
+"slot": [
+1,
+33
+],
+"sound": "Finger Bass b1",
+"own": true
+},
+"35": {
+"game": "Crash Bandicoot - The Huge Adventure",
+"slot": [
+0,
+34
+],
+"sound": "Picked Bass",
+"own": true
+},
+"36": {
+"game": "The Sims 2 - Pets",
+"slot": [
+0,
+35
+],
+"sound": "Fretless Bass",
+"own": true
+},
+"37": {
+"game": "Herbie - Fully Loaded",
+"slot": [
+0,
+36
+],
+"sound": "Slap Bass 1",
+"own": true
+},
+"38": {
+"game": "Maya the Bee - The Great Adventure",
+"slot": [
+0,
+36
+],
+"sound": "Slap Bass 1",
+"own": true
+},
+"39": {
+"game": "Scooby-Doo! - Unmasked",
+"slot": [
+0,
+38
+],
+"sound": "Synth Bass 1",
+"own": true
+},
+"40": {
+"game": "Maya the Bee - The Great Adventure",
+"slot": [
+2,
+39
+],
+"sound": "Synth Bass 2 b2",
+"own": true
+},
+"41": {
+"game": "An American Tail - Fievel's Gold Rush",
+"slot": [
+2,
+40
+],
+"sound": "Violin b2",
+"own": true
+},
+"42": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+1,
+42
+],
+"sound": "Cello b1",
+"own": false
+},
+"43": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+5,
+42
+],
+"sound": "Cello b5",
+"own": true
+},
+"44": {
+"game": "Enchanted - Once Upon Andalasia",
+"slot": [
+2,
+43
+],
+"sound": "Contrabass b2",
+"own": true
+},
+"45": {
+"game": "Sigma Star Saga",
+"slot": [
+0,
+44
+],
+"sound": "Tremolo Str",
+"own": true
+},
+"46": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+0,
+45
+],
+"sound": "Pizzicato",
+"own": true
+},
+"47": {
+"game": "Scooby-Doo! - Mystery Mayhem",
+"slot": [
+3,
+46
+],
+"sound": "Harp b3",
+"own": true
+},
+"48": {
+"game": "FILA Decathlon",
+"slot": [
+0,
+47
+],
+"sound": "Timpani",
+"own": true
+},
+"49": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+51,
+48
+],
+"sound": "Strings 1 b51",
+"own": true
+},
+"50": {
+"game": "X-Men 2 - Wolverine's Revenge",
+"slot": [
+1,
+49
+],
+"sound": "Strings 2 b1",
+"own": true
+},
+"51": {
+"game": "Mike Tyson Boxing",
+"slot": [
+0,
+50
+],
+"sound": "Syn.Strings 1",
+"own": true
+},
+"52": {
+"game": "Finding Nemo",
+"slot": [
+2,
+51
+],
+"sound": "Syn.Strings 2 b2",
+"own": true
+},
+"53": {
+"game": "Enchanted - Once Upon Andalasia",
+"slot": [
+1,
+52
+],
+"sound": "Choir Aahs b1",
+"own": true
+},
+"54": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+0,
+53
+],
+"sound": "Voice Oohs",
+"own": true
+},
+"55": {
+"game": "CT Special Forces 2 - Back in the Trenches",
+"slot": [
+2,
+54
+],
+"sound": "Synth Voice b2",
+"own": true
+},
+"56": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+9,
+55
+],
+"sound": "Orchestra Hit b9",
+"own": true
+},
+"57": {
+"game": "Monster House",
+"slot": [
+3,
+56
+],
+"sound": "Trumpet b3",
+"own": true
+},
+"58": {
+"game": "Camp Lazlo - Leaky Lake Games",
+"slot": [
+2,
+57
+],
+"sound": "Trombone b2",
+"own": true
+},
+"59": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+1,
+58
+],
+"sound": "Tuba b1",
+"own": true,
+"loop": 1
+},
+"60": {
+"game": "Looney Tunes Double Pack",
+"slot": [
+1,
+59
+],
+"sound": "Muted Trumpet b1",
+"own": true
+},
+"61": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+88,
+60
+],
+"sound": "French Horn b88",
+"own": true
+},
+"62": {
+"game": "Crash Bandicoot Purple - Ripto's Rampage",
+"slot": [
+0,
+61
+],
+"sound": "Brass",
+"own": true
+},
+"63": {
+"game": "FILA Decathlon",
+"slot": [
+0,
+62
+],
+"sound": "Synth Brass 1",
+"own": true
+},
+"64": {
+"game": "Iridion II",
+"slot": [
+3,
+50
+],
+"sound": "Syn.Strings 1 b3",
+"own": false
+},
+"65": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+0,
+65
+],
+"sound": "Alto Sax",
+"own": false,
+"loop": 1
+},
+"66": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+0,
+65
+],
+"sound": "Alto Sax",
+"own": true,
+"loop": 1
+},
+"67": {
+"game": "Shrek 2",
+"slot": [
+0,
+67
+],
+"sound": "Baritone Sax",
+"own": false
+},
+"68": {
+"game": "Shrek 2",
+"slot": [
+0,
+67
+],
+"sound": "Baritone Sax",
+"own": true
+},
+"69": {
+"game": "Dexter's Laboratory - Deesaster Strikes!",
+"slot": [
+0,
+68
+],
+"sound": "Oboe",
+"own": true
+},
+"70": {
+"game": "Downforce",
+"slot": [
+0,
+68
+],
+"sound": "Oboe",
+"own": false
+},
+"71": {
+"game": "Monster House",
+"slot": [
+1,
+70
+],
+"sound": "Bassoon b1",
+"own": true
+},
+"72": {
+"game": "Ed, Edd n Eddy - The Mis-Edventures",
+"slot": [
+0,
+71
+],
+"sound": "Clarinet",
+"own": true
+},
+"73": {
+"game": "Barbie as The Princess and the Pauper",
+"slot": [
+2,
+72
+],
+"sound": "Piccolo b2",
+"own": true
+},
+"74": {
+"game": "Bibi Blocksberg - Der Magische Hexenkreis",
+"slot": [
+0,
+73
+],
+"sound": "Flute",
+"own": true
+},
+"75": {
+"game": "Camp Lazlo - Leaky Lake Games",
+"slot": [
+1,
+74
+],
+"sound": "Recorder b1",
+"own": true
+},
+"76": {
+"game": "everGirl",
+"slot": [
+0,
+75
+],
+"sound": "Pan Flute",
+"own": true
+},
+"77": {
+"game": "Spyro Orange - The Cortex Conspiracy",
+"slot": [
+2,
+76
+],
+"sound": "Bottle Blow b2",
+"own": true
+},
+"78": {
+"game": "Tak - The Great Juju Challenge",
+"slot": [
+3,
+77
+],
+"sound": "Shakuhachi b3",
+"own": true
+},
+"79": {
+"game": "The Sims 2 - Pets",
+"slot": [
+0,
+78
+],
+"sound": "Whistle",
+"own": true
+},
+"80": {
+"game": "Dr. Seuss' The Cat in the Hat (NewKidCo)",
+"slot": [
+0,
+79
+],
+"sound": "Ocarina",
+"own": true
+},
+"81": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+1,
+80
+],
+"sound": "Square Lead b1",
+"own": true,
+"loop": 1
+},
+"82": {
+"game": "Maya the Bee - The Great Adventure",
+"slot": [
+7,
+81
+],
+"sound": "Saw Lead b7",
+"own": true
+},
+"83": {
+"game": "The Lion King 1½",
+"slot": [
+1,
+72
+],
+"sound": "Piccolo b1",
+"own": false
+},
+"84": {
+"game": "Mighty Beanz - Pocket Puzzles",
+"slot": [
+0,
+61
+],
+"sound": "Brass",
+"own": false
+},
+"85": {
+"game": "Comix Zone",
+"slot": [
+0,
+84
+],
+"sound": "Charang",
+"own": true
+},
+"86": {
+"game": "Spider-Man 3",
+"slot": [
+0,
+53
+],
+"sound": "Voice Oohs",
+"own": false
+},
+"87": {
+"game": "The SpongeBob SquarePants Movie",
+"slot": [
+0,
+86
+],
+"sound": "Fifths Lead",
+"own": true,
+"loop": 1
+},
+"88": {
+"game": "Trick Star",
+"slot": [
+0,
+87
+],
+"sound": "Bass & Lead",
+"own": true
+},
+"89": {
+"game": "Happy Feet",
+"slot": [
+3,
+88
+],
+"sound": "Fantasia b3",
+"own": true
+},
+"90": {
+"game": "Treasure Planet",
+"slot": [
+1,
+73
+],
+"sound": "Flute b1",
+"own": false
+},
+"91": {
+"game": "Happy Feet",
+"slot": [
+0,
+90
+],
+"sound": "Polysynth",
+"own": true
+},
+"92": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+0,
+52
+],
+"sound": "Choir Aahs",
+"own": false
+},
+"93": {
+"game": "Salt Lake 2002",
+"slot": [
+0,
+73
+],
+"sound": "Flute",
+"own": false
+},
+"94": {
+"game": "Harry Potter and the Goblet of Fire",
+"slot": [
+104,
+48
+],
+"sound": "Strings 1 b104",
+"own": false
+},
+"95": {
+"game": "Treasure Planet",
+"slot": [
+0,
+50
+],
+"sound": "Syn.Strings 1",
+"own": false
+},
+"96": {
+"game": "X-Men 2 - Wolverine's Revenge",
+"slot": [
+0,
+50
+],
+"sound": "Syn.Strings 1",
+"own": false
+},
+"97": {
+"game": "SpongeBob SquarePants - Lights, Camera, Pants",
+"slot": [
+0,
+33
+],
+"sound": "Finger Bass",
+"own": false
+},
+"98": {
+"game": "The SpongeBob SquarePants Movie",
+"slot": [
+0,
+86
+],
+"sound": "Fifths Lead",
+"own": false,
+"loop": 1
+},
+"99": {
+"game": "Crash Nitro Kart",
+"slot": [
+1,
+98
+],
+"sound": "Crystal b1",
+"own": true
+},
+"100": {
+"game": "Iridion 3D",
+"slot": [
+2,
+87
+],
+"sound": "Bass & Lead b2",
+"own": false
+},
+"101": {
+"game": "Santa Claus Junior",
+"slot": [
+0,
+52
+],
+"sound": "Choir Aahs",
+"own": false
+},
+"102": {
+"game": "Santa Claus Junior",
+"slot": [
+2,
+52
+],
+"sound": "Choir Aahs b2",
+"own": false
+},
+"103": {
+"game": "Codename - Kids Next Door - Operation S.O.D.A",
+"slot": [
+8,
+26
+],
+"sound": "Hawaiian Gt b8",
+"own": false
+},
+"104": {
+"game": "Fortress",
+"slot": [
+0,
+48
+],
+"sound": "Strings 1",
+"own": false
+},
+"105": {
+"game": "Crash Nitro Kart",
+"slot": [
+1,
+104
+],
+"sound": "Sitar b1",
+"own": true
+},
+"106": {
+"game": "Maya the Bee - Sweet Gold",
+"slot": [
+2,
+105
+],
+"sound": "Banjo b2",
+"own": true
+},
+"107": {
+"game": "Scooby-Doo! - Unmasked",
+"slot": [
+1,
+106
+],
+"sound": "Shamisen b1",
+"own": true
+},
+"108": {
+"game": "Crash Nitro Kart",
+"slot": [
+0,
+107
+],
+"sound": "Koto",
+"own": true
+},
+"109": {
+"game": "My Animal Centre in Africa",
+"slot": [
+1,
+108
+],
+"sound": "Kalimba b1",
+"own": true
+},
+"110": {
+"game": "Kim Possible 2 - Drakken's Demise",
+"slot": [
+1,
+109
+],
+"sound": "Bagpipe b1",
+"own": true
+},
+"111": {
+"game": "An American Tail - Fievel's Gold Rush",
+"slot": [
+0,
+40
+],
+"sound": "Violin",
+"own": false
+},
+"112": {
+"game": "Monster House",
+"slot": [
+0,
+70
+],
+"sound": "Bassoon",
+"own": false
+},
+"113": {
+"game": "Cars - Mater-National Championship",
+"slot": [
+0,
+9
+],
+"sound": "Glockenspiel",
+"own": false
+},
+"114": {
+"game": "Crash Bandicoot - The Huge Adventure",
+"slot": [
+0,
+113
+],
+"sound": "Agogo",
+"own": true,
+"semis": -2
+},
+"115": {
+"game": "Brother Bear",
+"slot": [
+0,
+114
+],
+"sound": "Steel Drums",
+"own": true
+},
+"116": {
+"game": "Fortress",
+"slot": [
+128,
+0,
+77
+],
+"sound": "High Woodblock",
+"own": false,
+"semis": 7
+},
+"117": {
+"game": "Power Rangers - Time Force",
+"slot": [
+0,
+116
+],
+"sound": "Taiko",
+"own": true
+},
+"118": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+0,
+117
+],
+"sound": "Melodic Tom",
+"own": true
+},
+"119": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+0,
+118
+],
+"sound": "Synth Drum",
+"own": true,
+"semis": -6
+},
+"120": {
+"game": "Scooby-Doo! - Unmasked",
+"slot": [
+0,
+119
+],
+"sound": "Reverse Cym",
+"own": true,
+"semis": 12
+},
+"121": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+2,
+124
+],
+"sound": "Creak b2",
+"own": false,
+"semis": 12
+},
+"122": {
+"game": "Bibi und Tina - Ferien auf dem Martinshof",
+"slot": [
+0,
+76
+],
+"sound": "Bottle Blow",
+"own": false
+},
+"123": {
+"game": "Finding Nemo",
+"slot": [
+1,
+122
+],
+"sound": "Seashore b1",
+"own": true,
+"semis": 12
+},
+"124": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+0,
+123
+],
+"sound": "Bird",
+"own": true,
+"semis": 12
+},
+"125": {
+"game": "Home on the Range",
+"slot": [
+1,
+125
+],
+"sound": "Train b1",
+"own": false,
+"semis": 7
+},
+"126": {
+"game": "Jet Grind Radio",
+"slot": [
+2,
+122
+],
+"sound": "Effect b2",
+"own": false,
+"semis": 4
+},
+"127": {
+"game": "Die Wilden Fussball-Kerle - Entscheidung im Teufelstopf",
+"slot": [
+0,
+126
+],
+"sound": "Applause",
+"own": true,
+"loop": 1
+},
+"128": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+2,
+122
+],
+"sound": "Thunder b2",
+"own": false,
+"semis": 12
+}
+},
+"drums": {
+"27": {
+"game": "Crash Nitro Kart",
+"slot": [
+128,
+24,
+35
+],
+"sound": "Kick 1-4",
+"own": false,
+"semis": 12.0
+},
+"28": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+128,
+24,
+88
+],
+"sound": "Open Hat 9",
+"own": false
+},
+"29": {
+"game": "Tony Hawk's Pro Skater 4",
+"slot": [
+128,
+8,
+92
+],
+"sound": "Scratch Push 6",
+"own": true
+},
+"30": {
+"game": "Tony Hawk's Pro Skater 4",
+"slot": [
+128,
+8,
+88
+],
+"sound": "Scratch Push 2",
+"own": true
+},
+"31": {
+"game": "SSX 3",
+"slot": [
+128,
+0,
+42
+],
+"sound": "Closed Hat",
+"own": false
+},
+"32": {
+"game": "An American Tail - Fievel's Gold Rush",
+"slot": [
+128,
+0,
+50
+],
+"sound": "High Tom 2",
+"own": false
+},
+"33": {
+"game": "Santa Claus Junior",
+"slot": [
+128,
+8,
+33
+],
+"sound": "Metronome",
+"own": true,
+"start": 0.09,
+"cut": 0.05
+},
+"34": {
+"game": "Bibi Blocksberg - Der Magische Hexenkreis",
+"slot": [
+128,
+8,
+81
+],
+"sound": "Open Triangle 2",
+"own": false,
+"semis": 12.0,
+"decay": 2.5,
+"ring": true
+},
+"35": {
+"game": "Foster's Home for Imaginary Friends",
+"slot": [
+128,
+0,
+36
+],
+"sound": "Kick 1",
+"own": true
+},
+"36": {
+"game": "Crash Bandicoot 2 - N-Tranced",
+"slot": [
+128,
+0,
+36
+],
+"sound": "Kick 1",
+"own": true
+},
+"37": {
+"game": "Bibi Blocksberg - Der Magische Hexenkreis",
+"slot": [
+128,
+0,
+37
+],
+"sound": "Side Stick",
+"own": true
+},
+"38": {
+"game": "Crash Bandicoot Purple - Ripto's Rampage",
+"slot": [
+128,
+16,
+38
+],
+"sound": "Snare 1",
+"own": true
+},
+"39": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+39
+],
+"sound": "Hand Clap",
+"own": true
+},
+"40": {
+"game": "Crash Bandicoot 2 - N-Tranced",
+"slot": [
+128,
+8,
+40
+],
+"sound": "Snare 2-2",
+"own": true
+},
+"41": {
+"game": "Ed, Edd n Eddy - The Mis-Edventures",
+"slot": [
+128,
+0,
+41
+],
+"sound": "Low Floor Tom",
+"own": true
+},
+"42": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+128,
+16,
+44
+],
+"sound": "Closed Hat 4",
+"own": true
+},
+"43": {
+"game": "Ed, Edd n Eddy - The Mis-Edventures",
+"slot": [
+128,
+0,
+43
+],
+"sound": "Low Floor Tom 3",
+"own": true
+},
+"44": {
+"game": "SSX 3",
+"slot": [
+128,
+0,
+44
+],
+"sound": "Pedal Hat",
+"own": true
+},
+"45": {
+"game": "Disney's Extreme Skate Adventure",
+"slot": [
+128,
+8,
+45
+],
+"sound": "Low Tom 3",
+"own": true
+},
+"46": {
+"game": "Shrek the Third",
+"slot": [
+128,
+0,
+46
+],
+"sound": "Open Hat",
+"own": true
+},
+"47": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+41
+],
+"sound": "Low-Mid Tom",
+"own": true
+},
+"48": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+47
+],
+"sound": "Low-Mid Tom 2",
+"own": true
+},
+"49": {
+"game": "The Suite Life of Zack & Cody - Tipton Caper",
+"slot": [
+128,
+32,
+49
+],
+"sound": "Crash 1",
+"own": true
+},
+"50": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+48
+],
+"sound": "High Tom",
+"own": true
+},
+"51": {
+"game": "Action Man - Robot Atak",
+"slot": [
+128,
+0,
+51
+],
+"sound": "Ride 1",
+"own": true,
+"decay": 3.0,
+"ring": true
+},
+"52": {
+"game": "Kong - King of Atlantis",
+"slot": [
+128,
+0,
+52
+],
+"sound": "China",
+"own": true
+},
+"53": {
+"game": "CT Special Forces",
+"slot": [
+128,
+8,
+53
+],
+"sound": "Ride Bell",
+"own": true,
+"decay": 2.5,
+"ring": true
+},
+"54": {
+"game": "Shrek 2",
+"slot": [
+128,
+16,
+54
+],
+"sound": "Tambourine",
+"own": true
+},
+"55": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+55
+],
+"sound": "Splash",
+"own": true
+},
+"56": {
+"game": "Tony Hawk's Pro Skater 4",
+"slot": [
+128,
+0,
+56
+],
+"sound": "Cowbell",
+"own": true
+},
+"57": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+57
+],
+"sound": "Crash 2",
+"own": true
+},
+"58": {
+"game": "Bruce Lee - Return of the Legend",
+"slot": [
+128,
+0,
+58
+],
+"sound": "Vibraslap",
+"own": true
+},
+"59": {
+"game": "Downforce",
+"slot": [
+128,
+0,
+59
+],
+"sound": "Ride 1-2",
+"own": true
+},
+"60": {
+"game": "Scooby-Doo! - Mystery Mayhem",
+"slot": [
+128,
+8,
+60
+],
+"sound": "High Bongo",
+"own": true
+},
+"61": {
+"game": "Codename - Kids Next Door - Operation S.O.D.A",
+"slot": [
+128,
+0,
+61
+],
+"sound": "Low Bongo",
+"own": true
+},
+"62": {
+"game": "Tak - The Great Juju Challenge",
+"slot": [
+128,
+8,
+62
+],
+"sound": "Mute Conga 2",
+"own": true
+},
+"63": {
+"game": "Scooby-Doo! - Mystery Mayhem",
+"slot": [
+128,
+8,
+63
+],
+"sound": "High Conga",
+"own": true
+},
+"64": {
+"game": "Madagascar",
+"slot": [
+128,
+0,
+64
+],
+"sound": "Low Conga",
+"own": true
+},
+"65": {
+"game": "The Lion King 1½",
+"slot": [
+128,
+16,
+66
+],
+"sound": "High Timbale",
+"own": true
+},
+"66": {
+"game": "The Lion King 1½",
+"slot": [
+128,
+32,
+65
+],
+"sound": "Low Timbale 2",
+"own": true
+},
+"67": {
+"game": "M&M's Blast!",
+"slot": [
+128,
+0,
+67
+],
+"sound": "High Agogo 2",
+"own": true,
+"semis": -1.0
+},
+"68": {
+"game": "M&M's Blast!",
+"slot": [
+128,
+0,
+94
+],
+"sound": "High Agogo 6",
+"own": true
+},
+"69": {
+"game": "The Sims 2 - Pets",
+"slot": [
+128,
+0,
+69
+],
+"sound": "Cabasa",
+"own": true
+},
+"70": {
+"game": "Action Man - Robot Atak",
+"slot": [
+128,
+16,
+70
+],
+"sound": "Maracas 2",
+"own": true
+},
+"71": {
+"game": "European Super League",
+"slot": [
+128,
+0,
+72
+],
+"sound": "Long Whistle",
+"own": true,
+"semis": 2.0,
+"cut": 0.13
+},
+"72": {
+"game": "European Super League",
+"slot": [
+128,
+0,
+72
+],
+"sound": "Long Whistle",
+"own": true
+},
+"73": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+128,
+24,
+73
+],
+"sound": "Short Guiro",
+"own": true
+},
+"74": {
+"game": "Frogger Advance - The Great Quest",
+"slot": [
+128,
+24,
+74
+],
+"sound": "Long Guiro",
+"own": true
+},
+"75": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+128,
+8,
+77
+],
+"sound": "Claves 5",
+"own": true
+},
+"76": {
+"game": "Fortress",
+"slot": [
+128,
+16,
+76
+],
+"sound": "High Woodblock 5",
+"own": true,
+"semis": 2.0
+},
+"77": {
+"game": "Fortress",
+"slot": [
+128,
+8,
+77
+],
+"sound": "High Woodblock 3",
+"own": true,
+"semis": -1.0
+},
+"78": {
+"game": "M&M's Blast!",
+"slot": [
+128,
+8,
+78
+],
+"sound": "Mute Cuica",
+"own": true
+},
+"79": {
+"game": "M&M's Blast!",
+"slot": [
+128,
+8,
+78
+],
+"sound": "Mute Cuica",
+"own": true,
+"semis": -14.0
+},
+"80": {
+"game": "Santa Claus Junior",
+"slot": [
+128,
+8,
+81
+],
+"sound": "Open Triangle",
+"own": true,
+"semis": 12.0,
+"cut": 0.12
+},
+"81": {
+"game": "Santa Claus Junior",
+"slot": [
+128,
+8,
+81
+],
+"sound": "Open Triangle",
+"own": true,
+"semis": 12.0,
+"decay": 2.0,
+"ring": true
+},
+"82": {
+"game": "My Animal Centre in Africa",
+"slot": [
+128,
+0,
+82
+],
+"sound": "Shaker",
+"own": true
+},
+"83": {
+"game": "The Polar Express",
+"slot": [
+128,
+0,
+83
+],
+"sound": "Jingle Bell",
+"own": true
+},
+"84": {
+"game": "Rayman Raving Rabbids",
+"slot": [
+128,
+32,
+84
+],
+"sound": "Bell Tree 2",
+"own": true
+},
+"85": {
+"game": "Shrek 2",
+"slot": [
+128,
+0,
+85
+],
+"sound": "Castanets",
+"own": true
+},
+"86": {
+"game": "M&M's Blast!",
+"slot": [
+128,
+8,
+86
+],
+"sound": "Mute Surdo",
+"own": true
+},
+"87": {
+"game": "Bruce Lee - Return of the Legend",
+"slot": [
+128,
+0,
+47
+],
+"sound": "Low-Mid Tom",
+"own": false,
+"decay": 2.0,
+"ring": true
+}
+}
+}
