@@ -1,5 +1,5 @@
 """soundbank.py <work dir> <out dir>: the sounds of sounds.py as playable fonts, one per game, in the layout gax/gm/onefont.py reads (<game>/<game> GM.sf2); each sound in the font of the game that plays it most.
-Every sound is there twice: as a preset (bank 0.., at its true pitch, with the envelope and vibrato the games play it with) and as a key of a kit (bank 128, programs 0..), as the games play it: at their usual pitch, with pitch slides and loudness moves inside the recording.
+Every sound is there twice: as a preset (bank 0.., at its true pitch, with the envelope the games play it with; vibrato is left to the MIDI's modulation wheel) and as a key of a kit (bank 128, programs 0..), as the games play it: at their usual pitch, with pitch slides and loudness moves inside the recording.
 bank.json says where each sound is. Names come from <work>/labels_gm.json ({sound key: {"name", ...}})."""
 import sys, os, json, math, pickle, collections
 import numpy as np
@@ -16,13 +16,12 @@ def envelope(s):
     r = e.get('release') or 0; g['releaseVolEnv'] = tc(min(2.5, max(.06, 100 / r / FPS if s['kind'] == 'pcm' and s['tail'] > 6 and r > .05 else max(2, s['tail']) / FPS))); return g
 
 
-def vibrato(s):
-    v = s['vib'] or ([5.5, 18., .3] if s.get('sine') else None); return dict(vibLfoToPitch=int(round(v[1])), freqVibLFO=int(round(1200 * math.log2(v[0] / 8.176))), delayVibLFO=tc(v[2]) if v[2] > .001 else -12000) if v else {}
+WHEEL = dict(freqVibLFO=int(round(1200 * math.log2(5.5 / 8.176))))      # no vibrato of its own: depth 0. Only the speed is set, for when the MIDI's modulation wheel asks for one
 
 
 def baked(s):
     """one note of a hit as the games play it, played out to its end: (recording at its own rate, loop or None)"""
-    d = s['pcm']; b = np.array(s['bend'] or [0.]); v = np.array(s['vol'] or [1.]); k0 = 60 if not s['pitched'] or not s['u']['keys'] else float(np.median(list(s['u']['keys'].elements()))); r = 2 ** ((k0 - s['root']) / 12); T = len(v) / FPS
+    d = s['pcm']; b = np.array([0.] if s['vib'] or not s['bend'] else s['bend']); v = np.array(s['vol'] or [1.]); k0 = 60 if not s['pitched'] or not s['u']['keys'] else float(np.median(list(s['u']['keys'].elements()))); r = 2 ** ((k0 - s['root']) / 12); T = len(v) / FPS
     n = int(min(3., T + .02 if s['loop'] or np.abs(b).max() > .15 or v.min() < .9 else len(d) / s['rate'] / r) * s['rate'] * r); t = np.arange(n); f = t / (s['rate'] * r) * FPS
     p = np.concatenate([[0], np.cumsum(2 ** (np.interp(f, np.arange(len(b)), b) / 12))[:-1]]) if np.abs(b).max() > .15 else t.astype(float)
     if s['loop']: a, e = s['loop']; p = np.where(p >= e, a + (p - a) % (e - a), p)
@@ -45,12 +44,12 @@ def sample(name, pcm, rate, root, loop=None):
 
 def main(W, out):
     E = pickle.load(open(W + '/sounds.pkl', 'rb')); L = json.load(open(W + '/labels_gm.json')) if os.path.exists(W + '/labels_gm.json') else {}; own = collections.defaultdict(list); rows = []
-    for s in E: s.update({k: v for k, v in L.get(s['key'], {}).items() if k in ('sine', 'root')}); own[s['u']['per'].most_common(1)[0][0]].append(s)
+    for s in E: s.update({k: v for k, v in L.get(s['key'], {}).items() if k == 'root'}); own[s['u']['per'].most_common(1)[0][0]].append(s)
     for g, v in sorted(own.items()):
         v.sort(key=lambda s: -s['u']['n']); P = []; kits = collections.defaultdict(list)
         for i, s in enumerate(v):
             name = L.get(s['key'], {}).get('name', s['key'])[:20]; slot = (i // 128, i % 128); kit, key = i // 100, i % 100 + 14; y, rate = baked(s)
-            P.append(sf2.Preset(name, *slot, [(sf2.Instrument(name, [sf2.Zone(sample(name, s['pcm'], s['rate'], s['root'], s['loop']), 0, 127, {**envelope(s), **vibrato(s)})]), 0, 127, {})])); kits[kit].append(sf2.Zone(sample(name, y, rate, key), key, key, {'releaseVolEnv': tc(100.)}))
+            P.append(sf2.Preset(name, *slot, [(sf2.Instrument(name, [sf2.Zone(sample(name, s['pcm'], s['rate'], s['root'], s['loop']), 0, 127, {**envelope(s), **WHEEL})]), 0, 127, {})])); kits[kit].append(sf2.Zone(sample(name, y, rate, key), key, key, {'releaseVolEnv': tc(100.)}))
             rows.append(dict(id=s['id'], key=s['key'], kind=s['kind'], game=g, slot=slot, kit=(128, kit, key), name=name, ids=s['ids'], n=s['u']['n'], per=dict(s['u']['per'])))
         for k, z in kits.items(): P.append(sf2.Preset('kit %d' % k, 128, k, [(sf2.Instrument('kit %d' % k, z), 0, 127, {})]))
         os.makedirs('%s/%s' % (out, g), exist_ok=True); sf2.write('%s/%s/%s GM.sf2' % (out, g, g), P, g)
