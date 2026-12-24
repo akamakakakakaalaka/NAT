@@ -253,6 +253,13 @@ One soundfont per game that has no streamed music, holding every sample and ever
 
 **MIDIs**: the timing of the engine at 480 ticks a beat, notes, pitch slides as bends, volume moves as expression, echo as reverb send, loop points as markers and CC 111.
 
+**Checks on the 127 fonts and 1,979 MIDIs built** (SSX 3 was then left out, because long recorded loops carry its songs):
+* Files: no faults in any font; no hanging or stray note in any MIDI.
+* Every instrument alone against the engine's rules (9,359): median likeness 0.948; 94 % within 2 dB of the right loudness, 99 % within 4 dB.
+* Tuning (16,037 notes with a clear pitch): 97.3 % within 25 cents, median error 2 cents; no silent note.
+* The first 24 seconds of every song against the game: median likeness 0.901. 62 songs are under 0.7. In 28 of them the long recordings are missing. In F-14 Tomcat and Tony Hawk's Pro Skater 2 the rip restarts the song about every 10 seconds; the music itself matches.
+* Known differences: the opening drone of "GAX Jukebox 2" (Maya the Bee - The Great Adventure) sweeps its sample out of step with the game, and the unused "Abyss" of Finding Nemo is too loud.
+
 **Tools** (`gm/tools/`, work folder in `GM_WORK`): `make.py` builds, `solo.py` plays every instrument alone by the engine's rules and with the font, `compare.py` compares the first 24 seconds of every song with the game in an emulator, `fontcheck.py` checks the files, `pack.py` zips.
 
 ## Notes on single games

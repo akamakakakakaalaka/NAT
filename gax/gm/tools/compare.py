@@ -93,6 +93,7 @@ def test(d,part,only=None):
     R=[]; t=time.time()
     for g in games(part):
         f='%s/%s/%s GM.sf2'%(d,g,g); o=S+'/refs_song/%s.npz'%g
+        f=os.environ.get('FONT') or f                      # another soundfont for every song
         if only and only.lower() not in g.lower(): continue
         if not os.path.exists(f) or not os.path.exists(o): print('missing',g); continue
         Z=np.load(o)
@@ -105,7 +106,7 @@ def test(d,part,only=None):
             for x in (m,w):
                 if os.path.exists(x): os.remove(x)
             R.append(dict(g=g,n=n,**q))
-        json.dump(R,open(S+'/logs/cmp_%s_%s.json'%(os.path.basename(d),part.split('/')[0]),'w'))
+        json.dump(R,open(S+'/logs/cmp_%s_%s.json'%(os.path.basename(d)+os.environ.get('TAG',''),part.split('/')[0]),'w'))
     print(len(R),'songs',round(time.time()-t),'s'); return R
 if __name__=='__main__':
     if sys.argv[1]=='ref': ref(sys.argv[2])
