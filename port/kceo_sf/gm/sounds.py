@@ -8,6 +8,7 @@ import instruments
 from analyze import tempo
 from catalogue import psg_key
 from usage import psg_effective, fit_envelope
+OFF = json.load(open(H + '/roots.json'))      # semitones from the catalogue's root to the true one, for recordings whose strongest overtone was taken for the pitch or that the songs tune by ear
 FPS = 59.7275; SKIP = {'International Superstar Soccer'}
 
 
@@ -20,6 +21,13 @@ def wobble(tr):
     k = int(np.argmax(S * m)); amp = 100 * math.sqrt(2) * float(b.std())
     if amp < 3 or amp > 150 or S[k] < .5 * S[1:].max(): return None
     d = np.where(np.abs(x - np.median(x[:4])) * 100 > .4 * amp)[0]; return float(f[k]), amp, float(d[0] / FPS) if len(d) else 0.
+
+
+def trimmed(d, loop):
+    """(recording, loop, was it cut?): the rips blank out the bytes no song reads, so a recording can end in silence, with its loop inside it. The silence goes, and so does a loop that touches it"""
+    q = np.nonzero(d)[0]; e = int(q[-1]) + 1 if len(q) else len(d)
+    if len(d) - e < 64: return d, loop, False
+    return d[:e], None, True
 
 
 def med_trace(T, least=3):
@@ -74,7 +82,9 @@ def main(W):
     for h, ks in first.items():
         ks.sort(key=lambda k: -cat['pcm'][k]['notes']); k = ks[0]; e = cat['pcm'][k]; pcm = np.load(W + '/cat/pcm/' + e['file']); u = U.get(h)
         if not u: continue
-        mc = e.get('midi_med_cat', e['midi_med']); out.append(dict(kind='pcm', key=h, pcm=pcm.astype(np.float32) / 128, rate=float(e['rate']), root=float(e['root']) if e['pitched'] else 60. - (mc - 60 - e['tuning_offset']), pitched=bool(e['pitched']), loop=(e['loop_start'], len(pcm)) if e['looped'] and e['loop_start'] < len(pcm) - 4 else None,
+        pcm, loop, cut = trimmed(pcm, (e['loop_start'], len(pcm)) if e['looped'] and e['loop_start'] < len(pcm) - 4 else None)
+        if len(pcm) < 32: continue
+        mc = e.get('midi_med_cat', e['midi_med']); out.append(dict(kind='pcm', key=h, pcm=pcm.astype(np.float32) / 128, rate=float(e['rate']), root=float(e['root']) if e['pitched'] else 60. - (mc - 60 - e['tuning_offset']), pitched=bool(e['pitched']), loop=loop, cut=cut,
                                                                     ids={cat['pcm'][q]['game']: q.split(':')[1] for q in ks}, note_shift=e.get('note_shift', 0), tuning=e['tuning_offset'], u=u))
     for kind in ('pulse', 'wave', 'noise'):
         by = collections.defaultdict(list)
@@ -83,9 +93,11 @@ def main(W):
         for q, v in by.items():
             u = U.get(kind + q)
             if not u: continue
-            e = max(v, key=lambda e: e['notes']); _, s = instruments.psg_instrument(kind, q, e, kind + q); out.append(dict(kind=kind, key=kind + q, pcm=s.pcm.astype(np.float32) / 32768, rate=float(s.rate), root=float(s.root), pitched=kind != 'noise', loop=tuple(s.loop), ids={x['game']: q for x in v}, note_shift=0, tuning=0, u=u))
+            e = max(v, key=lambda e: e['notes']); _, s = instruments.psg_instrument(kind, q, e, kind + q); out.append(dict(kind=kind, key=kind + q, pcm=s.pcm.astype(np.float32) / 32768, rate=float(s.rate), root=float(s.root), pitched=kind != 'noise', loop=tuple(s.loop), cut=False, ids={x['game']: q for x in v}, note_shift=0, tuning=0, u=u))
     for i, s in enumerate(out):
-        u = s['u']; ds = [len(t) if s['kind'] != 'pcm' else d for t, d in zip(u['vt'], u['dur'])]; s['id'] = i; s['env'] = fit_envelope(u['vt'], ds, [t[d:d + 12] for t, d in zip(u['vt'], ds)]) if u['vt'] else {}
+        u = s['u']
+        if s['key'] in OFF: o = OFF[s['key']]; s['root'] += o; s['pitched'] = True; u['keys'] = collections.Counter({round(k + o, 3): v for k, v in u['keys'].items()})
+        ds = [len(t) if s['kind'] != 'pcm' else d for t, d in zip(u['vt'], u['dur'])]; s['id'] = i; s['env'] = fit_envelope(u['vt'], ds, [t[d:d + 12] for t, d in zip(u['vt'], ds)]) if u['vt'] else {}
         top = [np.array(t, float) / max(1e-9, max(t[:4] or t)) for t in u['vt'] if t and max(t[:4] or t) > 0]; s['vol'] = med_trace(top); s['bend'] = med_trace(u['ft']); w = [x for x in u['vib'] if x]; s['vib'] = [round(float(x), 3) for x in np.median(np.array(w), 0)] if len(w) >= max(3, .4 * len(u['vib'])) else None
         s['tail'] = float(np.median(u['tail'])) if u['tail'] else 0.; s['sec'] = len(s['pcm']) / s['rate']
         for k in ('vt', 'ft', 'vib', 'tail'): del u[k]

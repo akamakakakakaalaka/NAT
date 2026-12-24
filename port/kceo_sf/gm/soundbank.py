@@ -3,6 +3,7 @@ Every sound is there twice: as a preset (bank 0.., at its true pitch, with the e
 bank.json says where each sound is. Names come from <work>/labels_gm.json ({sound key: {"name", ...}})."""
 import sys, os, json, math, pickle, collections
 import numpy as np
+import scipy.signal
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(os.path.dirname(H))); sys.path[:0] = [H, os.path.dirname(H), R + '/gax/gm']
 import sf2
 FPS = 59.7275; tc = sf2.timecents
@@ -29,7 +30,9 @@ def baked(s):
     if n / (s['rate'] * r) > T: w = f > len(v) - 1; y[w] *= 10 ** (-(f[w] - len(v) + 1) * 3 / 20)
     q = np.where(np.abs(y) > np.abs(y).max() * 10 ** (-66 / 20))[0]; y = y[:q[-1] + 1] if len(q) else y; w = min(48, len(y) // 8)
     if w: y[-w:] *= np.linspace(1, 0, w)
-    return y.astype(np.float32), s['rate'] * r
+    q = s['rate'] * r
+    if q > 48000: y = scipy.signal.resample(y, max(16, int(round(len(y) * 32000 / q)))); q = 32000.
+    return y.astype(np.float32), q
 
 
 def sample(name, pcm, rate, root, loop=None):
