@@ -125,7 +125,7 @@ def melodic(F, P, sh, T, sines, names, budget):
             fi = fi - fine if ok and pitched else 0.0
             if u.get('fs') and w.get('fs') and u['main'][0] == w['main'][0]:       # one recording, one pitch per key: the key that reads it at the rate this member wants
                 d = s + w['med'] - (med + 12 * math.log2(w['fs'] / u['fs'])); n0 = int(round(d)) if abs(d) > .75 else 0; s -= n0; fi = n0 - d
-            F.route[kk] = dict(slot=p.slot, sh=s, fine=fi if abs(fi) > .004 else 0.0, k=k, gain=SH.fit(w['ins']['env'], f['span'])['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40)
+            F.route[kk] = dict(slot=p.slot, sh=s, fine=fi if abs(fi) > .004 else 0.0, k=k, gain=SH.fit(w['ins']['env'], f['span'])['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40, at=w['med'] if w.get('fixed') else None)
         F.rows.append(dict(kind='macro' if p.macro else 'sample', slot=p.slot, name=name, patch=p, f=f, vib=vib, keys=(lo, hi), n=p.n, songs=len({s for _, w in p.members for s in w['songs']})))
 
 
@@ -319,6 +319,8 @@ def song_midi(F, H, EV, si, s, q, path, title):
             if r is None: st['left out'] += k not in F.isdrum; continue
             if not v['vol'] and not v['vols']: continue
             fc = fines[r['slot']]; base = fc.most_common(1)[0][0]; cents = round(r['fine'] * 100) - base; cents = cents if len(fc) > 1 and 3 <= abs(cents) <= 50 else 0
+            if r.get('at') is not None and v['note'] != r['at']:                       # a fixed pitch: the note number does not matter
+                v = dict(v, bend=[(t, x - v['note'] + r['at']) for t, x in v['bend']], note=r['at'])
             for a, z, key, vc, bc in MI.notes_of(v, r, r['hold']):
                 N.append(((r['slot'][0], r['slot'][1], cents), (a, z, key + r['sh'], [(t, x * r['gain'] / r['k']) for t, x in vc], bc)))
     if kit is not None:

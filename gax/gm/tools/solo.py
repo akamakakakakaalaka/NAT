@@ -2,7 +2,7 @@
 import os,sys; GM=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GAX=os.path.dirname(GM); ROOT=os.path.dirname(GAX)
 import os; os.environ['OPENBLAS_NUM_THREADS']='1'
 import sys,glob,json,collections,tempfile,time,traceback,numpy as np; sys.path[:0]=[GM,GAX,os.path.dirname(os.path.abspath(__file__))]
-import compare as C; S=C.S; FPS=59.7275; SR=C.SR; LEN=int(8*FPS); OUT=S+'/'+os.environ.get('OUT','out3')
+import compare as C; S=C.S; FPS=59.7275; SR=C.SR; LEN=int(8*FPS); OUT=S+'/'+os.environ.get('OUT','out4')
 def shift(v,T0):
     w=dict(v); 
     for k in('t0','end','off','aud'): w[k]=None if v[k] is None else v[k]-T0
@@ -55,11 +55,11 @@ def run(part,only=None):
             try: d.update(one(K,R,F,H,EV,s,q,si,i,V,f))
             except Exception as e: d['err']=repr(e)[:200]
             out.append(d)
-        json.dump(out,open(S+'/logs/solo_%d.json'%a,'w'),default=lambda o:o.item()); print(g,len(out),round(time.time()-t0),flush=True)
+        json.dump(out,open(OUT+'/solo_%s.json'%(str(a) if not only else ''.join(c for c in only if c.isalnum())),'w'),default=lambda o:o.item()); print(g,len(out),round(time.time()-t0),flush=True)
 if __name__=='__main__':
     if sys.argv[1]=='run': run(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None)
     else:
-        A=[x for p in glob.glob(S+'/logs/solo_?.json') for x in json.load(open(p))]; ok=[x for x in A if 'sim' in x]; s=np.array([x['sim'] for x in ok]); print(len(A),'instruments',len(ok),'compared, likeness median %.3f, 10%% %.3f, under .8 %d, under .6 %d'%(np.median(s),np.percentile(s,10),(s<.8).sum(),(s<.6).sum()),'none',sum('none' in x for x in A),'quiet',sum('quiet' in x for x in A),'err',collections.Counter(x['err'] for x in A if 'err' in x).most_common(4))
+        A=[x for p in glob.glob(OUT+'/solo_*.json') for x in json.load(open(p))]; ok=[x for x in A if 'sim' in x]; s=np.array([x['sim'] for x in ok]); print(len(A),'instruments',len(ok),'compared, likeness median %.3f, 10%% %.3f, under .8 %d, under .6 %d'%(np.median(s),np.percentile(s,10),(s<.8).sum(),(s<.6).sum()),'none',sum('none' in x for x in A),'quiet',sum('quiet' in x for x in A),'err',collections.Counter(x['err'] for x in A if 'err' in x).most_common(4))
         by=collections.defaultdict(list)
         for x in ok: by[x['g']].append(x['db'])
         for x in ok: x['rel']=x['db']-np.median(by[x['g']])
