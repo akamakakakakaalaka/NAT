@@ -236,6 +236,25 @@ Two more things are blank in these sets. Envelope points later than the longest 
 
 **Check** (`xmcheck.py`): the XM, played by libopenmpt, against the real engine. The first 12 to 14 seconds of 2,025 songs from 134 sets: median correlation of the mel spectrum 0.980 and of the pitch classes 0.996; 81 songs are below 0.9 on the first (98 before the optimised GSF sets were repaired). 43 of those are jingles shorter than 13 seconds. The longer ones looked at include songs whose rip restarts or changes volume partway, and songs where the engine's low mixing rate adds brightness that a clean player does not.
 
+## General MIDI soundfonts and MIDIs: `gm/`
+
+One soundfont per game that has no streamed music, holding every sample and every macro of the game under its General MIDI program, GS variation or drum key, and every song as a MIDI file written for that font. No fonts, MIDIs or samples are in this repository.
+
+**What counts as a sample.** A plain recording longer than 3 seconds is a piece of music and stays out, unless its loop is ping-pong or it is ambience (rain, crowd, thunder). 81 recordings are longer than 3 seconds; 67 stay out.
+
+**What each sound is** (2,970 used sounds, and some 375 more that no song plays): composers' instrument names where a game has them, nearest named sounds in freely distributed soundfonts, a classifier trained on those, the pitch range and part the sound has in the songs, and a look at every one. On 124 recordings whose identity is known from their names, 122 were right (98.4 %).
+
+**Presets**
+* Bank 0 has all 128 programs. A sound whose program is taken goes to a variation bank of the same program (`Strings 1 b2` = bank 2), not to a neighbouring instrument; only pairs such as Strings 1 and 2 share. Programs the game has nothing for are filled with its nearest sound and marked in the list.
+* Root keys are set from the measured pitch, corrected by the tuning of the whole game, by the harmony of the songs, and an octave habit of General MIDI organs.
+* Macros (arpeggios, walking loop windows, sample switches) are played out by the engine's rules for keys over the whole keyboard, so their rhythm is the same on every key, with loops of whole macro turns.
+* Volume envelopes are fitted to the engine's own over the note lengths in the songs. Sounds without a decay or release of their own get those of the same program in common General MIDI fonts. Sines have vibrato: the game's own or 5.5 Hz, 18 cents.
+* Drums are one sample per distinct hit, with envelope, volume moves and pitch bends baked in. Pitch variants of a tom, conga or hat take the low and high keys of its family. Songs whose drums cannot share keys get kits of their own.
+
+**MIDIs**: the timing of the engine at 480 ticks a beat, notes, pitch slides as bends, volume moves as expression, echo as reverb send, loop points as markers and CC 111.
+
+**Tools** (`gm/tools/`, work folder in `GM_WORK`): `make.py` builds, `solo.py` plays every instrument alone by the engine's rules and with the font, `compare.py` compares the first 24 seconds of every song with the game in an emulator, `fontcheck.py` checks the files, `pack.py` zips.
+
 ## Notes on single games
 
 * Mortal Kombat Advance (GAX 2.01b): its work area is IWRAM from 0x03000000, where the RAM snapshot also caught engine state; that state is now left out (see above). `gaxrip.py` still test-renders the first song and rebuilds without the start-up image if it is silent, as a last resort. The songs are named only "03", "04" and so on inside the ROM.
@@ -244,5 +263,6 @@ Two more things are blank in these sets. Envelope points later than the longest 
 
 * `gaxrip.py`: the ripper (above).
 * `gax2xm.py`: songs to FastTracker II modules (above); `gaxsong.py` reads the song data, `gaxmend.py` repairs optimised sets, `gaxsim.py` models the player, `xmcheck.py` compares a module with the engine.
+* `gm/`: General MIDI soundfonts and MIDIs (above).
 * `gax_render.py`: renders GSF sets to tagged FLAC, flags near-silent tracks and packs zips under 100 MB.
 

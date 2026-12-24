@@ -51,7 +51,7 @@ def adsr(c, p):
         note.append('decays')
     rel = SH.release(env); q = ref['release'][1]
     if rel is None: rel = float(np.clip(q * .5, .06, .6)); note.append('release added')
-    f['r'] = float(np.clip(rel, .02, 8)); f['note'] = note; return f
+    f['r'] = float(np.clip(rel, .02, 8)); f['note'] = note; f['span'] = span; return f
 
 
 def gens(f, vib=None):
@@ -120,7 +120,12 @@ def melodic(F, P, sh, T, sines, names, budget):
             for i, (a, z) in enumerate(Z):
                 S = sf2.Sample('%s %d' % (name[:15], a), pcm16(z['pcm'], k), z['rate'], a, 0, z['loop']); S.root, S.corr = keyed(a, (fine + t) if pitched else 0); zones.append(sf2.Zone(S, edge[i], edge[i + 1] - 1)); n += len(z['pcm'])
         p.k = k; p.f = f; p.vib = vib; g = gens(f, vib); I = sf2.Instrument(name, zones, g, MODS); F.presets[p.slot] = sf2.Preset(name, p.slot[0], p.slot[1], [(I, 0, 127, {})]); p.inst = I; F.size += n * 2; p.keys = (lo, hi); p.loops = zones[0].sample.loop is not None
-        for kk, w in p.members: F.route[kk] = dict(slot=p.slot, sh=sh[kk][0], fine=sh[kk][1] - fine if sh[kk][2] and pitched else 0.0, k=k, gain=SH.fit(w['ins']['env'], 1.0)['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40)
+        for kk, w in p.members:
+            s, fi, ok = sh[kk]
+            fi = fi - fine if ok and pitched else 0.0
+            if u.get('fs') and w.get('fs') and u['main'][0] == w['main'][0]:       # one recording, one pitch per key: the key that reads it at the rate this member wants
+                d = s + w['med'] - (med + 12 * math.log2(w['fs'] / u['fs'])); n0 = int(round(d)) if abs(d) > .75 else 0; s -= n0; fi = n0 - d
+            F.route[kk] = dict(slot=p.slot, sh=s, fine=fi if abs(fi) > .004 else 0.0, k=k, gain=SH.fit(w['ins']['env'], f['span'])['gain'] * (1.0 if p.macro else level(w)), hold=f['s'] < 40)
         F.rows.append(dict(kind='macro' if p.macro else 'sample', slot=p.slot, name=name, patch=p, f=f, vib=vib, keys=(lo, hi), n=p.n, songs=len({s for _, w in p.members for s in w['songs']})))
 
 
@@ -170,7 +175,7 @@ def preset_name(p):
     b, c = p.slot; n = called(p)
     if p.kind == 'note': n = SHORT[c]
     if not b: return n[:20]
-    s = ' %d' % b; n = n.replace(' Phrase', ' Phr') if len(n) + len(s) > 20 else n; return n[:20 - len(s)] + s
+    s = ' b%d' % b; n = n.replace(' Phrase', ' Phr') if len(n) + len(s) > 20 else n; return n[:20 - len(s)] + s
 
 
 def drum_zone(h, key, semis=0, cls=None):

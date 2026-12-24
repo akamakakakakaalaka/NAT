@@ -8,7 +8,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 import gaxsim as M
 FPS = M.FPS
-TWINS = {48: (49,), 49: (48,), 50: (51,), 51: (50,), 36: (37,), 37: (36,), 38: (39,), 39: (38,), 62: (63,), 63: (62,), 0: (1,), 1: (0,), 52: (53,), 80: (), 81: ()}      # programs that are two of a kind
+TWINS = {48: (49,), 49: (48,), 50: (51,), 51: (50,), 36: (37,), 37: (36,), 38: (39,), 39: (38,), 62: (63,), 63: (62,), 0: (1,), 1: (0,), 52: (53,), 16: (17, 18), 17: (16, 18), 18: (16, 17), 29: (30,), 30: (29,)}      # programs that are two of a kind
 DTWINS = {35: (36,), 36: (35,), 38: (40,), 40: (38,), 49: (57,), 57: (49,), 51: (59,), 59: (51,), 42: (44,), 44: (42,)}
 TOMS = (41, 43, 45, 47, 48, 50)
 SUSTAIN = set(range(16, 24)) | {29, 30} | set(range(40, 45)) | set(range(48, 55)) | set(range(56, 104)) | {109, 110, 111}      # programs that hold as long as the key is down
@@ -93,14 +93,14 @@ BANKS = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 40, 4
 
 def place(P, alt=None, banks=BANKS):
     """gives every melodic patch its (bank, program). First the main version of every sound, the most used first: bank 0 of its
-    program, a twin program or another program of the same family its label allows, then variation banks. Recorded phrases,
+    program or its twin (Strings 1 and 2), then variation banks of its own program. Recorded phrases,
     chords and noises never take bank 0; GS variations go to the bank they have there, or to bank 0 when the game has nothing
     else for the program. Sounds no song plays come last."""
     used = {}; seen = set(); L = sorted([p for p in P if p.cls < 128], key=lambda p: -p.weight); first = []; rest = []; order = dict(note=0, var=1, phrase=2, fx=2)
     for p in L: (rest if (p.cls, p.ent) in seen else first).append(p); seen.add((p.cls, p.ent))
     for p in sorted(first + rest, key=lambda p: (p.spare, p in rest, order[p.kind])):
         c = p.cls
-        if p.kind == 'note': opts = [(0.0, 0, c)] + [(.35, 0, t) for t in TWINS.get(c, ())] + [(.3 + .1 * i, 0, a) for i, a in enumerate((alt or {}).get(p.ent, [])) if a < 128 and a != c] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
+        if p.kind == 'note': opts = [(0.0, 0, c)] + [(.35, 0, t) for t in TWINS.get(c, ())] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
         elif p.kind == 'var':                                             # its GS bank, or bank 0 if the game has no plain version of the program
             opts = ([(.2, 0, c)] if c < 119 else []) + [(0.0, p.bank, c)] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:]) if b > p.bank or b == 1] + [(9 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
         else: opts = [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]

@@ -186,7 +186,10 @@ def write(path, song, title, routes, drums, clock, end, loop=None, rev=0, floor=
             e.append((x0, 40, bytes([0x90 | c, k, v]))); e.append((x1, 5, bytes([0x80 | c, k, 0]))); st['notes'] += 1
         state[c] = s
     for i, e in ev.items(): e.append((0, 0, meta(3, routes['name'](names[i].prog).encode('latin-1', 'replace')))); T.append((min(x[0] for x in e if x[1] == 40) if any(x[1] == 40 for x in e) else 0, e))
-    if drums:
+    if drums:                                                                     # the same drum twice at one moment is one louder hit
+        both = collections.defaultdict(float); first = {}
+        for t, key, a in drums: both[(clock(t), key)] += a; first.setdefault((clock(t), key), t)
+        drums = [(first[k], k[1], a) for k, a in both.items()]
         c = 9; pk = sorted(a for _, _, a in drums); ref = pk[int(len(pk) * .9)]; vol = max(1, min(127, round(Lv(ref / (112 / 127) ** 2)))); g = (vol / 127) ** 2; e = [(0, 0, meta(3, routes['kitname'].encode('latin-1', 'replace'))), (0, 10, cc(c, 0, routes.get('kitbank', 0))), (0, 11, cc(c, 32, 0)), (0, 12, bytes([0xC9, routes['kit']])), (0, 13, cc(c, 7, vol)), (0, 13, cc(c, 10, 64)), (0, 13, cc(c, 91, rev)), (0, 13, cc(c, 93, 0)), (0, 14, cc(c, 11, 127))]
         on = {}
         for t, key, a in sorted(drums):
