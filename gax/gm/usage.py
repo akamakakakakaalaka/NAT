@@ -34,6 +34,23 @@ def profile(songs, notes):
     return U
 
 
+def plain(data, **slot):
+    """an instrument that just plays a recording once (a macro row with step 0 would be silent, so step 1 on a sample tuned one semitone down)"""
+    return dict(idx=-1, vib=None, env=None, speed=1, rows=[dict(rel=1, fixed=0, smp=1, b3=0, fx=[(0, 0), (0, 0)])], slots=[dict(dict(pitch=-32, b2=0, bidir=0, start=0, ls=0, le=0, i10=0, u14=0, u16=0, id=-1, data=data), **slot)])
+
+
+def spare(ins, note=60):
+    """usage record of an instrument that no song plays, for a second-long note in the middle of its range"""
+    for _ in range(4):
+        m = main_slot(ins, note)
+        if m is None: return None
+        sl = ins['slots'][m[0]]; rel = m[1] + (0 if m[2] else note); fs = X.rate_of(rel * 32); f = P.fundamental(sl['data'], sl, fs); hz = fs / f['P'] if f['P'] else None; midi = 69 + 12 * math.log2(hz / 440) if hz else None
+        if m[2] or midi is None or 42 <= midi <= 84 or f['clear'] < .6: break
+        note += 12 * int(round((60 - midi) / 12))
+    return dict(ins=ins, n=0, songs=collections.Counter(), keys=collections.Counter({note: 1}), dur=[60], gate=[60], vol=[255], bends=0, offs=0, onsets=[], chans=collections.Counter(), med=note, main=m, pitch=f, fs=fs, hz=hz, midi=midi,
+                off=None if midi is None or m[2] else midi - note, fixed=m[2], role=dict(n=0, poly=0, bass=0, top=0, alone=0), spare=True)
+
+
 def roles(songs, notes, U):
     """adds to every record: poly (same instrument sounding together), bass / top (share of its notes that are the lowest / highest pitched sound), others"""
     for si, (s, q) in enumerate(zip(songs, notes)):

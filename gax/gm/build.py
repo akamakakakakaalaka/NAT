@@ -7,7 +7,7 @@ import numpy as np
 from scipy.signal import bilinear_zpk, zpk2sos, sosfilt
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.dirname(H), os.path.join(os.path.dirname(os.path.dirname(H)), 'port', 'kceo_sf')]
 import gaxsim as M
-import sf2, bake as B, shape as SH, render as R, midi as MI, patches as PA, kits as K, presets as PR
+import sf2, bake as B, shape as SH, render as R, midi as MI, patches as PA, kits as K, presets as PR, harmony as HA
 FPS = M.FPS; REF = json.load(open(H + '/refstat.json')) if os.path.exists(H + '/refstat.json') else None
 KEYS = (36, 48, 60, 72, 84); SR = 22050; BASE = -15.0                              # BASE: A-weighted level (dB) of an average program at full velocity
 NEAR = json.load(open(H + '/nearest.json')) if os.path.exists(H + '/nearest.json') else None      # classes in order of likeness, for the slots a game has no sound for
@@ -72,20 +72,28 @@ def vibrato(u, sine):
 
 # ---------------------------------------------------------------- the font
 class Font:
-    def __init__(f, title): f.title = title; f.presets = {}; f.rows = []; f.route = {}; f.kits = []; f.hits = {}; f.size = 0
+    def __init__(f, title): f.title = title; f.tuned = set(); f.presets = {}; f.rows = []; f.route = {}; f.kits = []; f.hits = {}; f.size = 0
 
 
-def shifts(U, T, classes, rot):
-    """MIDI key minus GAX note of every instrument, and its fine tuning (semitones) against the exact pitch"""
-    out = {}
+def shifts(U, T, classes, rot, songs=(), notes=(), ents=None):
+    """MIDI key minus GAX note of every instrument, its fine tuning (semitones) against the exact pitch, and whether it has a pitch.
+    rot: {(set, ins): ('at', MIDI pitch at the middle key) or ('by', semitones to add to the measured pitch)}"""
+    out = {}; x = {}
     for k, u in U.items():
         c = classes.get(k)
         if c is None or c >= 128 or u.get('main') is None: continue
-        t = T.get(k[0], 0.0); r = rot.get(k, 0)
-        if u.get('off') is not None and (u['pitch']['clear'] > .5 or r is not None and k in rot): x = u['off'] - t; sh = round(x) + (r or 0); fine = x - round(x); ok = True
-        elif u['main'][2]: sh = 60 - u['med']; fine = 0.0; ok = False                # fixed pitch: any key plays the same
+        r = rot.get(k); off = u.get('off')
+        if r and r[0] == 'at': off = r[1] - u['med']
+        elif r and off is not None: off += r[1]
+        if off is not None and (u['pitch']['clear'] > .5 or r): x[k] = off - T.get(k[0], 0.0)
+    near = HA.settle(songs, notes, x, {k for k in x if U[k]['pitch']['clear'] > .6 or k in rot}, ents)
+    for k, u in U.items():
+        c = classes.get(k)
+        if c is None or c >= 128 or u.get('main') is None: continue
+        if k in x: sh = near[k]; fine = x[k] - sh; ok = True
         else: sh = 60 - u['med']; fine = 0.0; ok = False                            # no pitch to speak of: middle C is the usual note
         sh += PA.OCT.get(c, 0)
+        if 113 <= c <= 118 and c != 114: sh += 12 * int(round((60 - u['med'] - sh) / 12))      # General MIDI's drums and blocks sit around middle C whatever they sound
         while u['med'] + sh > 108: sh -= 12
         while u['med'] + sh < 21: sh += 12
         out[k] = (sh, fine, ok)
@@ -99,17 +107,14 @@ def melodic(F, P, sh, T, sines, names, budget):
         k0, u = p.members[0]; ins = u['ins']; c = p.slot[1]; s0, fine, pitched = sh[k0]; t = T.get(k0[0], 0.0); f = adsr(c, p); sine = p.ent in sines; vib = vibrato(u, sine); keys = [round(n) + sh[k][0] for k, w in p.members for n in w['keys']]; lo, hi = min(keys), max(keys)
         med = u['med'] + s0; kq = min(KEYS, key=lambda x: abs(x - med)); want = BASE + (REF['level'][str(c)].get(str(kq)) or 0); name = names(p); zones = []
         if not p.macro:
-            z = B.plain(ins, u['main'][0], u['fs'], u['pitch']['P']); shift = 12 * math.log2(z['exact'] / u['fs'])      # the data at its stored rate against the median note
-            root = med - shift - ((fine + t) if pitched else 0) if not u['main'][2] else med - shift              # key at which the stored rate is right
-            root = root if not pitched else med + 0.0 - shift - 0.0; key = int(round(root)); y = preview(z, shift * -1, 1.0, f); lev = loud(y); pk = np.abs(z['pcm']).max() + 1e-9
-            k = min(10 ** ((want - lev) / 20), .98 / pk); corr = (root - key) * 100 - ((fine + t) * 100 if pitched else 0); key += int(math.floor((corr + 50) / 100)) * 0
-            while corr > 50: corr -= 100; key += 1
-            while corr < -50: corr += 100; key -= 1
-            S = sf2.Sample(name, pcm16(z['pcm'], k), z['rate'], key, 0, z['loop']); S.root, S.corr = keyed(root, (fine + t) if pitched else 0); zones.append(sf2.Zone(S)); n = len(z['pcm'])
+            z = B.plain(ins, u['main'][0], u['fs'], u['pitch']['P']); shift = 12 * math.log2(z['exact'] / u['fs'])      # the stored rate against the rate of the middle note
+            root = med - shift; lev = loud(preview(z, -shift, 1.0, f)); k = min(10 ** ((want - lev) / 20), .98 / (np.abs(z['pcm']).max() + 1e-9))          # root: the key at which the stored rate is right
+            S = sf2.Sample(name, pcm16(z['pcm'], k), z['rate'], 60, 0, z['loop']); S.root, S.corr = keyed(root, (fine + t) if pitched else 0); zones.append(sf2.Zone(S)); n = len(z['pcm'])
         else:
             step = 1 if hi - lo <= 26 else 2; ks = list(range(lo, hi + 1, step)); ks += [a for a in range(lo - 3, 20, -3)] + [a for a in range(ks[-1] + 3, 109, 3)]; ks = sorted(set(a for a in ks if 12 <= a <= 115)); k = None; n = 0; Z = []
             hz = u['hz'] if u.get('hz') and u['pitch']['clear'] > .6 else None; zm = B.macro(ins, med - s0, hz); lev = loud(preview(zm, 0, 1.0, f)); peak = np.abs(zm['pcm']).max(); size = len(zm['pcm'])
-            if size * len(ks) > budget: ks = thin(ks, lo, hi, max(12, int(budget / size)))
+            room = budget // 5 if p.spare else budget
+            if size * len(ks) > room: ks = thin(ks, lo, hi, max(12, int(room / size)))
             for a in ks: z = B.macro(ins, a - s0, hz * 2 ** ((a - med) / 12) if hz else None); Z.append((a, z)); peak = max(peak, np.abs(z['pcm']).max())
             k = min(10 ** ((want - lev) / 20), .98 / (peak + 1e-9)); edge = [0] + [(a + b + 1) // 2 for (a, _), (b, _) in zip(Z, Z[1:])] + [128]
             for i, (a, z) in enumerate(Z):
@@ -131,15 +136,36 @@ def thin(ks, lo, hi, n):
 # ---------------------------------------------------------------- drums
 def bake_hits(F, H):
     """one sample per hit, at the level a drum of its kind has in the reference fonts"""
-    for key, h in H.items():
+    count = collections.Counter()
+    for key, h in sorted(H.items(), key=lambda x: (-x[1]['n'], x[1]['cls'], x[1]['rp'])):
         u = h['u']; ins = u['ins']; c = h['cls'] - 128; t = min(h['ticks'], 178); z = B.hit(ins, h['note'], t, None if h['bend'] is None else list(h['bend']), None if h['vols'] is None else list(h['vols']))
         if z is None: h['z'] = None; continue
-        y = preview(z, 0, min(2.0, len(z['pcm']) / z['rate'] + .05)); want = BASE + REF['drum'].get(str(min(87, max(27, c))), -1.0); k = min(10 ** ((want - loud(y, 2)) / 20), .98 / (np.abs(z['pcm']).max() + 1e-9)); h['k'] = k; h['z'] = z; h['S'] = sf2.Sample('x', pcm16(z['pcm'], k), z['rate'], 60, 0, None); F.size += 2 * len(z['pcm'])
+        y = preview(z, 0, min(2.0, len(z['pcm']) / z['rate'] + .05)); want = BASE + REF['drum'].get(str(38 if c == 100 else min(87, max(27, c))), -1.0); k = min(10 ** ((want - loud(y, 2)) / 20), .98 / (np.abs(z['pcm']).max() + 1e-9)); count[c] += 1; name = DNAME.get(c, 'Drum %d' % c); name += ' %d' % count[c] if count[c] > 1 and not name[-1].isdigit() else '-%d' % count[c] if count[c] > 1 else ''
+        h['k'] = k; h['z'] = z; h['name'] = name[:20]; h['S'] = sf2.Sample(name[:20], pcm16(z['pcm'], k), z['rate'], 60, 0, None); F.size += 2 * len(z['pcm'])
 
 
 HAT = {42, 44, 46}
 DG = dict(attackVolEnv=-12000, holdVolEnv=-12000, decayVolEnv=0, sustainVolEnv=0, releaseVolEnv=sf2.timecents(60), sampleModes=0)      # rings out whatever the key does
-DNAME = {k: v['name'] for k, v in PR.D.items()}
+DNAME = {25: 'Snare Roll', 26: 'Finger Snap', 27: 'High Q', 28: 'Slap', 29: 'Scratch Push', 30: 'Scratch Pull', 31: 'Sticks', 32: 'Square Click', 33: 'Metronome', 34: 'Metronome Bell', 35: 'Kick 2', 36: 'Kick 1', 37: 'Side Stick', 38: 'Snare 1', 39: 'Hand Clap', 40: 'Snare 2', 41: 'Low Floor Tom', 42: 'Closed Hat',
+         43: 'High Floor Tom', 44: 'Pedal Hat', 45: 'Low Tom', 46: 'Open Hat', 47: 'Low-Mid Tom', 48: 'Hi-Mid Tom', 49: 'Crash 1', 50: 'High Tom', 51: 'Ride 1', 52: 'China', 53: 'Ride Bell', 54: 'Tambourine', 55: 'Splash', 56: 'Cowbell', 57: 'Crash 2', 58: 'Vibraslap', 59: 'Ride 2', 60: 'High Bongo', 61: 'Low Bongo',
+         62: 'Mute Conga', 63: 'High Conga', 64: 'Low Conga', 65: 'High Timbale', 66: 'Low Timbale', 67: 'High Agogo', 68: 'Low Agogo', 69: 'Cabasa', 70: 'Maracas', 71: 'Short Whistle', 72: 'Long Whistle', 73: 'Short Guiro', 74: 'Long Guiro', 75: 'Claves', 76: 'High Woodblock', 77: 'Low Woodblock', 78: 'Mute Cuica',
+         79: 'Open Cuica', 80: 'Mute Triangle', 81: 'Open Triangle', 82: 'Shaker', 83: 'Jingle Bell', 84: 'Bell Tree', 85: 'Castanets', 86: 'Mute Surdo', 87: 'Open Surdo', 100: 'Drum Loop'}
+VNAME = {'12.8': 'Barafon', '12.16': 'Barafon 2', '14.8': 'Church Bell', '24.8': 'Ukulele', '25.8': '12-String Gt', '25.16': 'Mandolin', '26.8': 'Hawaiian Gt', '28.8': 'Funk Guitar', '80.8': 'Sine Lead', '122.1': 'Rain', '122.2': 'Thunder', '122.3': 'Wind', '122.4': 'Stream', '122.5': 'Bubble', '123.1': 'Dog', '123.5': 'Animal',
+         '124.2': 'Creak', '124.4': 'Scratch', '124.5': 'Wind Chimes', '125.5': 'Siren', '125.6': 'Train', '125.7': 'Jet', '126.1': 'Laughing', '126.2': 'Screaming', '126.3': 'Punch', '127.1': 'Machine Gun', '127.2': 'Lasergun', '127.3': 'Explosion'}
+
+
+def called(p):
+    """what a melodic patch is, in words"""
+    c = SHORT[p.cls]
+    return VNAME.get(p.word, c) if p.kind == 'var' else {'vox': 'Voice', 'mloop': 'Music Loop'}.get(p.word, 'Effect') if p.kind == 'fx' or p.word == 'mloop' else c + (' Phrase' if p.kind == 'phrase' else '')
+
+
+def preset_name(p):
+    """GM name of the slot in bank 0; in the variation banks the name of the sound with its bank"""
+    b, c = p.slot; n = called(p)
+    if p.kind == 'note': n = SHORT[c]
+    if not b: return n[:20]
+    s = ' %d' % b; n = n.replace(' Phrase', ' Phr') if len(n) + len(s) > 20 else n; return n[:20 - len(s)] + s
 
 
 def drum_zone(h, key, semis=0, cls=None):
@@ -148,9 +174,14 @@ def drum_zone(h, key, semis=0, cls=None):
     return sf2.Zone(h['S'], key, key, g)
 
 
-def kits(F, H, G, notes_per_song, dname):
-    """G: [(songs, {hit: key})] -> drum presets in bank 128, kit number per song"""
-    nums = [0, 8, 16, 24, 32, 40, 48, 25, 56, 1, 2, 3, 4, 5, 6, 7]; F.kitof = {}; F.kitmap = []; main = {}
+def kits(F, H, G):
+    """G: [(songs, {hit: key})] -> drum presets in bank 128, kit number per song. Drums no song plays take free keys of the first kit"""
+    nums = [0, 8, 16, 24, 32, 40, 48, 25, 56, 1, 2, 3, 4, 5, 6, 7]; F.kitof = {}; F.kitmap = []; main = {}; G = list(G); spare = [k for k, h in H.items() if h.get('spare') and h.get('z') is not None]
+    if spare:
+        songs, a = G[0] if G else ([], {}); a = dict(a); used = set(a.values())
+        for k in sorted(spare, key=lambda k: (H[k]['cls'], pitch_order(H[k]))):
+            c = H[k]['cls'] - 128; row = next((r for r, _ in K.ROWS if c in r), ()); near = sorted(row, key=lambda x: abs(row.index(x) - row.index(c))) if row else (c,) + K.TWIN.get(c, ()); a[k] = next(x for x in list(near) + K.EXTRA if x not in used and not (x in range(27, 35) and x == c and x not in near)); used.add(a[k])
+        G[:1] = [(songs, a)]
     for i, (songs, a) in enumerate(G):
         num = nums[i]; zones = {}; rows = []
         for hk, key in sorted(a.items(), key=lambda x: x[1]):
@@ -165,9 +196,12 @@ def kits(F, H, G, notes_per_song, dname):
         for s in songs: F.kitof[s] = i
 
 
+def pitch_order(h): f, r = K.pitch_of(h); return f or 0, r
+
+
 def fill_drums(F, H, near):
     """GM keys 35-81 (and the GS ones around them) without a sound of their own get the game's most similar drum"""
-    pool = [(hk, h) for hk, h in H.items() if h.get('z') is not None]
+    pool = [(hk, h) for hk, h in H.items() if h.get('z') is not None and h['cls'] - 128 < 88]
     for kit in F.kits:
         own = {key: hk for key, hk, w in kit['rows'] if w != 'fill'}; here = list(dict.fromkeys(own.values())) or [hk for hk, _ in pool]
         for key in range(27, 88):
@@ -181,17 +215,23 @@ def fill_drums(F, H, near):
 
 
 # ---------------------------------------------------------------- programs the game has no sound for
+LOW = set(range(32, 40)) | {43, 47, 58}
+
+
 def fill_programs(F, P, near, sines):
-    have = {p.slot[1]: p for p in P if p.slot and p.slot[0] == 0 and p.cls < 128}; pool = [p for p in P if p.slot and p.cls < 128 and getattr(p, 'inst', None)]; mains = {}
-    for p in sorted(pool, key=lambda p: -p.weight): mains.setdefault(p.ent, p)
-    pool = list(mains.values())
+    every = [p for p in P if p.slot and p.cls < 128 and getattr(p, 'inst', None)]; mains = {}
+    for p in sorted(every, key=lambda p: (p.kind != 'var', -p.weight)):                 # a variation stands in for its own program
+        if p.kind == 'var' and p.cls < 119 and (0, p.cls) not in F.presets: q = F.presets[p.slot]; F.presets[(0, p.cls)] = sf2.Preset(q.name, 0, p.cls, q.layers); F.rows.append(dict(kind='same', slot=(0, p.cls), name=q.name, patch=p, f=p.f, vib=p.vib, keys=None, n=0, songs=0))
+    for p in sorted(every, key=lambda p: -p.weight):
+        if p.kind in ('note', 'var') and p.cls < 119: mains.setdefault(p.ent, p)
+    pool = list(mains.values()) or every
     if not pool: return
-    top = max(p.weight for p in pool)
+    top = max(p.weight for p in pool) or 1; noise = [p for p in every if p.cls >= 119]
     for c in range(128):
         if (0, c) in F.presets: continue
         rank = {x: i for i, x in enumerate(near['prog'][str(c)])}; hold = c in PA.SUSTAIN
-        def cost(p): return rank.get(p.cls, 127) + (25 if hold and not p.loops else 0) + (6 if p.macro else 0) - 3 * (p.weight / top) ** .5
-        p = min(pool, key=cost); r = REF['adsr'][str(c)]; loops = p.loops; f = dict(a=min(r['attack'], 1.2) if r['attack'] > .004 else 0.0, h=0.0, d=r['decay'][1], s=min(100.0, r['sustain'][1]), r=min(r['release'][1], 3.0), trem=None)
+        def cost(p): return rank.get(p.cls, 127) + (25 if hold and not p.loops else 0) + (25 if (p.cls in LOW) != (c in LOW) else 0) + (6 if p.macro else 0) - 3 * (p.weight / top) ** .5
+        p = min(noise if c >= 119 and noise else pool, key=cost); r = REF['adsr'][str(c)]; loops = p.loops; f = dict(a=min(r['attack'], 1.2) if r['attack'] > .004 else 0.0, h=0.0, d=r['decay'][1], s=min(100.0, r['sustain'][1]), r=min(r['release'][1], 3.0), trem=None)
         if f['s'] >= 60 and not hold: f['d'] = min(45.0, max(.3, f['d']))
         elif hold: f['s'] = min(f['s'], 9.0); f['d'] = max(f['d'], .5)
         if hold and p.f['s'] < 30 and p.f['a'] < .4: f.update(a=max(f['a'], p.f['a']))
@@ -207,11 +247,49 @@ SHORT = ['Piano 1', 'Piano 2', 'El.Grand', 'Honky-tonk', 'E.Piano 1', 'E.Piano 2
          'Ice Rain', 'Soundtrack', 'Crystal', 'Atmosphere', 'Brightness', 'Goblin', 'Echo Drops', 'Star Theme', 'Sitar', 'Banjo', 'Shamisen', 'Koto', 'Kalimba', 'Bagpipe', 'Fiddle', 'Shanai', 'Tinkle Bell', 'Agogo', 'Steel Drums', 'Woodblock', 'Taiko', 'Melodic Tom', 'Synth Drum', 'Reverse Cym', 'Fret Noise', 'Breath Noise', 'Seashore', 'Bird', 'Telephone', 'Helicopter', 'Applause', 'Gun Shot']
 
 
+def origin(p):
+    """which samples and instruments of the game a patch is made of"""
+    ids = sorted({s['id'] for k, u in p.members for s in u['ins']['slots'] if s.get('data') is not None and s.get('id', -1) >= 0} if p.macro else {u['ins']['slots'][u['main'][0]].get('id', -1) for k, u in p.members}); ins = sorted({k[1] for k, _ in p.members if k[1] < 100000}); s = lambda L: ', '.join(map(str, L[:8])) + (', ...' if len(L) > 8 else '')
+    return ('macro' if p.macro else 'sample'), ('sample %s' % s([x for x in ids if x >= 0])).replace('sample ', 'samples ' if len(ids) > 1 else 'sample '), ('instrument%s %s' % ('s' if len(ins) > 1 else '', s(ins)) if ins else 'no instrument')
+
+
+NOTE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+def key_name(k): return '%s%d' % (NOTE[k % 12], k // 12 - 1)
+
+
+def listing(F, H, path, songs, left, spare_kit=''):
+    """the text file that says what sits where"""
+    L = [F.title, '=' * len(F.title), '', 'General MIDI soundfont made of the samples and macros of the game (GAX sound engine), and its songs as MIDI files for it.',
+         'Program numbers count from 1, as in the General MIDI list. Sample and instrument numbers are those of the XM set. C4 is key 60.', '']
+    own = [r for r in F.rows if r['kind'] in ('macro', 'sample')]; own.sort(key=lambda r: (r['slot'][0], r['slot'][1])); fill = sorted([r for r in F.rows if r['kind'] in ('fill', 'same')], key=lambda r: r['slot'][1])
+    def sec(x): return '%.3f' % x if x < 1 else '%.1f' % x
+    L += ['PRESETS (%d)' % len(own), '%4s %4s  %-20s %-20s %-6s  %-34s %-9s  %-36s %s' % ('bank', 'prog', 'preset', 'sound', 'kind', 'made of', 'keys', 'attack hold decay sustain release', 'used')]
+    for r in own:
+        p = r['patch']; f = r['f']; kind, smp, ins = origin(p); lo, hi = r['keys']; use = '%d notes in %d song%s' % (r['n'], r['songs'], '' if r['songs'] == 1 else 's') if r['n'] else 'in no song'
+        L.append('%4d %4d  %-20s %-20s %-6s  %-34s %-9s  %-36s %s' % (r['slot'][0], r['slot'][1] + 1, r['name'], called(p), kind, (smp + ', ' + ins)[:60], key_name(lo) + '-' + key_name(hi) if r['n'] else 'any', '%s s  %s s  %s s  %s  %s s' % (sec(f['a']), sec(f['h']), sec(f['d']), ('-%.0f dB' % f['s']) if f['s'] < 99 else 'silent', sec(f['r'])), use) + (', vibrato %.1f Hz %.0f cents' % (r['vib']['hz'], r['vib']['cents']) if r['vib'] else ''))
+    L += ['', 'STAND-INS (%d): General MIDI programs the game has no sound of its own for play its nearest sound' % len(fill)]
+    for r in fill: L.append('%4d %4d  %-20s = %s' % (0, r['slot'][1] + 1, SHORT[r['slot'][1]], called(r['patch']) + ' (bank %d, program %d)' % (r['patch'].slot[0], r['patch'].slot[1] + 1)))
+    for i, kit in enumerate(F.kits):
+        rows = sorted(kit['rows']); mine = [r for r in rows if r[2] == 'own']; L += ['', 'DRUM KIT %d (%s): %d drums of its own%s' % (kit['num'] + 1, KITS.get(kit['num'], 'Kit %d' % kit['num']), len(mine), ', used by ' + ', '.join(songs[s] for s in kit['songs'] if songs[s]) if any(songs[s] for s in kit['songs']) else ''), '%4s %-5s %-20s %-20s %s' % ('key', '', 'General MIDI', 'sound', 'made of')]
+        for key, hk, how in mine:
+            h = H[hk]; kind, smp, ins = origin(h['p']); moved = [w for w, on in (('pitch slide', h['bend'] is not None), ('volume move', h['vols'] is not None)) if on]; n = sum(h['songs'][s] for s in kit['songs'])
+            L.append('%4d %-5s %-20s %-20s %s' % (key, key_name(key), DNAME[key] if 27 <= key <= 87 else '-', h['name'], '%s, %s%s, %s' % (kind + ' of ' + smp if kind == 'macro' else smp, ins, ', ' + ' and '.join(moved) + ' baked in' if moved else '', '%d notes' % n if n else 'in no song')))
+        rest = collections.defaultdict(list)
+        for key, hk, how in rows:
+            if how != 'own': rest[H[hk]['name']].append(key)
+        if rest: L += ['  other keys: ' + '; '.join('%s = %s' % (n, ' '.join(map(str, k))) for n, k in sorted(rest.items(), key=lambda x: x[1][0]))]
+    if left: L += ['', 'LEFT OUT: recordings over 3 seconds (loops and pieces of music, not samples)'] + ['  ' + x for x in left]
+    open(path, 'w', encoding='utf-8').write('\n'.join(x.rstrip() for x in L) + '\n')
+
+
+KITS = {0: 'Standard Kit', 8: 'Room Kit', 16: 'Power Kit', 24: 'Electronic Kit', 25: 'TR-808 Kit', 32: 'Jazz Kit', 40: 'Brush Kit', 48: 'Orchestra Kit', 56: 'SFX Kit'}
+
+
 def finish(F, path, info):
-    """names the drum samples, writes the soundfont"""
-    pres = [F.presets[k] for k in sorted(F.presets)]; done = {}
+    """writes the soundfont"""
+    pres = [F.presets[k] for k in sorted(F.presets)]
     for kit in F.kits:
-        I = sf2.Instrument('Kit %d' % kit['num'], [kit['zones'][k] for k in sorted(kit['zones'])], None, MODS); pres.append(sf2.Preset({0: 'Standard Kit', 8: 'Room Kit', 16: 'Power Kit', 24: 'Electronic Kit', 25: 'TR-808 Kit', 32: 'Jazz Kit', 40: 'Brush Kit', 48: 'Orchestra Kit', 56: 'SFX Kit'}.get(kit['num'], 'Kit %d' % kit['num']), 128, kit['num'], [(I, 0, 127, {})]))
+        I = sf2.Instrument('Kit %d' % kit['num'], [kit['zones'][k] for k in sorted(kit['zones'])], None, MODS); pres.append(sf2.Preset(KITS.get(kit['num'], 'Kit %d' % kit['num']), 128, kit['num'], [(I, 0, 127, {})]))
     return sf2.write(path, pres, F.title[:60], info)
 
 
@@ -219,14 +297,15 @@ def finish(F, path, info):
 def song_midi(F, H, EV, si, s, q, path, title):
     """one song as a MIDI file for this font -> statistics"""
     clock = MI.Clock(q['rows']); N = []; D = []; st = collections.Counter(); kit = F.kitof.get(si); fines = {}
+    def route(k): return F.route.get(k + (1,)) if (si, k) in F.tuned else F.route.get(k)          # a tuned drum has a melodic preset beside its kit keys
     for L in q['chans']:
         for v in L:
-            r = F.route.get((s['iset'], v['ins']))
+            r = route((s['iset'], v['ins']))
             if r is None or not v['vol'] and not v['vols']: continue
             fines.setdefault(r['slot'], collections.Counter())[round(r['fine'] * 100)] += 1
     for L in q['chans']:
         for v in L:
-            k = (s['iset'], v['ins']); r = F.route.get(k)
+            k = (s['iset'], v['ins']); r = route(k)
             if r is None: st['left out'] += k not in F.isdrum; continue
             if not v['vol'] and not v['vols']: continue
             fc = fines[r['slot']]; base = fc.most_common(1)[0][0]; cents = round(r['fine'] * 100) - base; cents = cents if len(fc) > 1 and 3 <= abs(cents) <= 50 else 0

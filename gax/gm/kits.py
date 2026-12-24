@@ -12,6 +12,7 @@ FPS = M.FPS
 TOMS = (41, 43, 45, 47, 48, 50); TOMHZ = {41: 78, 43: 92, 45: 108, 47: 128, 48: 150, 50: 180}
 ROWS = [(TOMS, None), ((61, 60), None), ((64, 63), None), ((66, 65), None), ((68, 67), None), ((77, 76), None)]           # low to high
 TWIN = {35: (36,), 36: (35,), 38: (40,), 40: (38,), 49: (57,), 57: (49,), 51: (59,), 59: (51,), 42: (44,), 44: (42,), 62: (63,), 78: (79,), 79: (78,), 80: (81,), 81: (80,), 86: (87,), 87: (86,), 71: (72,), 72: (71,), 73: (74,), 74: (73,)}
+KIN = [(62, 63, 64, 60, 61, 66, 65), (60, 61, 62, 63, 64, 65, 66), (65, 66, 63, 64, 62, 60, 61), (69, 70, 82), (76, 77, 75), (67, 68), (49, 57, 55, 52), (86, 87)]      # keys of one family, for a further drum of a kind
 EXTRA = list(range(88, 109)) + list(range(26, 11, -1)) + list(range(109, 128)) + list(range(11, -1, -1)) + [82, 83, 84, 85, 86, 87, 27, 28, 29, 30, 31, 32, 33, 34]
 RING = {46, 49, 51, 52, 53, 55, 57, 59, 81}                                       # cymbals ring on in a kit
 
@@ -46,8 +47,8 @@ def moves(v, stop):
     return tuple(key), b, w
 
 
-def collect(notes, songs, of, classes):
-    """of: {(set, ins): patch}; -> (hits, events per song). hit: dict(p, k, note, cls, n, songs, ticks, bend, vols, durs, rp); event: (t, hit key, volume 0-1, (set, ins))"""
+def collect(notes, songs, of, classes, at=None, skip=()):
+    """skip: (song, (set, ins)) pairs that are played as melodic parts. of: {(set, ins): patch}; at: {(set, ins): {note: class}} for instruments that are different drums on different notes -> (hits, events per song). hit: dict(p, k, note, cls, n, songs, ticks, bend, vols, durs, rp); event: (t, hit key, volume 0-1, (set, ins))"""
     H = {}; EV = {}; nat = {}
     for si, (s, q) in enumerate(zip(songs, notes)):
         if not q: continue
@@ -55,12 +56,12 @@ def collect(notes, songs, of, classes):
         for L in q['chans']:
             for v in L:
                 k = (s['iset'], v['ins']); p = of.get(k)
-                if p is None or p.cls < 128 or not v['vol']: continue
+                if p is None or p.cls < 128 or not v['vol'] or (si, k) in skip: continue
                 u = p_member(p, k); fixed = u['main'][2]; note = v['note'] if not fixed else u['med']; rp = round((u['main'][1] + (0 if fixed else note)) * 2) / 2
                 stop = v['off'] if v['off'] is not None and u['ins']['env'] is None else v['end']; mk, b, w = moves(v, stop); nk = (k, round(note * 2)); 
                 if nk not in nat: nat[nk] = natural(u['ins'], note)
-                key = (id(p), rp, mk); h = H.get(key)
-                if h is None: h = H[key] = dict(p=p, k=k, u=u, note=note, cls=p.cls, n=0, songs=collections.Counter(), bend=b, vols=w, durs=[], rp=rp, nat=nat[nk], best=-1, off=0)
+                key = (id(p), rp, mk); h = H.get(key); cls = (at or {}).get(k, {}).get(int(v['note']), p.cls)
+                if h is None: h = H[key] = dict(p=p, k=k, u=u, note=note, cls=cls, n=0, songs=collections.Counter(), bend=b, vols=w, durs=[], rp=rp, nat=nat[nk], best=-1, off=0)
                 h['n'] += 1; h['songs'][si] += 1; h['durs'].append(v['aud'] - v['t0']); h['off'] += v['off'] is not None
                 if (b is not None or w is not None) and v['aud'] - v['t0'] > h['best']: h.update(bend=b, vols=w, best=v['aud'] - v['t0'])
                 ev.append((v['t0'], key, v['vol'] / 255, k))
@@ -68,12 +69,45 @@ def collect(notes, songs, of, classes):
     for h in H.values():                                                          # how long the hit is heard
         d = float(np.percentile(h['durs'], 85)); h['ticks'] = h['nat'] if d >= .5 * h['nat'] or (h['cls'] - 128 in RING and d > .3 * h['nat'] and h['nat'] < 180) else int(max(2, round(d)) + 1)
         h['heard'] = min(h['ticks'], h['nat'])
-    return H, EV
+    high_kicks(H); return H, EV
+
+
+TUNED = {**{c: 117 for c in TOMS + (60, 61, 62, 63, 64, 65, 66, 86, 87)}, **{c: 115 for c in (37, 75, 76, 77, 85)}, **{c: 113 for c in (56, 67, 68)}}      # drum key -> program for a drum that plays a tune
+
+
+def tuned(H, most=7):
+    """toms, hand drums, blocks and bells that play a tune: seven or more pitches within one song, more than a kit has keys for
+    -> {(song, sound): program}"""
+    by = collections.defaultdict(collections.Counter); out = {}
+    for h in H.values():
+        for s, n in h['songs'].items(): by[(s, h['p'].ent, h['p'].macro, h['cls'] - 128)][h['rp']] += n
+    for (s, e, m, c), q in by.items():
+        if c in TUNED and sum(n >= max(2, .02 * max(q.values())) for n in q.values()) >= most: out[(s, e, m)] = TUNED[c]
+    return out
+
+
+def high_kicks(H):
+    """a kick played ten or more semitones above its usual pitch is a tom"""
+    by = collections.defaultdict(list)
+    for h in H.values():
+        if h['cls'] - 128 in (35, 36): by[id(h['p'])].append(h)
+    for L in by.values():
+        c = collections.Counter()
+        for h in L: c[h['rp']] += h['n']
+        base = c.most_common(1)[0][0]
+        for h in L:
+            d = h['rp'] - base
+            if d >= 10: f = pitch_of(h)[0]; h['cls'] = 128 + (min(TOMS, key=lambda k: abs(math.log(f / TOMHZ[k]))) if f else TOMS[min(5, int(d - 8) // 3 + 1)])
 
 
 def p_member(p, k):
     for kk, u in p.members:
         if kk == k: return u
+
+
+def spare(p):
+    """the hit of a drum that no song plays"""
+    k, u = p.members[0]; n = natural(u['ins'], u['med']); return (id(p), u['med'], ()), dict(p=p, k=k, u=u, note=u['med'], cls=p.cls, n=0, songs=collections.Counter(), bend=None, vols=None, durs=[], rp=round((u['main'][1] + (0 if u['main'][2] else u['med'])) * 2) / 2, nat=n, best=-1, off=0, ticks=n, heard=n, spare=True)
 
 
 def pitch_of(h):
@@ -98,10 +132,13 @@ def assign(H, keys, songs=None):
             if best is None or e < best[0]: best = (e, c)
         for k, a in zip(G, best[1]): out[k] = a; used[a] = k
         for k in more: miss += w[k] * .5
+    wanted = {H[k]['cls'] - 128 for k in L if k not in out}
     for k in L:
         if k in out: continue
         c = H[k]['cls'] - 128; o = next((a for a in (c,) + TWIN.get(c, ()) if a not in used), None)
-        if o is None: o = next(a for a in EXTRA if a not in used and not (a in range(27, 35) and a == c)); miss += w[k]
+        if o is None:
+            row = sorted((r for r in KIN if c in r), key=lambda r: r.index(c)); free = [a for a in (row[0] if row else ()) if a not in used and a not in wanted]; o = free[0] if free else None; miss += .3 * w[k] if free else w[k]
+            if o is None: o = next(a for a in EXTRA if a not in used and not (a in range(27, 35) and a == c))
         elif o != c and not any(H[j]['cls'] == H[k]['cls'] and id(H[j]['p']) == id(H[k]['p']) for j in out): miss += .15 * w[k]
         out[k] = o; used[o] = k
     return out, miss

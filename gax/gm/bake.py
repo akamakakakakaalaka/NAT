@@ -45,6 +45,13 @@ def plain(ins, slot, fs, P):
     return dict(pcm=y, rate=int(round(rate)), loop=loop, root=(midi(rate / P) if P else None), exact=rate, octs=k)
 
 
+def looped(y, s, e):
+    """y up to loop end e with a little of the loop behind it; the loop never begins within the first 16 samples, which some players need"""
+    k = max(0, 16 - s); L = y[s:e]
+    if k and len(L) <= k: L = np.tile(L, k // len(L) + 1)
+    y = np.concatenate([y[:e], L[:k]]); s += k; e += k; return y, s, e
+
+
 def cycle(ins, T=1500):
     """(first tick of the endless part, its length in ticks), or (None, None) when the macro never repeats"""
     q = R.segments(ins, 0, T); st = [tuple(a) for a in q]; wins = [sl for k, sl in enumerate(ins['slots']) if sl['b2'] and sl['i10'] and sl['u16'] and any(a[0] == k and a[2] for a in q[-240:])]
@@ -81,7 +88,7 @@ def macro(ins, note, P_hz, peak_rate=32000, env=False, longest=3.0):
     if not on:                                                                    # a sound that ends by itself
         y = R.play(ins, note, max(2, min(last + 1, int(6 * FPS))), None, rate, env=env); k = np.where(np.abs(y) > np.abs(y).max() * .002)[0]; y = y[:k[-1] + 1] if len(k) else y[:64]; r = min(len(y), int(rate * .003)); y[len(y) - r:] *= np.linspace(1, 0, r)
         return dict(pcm=np.concatenate([y, np.zeros(16, np.float32)]), rate=rate, loop=None, turn=None)
-    a, L = cycle(ins); per = rate / P_hz if P_hz else None; cap = int(longest * FPS); restart = False
+    a, L = cycle(ins); per = rate / P_hz if P_hz and P_hz > 16 else None; cap = int(longest * FPS); restart = False
     if a is not None:
         g = R.segments(ins, note, a + 2 * L); restart = any(s[3] for s in g[max(a, 1):])
         if L > cap and not restart: a = min(a, cap)
@@ -89,7 +96,7 @@ def macro(ins, note, P_hz, peak_rate=32000, env=False, longest=3.0):
         a = min(a or 0, cap); n = cap; y = R.play(ins, note, a + n + 2, None, rate, env=env); s = int(round((a + n * .22) * rate / FPS)); e = int(round((a + n) * rate / FPS))
         if per and e - s > per: e = s + int(round(np.floor((e - s) / per) * per))
         e = min(e, len(y)); m = int(min(s, (e - s) // 3)); w = np.linspace(0, 1, m); c = float(np.dot(y[e - m:e], y[s - m:s]) / np.sqrt(np.dot(y[e - m:e], y[e - m:e]) * np.dot(y[s - m:s], y[s - m:s]) + 1e-9)); c = max(0, min(1, c)); u, v = np.cos(w * np.pi / 2), np.sin(w * np.pi / 2); k = np.sqrt(u * u + v * v + 2 * c * u * v)
-        y[e - m:e] = y[e - m:e] * u / k + y[s - m:s] * v / k; return dict(pcm=np.concatenate([y[:e], y[s:s + 8]]), rate=rate, loop=(s, e), turn=None)
+        y[e - m:e] = y[e - m:e] * u / k + y[s - m:s] * v / k; y, s, e = looped(y, s, e); return dict(pcm=np.concatenate([y[:e], y[s:s + 8]]), rate=rate, loop=(s, e), turn=None)
     if restart: turns = max(1, int(np.ceil(.25 * FPS / L)))
     else:                                                                         # the wave runs on: take the number of turns that ends nearest to a whole period
         best = (1e9, 1)
@@ -101,13 +108,13 @@ def macro(ins, note, P_hz, peak_rate=32000, env=False, longest=3.0):
             if e < best[0] - .3: best = (e, t)
             if e < 1.5: break
         turns = best[1]
-    n = L * turns; y = R.play(ins, note, a + n + 4, None, rate, env=env); s = int(round(a * rate / FPS)); e = int(round((a + n) * rate / FPS))
+    n = L * turns; y = R.play(ins, note, a + n + 6, None, rate, env=env); s = int(round(a * rate / FPS)); e = int(round((a + n) * rate / FPS))
     if not restart and per:
         e2 = s + int(round(round((e - s) / per) * per))
         if e2 > s + 8 and abs(e2 - e) <= per * .51: e = e2
         m = int(min(per * 2, (e - s) // 3, s if s else 0))                        # a short cross-fade takes the rest
         if m > 8: w = np.linspace(0, 1, m); y[e - m:e] = y[e - m:e] * (1 - w) + y[s - m:s] * w
-    return dict(pcm=np.concatenate([y[:e], y[s:s + 8]]), rate=rate, loop=(s, e), turn=L / FPS)
+    y, s, e = looped(y, s, e); return dict(pcm=np.concatenate([y[:e], y[s:s + 8]]), rate=rate, loop=(s, e), turn=L / FPS)
 
 
 def hit(ins, note, ticks=None, bend=None, vols=None, off=None, rate=None, longest=3.0, floor=.004):

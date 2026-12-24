@@ -56,10 +56,13 @@ def by_role(word, u, prob=None):
 
 
 class Patch:
-    def __init__(p, cls, ent, macro, u, k): p.cls = cls; p.ent = ent; p.macro = macro; p.u = u; p.members = [(k, u)]; p.slot = None; p.k = 1.0
+    def __init__(p, cls, ent, macro, u, k): p.bank = 0; p.kind = 'note'; p.word = None; p.cls = cls; p.ent = ent; p.macro = macro; p.u = u; p.members = [(k, u)]; p.slot = None; p.k = 1.0
 
     @property
     def n(p): return sum(u['n'] for _, u in p.members)
+
+    @property
+    def spare(p): return not p.n
 
     @property
     def weight(p): return sum(sum(u['dur']) for _, u in p.members) * len({s for _, u in p.members for s in u['songs']}) ** .5
@@ -70,8 +73,9 @@ def loop_key(u):
     s = u['ins']['slots'][u['main'][0]]; return (s['start'] // 64, s['ls'] // 16, s['le'] // 16, bool(s['bidir'])) if s['le'] > s['ls'] else (s['start'] // 64,)
 
 
-def patches(U, ents, classes, tol=.12):
-    """U: usage records; ents: {(set, ins): (entity, is macro)}; classes: {(set, ins): class or None (left out)} -> [Patch]"""
+def patches(U, ents, classes, tol=.12, kinds=None):
+    """U: usage records; ents: {(set, ins): (entity, is macro)}; classes: {(set, ins): class or None (left out)};
+    kinds: {(set, ins): (bank or None, kind, label)}, kind being note, var (a GS variation), phrase (a recorded phrase or chord), fx or drum -> [Patch]"""
     P = []; by = collections.defaultdict(list)
     for k, u in sorted(U.items(), key=lambda x: -x[1]['n']):
         c = classes.get(k)
@@ -79,18 +83,27 @@ def patches(U, ents, classes, tol=.12):
         e, mac = ents[k]; vib = u['ins']['vib'] if u['ins']['vib'] and u['ins']['vib'][1] and u['ins']['vib'][2] else None; key = (c, e, None if mac else loop_key(u), (vib[1] // 3, vib[2] // 4) if vib and c < 128 else None)
         for p in by[key]:
             if alike(u, p.u, tol): p.members.append((k, u)); break
-        else: p = Patch(c, e, mac, u, k); P.append(p); by[key].append(p)
+        else: p = Patch(c, e, mac, u, k); p.bank, p.kind, p.word = (kinds or {}).get(k, (0, 'note' if c < 128 else 'drum', None)); P.append(p); by[key].append(p)
     return P
 
 
 # ---------------------------------------------------------------- melodic slots
-def place(P, alt=None, banks=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 119)):
+BANKS = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 119) + tuple(b for b in range(17, 127) if b % 8)
+
+
+def place(P, alt=None, banks=BANKS):
     """gives every melodic patch its (bank, program). First the main version of every sound, the most used first: bank 0 of its
-    program, a twin program or another program its label allows, then variation banks."""
-    used = {}; seen = set(); L = sorted([p for p in P if p.cls < 128], key=lambda p: -p.weight); first = []; rest = []
+    program, a twin program or another program of the same family its label allows, then variation banks. Recorded phrases,
+    chords and noises never take bank 0; GS variations go to the bank they have there, or to bank 0 when the game has nothing
+    else for the program. Sounds no song plays come last."""
+    used = {}; seen = set(); L = sorted([p for p in P if p.cls < 128], key=lambda p: -p.weight); first = []; rest = []; order = dict(note=0, var=1, phrase=2, fx=2)
     for p in L: (rest if (p.cls, p.ent) in seen else first).append(p); seen.add((p.cls, p.ent))
-    for p in first + rest:
-        c = p.cls; opts = [(0.0, 0, c)] + [(.35, 0, t) for t in TWINS.get(c, ())] + [(.3 + .1 * i, 0, a) for i, a in enumerate((alt or {}).get(p.ent, [])) if a < 128 and a != c] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
+    for p in sorted(first + rest, key=lambda p: (p.spare, p in rest, order[p.kind])):
+        c = p.cls
+        if p.kind == 'note': opts = [(0.0, 0, c)] + [(.35, 0, t) for t in TWINS.get(c, ())] + [(.3 + .1 * i, 0, a) for i, a in enumerate((alt or {}).get(p.ent, [])) if a < 128 and a != c] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
+        elif p.kind == 'var':                                             # its GS bank, or bank 0 if the game has no plain version of the program
+            opts = ([(.2, 0, c)] if c < 119 else []) + [(0.0, p.bank, c)] + [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:]) if b > p.bank or b == 1] + [(9 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
+        else: opts = [(.6 + .02 * i, b, c) for i, b in enumerate(banks[1:])]
         for _, b, pr in sorted(opts):
             if (b, pr) not in used: used[(b, pr)] = p; p.slot = (b, pr); break
     return used
