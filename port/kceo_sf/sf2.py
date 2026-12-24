@@ -75,8 +75,9 @@ class Zone:
 
 
 class Instrument:
-    def __init__(self, name, zones, gens=None):
-        self.name = name[:20]; self.zones = zones; self.gens = dict(gens or {})
+    def __init__(self, name, zones, gens=None, mods=None):
+        """mods: [(source, destination generator, amount, amount source, transform)] for the whole instrument"""
+        self.name = name[:20]; self.zones = zones; self.gens = dict(gens or {}); self.mods = list(mods or [])
 
 
 class Preset:
@@ -120,18 +121,19 @@ def write(path, presets, name='KCEO GM', info=None):
     sh += struct.pack('<20sIIIIIBbHH', b'EOS', 0, 0, 0, 0, 0, 0, 0, 0, 0)
     sid = {id(s): i for i, s in enumerate(samples)}
     # instruments
-    inst_b = b''; ibag = b''; igen = b''; gi = 0; bi = 0
+    inst_b = b''; ibag = b''; igen = b''; imod = b''; gi = 0; bi = 0; mi = 0
     for inst in insts:
         inst_b += struct.pack('<20sH', inst.name.encode('latin-1', 'replace'), bi)
-        if inst.gens:
-            ibag += struct.pack('<HH', gi, 0); g = _gen_bytes(inst.gens); igen += g; gi += len(g) // 4; bi += 1
+        if inst.gens or inst.mods:
+            ibag += struct.pack('<HH', gi, mi); g = _gen_bytes(inst.gens); igen += g; gi += len(g) // 4; bi += 1
+            for src, dst, amt, asrc, tr in inst.mods: imod += struct.pack('<HHhHH', src, GEN[dst] if isinstance(dst, str) else dst, amt, asrc, tr); mi += 1
         for z in inst.zones:
             gens = dict(z.gens); gens['keyRange'] = (z.keylo, z.keyhi)
             if (z.vello, z.velhi) != (0, 127): gens['velRange'] = (z.vello, z.velhi)
             if z.sample.loop and 'sampleModes' not in gens: gens['sampleModes'] = 1
             gens['sampleID'] = sid[id(z.sample)]
-            ibag += struct.pack('<HH', gi, 0); g = _gen_bytes(gens); igen += g; gi += len(g) // 4; bi += 1
-    inst_b += struct.pack('<20sH', b'EOI', bi); ibag += struct.pack('<HH', gi, 0); igen += struct.pack('<HH', 0, 0)
+            ibag += struct.pack('<HH', gi, mi); g = _gen_bytes(gens); igen += g; gi += len(g) // 4; bi += 1
+    inst_b += struct.pack('<20sH', b'EOI', bi); ibag += struct.pack('<HH', gi, mi); igen += struct.pack('<HH', 0, 0)
     iid = {id(x): i for i, x in enumerate(insts)}
     # presets (sorted by bank/program as many players expect)
     ph = b''; pbag = b''; pgen = b''; gi = 0; bi = 0
@@ -141,7 +143,7 @@ def write(path, presets, name='KCEO GM', info=None):
             gens = dict(gens or {}); gens['keyRange'] = (lo, hi); gens['instrument'] = iid[id(inst)]
             pbag += struct.pack('<HH', gi, 0); g = _gen_bytes(gens); pgen += g; gi += len(g) // 4; bi += 1
     ph += struct.pack('<20sHHHIII', b'EOP', 0, 0, bi, 0, 0, 0); pbag += struct.pack('<HH', gi, 0); pgen += struct.pack('<HH', 0, 0)
-    pmod = b'\0' * 10; imod = b'\0' * 10
+    pmod = b'\0' * 10; imod += b'\0' * 10
     def ck(cid, data): return cid + struct.pack('<I', len(data)) + data + (b'\0' if len(data) & 1 else b'')
     def lst(kind, body): return ck(b'LIST', kind + body)
     def zstr(v):                                 # INFO strings: zero-terminated, padded to an even size
