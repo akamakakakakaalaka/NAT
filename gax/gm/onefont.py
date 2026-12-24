@@ -1,12 +1,14 @@
-"""onefont.py <folder with the per-game soundfonts> <out folder>: one General MIDI soundfont out of all games.
-onefont.json names, for each of the 128 programs and the drum keys 27-87, the game, preset (or kit and key) and changes; the sounds themselves are read out of the finished game soundfonts (tools/make.py). Loops that click or run back and forth are
+"""onefont.py <folder with the per-game soundfonts> <out folder> [picks.json]: one General MIDI soundfont out of all games.
+onefont.json (or the picks file given, which may carry its own name, texts and a "made" text per pick) names, for each of the 128 programs and the drum keys 27-87, the game, preset (or kit and key) and changes; the sounds themselves are read out of the finished game soundfonts (tools/make.py). Loops that click or run back and forth are
 cross-faded into clean forward loops, envelopes are kept where ordinary General MIDI soundfonts behave the same way and moved to the edge of their range otherwise (course.json: how notes of 243 reference fonts run), and every preset and drum is
 brought to the loudness its program or key has in those fonts (refstat.json)."""
 import os, sys, json, math, re, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.dirname(H), os.path.join(os.path.dirname(os.path.dirname(H)), 'port', 'kceo_sf')]
 import sf2, build as BD, patches as PA
 SR = 22050; REF = BD.REF; RC = json.load(open(H + '/course.json')); T = (.25, .5, .9, 1.2); G = sf2.GEN
-NAME = 'GAX GM'; TOP = .98
+TOP = .98
+TEXT = dict(name='GAX GM', comment='General MIDI soundfont of samples and macros from GAX sound engine games', head='General MIDI soundfont made of samples and macros from %d games with the GAX sound engine: for each program and drum key the best sound of all games.',
+            note='"made of" gives sample and instrument numbers of the game\'s XM set. A * marks a stand-in: no game has a (usable) sound of that kind, so the nearest one plays.')
 CHOKE = {42: 1, 44: 1, 46: 1, 71: 2, 72: 2, 73: 3, 74: 3, 78: 4, 79: 4, 80: 5, 81: 5, 86: 6, 87: 6, 29: 7, 30: 7}            # exclusive classes, as in General MIDI Level 2
 
 
@@ -164,8 +166,8 @@ def hit(z, key, name, k):
     return sf2.Zone(sf2.Sample(name, BD.pcm16(z['pcm'], k), r, root, c, None), key, key, g)
 
 
-def main(root, out):
-    W = json.load(open(H + '/onefont.json')); games = {}; P = {}; D = {}; os.makedirs(out, exist_ok=True)
+def main(root, out, picks=H + '/onefont.json'):
+    W = json.load(open(picks)); X = {k: W.get(k, v) for k, v in TEXT.items()}; NAME = X['name']; games = {}; P = {}; D = {}; os.makedirs(out, exist_ok=True)
     def game(g):
         if g not in games: games[g] = Game(root, g)
         return games[g]
@@ -175,8 +177,8 @@ def main(root, out):
     v = np.sort([20 * math.log10(r) for r in room.values()]); down = float(min(0, v[max(0, int(.01 * len(v)))])); s = 10 ** (down / 20)                         # the whole font steps down until all but the peakiest sounds reach their level
     short = {k: 20 * math.log10(r) - down for k, r in room.items() if 20 * math.log10(r) < down - .5}; k = lambda x: min(x['k'] * s, TOP / peak(x)); I = {}; pres = []
     for n in range(1, 129): o = W['programs'][str(n)]; pres.append(sf2.Preset(BD.SHORT[n - 1], 0, n - 1, [(instrument(P[n], re.sub(r' b\d+$', '', o['sound']) if o['own'] else re.sub(r' b\d+$', '', o['sound']), k(P[n])), 0, 127, {})]))
-    pres.append(sf2.Preset('Standard Kit', 128, 0, [(sf2.Instrument('Standard Kit', [hit(D[x], x, BD.DNAME[x], k(D[x])) for x in sorted(D)], None, BD.MODS), 0, 127, {})])); q = os.path.join(out, NAME + '.sf2'); size = sf2.write(q, pres, NAME, dict(ICMT='General MIDI soundfont of samples and macros from GAX sound engine games'))
-    listing(W, games, P, D, os.path.join(out, NAME + ' sound list.txt')); print('%d games, %d programs, %d drum keys, %.1f MB; level %.1f dB; quieter than wanted: %s' % (len(games), len(P), len(D), os.path.getsize(q) / 1e6, down, {'%s %d' % a: round(b, 1) for a, b in short.items()})); return q
+    pres.append(sf2.Preset('Standard Kit', 128, 0, [(sf2.Instrument('Standard Kit', [hit(D[x], x, BD.DNAME[x], k(D[x])) for x in sorted(D)], None, BD.MODS), 0, 127, {})])); q = os.path.join(out, NAME + '.sf2'); size = sf2.write(q, pres, NAME, dict(ICMT=X['comment']))
+    listing(W, X, games, P, D, os.path.join(out, NAME + ' sound list.txt')); print('%d games, %d programs, %d drum keys, %.1f MB; level %.1f dB; quieter than wanted: %s' % (len(games), len(P), len(D), os.path.getsize(q) / 1e6, down, {'%s %d' % a: round(b, 1) for a, b in short.items()})); return q
 
 
 def changes(o):
@@ -189,15 +191,16 @@ def changes(o):
     return ', '.join(w)
 
 
-def listing(W, games, P, D, path):
-    t = lambda x: '%.3f' % x if x < 1 else '%.1f' % x; L = [NAME, '=' * len(NAME), '', 'General MIDI soundfont made of samples and macros from %d games with the GAX sound engine: for each program and drum key the best sound of all games.' % len(games),
-        'Program numbers count from 1, as in the General MIDI list. "made of" gives sample and instrument numbers of the game\'s XM set. A * marks a stand-in: no game has a (usable) sound of that kind, so the nearest one plays.', '',
+def listing(W, X, games, P, D, path):
+    made_of = lambda o: ('', o['made']) if 'made' in o else games[o['game']].made.get(tuple(o['slot']), ('', ''))
+    t = lambda x: '%.3f' % x if x < 1 else '%.1f' % x; L = [X['name'], '=' * len(X['name']), '', X['head'] % len({o['game'] for v in ('programs', 'drums') for o in W[v].values()}),
+        'Program numbers count from 1, as in the General MIDI list. ' + X['note'], '',
         'PRESETS', 'prog  preset            sound               game                                             made of                                       attack  decay    sustain  release  changes']
     for n in range(1, 129):
-        o = W['programs'][str(n)]; f = P[n]['f']; kind, made = games[o['game']].made.get(tuple(o['slot']), ('', '')); L.append(('%4d  %-17s %s%-18s %-48s %-45s %-7s %-8s %-8s %-8s %s' % (n, BD.SHORT[n - 1], ' ' if o['own'] else '*', re.sub(r' b\d+$', '', o['sound']), o['game'][:48], ('macro, ' if kind == 'macro' else '') + (made if len(made) < 38 else made[:36] + '…'), t(f['a'] if f['a'] > .0015 else 0), t(f['d']) if f['s'] > .05 else '-', 'silent' if f['s'] >= 99 else '-%.0f dB' % f['s'], t(f['r']), changes(o))).rstrip())
+        o = W['programs'][str(n)]; f = P[n]['f']; kind, made = made_of(o); L.append(('%4d  %-17s %s%-18s %-48s %-45s %-7s %-8s %-8s %-8s %s' % (n, BD.SHORT[n - 1], ' ' if o['own'] else '*', re.sub(r' b\d+$', '', o['sound']), o['game'][:48], ('macro, ' if kind == 'macro' else '') + (made if len(made) < 38 else made[:36] + '…'), t(f['a'] if f['a'] > .0015 else 0), t(f['d']) if f['s'] > .05 else '-', 'silent' if f['s'] >= 99 else '-%.0f dB' % f['s'], t(f['r']), changes(o))).rstrip())
     L += ['', 'DRUM KIT', ' key      drum              sound               game                                             made of                                       changes']
-    for x in sorted(D): o = W['drums'][str(x)]; kind, made = games[o['game']].made.get(tuple(o['slot']), ('', '')); L.append(('%4d %-4s %-17s %s%-18s %-48s %-45s %s' % (x, BD.key_name(x), BD.DNAME[x], ' ' if o['own'] else '*', re.sub(r'( |-)\d+$', '', o['sound']), o['game'][:48], ('macro, ' if kind == 'macro' else '') + made[:38], changes(o))).rstrip())
+    for x in sorted(D): o = W['drums'][str(x)]; kind, made = made_of(o); L.append(('%4d %-4s %-17s %s%-18s %-48s %-45s %s' % (x, BD.key_name(x), BD.DNAME[x], ' ' if o['own'] else '*', re.sub(r'( |-)\d+$', '', o['sound']), o['game'][:48], ('macro, ' if kind == 'macro' else '') + made[:38], changes(o))).rstrip())
     open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
-if __name__ == '__main__': main(*sys.argv[1:3])
+if __name__ == '__main__': main(*sys.argv[1:4])

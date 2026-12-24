@@ -32,7 +32,8 @@
  *        runs <frames> video frames and, after each, writes <count> u32 words read
  *        from (*(u32*)ptr) + off + i*stride: for the Natsume driver these are the
  *        per-track sequence pointers, used to find exact loop points.
- *        With ptr = 0, off is taken as an absolute address.
+ *        With ptr = 0, off is taken as an absolute address. More groups of <ptr> <off> <stride> <count>
+ *        may follow; their words come after one another in each frame's row.
  */
 #include <mgba/core/core.h>
 #include <mgba/core/blip_buf.h>
@@ -271,20 +272,24 @@ static void deepRecord(struct mCore *core, FILE *f) {
 }
 
 static int probe(int argc, char **argv) {
-	if (argc < 9) { fprintf(stderr, "usage: --probe in.minigsf out.bin frames ptr off stride count\n"); return 1; }
+	if (argc < 9 || (argc - 5) % 4) { fprintf(stderr, "usage: --probe in.minigsf out.bin frames ptr off stride count [ptr off stride count ...]\n"); return 1; }
 	uint32_t romSize = loadGame(argv[2]);
 	long frames = atol(argv[4]);
-	uint32_t ptr = strtoul(argv[5], 0, 0), off = strtoul(argv[6], 0, 0), stride = strtoul(argv[7], 0, 0);
-	int count = atoi(argv[8]);
+	int groups = (argc - 5) / 4, words = 0;
+	uint32_t *g = calloc(groups, 16);
+	for (int k = 0; k < groups * 4; k++) { g[k] = strtoul(argv[5 + k], 0, 0); if (k % 4 == 3) words += g[k]; }
 	struct mCore *core = bootCore(romSize);
 	core->reset(core); mbEntry(core);
 	FILE *out = fopen(argv[3], "wb"); if (!out) { perror(argv[3]); return 1; }
-	uint32_t *row = calloc(count, 4);
+	uint32_t *row = calloc(words, 4);
 	for (long f = 0; f < frames; f++) {
 		core->runFrame(core);
-		uint32_t base = ptr ? core->busRead32(core, ptr) : 0;   /* ptr 0: off is an absolute address */
-		for (int i = 0; i < count; i++) row[i] = core->busRead32(core, base + off + i * stride);
-		fwrite(row, 4, count, out);
+		int n = 0;
+		for (int k = 0; k < groups; k++) {
+			uint32_t *q = g + 4 * k, base = q[0] ? core->busRead32(core, q[0]) : 0;   /* ptr 0: off is an absolute address */
+			for (uint32_t i = 0; i < q[3]; i++) row[n++] = core->busRead32(core, base + q[1] + i * q[2]);
+		}
+		fwrite(row, 4, words, out);
 	}
 	fclose(out);
 	core->deinit(core);
