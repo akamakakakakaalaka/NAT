@@ -19,7 +19,7 @@ GAMES = [('Batman', 'Adventures of Batman & Robin'), ('Batman_Ret', 'Batman Retu
 ACOUSTIC = set(range(0, 16)) | set(range(20, 50)) | set(range(56, 62)) | set(range(64, 78)) | set(range(104, 118))      # not to be played by a bare wave of a few samples
 
 
-def game(slug): return next((n for k, n in reversed(GAMES) if k in slug), re.sub(r'_(19|20)\d\d.*', '', slug).replace('_', ' '))
+def game(slug): return next((n for k, n in reversed(GAMES) if k in slug and ('Konami' in slug or slug.startswith('fx_'))), re.sub(r'_(19|20)\d\d.*', '', slug).replace('_', ' '))
 
 
 def kind(r):
