@@ -46,4 +46,4 @@ Every sound was played at several keys and compared with 243 freely distributed 
 | loudness within 1.5 dB of the reference fonts | 99 % of the programs, 92 % of the drum keys | 100 %, 98 % |
 | 24 test songs | no clipping, no silence | no clipping, no silence |
 
-Known limits: the attack of Natsume's pianos is up to 20 cents sharp in the lowest octaves, as in the recordings. The clavinet, tuba, shamisen, shanai, bagpipe, cuicas and scratches are only roughly like the real ones in both fonts, and in Quintet GM the tubular bells too. No Quintet game has a sampled sax, clarinet, cello, or nylon, steel or jazz guitar.
+Known limits: the attack of Natsume's pianos is up to 20 cents sharp in the lowest octaves, as in the recordings. The clavinet, tuba, shamisen, shanai, bagpipe, cuicas and scratches are only roughly like the real ones in both fonts, and in Quintet GM the tubular bells too. No Quintet game has a usable recording of a sax, clarinet, cello, or nylon, steel or jazz guitar.
