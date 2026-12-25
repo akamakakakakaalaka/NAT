@@ -4,7 +4,7 @@ soundfonts known to be good.
 usage: sfx.py refs <out.npz> <gs font.sf2>...
        sfx.py hear <fx dir> <out.npz> [a/n] [threads]
        sfx.py rank <fx dir> <refs.npz> <out.json> <hear.npz>..."""
-import sys, os, json, glob, tempfile, shutil
+import sys, os, json, glob, math, tempfile, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '..', 'dsgm'), os.path.join(HERE, '..', 'port', 'kceo_sf')]
 # key: (name, [(program, bank)], words, shortest s, longest s, goes on for as long as the key is held)
@@ -66,6 +66,14 @@ GROUPS = [('cartoon', 'a funny cartoon sound effect'), ('blip', 'a video game me
           ('glass', 'glass breaking'), ('splash', 'a splash of water'), ('ball', 'a ball being kicked'), ('sword', 'a sword clash'), ('fire', 'fire burning'), ('whistle', "a referee's whistle"), ('bell', 'a bell ringing'), ('drop', 'something falling down')]
 
 
+def loudness(x, rate=32000):
+    """loudest 0.2 s of a sound in dB, high and very low parts weighted as the ear does"""
+    x = np.asarray(x, np.float64); n = len(x) + 2048; F = np.fft.rfft(x, n); f = np.fft.rfftfreq(n, 1 / rate); f2 = f * f
+    A = 12194 ** 2 * f2 * f2 / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2)) * 1.26
+    y = np.fft.irfft(F * A, n)[:len(x)]; w = int(.2 * rate); c = np.concatenate([[0], np.cumsum(y * y)]); e = (c[w:] - c[:-w]).max() / w if len(y) > w else c[-1] / w
+    return 10 * math.log10(max(e, 1e-3) / 32768 ** 2)
+
+
 def refs(out, fonts):
     import ear, drumear
     C = ear.Clap(2); keys = sorted(k for k in R if k < 100); E = []; w = tempfile.mkdtemp(); old = drumear.SLOT; drumear.SLOT = 4.0
@@ -101,11 +109,19 @@ def rank(d, refp, out, *hs):
     for i in range(len(names)):
         w = np.flatnonzero((C_[i, :i] > .93) & (np.abs(sec[:i] - sec[i]) < .08 + .05 * sec[i])); same[names[i]] = same[names[int(w[C_[i, w].argmax()])]] if len(w) else names[i]
     # a sound that fits every role a little (noise) fits none well
+    heard = {}
+
+    def faint(n):
+        """a rumble or a hiss that stays far below the other keys even at full scale costs points"""
+        if n not in heard:
+            x = np.load(f'{d}/{n}.npz')['x'].astype(np.float64).mean(1); e = np.sqrt(np.convolve(x * x, np.ones(1600) / 1600, 'same')); l = np.flatnonzero(e > .01 * e.max())
+            heard[n] = .12 * max(0., -24 - loudness(x * 29000 / max(1, np.abs(x).max()))) + 1.5 * bool(len(l) > 1 and np.diff(l).max() > 32000)      # and two sounds a second apart are not one
+        return heard[n]
     S = S - .35 * np.sort(S, 1)[:, -8:].mean(1, keepdims=True); gz = (G - G.mean(0)) / G.std(0)
     for i, k in enumerate(ks):
         lo, hi = R[k][3], R[k][4]; o = []
         for j in np.argsort(-S[:, i])[:400]:
-            x = L[names[j]]; t = x['secs']; pen = 1.2 * max(0, np.log2(lo / max(t, .01))) + .8 * max(0, np.log2(t / hi)); home = HOME.get(k); o.append((float(S[j, i] - pen + (home[1] if home and home[0] in x['game'] else 0)), names[j], round(float(T[j, i]), 2), round(float(A[j, i]), 2)))
+            x = L[names[j]]; t = x['secs']; pen = 1.2 * max(0, np.log2(lo / max(t, .01))) + .8 * max(0, np.log2(t / hi)) + faint(names[j]); home = HOME.get(k); o.append((float(S[j, i] - pen + (home[1] if home and home[0] in x['game'] else 0)), names[j], round(float(T[j, i]), 2), round(float(A[j, i]), 2)))
         o.sort(reverse=True); res[k] = [dict(name=n, same=same[n], score=round(s, 2), words=t, fonts=a, game=L[n]['game'], id='%02x' % L[n]['id'], base=L[n]['base'], secs=L[n]['secs'], also=GROUPS[int(gz[names.index(n)].argmax())][0]) for s, n, t, a in o[:24]]
     json.dump(res, open(out, 'w'))
     for k in ks: print(k, R[k][0], '|', ' ; '.join(f"{x['score']} {x['game'][:14]} {x['name']} {x['secs']}s ({x['also']})" for x in res[k][:5]))

@@ -5,6 +5,7 @@ import sys, os, json, math, collections, copy, tempfile, shutil, re
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'dsgm'), os.path.join(HERE, '..', 'port', 'kceo_sf'), os.path.join(HERE, '..', 'port', 'gun_arr')]
 import sf2, gm, alt
+from sfx import loudness
 CAST = os.environ.get('GM_REFDATA', '/home/user/work/build')           # reference loudness, playing profile and bells of good GM fonts
 EXCL = {42: 1, 44: 1, 46: 1, 71: 2, 72: 2, 73: 3, 74: 3, 78: 4, 79: 4, 80: 5, 81: 5, 86: 6, 87: 6}
 NPZ = {}
@@ -61,6 +62,11 @@ def hit(r, key, semi, name, cut=0):
 def effect(w, name, key=None, on=False):
     """a whole sound effect as the game plays it. on: it goes on while the key is held, over all of its pattern"""
     x = np.load(f'{w}/fx/{name}.npz')['x'].astype(np.float64).mean(1); loop = None
+    r = np.sqrt(np.convolve(x * x, np.ones(1600) / 1600, 'same')); q = np.flatnonzero(r > (.18 if on else .03) * r.max())[0]      # starts with the key: no silence, no slow approach before a sound that is held
+    if q > 1600: x = x[q - 800:].copy(); x[:480] *= np.linspace(0, 1, 480)
+    else:                                                                  # one that ends and comes back after a second of nothing: the first time only
+        l = np.flatnonzero(np.sqrt(np.convolve(x * x, np.ones(1600) / 1600, 'same')) > .01 * r.max()); g = np.flatnonzero(np.diff(l) > 32000)
+        if len(g) and l[g[0]] > 3200: x = x[:l[g[0]] + 1].copy()
     if on:
         e = np.sqrt(np.convolve(x * x, np.ones(1600) / 1600, 'same')); z = np.flatnonzero(e > .25 * np.percentile(e, 80)); a, b = int(z[0]), int(z[-1]) + 1; loop = repeat(x, a, b)
         if loop: x = loop[1]; loop = loop[0]
@@ -97,18 +103,13 @@ def sustain(presets, prof, ref):
         if p.program in DECAY and m > max(hi + 4, med + 8):               # rings on: fall to the usual level at 1.4 s
             for z in zones: z.gens['sustainVolEnv'] = 1440; z.gens['decayVolEnv'] = sf2.timecents(min(40, 1.4 * 96 / max(3., -med)))
             log[slot] = f'fall {m:.0f} -> {med:.0f} dB at 1.4 s'
+        elif p.program in DECAY and p.program < 112 and all(z.sample.loop for z in zones) and m < lo - 12:      # gone at once: rings as long as the shortest of the others
+            for z in zones: z.gens['sustainVolEnv'] = 1440; z.gens['decayVolEnv'] = sf2.timecents(1.4 * 96 / max(3., -lo))
+            log[slot] = f'rings {m:.0f} -> {lo:.0f} dB at 1.4 s'
         elif p.program not in DECAY and all(z.sample.loop for z in zones) and m < min(lo - 3, -9):
             for z in zones: z.gens['sustainVolEnv'] = int(max(0, -10 * med)); z.gens['decayVolEnv'] = sf2.timecents(1.0)
             log[slot] = f'held {m:.0f} -> {med:.0f} dB at 1.4 s'
     return log
-
-
-def loudness(x, rate=32000):
-    """loudest 0.2 s of a sound in dB, high and very low parts weighted as the ear does"""
-    x = np.asarray(x, np.float64); n = len(x) + 2048; F = np.fft.rfft(x, n); f = np.fft.rfftfreq(n, 1 / rate); f2 = f * f
-    A = 12194 ** 2 * f2 * f2 / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2)) * 1.26
-    y = np.fft.irfft(F * A, n)[:len(x)]; w = int(.2 * rate); c = np.concatenate([[0], np.cumsum(y * y)]); e = (c[w:] - c[:-w]).max() / w if len(y) > w else c[-1] / w
-    return 10 * math.log10(max(e, 1e-3) / 32768 ** 2)
 
 
 def even(zones, target, most=0.):

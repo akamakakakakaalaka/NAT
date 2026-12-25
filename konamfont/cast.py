@@ -51,6 +51,7 @@ def suits(r, p, notes):
     a, b = reach(r, p); s = -.25 * a - .35 * b + .12 * min(3, math.log10(1 + notes)) + .1 * min(1, r['brr'] / 4000)
     if p in SUSTAIN and r['loop'] is None: s -= 1.2
     if p not in SUSTAIN and p < 112 and r['loop'] is None and r['brr'] < 1500: s -= .3
+    if p < 112 and p not in (12, 13, 15, 28, 36, 45, 47, 55, 108) and r['loop'] is None and r['root'] is not None: s -= min(1.2, .8 * max(0., math.log2(.9 / (r['brr'] / 9 * 16 / 32000 * 2 ** ((r['root'] - 60) / 12)))))      # over before the note is
     return s + (1.5 if r['label'] == p else 0) + (1.5 if r['own'] and r['own']['bank'] == 0 and r['own']['prog'] == p else 0)
 
 
@@ -152,6 +153,7 @@ def matrix(R, trust=True):
     and quite possibly that member of it. trust: the names people gave are right even for a bare wave"""
     P = np.array([r['P'][:120] for r in R]).T; K = KIN @ P; top = P.argmax(0) == np.arange(120)[:, None]; Q = np.minimum(P, .6); Q = Q + .3 * (np.minimum(K, .8) - Q).clip(0)
     S = np.array([[math.log(max(1e-4, Q[p, n])) + suits(r, p, r['total']) for n, r in enumerate(R)] for p in range(120)])
+    S = S + .25 * (P - .6).clip(0)
     ok = (P >= FIT) & (top | (K >= .4)) | top & (P >= .15) | (K >= .5) & (P >= .07); lab = np.array([-1 if r['label'] is None else r['label'] for r in R]); ok |= lab == np.arange(120)[:, None]
     for n, r in enumerate(R):
         for p in ACOUSTIC & set(range(120)):
@@ -193,19 +195,25 @@ def main(w, out):
     main_ = {p: n for (b, p), n in pin.items() if b == 0}; M = np.where(ok, S, -60.); M[list(main_)] = -60
     if om:
         SO, okO, PO = matrix(om, False); near = konami_likeness(EK, mel, emb(om, 'ear_o.npz')); near = np.clip(near, -2.5, 1.5)
+    # Agogo, Woodblock, Taiko and the drum programs may be a sound the games hit as a drum: it keeps its drum key as well
+    struck = {}
+    for p in (113, 115, 116, 118):
+        r = max((r for r in rec if r['kind'] == 'drum' and r['drum'] and not r['own'] and r['idx'] not in {q['idx'] for q in struck.values()}), key=lambda r: r['P'][p] + .05 * math.log10(1 + r['total'])); m = max((P[p, n] for n in range(len(mel)) if ok[p, n]), default=0)
+        if r['P'][p] >= .5 and r['P'][p] > m + .2: struck[p] = r; M[p] = -60
     M[119] = -60; ri, ci = linear_sum_assignment(-M); main_.update({int(p): int(c) for p, c in zip(ri, ci) if M[p, c] > -50}); used = set(main_.values()) | set(pin.values())
-    need = [p for p in range(120) if p not in main_ and p != 119 or p == 119 and not rev]; alt_ = {}
+    need = [p for p in range(120) if p not in main_ and p not in struck and p != 119 or p == 119 and not rev]; alt_ = {}
     if om and need:
         V = np.array([np.where(okO[p], SO[p], SO[p] - 3) + .8 * near for p in need]); ri, ci = linear_sum_assignment(-V); alt_ = {need[a]: int(c) for a, c in zip(ri, ci)}
     for p in range(120):
         nm = title(p)
         nm = re.sub(r'Electric Bass \((\w+)\)', lambda m: m[1].title() + 'ed Bass', nm)[:20]; names.used.add(nm.lower())
+        if p in struck: presets.append(dict(bank=0, program=p, name=nm, src='k', idx=struck[p]['idx'], how='fits', p=round(float(struck[p]['P'][p]), 3))); continue
         if p in main_: presets.append(dict(bank=0, program=p, name=nm, src='k', idx=mel[main_[p]]['idx'], how='fits', p=round(float(P[p, main_[p]]), 3))); continue
         if p == 119 and rev: presets += [dict(bank=b, program=p, name=nm if not b else names.give(p, b), src='k', idx=r['idx'], how='swell', p=round(float(r['P'][119]), 3)) for b, r in rev.items()]; continue
         if p in alt_:
             n = alt_[p]; q = om[n]; q['taken'] = True; NO += 1
             presets.append(dict(bank=0, program=p, name=nm, src='o', idx=q['idx'], how='other game', p=round(float(PO[p, n]), 3), konami=round(float(near[n]), 2)))
-    print('GM programs with a Konami sample that fits:', len(main_), '| from other SNES games:', [f"{x['program']} {x['name']}: {TO[x['idx']]['game'][:22]} p {x['p']}" for x in presets if x['src'] == 'o'])
+    print('GM programs with a Konami sample that fits:', len(main_) + len(struck), '| from other SNES games:', [f"{x['program']} {x['name']}: {TO[x['idx']]['game'][:22]} p {x['p']}" for x in presets if x['src'] == 'o'])
     # every other instrument sample: the GS slot of its program whose tone in the GS fonts it is closest to
     left = [n for n in range(len(mel)) if n not in used and n not in halves]; by = collections.defaultdict(list); best = {}
     for n in left: r = mel[n]; p = int(np.argmax(r['P'][:120] * np.array([.3 if q in ACOUSTIC and r['brr'] < 300 else 1. for q in range(120)]))) if r['label'] is None or r['label'] >= 120 else r['label']; by[p].append(n); best[n] = p
@@ -253,6 +261,8 @@ CUT = {44, 62, 71, 73, 78, 80, 86}                                         # the
 # how often the drum judge is right when it names a sound, on 221 SNES drum samples named by people
 TRUST = dict(kick=.95, snare=.97, crash=.9, clap=.97, tom=.85, bongo=.75, tambourine=.9, shaker=.9, cowbell=.9, timbale=.9, agogo=.85, hat_closed=.75, hat_open=.75, hat_pedal=.75, claves=.75, conga=.5, woodblock=.4, cuica=.45, triangle=.35, rim=.35, guiro=.25, castanets=.25, sticks=.3, click=.4, surdo=.4)
 
+ALSO = dict(woodblock=115, agogo=113, surdo=116, tom=117)                  # the GM program that is the same instrument
+
 
 # Pop'n TwinBee's hand-made kit has these on keys the music contradicts: s1 (noise, on every backbeat) on the kick's, s6 (98 % below 200 Hz, half
 # way between the backbeats) on the snare's, s10 (on the off-beats, 988 times) on a crash's. The rest of its labels hold
@@ -271,7 +281,8 @@ def entries(R, w=1.):
     E = []
     for r in R:
         if r.get('swell') or r['kind'] not in ('drum', 'fx') and not (r['kind'] == 'mel' and r['label'] is None and max(r['P'][:112]) < .5 and r['brr'] < 6000): continue
-        for d in r['drum']: E.append(dict(r=r, semi=d['semi'], q={n: v * (1 - d['mel']) * w * TRUST.get(n, .6) for v, n in d['roles']}, style=d['style'], n=r['semis'].get(str(d['semi']), 0), own=None))
+        sure = lambda n: 1 - (1 - TRUST.get(n, .6)) * (1 - (r['P'][ALSO[n]] if n in ALSO else 0))      # the other listener heard the same thing
+        for d in r['drum']: E.append(dict(r=r, semi=d['semi'], q={n: v * (1 - d['mel']) * w * sure(n) for v, n in d['roles']}, style=d['style'], n=r['semis'].get(str(d['semi']), 0), own=None))
         if r['own'] and r['own']['bank'] == 128:                            # named by hand: at the pitch the game plays that drum
             fix = next((v for (g, n), v in HEARD.items() if r['game'].startswith(g) and r['s'] == n), None)
             for lo, hi in [(fix, fix)] if fix else r['own']['keys']:
