@@ -135,7 +135,7 @@ def main(rp, W):
     U = collections.defaultdict(lambda: dict(n=0, songs=set(), keys=collections.Counter(), dur=[], gate=[], role=collections.Counter(), parts=collections.Counter(), drum=collections.Counter(), grid=np.zeros(16), also=collections.Counter(), vt=[], ft=[], vib=0, slur=0, tail=[], per=collections.Counter(), win=collections.Counter(), lev=[])); seen = collections.defaultdict(set)
     for i, z in enumerate(D['notes']):
         k = snd[i]; u = U[k]; s = S[z[0]]; m = z[4]; st = sts(z)
-        if z[1] >= 4 or (qt and z[5].startswith('pcm')): p = D['pcm'][z[5][4:]]; m += p['midi'] if p['clear'] > .8 and p['midi'] else p['nominal']
+        if z[1] >= 4 or (qt and z[5].startswith('pcm')): m += D['pcm'][z[5][4:]]['root']
         u['n'] += 1; u['songs'].add(z[0]); u['per'][s['game']] += 1; seen[z[0]].add(k); u['dur'].append(z[3]); u['gate'].append(z[3]); u['keys'][round(m * 4) / 4] += 1; u['parts']['drum' if z[15] or z[1] == 3 else z[17] or 'short'] += 1
         if z[15]: u['drum'][z[13]] += 1
         g = z[12] / 24 if z[12] is not None else (z[2] - T0[z[0]]) / s['bt'] * 4 if s['bt'] else None
@@ -154,9 +154,9 @@ def main(rp, W):
             p = D['pcm'][k[4:]]; pcm = p['pcm'].astype(np.float32) / 128; loop = p['loop']; isdrum = sum(u['drum'].values()) > .5 * u['n']; many = len([1 for a, b in u['keys'].items() if b >= max(2, .01 * u['n'])])
             if qt:
                 w = [(c, x) for x, c in u['win'].items() if x and x[1] > x[2]]; T = (p['size'] - 58) * 994 // 1000               # window in percent of the length the driver plays: end, and where it goes back to
-                if w and sum(c for c, x in w) > .25 * u['n']: x = max(w)[1]; loop = fit_loop(pcm, int(T * x[2] / 100), min(len(pcm), int(T * x[1] / 100)), p['rate'] / (440 * 2 ** ((p['midi'] - 69) / 12)) if p['midi'] and p['clear'] > .8 else 0)
-            s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None) or many >= 6), root=float(p['midi'] if p['midi'] and p['clear'] > .8 else p['nominal']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
-            if not s['pitched']: s['root'] = 60. - (kmed - s['root']); s['root'] = 60. - float(np.median(np.repeat([m for m in u['keys']], list(u['keys'].values())))) + (p['midi'] if p['clear'] > .8 and p['midi'] else p['nominal'])          # 60 plays it as the songs do
+                if w and sum(c for c, x in w) > .25 * u['n']: x = max(w)[1]; loop = fit_loop(pcm, int(T * x[2] / 100), min(len(pcm), int(T * x[1] / 100)), p['rate'] / (440 * 2 ** ((p['midi'] - 69) / 12)) if p['midi'] and p['clear'] > .5 else 0)
+            s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None) or many >= 6), root=float(p['root']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
+            if not s['pitched']: s['root'] = 60. - float(np.median(np.repeat([m for m in u['keys']], list(u['keys'].values())))) + p['root']          # 60 plays it as the songs do
         elif kind == 'noise':
             nz = [i for i in range(len(D['notes'])) if snd[i] == k]; R = [ring(tr(D['notes'][i], 7)[:D['notes'][i][3] if qt else None], tr(D['notes'][i], 9)) for i in nz[:3000]]
             if qt:                                                                          # a macro's usual run of registers; single frames of the hit before it are left out

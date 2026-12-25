@@ -36,6 +36,17 @@ def true_pitch(x, rate, loop):
     v = np.array(v); o = np.argsort(v[:, 0]); cw = np.cumsum((v[:, 1] * v[:, 2])[o]); m = v[o][np.searchsorted(cw, cw[-1] / 2), 0]; near = np.abs(v[:, 0] - m) < .5; return float(m), float((v[:, 1] * near * v[:, 2]).sum() / v[:, 2].sum())
 
 
+def chord(x, rate, loop, m):
+    """semitones from the shared period up to the root when the recording is a power chord or has even partials only (its partials 5, 7, 11, 13 are missing): 12, or 24 for a fifth below its root"""
+    f0 = 440 * 2 ** ((m - 69) / 12); y = x.astype(float)
+    if loop: a, b = loop; y = np.concatenate([y[:b], np.tile(y[a:b], int(min(400, rate * 1.2 / (b - a))) + 1)])
+    y = y[int(.03 * rate):][:int(rate)]
+    if len(y) < 512: return 0
+    N = 1 << 18; A = np.abs(np.fft.rfft((y - y.mean()) * np.hanning(len(y)), N)); q = lambda f: A[int(f * .982 / rate * N):int(f * 1.018 / rate * N) + 2].max() if f * 1.02 < rate / 2 else 0.
+    d = 20 * np.log10(np.array([q(f0 * h) for h in range(1, 17)]) / A.max() + 1e-3); v = [d[h - 1] - (d[h - 2] + d[h]) / 2 for h in (5, 7, 11, 13) if d[h - 2] > -45 or d[h] > -45]
+    return 0 if len(v) < 2 or np.mean(v) > -9 or d[1:8].max() < -20 else 24 if d[0] < -25 and d[1] < -25 else 12
+
+
 def load(D, kind):
     """captures with the recordings read out of the songs' memory images"""
     from extract import rom_image
@@ -126,6 +137,8 @@ def main(D, kind, out):
             SONGS.append(dict(game=g, n=n, traces=T, sts=s['sts'], end=s['end'], loop=s['loop'], match=s['match'], bt=None if kind == 'qt' else beat(np.array(sorted({z[2] for z in N}))) if N else None)); NOTES.append(N)
     for h, p in PCM.items():
         lp = p['loops'].most_common(1)[0][0]; p['loop'] = lp; p['nominal'] = p['roots'].most_common(1)[0][0]; p['midi'], p['clear'] = true_pitch(p['pcm'].astype(np.float32) / 128, p['rate'], lp)
+        if p['midi'] and p['clear'] > .5: p['midi'] += chord(p['pcm'], p['rate'], lp, p['midi'])
+        p['root'] = p['midi'] if p['midi'] and p['clear'] > (.8 if kind == 'nat' else .5) else p['nominal']
     # ------------------------------------------------ parts
     out_n = []
     for si, N in enumerate(NOTES):
@@ -133,7 +146,7 @@ def main(D, kind, out):
         for i, z in enumerate(N):
             if z[1] == 3 or z[15]: continue
             m = z[4]
-            if z[1] >= 4: p = PCM[z[5][4:]]; m += p['midi'] if p['clear'] > .8 and p['midi'] else p['nominal']
+            if z[1] >= 4: m += PCM[z[5][4:]]['root']
             ch[z[1]].append((z[2], z[2] + z[3], m, z[6], i))
         A = {c: tuple(np.array(q) for q in zip(*sorted(v))) for c, v in ch.items()}
         for c, (on, en, mid, lev, ix) in A.items():
