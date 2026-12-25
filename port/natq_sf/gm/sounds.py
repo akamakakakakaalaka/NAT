@@ -168,7 +168,7 @@ def main(rp, W):
             if qt:
                 w = [(c, x) for x, c in u['win'].items() if x and x[1] > x[2]]; T = (p['size'] - 58) * 994 // 1000               # window in percent of the length the driver plays: end, and where it goes back to
                 if w and sum(c for c, x in w) > .25 * u['n']: x = max(w)[1]; loop = fit_loop(pcm, int(T * x[2] / 100), min(len(pcm), int(T * x[1] / 100)), p['rate'] / (440 * 2 ** ((p['midi'] - 69) / 12)) if p['midi'] and p['clear'] > .5 else 0)
-            s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None) or many >= 6), root=float(p['root']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
+            s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None or p.get('tonal', False)) or many >= 6), root=float(p['root']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
             if not s['pitched']: s['root'] = 60. - float(np.median(np.repeat([m for m in u['keys']], list(u['keys'].values())))) + p['root']          # 60 plays it as the songs do
             if loop is not None and strikes(pcm, p['rate'], loop): s['loop'] = None
         elif kind == 'noise':
