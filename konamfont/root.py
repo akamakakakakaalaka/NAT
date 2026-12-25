@@ -1,0 +1,144 @@
+"""The pitch of a sample from what its wave does: the shortest time after which it repeats itself.
+A looped sample is laid out as the chip plays it (its loop over and over), so a loop of whole cycles gives the pitch exactly."""
+import math
+import numpy as np
+
+SR = 32000; LOW, HIGH = 27.5, 5000.0
+
+
+def steady(x, loop, n=16384):
+    """a stretch of the sound that lasts: the loop as played, or the part after the attack of a one-shot"""
+    x = np.asarray(x, np.float64)
+    if loop is not None:
+        y = x[loop:]; return np.tile(y, -(-n // len(y)) + 1)[:n] if len(y) < n else y[:n]
+    e = np.convolve(x * x, np.ones(320) / 320, 'same'); q = int(np.argmax(e)); z = np.flatnonzero(e > e.max() * 10 ** -3); end = int(z[-1]) + 1; a = min(q + 480, max(0, end - 4096)); return x[a:min(end, a + n)]
+
+
+def nac(y, top):
+    """how alike the sound and itself t samples later are, for t = 0..top (normalised autocorrelation)"""
+    n = len(y); top = min(top, n * 2 // 3); f = np.fft.rfft(y, 2 * n); r = np.fft.irfft(np.abs(f) ** 2)[:top + 1]; c = np.concatenate([[0], np.cumsum(y * y)]); t = np.arange(top + 1)
+    return r / np.sqrt(np.maximum((c[n - t] - c[0]) * (c[n] - c[t]), 1e-9))
+
+
+def period(x, loop, share=.9, least=.5):
+    """(period in samples, how well the sound repeats after it 0-1, [(period, likeness)] of the other candidates)"""
+    y = steady(x, loop); y = y - y.mean()
+    if len(y) < 200 or not np.abs(y).max(): return None, 0., []
+    r = nac(y, int(SR / LOW)); lo = max(3, int(SR / HIGH)); i = np.arange(max(1, lo), len(r) - 1); pk = i[(r[i] >= r[i - 1]) & (r[i] > r[i + 1])]
+    if not len(pk): return None, 0., []
+    def fine(k): a, b, c = r[k - 1], r[k], r[k + 1]; d = a - 2 * b + c; s = .5 * (a - c) / d if d else 0.; return k + s, float(b - .25 * (a - c) * s)
+    P = [fine(int(k)) for k in pk]; best = max(v for _, v in P)
+    if best < least: return None, best, []
+    # high notes: a period is only a few samples long, so its repeats are lined up with interpolation
+    T, v = next((t, v) for t, v in P if v >= share * best); return T, v, sorted(P, key=lambda q: -q[1])[:8]
+
+
+def refine(x, loop, T):
+    """T from many periods: the loop holds a whole number of them, or the farthest repeat that still lines up"""
+    if loop is not None:
+        L = len(x) - loop; c = round(L / T)
+        if c >= 1 and abs(1200 * math.log2(L / c / T)) < (35 if L < 3000 else 12): return L / c, c
+    y = steady(x, loop); y = y - y.mean(); r = nac(y, int(min(len(y) // 2, 40 * T))); t = T
+    for k in (2, 4, 8, 16, 32):
+        c = k * t; a, b = int(c - .04 * T * k ** .5 - 1), int(c + .04 * T * k ** .5 + 2)
+        if b + 1 >= len(r) or a < 1: break
+        q = a + int(np.argmax(r[a:b + 1]))
+        if r[q] < .75 * r[int(round(T))] or q in (a, b): break
+        d = r[q - 1] - 2 * r[q] + r[q + 1]; t = (q + (.5 * (r[q - 1] - r[q + 1]) / d if d else 0)) / k
+    return t, None
+
+
+def midi(T): return 69 + 12 * math.log2(SR / T / 440)
+
+
+def root(x, loop, share=.9):
+    T, v, P = period(x, loop, share)
+    if T is None: return None, dict(like=round(v, 3))
+    t, c = refine(x, loop, T); return midi(t), dict(like=round(v, 3), cycles=c, also=[(round(midi(a), 2), round(b, 3)) for a, b in P[:6]])
+
+
+def candidates(x, loop, floor=.7):
+    """every pitch the sample could be heard at: [(MIDI, likeness relative to the best, octaves longer than the shortest)]"""
+    y = steady(x, loop); y = y - y.mean()
+    if len(y) < 200 or not np.abs(y).max(): return [], 0.
+    r = nac(y, int(SR / LOW)); i = np.arange(max(3, int(SR / HIGH)), len(r) - 1); pk = i[(r[i] >= r[i - 1]) & (r[i] > r[i + 1])]
+    if not len(pk): return [], 0.
+    d = r[pk - 1] - 2 * r[pk] + r[pk + 1]; s = np.where(d < 0, .5 * (r[pk - 1] - r[pk + 1]) / np.where(d < 0, d, -1), 0); v = r[pk] - .25 * (r[pk - 1] - r[pk + 1]) * s; best = float(v.max()); out = []
+    for k, a, b in zip(pk, s, v):
+        if b < floor * best: continue
+        t = float(k + a)
+        if out and any(abs(12 * math.log2(t / u)) < .5 for u, *_ in out): continue
+        out.append((t, float(b)))
+        if len(out) == 14: break
+    return [(midi(refine(x, loop, t)[0]), v / best, math.log2(t / out[0][0])) for t, v in out], best
+
+
+def choose(C, frac=None, tau=0., many=True, key=None, centre=None, wide=11.):
+    """the likeliest of candidates(): the shortest good period, on the semitone grid the game plays (`frac`: how far its pitches
+    are off whole semitones), in the register the instrument is used in (`key`: mean semitone it is played at, `centre`)"""
+    best = None
+    for m, v, o in C:
+        s = 9 * math.log(v) - .8 * o
+        if frac is not None and many: d = ((m + frac - tau + .5) % 1 - .5) * 100; s += math.log(.85 * math.exp(-.5 * (d / 9) ** 2) + .05)
+        if key is not None and centre is not None: s -= min(4., .5 * ((m + key - centre) / wide) ** 2)
+        if best is None or s > best[0]: best = (s, m)
+    return best and best[1]
+
+
+def attack(x, loop, r):
+    """cents the end of the attack is sharp of the loop (None: not clear). Not every loop is cut to exactly the note"""
+    if loop is None or loop < 1500: return None
+    a = np.asarray(x[max(640, loop - 9000):loop], float); T = SR / (440 * 2 ** ((r - 69) / 12))
+    if len(a) < max(900, 4 * T): return None
+    a = a - a.mean(); q = nac(a, int(min(len(a) // 2, T * 1.15 + 3))); lo, hi = int(T / 1.13), int(T * 1.13) + 2; w = q[lo:hi + 1]
+    if len(w) < 3: return None
+    j = int(w.argmax()) + lo
+    if j in (lo, hi) or j + 1 >= len(q) or q[j] < .85: return None
+    d = q[j - 1] - 2 * q[j] + q[j + 1]; t = j + (.5 * (q[j - 1] - q[j + 1]) / d if d else 0)
+    if len(a) > 6 * T: t, _ = refine(a, None, t)
+    return 1200 * math.log2(T / t)
+
+
+def retune(f):
+    """measure the samples of one alt set again and tune them together: the game plays all of them on one semitone grid"""
+    import json, os
+    d = os.path.dirname(f); m = json.load(open(f)); Z = np.load(os.path.join(d, 'samples.npz')); I = {}; R = []
+    for i in m['instruments']:
+        for z in i['zones']: I.setdefault(z['s'], []).append((i, z))
+    for k, s in m['samples'].items():
+        C, b = candidates(Z['s' + k], s['loop']); c = {int(a): n for a, n in s['semis'].items()}; n = sum(c.values()); p = s['pitch']
+        if 'frac' not in s: og = p.get('off_grid'); s['frac'] = None if s['root'] is None or og is None else (og / 100 - (s['root'] + (p.get('to_grid') or 0) / -100)) % 1
+        R.append((k, s, C, b, s['frac'], n >= 8 and len(c) >= 3))
+    t = 0.
+    for _ in range(2):
+        off = [(choose(C, fr, t) + fr + .5) % 1 - .5 for k, s, C, b, fr, w in R if fr is not None and w and b >= .9 and C]
+        t = float(np.median(off)) if len(off) >= 4 else 0.
+    n = 0
+    for k, s, C, b, fr, w in R:
+        old = s['root']; s['like'] = round(b, 3); s['cand'] = [[round(a, 3), round(v, 3), round(o, 2)] for a, v, o in C]; s['tau'] = round(t, 4)
+        r = choose(C, fr, t, w) if b >= .55 else None
+        if r is not None and fr is not None and b < .9 and w:               # not steady enough to be sure to the cent: the grid is
+            e = (r + fr - t + .5) % 1 - .5; r -= e if abs(e) < .35 else 0
+        c = attack(Z['s' + k], s['loop'], r) if r is not None and b >= .8 else None; s.pop('attack', None)
+        if c is not None and abs(c) > 12:
+            s['attack'] = round(c, 1)
+            if fr is not None and w:                                        # the game was tuned by ear to the attack rather than the loop
+                e = [abs((v + fr - t + .5) % 1 - .5) * 100 for v in (r, r + c / 100)]
+                if e[1] + 5 < e[0]: held = [i.get('held') or 0 for i, z in I.get(int(k), []) if i['kind'] != 'drum']; r += c / 100 * (.5 if held and max(held) * SR > 2 * s['loop'] else 1)
+        s['root'] = None if r is None else round(r, 4); n += (old is None) != (r is None) or old is not None and abs(old - r) > .3
+        if r is None: continue
+        for i, z in I.get(int(k), []):
+            if old is None:                                                 # its keys were counted from a guessed root of 60
+                if i.get('guessed'): z['root'] = s['root']; i['guessed'] = False; i.update({q: round(i[q] + r - 60, 2) for q in ('key_lo', 'key_hi', 'key_mean')})
+                continue
+            if z.get('root') is not None and abs(z['root'] - old) < .02: z['root'] = s['root']
+            if i['kind'] != 'drum' and i.get('key_mean') is not None:
+                for q in ('key_lo', 'key_hi', 'key_mean'): i[q] = round(i[q] + r - old, 2)
+    m['tau'] = round(t, 4); json.dump(m, open(f + '.new', 'w')); os.replace(f + '.new', f); return os.path.basename(d), len(R), n, t
+
+
+if __name__ == '__main__':                                                  # root.py <alt dir> [workers]
+    import glob, os, sys
+    from multiprocessing import Pool
+    with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 2) as P:
+        for g, a, n, t in P.imap(retune, sorted(glob.glob(os.path.join(sys.argv[1], '*', 'alt.json')))): print(g[:50].ljust(50), a, 'samples,', n, 'moved, grid %+.1f cents' % (100 * t), flush=True)

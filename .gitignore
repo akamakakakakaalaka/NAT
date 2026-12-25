@@ -26,3 +26,4 @@ dsgm/*.so
 *.sfc
 *.smc
 spcrip/build
+konamfont/build/
