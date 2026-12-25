@@ -97,6 +97,38 @@ def odd(x, loop, m, n=32768):
     return 20 * math.log10(max([a.get(k, 0) for k in (1, 3, 5, 7, 9)]) / max(a.values()) + 1e-9)
 
 
+def lines(x, loop, n=1 << 17):
+    """the spectrum of the lasting part on a semitone scale: (midi pitch, power) of every bin from 25 Hz up"""
+    y = steady(x, loop, 32768); y = y - y.mean(); P = np.abs(np.fft.rfft(y * np.hanning(len(y)), n)) ** 2; k = np.arange(int(25 * n / SR), int(14000 * n / SR)); return 69 + 12 * np.log2(k * SR / n / 440), P[k]
+
+
+HARM = 12 * np.log2(np.arange(1, 13))
+
+
+def share(L, m, wide=.4):
+    """how much of the sound is on the first twelve harmonics of the pitch m, 0..1"""
+    q, P = L; d = q - m
+    if max(float(P[np.abs(d - h) < wide].max(initial=0.)) for h in HARM[:3]) < P.max() * 10 ** -3.5: return 0.       # with nothing on 1, 2 and 3 it is not the pitch
+    h = np.clip(np.round(2 ** (d / 12)), 1, 12); return float(P[np.abs(d - 12 * np.log2(h)) < wide].sum() / max(P.sum(), 1e-9))
+
+
+def settle(x, loop, m, frac=None, tau=0., semi=0.):
+    """a pitch must have the sound on its harmonics. A bass is alike at any short distance, so a ripple passed for its period; two detuned
+    voices were averaged to a pitch between the notes. -> the pitch, or a better one: of those the strongest partials can belong to, the one
+    with most of the sound on its harmonics, and of equals the highest"""
+    L = lines(x, loop); s0 = share(L, m)
+    if s0 >= .5: return m
+    q, P = L[0], L[1].copy(); C = []; top = P.max(); w = q[1] - q[0]
+    for _ in range(8):
+        i = int(P.argmax())
+        if P[i] < top * .03: break
+        z = np.abs(q - q[i]) < .5; c = float((q[z] * L[1][z]).sum() / L[1][z].sum()); C += [c - h for h in HARM[:8]]; P[z] = 0
+    if frac is not None: C = [c - e if abs(e) < .45 else c for c in C for e in [(c + frac - tau + .5) % 1 - .5]]      # onto the semitone grid the game plays on
+    C = [(share(L, c), c) for c in C if c + semi >= 24 and c >= 24 and odd(x, loop, c) > -24]
+    if not C: return m
+    b = max(C)[0]; c = max(c for v, c in C if v >= b - .06); return c if b >= max(.45, s0 + .25) else m
+
+
 def attack(x, loop, r):
     """cents the end of the attack is sharp of the loop (None: not clear). Not every loop is cut to exactly the note"""
     if loop is None or loop < 1500: return None
@@ -178,6 +210,26 @@ def deep(f):
                 if i['kind'] != 'drum' and i.get('key_mean') is not None:
                     i['guessed'] = r is None
                     for q in ('key_lo', 'key_hi', 'key_mean'): i[q] = round(i[q] + z['root'] - old, 2)
+    if out: json.dump(m, open(f + '.new', 'w')); os.replace(f + '.new', f)
+    return out
+
+
+def settled(f):
+    """settle() for all samples of one alt set -> [(set, sample)] that changed"""
+    import json, os
+    d = os.path.dirname(f); m = json.load(open(f)); Z = np.load(os.path.join(d, 'samples.npz')); out = []
+    for k, s in m['samples'].items():
+        if s['root'] is None or 'settled' in s: continue
+        n = sum(s['semis'].values()); km = sum(int(a) * b for a, b in s['semis'].items()) / max(1, n); old = s['root']; r = settle(Z['s' + k].astype(float), s['loop'], old, s.get('frac'), m.get('tau', 0.), km)
+        if abs(r - old) < .05: continue
+        s['settled'] = old; s['root'] = round(r, 4); s['cand'] = [[round(r, 3), 1., 0.]]; out.append((os.path.basename(d), int(k)))
+        for i in m['instruments']:
+            for z in i['zones']:
+                if z['s'] != int(k) or z.get('root') is None: continue
+                z['root'] = s['root']
+                if i['kind'] != 'drum' and i.get('key_mean') is not None:
+                    i['guessed'] = False
+                    for q in ('key_lo', 'key_hi', 'key_mean'): i[q] = round(i[q] + r - old, 2)
     if out: json.dump(m, open(f + '.new', 'w')); os.replace(f + '.new', f)
     return out
 

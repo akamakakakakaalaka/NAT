@@ -211,6 +211,9 @@ def main(w, castp, out):
     SP = splits(None, rec, cast); P = []
     for x in cast['presets']:
         r = rec[x['src']][x['idx']]; Z = SP.get((x['bank'], x['program'])); nm = lambda q: f"{short(q)} {x['name']}"[:20]; ins = sf2.Instrument(x['name'], [sf2.Zone(sample(q, nm(q)), lo, hi, tuned(alt.env_gens(q['env']), root_of(q, x['program']))) for q, lo, hi in Z or [(r, 0, 127)]]); P.append(sf2.Preset(x['name'], x['bank'], x['program'], [(ins, 0, 127, {})]))
+    for p in P:                                                            # a hit rings out when the key is let go
+        for z in p.layers[0][0].zones if 112 <= p.program < 119 else []:
+            if not z.sample.loop: z.gens['releaseVolEnv'] = max(z.gens['releaseVolEnv'], sf2.timecents(min(6, 12 * len(z.sample.pcm) / 32000)))
     RP = json.load(open(CAST + '/ref_profile.json')); D = drumkits(cast, rec, w, RP, short); F = effects(cast, w, {tuple(map(int, k.split(':'))): v for k, v in cast.get('fxnames', {}).items()}); P += D + F
     if F and F[0].program == 56:                                          # High Q, Slap, Square Click, Metronome Bell (and wind chimes for the bell tree) are the same sounds in every GS kit
         fk = {z.keylo: z for z in F[0].layers[0][0].zones}

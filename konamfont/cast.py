@@ -147,6 +147,9 @@ def features(d):
 
 KIN = np.array([[teach.close(p, q) for q in range(120)] for p in range(120)])
 
+SAME = [{0, 1, 2, 3}, {4, 5}, {6, 7}, {16, 17, 18, 19}, {20, 21, 22, 23}, {24, 25}, {26, 27, 28}, {29, 30}, {32, 33, 34, 35}, {36, 37}, {38, 39, 87}, {40, 41, 42}, {48, 49, 50, 51, 44}, {61, 62, 63}, {64, 65, 66, 67}, {72, 73}]   # one passes for the other
+NEAR = .4                                                                   # what sounding like the Konami samples counts for a sample from elsewhere; being the instrument counts more
+
 
 def matrix(R, trust=True):
     """(score, does it fit, probability) of every sample as every program. It fits when it is most likely that program, or surely of its family
@@ -201,9 +204,14 @@ def main(w, out):
         r = max((r for r in rec if r['kind'] == 'drum' and r['drum'] and not r['own'] and r['idx'] not in {q['idx'] for q in struck.values()}), key=lambda r: r['P'][p] + .05 * math.log10(1 + r['total'])); m = max((P[p, n] for n in range(len(mel)) if ok[p, n]), default=0)
         if r['P'][p] >= .5 and r['P'][p] > m + .2: struck[p] = r; M[p] = -60
     M[119] = -60; ri, ci = linear_sum_assignment(-M); main_.update({int(p): int(c) for p, c in zip(ri, ci) if M[p, c] > -50}); used = set(main_.values()) | set(pin.values())
+    if om:                                                                 # sounds more like another instrument, and another game has the real thing: it does not fit
+        kin = lambda p, q: p == q or any(p in g and q in g for g in SAME)
+        for p, n in list(main_.items()):
+            r = mel[n]; q = int(np.argmax(r['P'][:120])); have = max((PO[p, a] for a in range(len(om)) if okO[p, a]), default=0)
+            if (0, p) not in pin and r['label'] != p and not (r['own'] and r['own']['prog'] == p) and not kin(p, q) and P[p, n] < .5 * P[q, n] and P[p, n] < .3 and have >= .6: main_.pop(p); used.discard(n); print('does not fit:', gm.GM[p], '-', r['gname'], r['s'], 'is rather', gm.GM[q], round(float(P[q, n]), 2))
     need = [p for p in range(120) if p not in main_ and p not in struck and p != 119 or p == 119 and not rev]; alt_ = {}
     if om and need:
-        V = np.array([np.where(okO[p], SO[p], SO[p] - 3) + .8 * near for p in need]); ri, ci = linear_sum_assignment(-V); alt_ = {need[a]: int(c) for a, c in zip(ri, ci)}
+        V = np.array([np.where(okO[p], SO[p], SO[p] - 3) + NEAR * near for p in need]); ri, ci = linear_sum_assignment(-V); alt_ = {need[a]: int(c) for a, c in zip(ri, ci)}
     for p in range(120):
         nm = title(p)
         nm = re.sub(r'Electric Bass \((\w+)\)', lambda m: m[1].title() + 'ed Bass', nm)[:20]; names.used.add(nm.lower())
@@ -234,7 +242,7 @@ def main(w, out):
     have = {(x['bank'], x['program']) for x in presets}; miss = [(b, p) for p, B in STD.items() for b in B if (b, p) not in have]
     if om:                                                                 # a variation of the GS standard that no Konami sample is left for
         for b, p in miss:
-            d = [Cl.gs_distance(r['feats'], b, p) if r['feats'] else None for r in om]; v = np.where(okO[p], SO[p], SO[p] - 3) + .8 * near - np.array([.15 * (30 if x is None else x) for x in d]) + np.array([-9 if r.get('taken') else 0 for r in om]); n = int(np.argmax(v)); q = om[n]; q['taken'] = True
+            d = [Cl.gs_distance(r['feats'], b, p) if r['feats'] else None for r in om]; v = np.where(okO[p], SO[p], SO[p] - 3) + NEAR * near - np.array([.15 * (30 if x is None else x) for x in d]) + np.array([-9 if r.get('taken') else 0 for r in om]); n = int(np.argmax(v)); q = om[n]; q['taken'] = True
             presets.append(dict(bank=b, program=p, name=names.give(p, b), src='o', idx=q['idx'], how='other game', p=round(float(PO[p, n]), 3), konami=round(float(near[n]), 2)))
     print('GS variations', len(miss), 'of', sum(map(len, STD.values())), 'have no Konami sample left:', miss)
     at = {x['idx']: (x['bank'], x['program']) for x in presets if x['src'] == 'k'}; sp = {}
@@ -291,6 +299,9 @@ def entries(R, w=1.):
                     for e in E:                                            # and nothing else near that pitch
                         if e['r'] is r and not e['own'] and abs(e['semi'] - c[0]['semi']) < 7: e['q'] = {a: b for a, b in e['q'].items() if a == ro}
                     E.append(dict(r=r, semi=c[0]['semi'], q={ro: .9}, style=dict(acoustic=1.), n=r['notes'], own=k))
+    for e in E:                                                            # surely that GM program: that drum too, at the pitch the game hits it most
+        for ro in ('woodblock', 'agogo'):
+            if e['r']['P'][ALSO[ro]] >= .7 and not e['own'] and e['q'].get(ro, 0) > .15 and e['semi'] == e['r']['drum'][0]['semi']: e['q'][ro] = max(e['q'].get(ro, 0), .75 * e['r']['P'][ALSO[ro]] * w)
     for e in E:                                                            # a kick is bass, a snare or a cymbal is not
         a = low(e['r'], e['semi']); e['low'] = round(a, 2)
         for ro, f in (('kick', min(1, a / .4)), ('snare', min(1, (1 - a) / .25)), *((c, min(1, (1 - a) / .7)) for c in ('hat_closed', 'hat_open', 'hat_pedal', 'crash', 'ride', 'splash', 'china'))):

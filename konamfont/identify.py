@@ -50,9 +50,9 @@ def table(alt_dir, earp, hitp, cls_dir, labp, teachp, judgep, stylep, wordp, out
     for n, (g, k, p) in enumerate(hids): hid[(g, k)].append((p, n))
     J = drumear.judge(joblib.load(judgep), h['E']); S = np.load(stylep); R = sorted(set(gm.ROLE.values())); st = drumear._fit(np.hstack([S['E'], np.array([[2. * (x == r) for r in R] for x in S['role']])]), S['y']); top = [max(r, key=r.get) for _, r in J]
     Q = st.predict_proba(np.hstack([h['E'].astype(float), np.array([[2. * (x == r) for r in R] for x in top])])); cl = list(st.classes_)
-    LAB = json.load(open(labp)); CL = {}; res = []; use = collections.defaultdict(list); CE = np.array([ear.centre(p) for p in range(128)], float)
+    LAB = json.load(open(labp)); CL = {}; res = []; tau = {}; use = collections.defaultdict(list); CE = np.array([ear.centre(p) for p in range(128)], float)
     for f in glob.glob(os.path.join(alt_dir, '*', 'alt.json')):          # where else the same sample is used
-        m = json.load(open(f)); g = os.path.basename(os.path.dirname(f))
+        m = json.load(open(f)); g = os.path.basename(os.path.dirname(f)); tau[os.path.normpath(os.path.dirname(f))] = m.get('tau', 0.)
         for k, s in m['samples'].items(): use[(s['crc'], s['brr'])].append((g, int(k), sum(s['semis'].values())))
     Z = {}
     def wave(d, k):
@@ -74,6 +74,7 @@ def table(alt_dir, earp, hitp, cls_dir, labp, teachp, judgep, stylep, wordp, out
         if r is not None and s['cand']:                                 # the octave: by what the instrument is and where the game plays it
             O = [x for x in s['cand'] if abs((x[0] - r + 6) % 12 - 6) < .5 and x[1] >= .78] or [[r, 1., 0.]]; low = min(O, key=lambda x: x[2])[2]; O = [x for x in O if x[2] < low + .5 or root.odd(wave(d, k), s['loop'], x[0]) > -24]; r2 = root.choose(O, None, 0, False, km, float((p * CE).sum()), 9.)
             r = r + 12 * round((r2 - r) / 12) if r2 is not None else r
+        if r is not None: r = root.settle(wave(d, k), s['loop'], r, s.get('frac'), tau.get(os.path.normpath(d), 0.), km)
         if own and own['bank'] == 0: d_ = own['root'] - (r if r is not None else 99); r = own['root'] if abs(d_ - 12 * round(d_ / 12)) > 1.5 else r + 12 * round(d_ / 12)   # the people's octave, the wave's own pitch
         dr = [dict(semi=pt, mel=round(J[x][0], 3), roles=sorted(((round(v, 3), r_) for r_, v in ((a, b / max(1e-9, 1 - J[x][0])) for a, b in J[x][1].items())), reverse=True)[:5], style={a: round(float(b), 3) for a, b in zip(cl, Q[x])}) for pt, x in sorted(hid.get((g, k), []), key=lambda t: -s['semis'].get(str(t[0]), 0))]
         res.append(dict(game=g, s=k, dir=d, path=path, crc=s['crc'], brr=s['brr'], root=r, like=s.get('like'), frac=s.get('frac'), loop=s['loop'], played_loop=s['played_loop'], env=env, inst=i['id'] if i else None, notes=sum(s['semis'].values()), semis=s['semis'], semi=round(km, 2),
