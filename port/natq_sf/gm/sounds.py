@@ -57,11 +57,12 @@ def noise(nr43, vol, sr=SR, tail=0):
 
 
 def zone(s, key, sr=SR):
-    """(recording, rate, root, loop) of a PSG instrument at one key: the attack with its duty switch and pitch slide, then one or more clean cycles to loop"""
+    """(recording, rate, root, loop) of a PSG instrument at one key: the attack with its duty switch and pitch slide, then one or more clean cycles to loop
+    (four or more where one lasts 29 ms: gax/gm/onefont.py cross-fades loops of 30 ms and up, and finds the right end only if its window holds a whole cycle)"""
     w = s['psg']; f0 = 440 * 2 ** ((key - 69) / 12)
     while f0 * 24 > sr: sr *= 2
     while f0 * 128 < sr and sr > 22050 and s['kind'] == 'wave': sr //= 2
-    sl = np.array(w.get('slide') or [0.]); fr = max(w.get('switch', 0), len(sl) if np.abs(sl).max() > .05 else 0); per = sr / f0; m = max(1, int(math.ceil(256 / per))); L = int(round(per * m)); rate = sr * (L / (per * m))
+    sl = np.array(w.get('slide') or [0.]); fr = max(w.get('switch', 0), len(sl) if np.abs(sl).max() > .05 else 0); per = sr / f0; m = max(1, int(math.ceil(256 / per))); m *= 4 if per * m > .029 * sr else 1; L = int(round(per * m)); rate = sr * (L / (per * m))
     a = int(math.ceil(fr / FPS * sr / L)) * L; n = a + 2 * L; t = np.arange(n) / sr * FPS; f = rate / L * m * 2 ** (np.interp(t, np.arange(len(sl) + 1), np.append(sl, 0.)) / 12) if a else rate / L * m
     f = np.full(n, rate / L * m) if np.isscalar(f) else f; f[a:] = rate / L * m; ph0 = 1 - (np.cumsum(f)[a - 1] / rate % 1 if a else 0)                        # the looped part starts in step with itself
     def shape(d): return wave(f, w['cyc'], n, rate) if 'cyc' in w else pulse(f, DUTY[d], n, rate)
