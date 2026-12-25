@@ -1,11 +1,11 @@
 """What every sample is: melodic program, drum key, voice or effect.
-usage: match.py hits  <alt dirs> <out.npz> [threads] [labels/ids json]     every sample that may be a drum, hit once at each pitch it is hit at
-       match.py words <out.npz>
-       match.py table <alt dir>[=<ids json>] <ear.npz> <hits.npz> <cls dir> <labels.json> <teach.joblib> <drum judge.joblib> <kit styles.npz> <words.npz> <out.json>
+usage: identify.py hits  <alt dirs> <out.npz> [threads] [labels/ids json]     every sample that may be a drum, hit once at each pitch it is hit at
+       identify.py words <out.npz>
+       identify.py table <alt dir>[=<ids json>] <ear.npz> <hits.npz> <cls dir> <labels.json> <teach.joblib> <drum judge.joblib> <kit styles.npz> <words.npz> <out.json>
 table: one record per different sample: p (128 program probabilities), drum (is it one, which), names people gave it, use in the games"""
 import sys, os, json, glob, collections
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'dsgm'), os.path.join(HERE, '..', 'port', 'kceo_sf')]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'dsgm'), os.path.join(HERE, '..', 'port', 'kceo_sf'), os.path.join(HERE, '..', 'port', 'gun_arr')]
 import gm
 
 
@@ -30,9 +30,6 @@ def hits(dirs, out, threads='4', only=''):
         if len(buf) == 64 or n == len(J) - 1: E.append(C.audio(buf).astype(np.float16)); buf = []; np.savez(out, ids=json.dumps(ids), E=np.concatenate(E)); print(n + 1, 'of', len(J), flush=True)
 
 
-def soft(v, t=1.): v = np.asarray(v, float) * t; v = np.exp(v - v.max()); return v / v.sum()
-
-
 WORDS = dict(speech=['a person speaking a word', 'a man shouting', 'a woman talking', 'a sports commentator shouting'], drum=['a drum hit', 'a snare drum', 'a cymbal', 'a hand percussion hit'],
              note=['a musical instrument playing a melody', 'a synthesizer melody', 'a string orchestra', 'a guitar'], noise=['white noise', 'an explosion', 'wind noise'], blip=['a video game sound effect', 'a cartoon sound effect', 'an electronic beep'],
              crowd=['a crowd cheering', 'applause'], animal=['an animal', 'a cat meowing', 'a dog barking', 'a bird'])
@@ -44,11 +41,11 @@ def words(out):
 
 
 def table(alt_dir, earp, hitp, cls_dir, labp, teachp, judgep, stylep, wordp, out):
-    import joblib, hear, teach, alt, drumear, ear, root
+    import joblib, hear, teach, drumear, ear, root
     alt_dir, _, only = alt_dir.partition('='); only = {tuple(x) for x in json.load(open(only))} if only else None
     T = [t for t in hear.table([alt_dir]) if only is None or (t[0], t[1]) in only]; q = np.load(earp); ids = {tuple(i): n for n, i in enumerate(json.loads(str(q['ids'])))}; P = q['P'].astype(np.float32); H = q['H'].astype(np.float32)
     for v in (P, H): v /= np.linalg.norm(v, axis=1, keepdims=True)
-    M = joblib.load(teachp); PR = np.zeros((len(P), 128)); PR[:, M.classes_] = M.predict_proba(P * 4); W = np.load(wordp); WS = {k: (H @ W[k].T).max(1) for k in W.files}; WS = {k: (v - v.mean()) / v.std() for k, v in WS.items()}
+    M = joblib.load(teachp); NW = teach.network(alt_dir, cls_dir); nan = np.full(128, np.nan); PR = np.exp(teach.programs(M, P.astype(np.float64), np.array([NW.get(tuple(i), nan) for i in json.loads(str(q['ids']))]))); W = np.load(wordp); WS = {k: (H @ W[k].T).max(1) for k in W.files}; WS = {k: (v - v.mean()) / v.std() for k, v in WS.items()}
     h = np.load(hitp); hid = collections.defaultdict(list); hids = json.loads(str(h['ids']))
     for n, (g, k, p) in enumerate(hids): hid[(g, k)].append((p, n))
     J = drumear.judge(joblib.load(judgep), h['E']); S = np.load(stylep); R = sorted(set(gm.ROLE.values())); st = drumear._fit(np.hstack([S['E'], np.array([[2. * (x == r) for r in R] for x in S['role']])]), S['y']); top = [max(r, key=r.get) for _, r in J]
@@ -59,17 +56,15 @@ def table(alt_dir, earp, hitp, cls_dir, labp, teachp, judgep, stylep, wordp, out
         for k, s in m['samples'].items(): use[(s['crc'], s['brr'])].append((g, int(k), sum(s['semis'].values())))
     for g, k, d, s, i, sem, env in T:
         if (g, k) not in ids: continue
-        if g not in CL: m = json.load(open(d + '/alt.json')); CL[g] = (m['path'], {r['id']: r for r in json.load(open(os.path.join(cls_dir, alt.slug(m['path']) + '.json')))['instruments']})
-        path, C = CL[g]; n = ids[(g, k)]; e = PR[n]; c = C.get(i['id']) if i else None; lab = None; names = []; own = None
+        if g not in CL: CL[g] = json.load(open(d + '/alt.json'))['path']
+        path = CL[g]; n = ids[(g, k)]; e = PR[n]; lab = None; names = []; own = None
         for gg, kk, _ in use[(s['crc'], s['brr'])]:
             L = (LAB.get(gg) or {}).get(str(kk), [])
             for x in L:
                 b, p_, nm, lo, hi = x['uses'][0]; r = round(x['root'] - x['corr'] / 100 + 12 * np.log2(32000 / x['rate']), 2); names.append([x['font'][:24], nm, x['sample'], b, p_, lo, hi, r])
                 if 'OSNES' in x['font']: own = dict(bank=b, prog=p_, name=nm, root=r, keys=[u[3:5] for u in x['uses']])
             lab = lab if lab is not None else teach.label(L)
-        p = np.log(np.clip(e, 1e-4, 1)); r = s['root']
-        if c and 'logp' in c: p = p + .35 * np.log(np.clip(soft(c['logp']), 1e-4, 1))
-        p = soft(p)
+        p = e / e.sum(); r = s['root']
         if lab is not None: p *= .2; p[lab] += .8
         c_ = {int(a): v for a, v in s['semis'].items()}; km = sum(a * b for a, b in c_.items()) / sum(c_.values())
         if r is not None and s['cand']:                                 # the octave: by what the instrument is and where the game plays it

@@ -18,29 +18,25 @@ def alike(a, b, ratio):
     k = 1 << (2 * n - 1).bit_length(); u = a[:n]; c = np.fft.irfft(np.fft.rfft(u, k) * np.conj(np.fft.rfft(v, k)), k); s = min(700, n // 3); c = np.concatenate([c[:s], c[-s:]]); return float(c.max() / np.sqrt((u @ u) * (v @ v) + 1e-9))
 
 
-def groups(T, P, share=.95, near=.9):
+def groups(T, P, share=.9, near=.8):
     P = P / np.linalg.norm(P, axis=1, keepdims=True); C = P @ P.T; Z = {}; X = []
     for r in T:
         if r['dir'] not in Z: Z = {r['dir']: np.load(r['dir'] + '/samples.npz')}
         x = head(Z[r['dir']]['s%d' % r['s']], r['loop']); X.append(x - x.mean())
-    up = list(range(len(T)))
-    def top(i):
-        while up[i] != i: up[i] = up[up[i]]; i = up[i]
-        return i
-    n = 0
-    for i in range(len(T)):
-        for j in np.flatnonzero(C[i, i + 1:] > near) + i + 1:
-            j = int(j)
-            if top(i) == top(j): continue
+    n = 0; G = []; order = sorted(range(len(T)), key=lambda i: -T[i]['notes'])
+    simple = [r['loop'] is not None and r['loop'] + (r['played_loop'] or 0) < 1300 for r in T]      # short waves are all alike: only the very same one counts
+    for i in order:                                                     # against the first member of each group, so that no chain of small differences forms
+        for g in G:
+            j = g[0]
+            if C[i, j] <= near or (T[i]['root'] is None) != (T[j]['root'] is None): continue
             q = [1.]
-            if T[i]['root'] is not None and T[j]['root'] is not None: d = T[j]['root'] - T[i]['root']; d -= 12 * round(d / 12) if abs(d) > 11 else 0; q += [2 ** (-(T[j]['root'] - T[i]['root']) / 12), 2 ** (-d / 12)]
+            if T[i]['root'] is not None: d = T[j]['root'] - T[i]['root']; e = d - 12 * round(d / 12) if abs(d) > 11 else d; q += [2 ** (-d / 12), 2 ** (-e / 12)]
             n += 1
-            if max(alike(X[i], X[j], f) for f in sorted(set(q)) if .4 < f < 2.5) >= share: up[top(j)] = top(i)
-    G = {}
-    for i in range(len(T)): G.setdefault(top(i), []).append(i)
+            if max(alike(X[i], X[j], f) for f in sorted(set(q)) if .4 < f < 2.5) >= (.985 if simple[i] or simple[j] else share): g.append(i); break
+        else: G.append([i])
     def good(i):                                                        # the copy with the most detail, then the one its game uses most
         r = T[i]; return (r['own'] is not None, r['label'] is not None, r['root'] is not None, r['brr'] // 1500, np.log10(1 + r['notes']))
-    return [sorted(g, key=good, reverse=True) for g in G.values()], n
+    return [sorted(g, key=good, reverse=True) for g in G], n
 
 
 if __name__ == '__main__':

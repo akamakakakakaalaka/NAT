@@ -95,8 +95,8 @@ def slot_feats(nd):
                 peak=float(np.mean([r['peak'] for r in mid3] or [np.nan])), pan=med('pan'))
 
 
-def melodic_fix(presets, prof, ref):
-    """prof: playprofile.profile() of these presets; ref: ref_profile['melodic']. Changes the presets in place;
+def melodic_fix(presets, prof, ref, whole=False):
+    """whole: leave the samples as they are (nothing trimmed, nothing looped that has no loop), only the envelopes change. prof: playprofile.profile() of these presets; ref: ref_profile['melodic']. Changes the presets in place;
     returns a log {slot: [changes]} and the zones as they were before a loop was added {slot: [(zone, sample, gens)]}."""
     from playprofile import slot_key
     log = {}; undo = {}
@@ -125,7 +125,7 @@ def melodic_fix(presets, prof, ref):
             baked = (None not in (a.get(36), a.get(48), a.get(72)) and a[36] > max(0.25, 2.5 * max(a[72], 0.02))
                      and a[48] > max(0.12, 2 * amed + 0.05))
             if slow or slow_low or baked:
-                cut = [onset_trim(zn, amed) for zn in zones]
+                cut = [0 if whole else onset_trim(zn, amed) for zn in zones]
                 if any(cut): ch.append(f"fade-in trimmed (attack {f['attack']:.2f} s, C2 {a.get(36)} s) by up to {max(cut):.2f} s")
                 else:                                       # the envelope's own attack is the slow part
                     a_now = max(zn.gens.get('attackVolEnv', -12000) for zn in zones)
@@ -133,7 +133,7 @@ def melodic_fix(presets, prof, ref):
                         for zn in zones: zn.gens['attackVolEnv'] = _tc(max(0.003, amed))
                         ch.append(f"attack {f['attack']:.2f} -> {amed:.2f} s")
         # notes that end while 9 in 10 GM fonts still sound: loop the one-shot samples
-        if f and nd:
+        if f and nd and not whole:
             rows = [v for k, v in nd.items() if v and k.endswith(':100')]
             for t_, lim in ((('at0.7', -20), ('at1.4', -35)) if p.program >= 112 else (('at0.7', -30), ('at1.4', -40))):
                 v = [x[t_] for x in rows if x.get(t_) is not None]
