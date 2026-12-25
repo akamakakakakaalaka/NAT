@@ -32,7 +32,7 @@ def play(x, loop, root, env, key, hit_semi=None, rate=32000):
     return y
 
 
-def table(alt_dirs, shard=(0, 1)):
+def table(alt_dirs, shard=(0, 1), only=None):
     """every different sample once: (slug, sample id, dir, sample record, instrument record, most used semitone)"""
     seen = set(); out = []
     for d in alt_dirs:
@@ -42,7 +42,7 @@ def table(alt_dirs, shard=(0, 1)):
                 if i['kind'] == 'drum':
                     for z in i['zones']: dr.setdefault(z['s'], []).append(z)
             for k, s in m['samples'].items():
-                if (s['crc'], s['brr']) in seen: continue
+                if (s['crc'], s['brr']) in seen or only is not None and (os.path.basename(os.path.dirname(f)), int(k)) not in only: continue
                 seen.add((s['crc'], s['brr']))
                 if s['crc'] % shard[1] != shard[0]: continue
                 sem = max(s['semis'].items(), key=lambda t: t[1])[0]; i = mel.get(int(k)); z = dr.get(int(k))
@@ -75,8 +75,7 @@ def fonts(out, threads, paths, progs=range(120)):
 
 def main(dirs, out, shard, threads, only=''):
     import ear
-    T = table(dirs.split(','), shard)
-    if only: ok = {(g, int(k)) for f in only.split(',') for g, r in json.load(open(f)).items() for k in r}; T = [t for t in T if (t[0], t[1]) in ok]
+    ok = {(g, int(k)) for f in only.split(',') for g, r in json.load(open(f)).items() for k in r} if only else None; T = table(dirs.split(','), shard, ok)
     C = ear.Clap(threads); ids, P, H, buf = [], [], [], []; Z = {}; done = set()
     if os.path.exists(out): q = np.load(out); ids = json.loads(str(q['ids'])); P, H = [q['P']], [q['H']]; done = {tuple(i) for i in ids}
     def flush():

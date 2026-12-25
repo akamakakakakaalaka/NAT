@@ -60,6 +60,7 @@ R = {39: ('High Q', [], ['a short high-pitched electronic blip', 'a synthesizer 
      202: ('Telephone 1', [(124, 0)], ['a telephone ringing', 'an old phone ringing'], .4, 9, 1),
      203: ('Telephone 2', [(124, 1)], ['a phone ringtone', 'an electronic telephone ring'], .4, 9, 1),
      204: ('Burst Noise', [(125, 9)], ['a burst of white noise', 'a rocket engine burning'], .5, 9, 1)}
+HOME = {72: ('Lethal Enforcers', .8), 73: ('Lethal Enforcers', .8), 63: ('Biker Mice', .6), 64: ('Biker Mice', .6), 65: ('Biker Mice', .8), 66: ('Biker Mice', .6), 58: ('Powerful Pro', .3)}      # games that are about guns, cars and stadiums
 GROUPS = [('cartoon', 'a funny cartoon sound effect'), ('blip', 'a video game menu sound'), ('jump', 'a video game jump sound'), ('coin', 'a video game coin sound'), ('voice', 'a person shouting a word'),
           ('speech', 'a person speaking'), ('music', 'a short melody'), ('drum', 'a drum hit'), ('whoosh', 'a whoosh'), ('beep', 'an electronic beep'), ('noise', 'white noise'), ('power', 'a video game power up sound'),
           ('glass', 'glass breaking'), ('splash', 'a splash of water'), ('ball', 'a ball being kicked'), ('sword', 'a sword clash'), ('fire', 'fire burning'), ('whistle', "a referee's whistle"), ('bell', 'a bell ringing'), ('drop', 'something falling down')]
@@ -95,13 +96,17 @@ def rank(d, refp, out, *hs):
         if k in ak: s = np.sort(X @ E[:, ak.index(k)].T, 1)[:, -4:].mean(1); A[:, i] = (s - s.mean()) / s.std()
         else: A[:, i] = T[:, i]
     S = (T + A) / 2; res = {}
+    # the same effect in two games, or twice in one, counts once
+    same = {}; C_ = X @ X.T; sec = np.array([L[n]['secs'] for n in names]); cen = X - X.mean(0); cen /= np.linalg.norm(cen, axis=1, keepdims=True); C_ = cen @ cen.T
+    for i in range(len(names)):
+        w = np.flatnonzero((C_[i, :i] > .93) & (np.abs(sec[:i] - sec[i]) < .08 + .05 * sec[i])); same[names[i]] = same[names[int(w[C_[i, w].argmax()])]] if len(w) else names[i]
     # a sound that fits every role a little (noise) fits none well
     S = S - .35 * np.sort(S, 1)[:, -8:].mean(1, keepdims=True); gz = (G - G.mean(0)) / G.std(0)
     for i, k in enumerate(ks):
         lo, hi = R[k][3], R[k][4]; o = []
         for j in np.argsort(-S[:, i])[:400]:
-            x = L[names[j]]; t = x['secs']; pen = 1.2 * max(0, np.log2(lo / max(t, .01))) + .8 * max(0, np.log2(t / hi)); o.append((float(S[j, i] - pen), names[j], round(float(T[j, i]), 2), round(float(A[j, i]), 2)))
-        o.sort(reverse=True); res[k] = [dict(name=n, score=round(s, 2), words=t, fonts=a, game=L[n]['game'], id='%02x' % L[n]['id'], base=L[n]['base'], secs=L[n]['secs'], also=GROUPS[int(gz[names.index(n)].argmax())][0]) for s, n, t, a in o[:24]]
+            x = L[names[j]]; t = x['secs']; pen = 1.2 * max(0, np.log2(lo / max(t, .01))) + .8 * max(0, np.log2(t / hi)); home = HOME.get(k); o.append((float(S[j, i] - pen + (home[1] if home and home[0] in x['game'] else 0)), names[j], round(float(T[j, i]), 2), round(float(A[j, i]), 2)))
+        o.sort(reverse=True); res[k] = [dict(name=n, same=same[n], score=round(s, 2), words=t, fonts=a, game=L[n]['game'], id='%02x' % L[n]['id'], base=L[n]['base'], secs=L[n]['secs'], also=GROUPS[int(gz[names.index(n)].argmax())][0]) for s, n, t, a in o[:24]]
     json.dump(res, open(out, 'w'))
     for k in ks: print(k, R[k][0], '|', ' ; '.join(f"{x['score']} {x['game'][:14]} {x['name']} {x['secs']}s ({x['also']})" for x in res[k][:5]))
 

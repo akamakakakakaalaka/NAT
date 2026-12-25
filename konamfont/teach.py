@@ -11,7 +11,7 @@ SIB = [{0, 1, 2, 3}, {4, 5}, {6, 7}, {8, 9, 10, 14, 98, 112}, {11, 12, 13}, {16,
 
 
 HITS = [('hat_open', r'open.*(hat|hh)|(hat|hh).*open|\bohh?\b|\boh\b'), ('hat_pedal', r'pedal.*(hat|hh)|foot.?hat'), ('hat_closed', r'(clos|clsd).*(hat|hh)|(hat|hh).*(clos|clsd)|\bchh?\b|hi-?\s?hats?\b|\bhh\b|hihat'), ('kick', r'kick|bass ?drum|\bbd\b'),
-        ('rim', r'side ?stick|rim ?shot|\brim\b'), ('snare', r'snare|\bsd\b'), ('clap', r'clap'), ('tom', r'\btoms?\b'), ('ride_bell', r'ride ?bell'), ('ride', r'\bride\b'), ('china', r'chin(a|ese)'), ('splash', r'splash'), ('crash', r'crash|cymbal'), ('cowbell', r'cow ?bell'),
+        ('rim', r'side ?stick|rim ?shot|\brim\b'), ('snare', r'snare|\bsd\b'), ('clap', r'clap'), ('tom', r'\btoms?\b'), ('ride_bell', r'ride ?bell'), ('ride', r'\bride(\b| ?\d|_?cym)'), ('china', r'chin(a|ese)'), ('splash', r'splash'), ('crash', r'crash|cymbal'), ('cowbell', r'cow ?bell'),
         ('tambourine', r'tambourine|\btamb'), ('conga', r'conga'), ('bongo', r'bongo'), ('timbale', r'timbale'), ('agogo', r'agogo'), ('shaker', r'shaker|marac|cabasa'), ('whistle', r'(samba|police) whistle'), ('guiro', r'guiro'), ('claves', r'clave'), ('woodblock', r'wood ?block'), ('cuica', r'cuica'),
         ('triangle', r'triangle(?! wave| lead)'), ('castanets', r'castanet'), ('vibraslap', r'vibra ?slap'), ('scratch', r'scratch'), ('jingle', r'jingle|sleigh')]
 

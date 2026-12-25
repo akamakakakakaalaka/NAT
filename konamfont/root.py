@@ -85,6 +85,18 @@ def choose(C, frac=None, tau=0., many=True, key=None, centre=None, wide=11.):
     return best and best[1]
 
 
+def odd(x, loop, m, n=32768):
+    """dB of the strongest odd partial (1, 3, 5, 7, 9) of the pitch m against the strongest of all: a pitch an octave too low
+    repeats just as well, but has nothing there"""
+    y = steady(x, loop, n); y = (y - y.mean()) * np.hanning(len(y)); S = np.abs(np.fft.rfft(y, 65536)); f = 440 * 2 ** ((m - 69) / 12) * 65536 / SR; a = {}
+    for k in range(1, 25):
+        i, j = int(f * k - max(4, .25 * f)), int(f * k + max(4, .25 * f)) + 1
+        if j >= len(S): break
+        a[k] = float(S[max(0, i):j].max())
+    if not a: return 0.
+    return 20 * math.log10(max([a.get(k, 0) for k in (1, 3, 5, 7, 9)]) / max(a.values()) + 1e-9)
+
+
 def attack(x, loop, r):
     """cents the end of the attack is sharp of the loop (None: not clear). Not every loop is cut to exactly the note"""
     if loop is None or loop < 1500: return None
@@ -135,6 +147,39 @@ def retune(f):
             if i['kind'] != 'drum' and i.get('key_mean') is not None:
                 for q in ('key_lo', 'key_hi', 'key_mean'): i[q] = round(i[q] + r - old, 2)
     m['tau'] = round(t, 4); json.dump(m, open(f + '.new', 'w')); os.replace(f + '.new', f); return os.path.basename(d), len(R), n, t
+
+
+def audible(x, loop, semi):
+    """the pitch of a sound whose loop holds no repeat but itself: the shortest period it nearly repeats after, among those the game
+    would play above 37 Hz (`semi`: semitones it is mostly played at). None: it has no pitch"""
+    y = steady(x, loop); y = y - y.mean(); top = int(SR / (440 * 2 ** ((26 - semi - 69) / 12)))
+    if loop is not None: top = min(top, int(.9 * (len(x) - loop)))
+    if len(y) < 200 or not np.abs(y).max() or top < 8: return None
+    r = nac(y, top); i = np.arange(3, len(r) - 1); pk = i[(r[i] >= r[i - 1]) & (r[i] > r[i + 1])]
+    if not len(pk): return None
+    best = r[pk].max()
+    if best < .5: return None
+    k = int(next(k for k in pk if r[k] >= .9 * best)); d = r[k - 1] - 2 * r[k] + r[k + 1]; t = k + (.5 * (r[k - 1] - r[k + 1]) / d if d else 0); m = midi(refine(x, loop, t)[0]); return m if m < 96 else None   # hiss
+
+
+def deep(f):
+    """correct the samples of one alt set whose pitch would have the game play them below hearing -> [(set, sample)] that changed"""
+    import json, os
+    d = os.path.dirname(f); m = json.load(open(f)); Z = None; out = []
+    for k, s in m['samples'].items():
+        if s['root'] is None or s.get('deep'): continue
+        c = {int(a): n for a, n in s['semis'].items()}; km = float(np.repeat(list(c), np.minimum(1000, np.maximum(1, list(c.values())))).mean() if c else 0)
+        if s['root'] + km >= 26 and s['root'] >= 30: continue
+        Z = Z or np.load(os.path.join(d, 'samples.npz')); old = s['root']; r = audible(Z['s' + k].astype(float), s['loop'], km); s['deep'] = old; s['root'] = None if r is None else round(r, 4); s['cand'] = [] if r is None else [[round(r, 3), 1., 0.]]; out.append((os.path.basename(d), int(k)))
+        for i in m['instruments']:
+            for z in i['zones']:
+                if z['s'] != int(k) or z.get('root') is None: continue
+                z['root'] = s['root'] if r is not None else 60.
+                if i['kind'] != 'drum' and i.get('key_mean') is not None:
+                    i['guessed'] = r is None
+                    for q in ('key_lo', 'key_hi', 'key_mean'): i[q] = round(i[q] + z['root'] - old, 2)
+    if out: json.dump(m, open(f + '.new', 'w')); os.replace(f + '.new', f)
+    return out
 
 
 if __name__ == '__main__':                                                  # root.py <alt dir> [workers]
