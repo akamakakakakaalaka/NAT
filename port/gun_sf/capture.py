@@ -52,10 +52,17 @@ def chip(o, c, d, p, hw):
         o.N.append([c, int(f), L, float(round(m)) + (m - round(m) if abs(m - round(m)) > .12 else 0), snd, lev, o.I(v), o.I(np.clip(np.round((pt - m) * 20), -32000, 32000).astype(np.int16)), o.I(q), int(hw[f, 4 + c]), None, int(round(m)), None, False, 0])
 
 
+def table(img):
+    """recordings of the 2001 builds: entries of start and (bytes << 16 | step), the end being the next start only where the rip kept the next entry"""
+    E, S, L, T = X.gun_maps(img, True); b = getattr(img, 'base', 0x08000000); n = len(img) // 4; w = np.frombuffer(img[:4 * n], '<u4').astype(np.int64); x, q = w[:-1], w[1:]; ln = q >> 16; ok = (x >= b) & (ln >= 64) & ((q & 0xffff) == 0x68d) & (x + ln <= b + len(img))
+    E = np.append(E, (x + ln)[ok]); S = np.append(S, x[ok]); o = np.argsort(E, kind='stable'); return E[o], S[o], np.full(len(E), -1), np.zeros(len(E), np.int64)
+
+
 def mixer(o, img, ram, g, cache, rec):
     """the mixer's notes: a channel starts, or its place in the ROM jumps (extract.gun_pcm); its volume course; its step against the recording's own"""
     st = g['stride']; P, left, step, V, F = X.gun_fields(ram, st); N, K = P.shape; rom = (P >= 0x08000000) & (P < 0x0A000000); on = (F > 0) & rom; adv = np.zeros_like(P); adv[1:] = P[1:] - P[:-1]; end = P + left; slack = 16 if st == 12 else 0; ks = []; lost = 0
     head = ram.reshape(N, K, st // 4)[:, :, 5].astype(np.int64) if st >= 24 else None
+    if st == 12: cache['_gun'] = table(img)
     for k in np.flatnonzero((on & (adv != 0)).sum(0) >= 4):
         t = 0; play = on[:, k]
         while t < N:
@@ -76,12 +83,12 @@ def mixer(o, img, ram, g, cache, rec):
             v = V[t0:t, k].astype(np.uint8); z = np.flatnonzero(v)
             if not len(z): continue
             L = int(z[-1]) + 1; sp = step[t0:t0 + L, k].astype(float); r0 = s['step0'] or 1
-            if st != 12: ks += [a / b for a, b in A[1:] if b]
-            else: ks += [a for a, b in A[1:]]; sp[:] = 1
+            ks += [(a, b if st != 12 else 1) for a, b in A[1:] if b or st == 12]
+            if st == 12: sp[:] = 1
             pt = 12 * np.log2(np.maximum(sp, 1) / r0); m = float(np.median(pt)); rid = '%x' % s['start']; pan = 0
             if st >= 20: w = int(ram.reshape(N, K, st // 4)[t0, k, 4]); l, r = w & 255, w >> 8 & 255; pan = 3 if l == r else 1 if r > l else 2
             o.N.append([4 + int(k), t0, L, m, 'rec ' + rid, float(v[:4].max()) / 15, o.I(v), o.I(np.clip(np.round((pt - m) * 20), -32000, 32000).astype(np.int16)), 0, pan, None, int(round(m)) + 60, None, False, 0]); rec[rid] = (r0, s['end'])
-    return (float(np.median(ks)) if ks else 0.), lost
+    ks = np.array(ks or [(0, 1)], float); return float(ks[:, 0].sum() / ks[:, 1].sum()), lost                                                   # the mixer fills one block more or less from frame to frame: the mean is its rate
 
 
 def one(a):

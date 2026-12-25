@@ -8,7 +8,7 @@ from scipy.signal import resample_poly
 from fractions import Fraction
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H))
 def module(name, path): s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-NR = module('natq_roles', R + '/port/natq_sf/gm/roles.py'); LR = 8000
+NR = module('natq_roles', R + '/port/natq_sf/gm/roles.py'); LR = 8000; FPS = 59.7275; RATES = (10005., 15768.1, 19996.7, 21024.1)                       # the mixer's four rates: timer periods of 1677, 1064, 839 and 798 cycles
 
 
 def cut_blank(x, loop):
@@ -60,9 +60,9 @@ def main(out, raws):
     RAW = [q for f in raws for q in pickle.load(open(f, 'rb'))]; K = collections.defaultdict(list); REC = {}; WAV = {}
     for g, f, r in RAW:
         if r['K']: K[g].append(r['K'])
-    K = {g: float(np.median(v)) for g, v in K.items()}; K = {g: round(v * 4096) / 4096 if v < 1 else round(v / 16) * 16 for g, v in K.items()}; print('samples a frame:', {g: round(v * 4096 if v < 1 else v) for g, v in K.items()})                   # the mixer fills buffers of 336 or 352 samples, the 2001 builds of whole 16-byte blocks
+    K = {g: float(np.median(v)) for g, v in K.items()}; K = {g: min(RATES, key=lambda r: abs(np.log(r / (v * (4096 if v < 1 else 1) * FPS)))) / FPS / (4096 if v < 1 else 1) for g, v in K.items()}; print('mixing rate:', {g: round(v * (4096 if v < 1 else 1) * FPS) for g, v in K.items()})
     for g, f, r in RAW:
-        for i, (r0, ls, ln, b) in r['rec'].items(): REC[g, i] = ((g, i), r0 * K[g] * 59.7275, ls, ln, b)
+        for i, (r0, ls, ln, b) in r['rec'].items(): REC[g, i] = ((g, i), r0 * K[g] * FPS, ls, ln, b)
         for w, c in r['waves'].items(): WAV.setdefault(w[5:], dict(cyc=c, at=collections.Counter()))['at'][g] += 1
     uniq = {}; same = {}
     for k, v in REC.items(): h = (round(np.log2(v[1]) * 300), v[2], v[4].rstrip(b'\0')); same[k] = uniq.setdefault(h, k)
@@ -98,6 +98,14 @@ def main(out, raws):
     for (g, s), v in E.items():
         T = [r['traces'][z[6]] for r, z in v]; q = shapes([(None,) * 2 + (z[2],) + (None,) * 3 + (i,) for i, (r, z) in enumerate(v)], T)
         for i, (r, z) in enumerate(v): sett[id(z)] = (g[:14] + s, q[i])
+    hit = lambda r, z: (r['traces'][z[8]][:z[2]].tobytes(), r['traces'][z[6]][:z[2]].tobytes()); U = collections.Counter(hit(r, z) for g, f, r in RAW for z in r['notes'] if z[0] == 3); nz = collections.defaultdict(list); NK = {}
+    for (q, v), n in U.most_common(): nz[tuple(x for i, x in enumerate(np.frombuffer(q, np.uint16)) if i == 0 or np.frombuffer(q, np.uint16)[i - 1] != x)[:4]].append((q, v))                          # a noise drum is a register run and a course of loudness: the hats, shakers and cymbals share registers
+    for run, L in nz.items():
+        C = []                                                                                                # courses heard often first; one joins the nearest within 3 dB on average, silence counting as -30 dB
+        for k in L:
+            x = np.frombuffer(k[1], np.uint8).astype(float); x = np.concatenate([x / x.max(), np.zeros(70)])[[0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 19, 24, 32, 45, 65]]; x = np.maximum(20 * np.log10(np.maximum(x, 1e-3)), -30); e = [float(np.abs(x - c).mean()) for c in C]
+            if e and (min(e) < 3 or len(C) >= 24): NK[k] = int(np.argmin(e))
+            else: NK[k] = len(C); C.append(x)
     for g, f, r in RAW:
         si = len(SONGS); N = []; S = {}
         for z in r['notes']:
@@ -107,7 +115,7 @@ def main(out, raws):
                 if h is None: continue
                 snd = 'pcm ' + h; dr = h in DR; PCM[h]['drum'][key] += dr; e = 'x'
             else: e = sett[id(z)] if ch < 3 else 'n'
-            st = S.setdefault((('env', e), ('vib', wobble(r['traces'][p][:L]) if ch != 3 else None), ('voice', 0)), len(S)); N.append((si, ch, fr, L, m, snd, lev, v, p, q, pan, 0, None, 0 if ch == 3 else key, win, dr, st))
+            st = S.setdefault((('env', e), ('vib', wobble(r['traces'][p][:L]) if ch != 3 else None), ('voice', 0)), len(S)); N.append((si, ch, fr, L, m, snd, lev, v, p, q, pan, 0, None, NK[hit(r, z)] if ch == 3 else key, win, dr, st))
         if not N: continue
         SONGS.append(dict(game=g, n=f, traces=r['traces'], sts=list(S), end=r['end'], loop=None, match=1., bt=NR.beat(np.array(sorted({z[2] for z in N}))))); NOTES.append(N)
     with ProcessPoolExecutor(4) as ex: Z = [z for v in ex.map(parts, [(N, SONGS[i]['bt'], {h: PCM[h]['root'] for h in {z[5][4:] for z in N if z[1] >= 4}}) for i, N in enumerate(NOTES)], chunksize=8) for z in v]
