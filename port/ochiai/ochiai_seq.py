@@ -34,16 +34,20 @@ Commands (argument bytes in brackets):
   E4[1] / E9[1] transpose (signed semitones)   E5[1] E9 per-channel parameters
   E7[3] PCM window in percent of the sample: start, end, loop-back (all 0 = play once)
   9F[1] AE[1] EC[1] per-channel parameters (always 00 in Magical Houshin)
-  E1[1] used only by Super Robot Taisen A/R/J (empty slot in the other builds)
+  E1 (no argument) used only by Super Robot Taisen A/R/J and Dino Device; 2E[1] and EA[1] by Super Robot Taisen R/D/J
+  EE / EF transpose +1 / -1 (added to E4: a figure repeated with EE EE in the loop climbs by two semitones a pass)
+  0E[1] 1F[1] 3E[1] 8E[1] 8F[1] 9E[1] sweep and other rare channel parameters, E6[2] PCM detune (signed 16 bit), EB (no argument) before a new wave
+  The octave stops at 0: octave down below it changes nothing. Of two tempo commands on one tick the last one counts.
 PSG pitch: square note index i sounds at MIDI 36 + i, the wave channel an octave lower.
 """
 import struct
 
 LEN = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 128]
-ARGS = {0x2F: 1, 0x4F: 1, 0x5E: 1, 0x5F: 0, 0x6E: 0, 0x6F: 0, 0x7E: 0, 0x7F: 1, 0x9F: 1, 0xAE: 1, 0xBF: 0,
+ARGS = {0x0E: 1, 0x1F: 1, 0x3E: 1, 0x8E: 1, 0x8F: 1, 0x9E: 1, 0xE6: 2, 0xEB: 0, 0xEE: 0, 0xEF: 0,
+        0x2E: 1, 0x2F: 1, 0x4F: 1, 0x5E: 1, 0x5F: 0, 0x6E: 0, 0x6F: 0, 0x7E: 0, 0x7F: 1, 0x9F: 1, 0xAE: 1, 0xBF: 0,
         0xD0: 2, 0xD1: 0, 0xD2: 5, 0xD3: 0, 0xD4: 0, 0xD5: 1, 0xD6: 0, 0xD7: 1, 0xDA: 1, 0xDB: 1, 0xDC: 1,
-        0xDD: 1, 0xDE: 3, 0xDF: 3, 0xE0: 0, 0xE1: 1, 0xE2: 5, 0xE3: 0, 0xE4: 1, 0xE5: 1, 0xE7: 3, 0xE9: 1,
-        0xEC: 1, 0xF1: 1, 0xFF: 0}
+        0xDD: 1, 0xDE: 3, 0xDF: 3, 0xE0: 0, 0xE1: 0, 0xE2: 5, 0xE3: 0, 0xE4: 1, 0xE5: 1, 0xE7: 3, 0xE8: 1, 0xE9: 1,
+        0xEA: 1, 0xEC: 1, 0xF1: 1, 0xFF: 0}
 NAMES = {0x4F: 'oct', 0x5E: 'vol', 0x5F: 'vol+', 0x6E: 'vol-', 0x6F: 'oct+', 0x7E: 'oct-', 0x7F: 'tempo',
          0xBF: 'loop', 0xD0: 'pan', 0xD2: 'env', 0xD3: 'env_off', 0xD4: 'slur', 0xD5: 'detune', 0xD6: 'rep',
          0xD7: 'rep_end', 0xDA: 'wave', 0xDB: 'macro', 0xDC: 'sample', 0xDD: 'sample', 0xDE: 'vib',
