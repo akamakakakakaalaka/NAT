@@ -8,6 +8,18 @@ FPS = 59.7275; DUTY = (.125, .25, .5, .75); SR = 32768
 
 
 # ---------------------------------------------------------------- the PSG as recordings
+def strikes(x, rate, loop):
+    """does the loop go back from the faded end to the loud start? Then it strikes the sound again, which the songs avoid by letting go before (or use as a repeat): it is no loop to hold a note on"""
+    a, b = loop; w = max(8, int(.03 * rate)); q = lambda i: 20 * np.log10(np.sqrt((x[i:i + w] ** 2).mean()) + 1e-6); return b - a >= 2 * w and q(a) - q(b - w) > 5
+
+
+def settle(b):
+    """a bend course without the rate of the note before, which the timer still holds in the first one or two frames; [] when nothing else moves"""
+    b = [float(x) for x in b]
+    if len(b) > 2: b[:2] = [b[2]] * 2
+    return b if len(b) > 2 and np.ptp(b[:-1]) > .3 else []
+
+
 def pulse(f, duty, n, sr=SR, ph=0.):
     """band-limited pulse wave of a frequency course f (Hz per sample or one number)"""
     p = ph + np.cumsum(np.full(n, float(f)) if np.isscalar(f) else f) / sr; fm = float(np.max(f)); K = max(1, min(400, int(min(.46 * sr, 16000) / fm))); y = np.zeros(n)
@@ -157,6 +169,7 @@ def main(rp, W):
                 if w and sum(c for c, x in w) > .25 * u['n']: x = max(w)[1]; loop = fit_loop(pcm, int(T * x[2] / 100), min(len(pcm), int(T * x[1] / 100)), p['rate'] / (440 * 2 ** ((p['midi'] - 69) / 12)) if p['midi'] and p['clear'] > .5 else 0)
             s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None) or many >= 6), root=float(p['root']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
             if not s['pitched']: s['root'] = 60. - float(np.median(np.repeat([m for m in u['keys']], list(u['keys'].values())))) + p['root']          # 60 plays it as the songs do
+            if loop is not None and strikes(pcm, p['rate'], loop): s['loop'] = None
         elif kind == 'noise':
             nz = [i for i in range(len(D['notes'])) if snd[i] == k]; R = [ring(tr(D['notes'][i], 7)[:D['notes'][i][3] if qt else None], tr(D['notes'][i], 9)) for i in nz[:3000]]
             if qt:                                                                          # a macro's usual run of registers; single frames of the hit before it are left out
@@ -172,7 +185,7 @@ def main(rp, W):
     out.sort(key=lambda s: ({'pcm': 0, 'pulse': 1, 'wave': 2, 'noise': 3}[s['kind']], -s['u']['n']))
     for i, s in enumerate(out):
         u = s['u']; T = [t for t, _ in u['vt']]; ds = [d for _, d in u['vt']]; s['id'] = i; s['env'] = fit_envelope(T, ds, [t[d:d + 12] for t, d in zip(T, ds)]) if T else {}; s['env']['course'] = course(list(zip(T, ds)))[0].round(1).tolist()
-        top = [np.array(t, float) / max(1e-9, max(t)) for t in T if t and max(t) > 0]; s['vol'] = med(top) if top and s['kind'] != 'noise' else [1.]; f = [x for x in u['ft'] if x]; s['bend'] = med(f) if f and s['kind'] == 'pcm' else []; s['vib'] = None
+        top = [np.array(t, float) / max(1e-9, max(t)) for t in T if t and max(t) > 0]; s['vol'] = med(top) if top and s['kind'] != 'noise' else [1.]; f = [x for x in u['ft'] if x]; s['bend'] = settle(med(f)) if f and s['kind'] == 'pcm' else []; s['vib'] = None
         s['tail'] = float(np.median(u['tail'])) if u['tail'] else 0.; s['sec'] = len(s['pcm']) / s['rate']; u['vibshare'] = u['vib'] / u['n']; u['level'] = float(np.median(u['lev']))
         for k in ('vt', 'ft', 'vib', 'tail', 'lev'): del u[k]
         u['songs'] = len(u['songs']); u['also'] = u['also'].most_common(40); u['dur'] = u['dur'][:3000]; u['gate'] = u['gate'][:3000]; u['win'] = dict(u['win'])

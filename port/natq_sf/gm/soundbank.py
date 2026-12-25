@@ -18,11 +18,11 @@ def zones(s, name):
 
 def main(W, out):
     E = pickle.load(open(W + '/sounds.pkl', 'rb')); L = json.load(open(W + '/labels_gm.json')) if os.path.exists(W + '/labels_gm.json') else {}; own = collections.defaultdict(list); rows = []
-    for s in E: s.update({k: v for k, v in L.get(s['key'], {}).items() if k == 'root'}); own[s['u']['per'].most_common(1)[0][0]].append(s)
+    for s in E: own[s['u']['per'].most_common(1)[0][0]].append(s)
     for g, v in sorted(own.items()):
         v.sort(key=lambda s: -s['u']['n']); P = []; kits = collections.defaultdict(list)
         for i, s in enumerate(v):
-            name = L.get(s['key'], {}).get('name', s['key'])[:20]; slot = (i // 128, i % 128); kit, key = i // 100, i % 100 + 14; y, rate = baked(s); e = {**envelope(s), **WHEEL}
+            name = L.get(s['key'], {}).get('name', s['key'])[:20]; slot = (i // 128, i % 128); kit, key = i // 100, i % 100 + 14; y, rate = baked(s); s['root'] = L.get(s['key'], {}).get('root', s['root']); e = {**envelope(s), **WHEEL}
             P.append(sf2.Preset(name, *slot, [(sf2.Instrument(name, [sf2.Zone(q, lo, hi, e) for q, lo, hi in zones(s, name)]), 0, 127, {})])); kits[kit].append(sf2.Zone(sample(name, y, rate, key), key, key, {'releaseVolEnv': KB.tc(100.)}))
             rows.append(dict(id=s['id'], key=s['key'], kind=s['kind'], game=g, slot=slot, kit=(128, kit, key), name=name, ids=s['ids'], n=s['u']['n'], per=dict(s['u']['per'])))
         for k, z in kits.items(): P.append(sf2.Preset('kit %d' % k, 128, k, [(sf2.Instrument('kit %d' % k, z), 0, 127, {})]))
