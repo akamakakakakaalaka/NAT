@@ -14,12 +14,12 @@ FIT = .2                                                                  # a pr
 
 GAMES = [('Batman', 'Adventures of Batman & Robin'), ('Batman_Ret', 'Batman Returns'), ('Animaniacs', 'Animaniacs'), ('Biker', 'Biker Mice from Mars'), ('Castlevania', 'Castlevania: Dracula X'), ('Chibi', 'Chibi Maruko-chan'), ('Goemon_2', 'Ganbare Goemon 2'), ('Goemon_3', 'Ganbare Goemon 3'),
          ('Goemon_4', 'Ganbare Goemon Kirakira Douchuu'), ('Goemon_Kira', 'Ganbare Goemon Kirakira Douchuu'), ('Gokujou', 'Gokujou Parodius'), ('Soccer_Deluxe', 'International Superstar Soccer Deluxe'), ('World_Soccer_2', 'International Superstar Soccer Deluxe'), ('Superstar_Soccer', 'International Superstar Soccer'), ('Oshaberi', 'Jikkyou Oshaberi Parodius'),
-         ('Yakyuu_2', 'Jikkyou Powerful Pro Yakyuu 2'), ('Yakyuu_3', 'Jikkyou Powerful Pro Yakyuu 3'), ('Yakyuu_94', 'Jikkyou Powerful Pro Yakyuu 94'), ('Lethal', 'Lethal Enforcers'), ('Madara', 'Mouryou Senki Madara 2'), ('NBA', "NBA Give 'n Go"), ('Pop_n', "Pop'n TwinBee"), ('Mahjong', 'Shin Mahjong'), ('Ebisumaru', 'Soreyuke Ebisumaru'),
+         ('Yakyuu_2', 'Jikkyou Powerful Pro Yakyuu 2'), ('Yakyuu_3', 'Jikkyou Powerful Pro Yakyuu 3'), ('Yakyuu_94', 'Jikkyou Powerful Pro Yakyuu 94'), ('Lethal', 'Lethal Enforcers'), ('Madara', 'Mouryou Senki Madara 2'), ('NBA', "NBA Give 'n Go"), ('Pop_n', "Pop'n TwinBee"), ('Shin_Mahjong', 'Shin Mahjong'), ('Ebisumaru', 'Soreyuke Ebisumaru'),
          ('Sparkster', 'Sparkster'), ('Stable', 'Stable Star'), ('Turtles', 'TMNT: Tournament Fighters'), ('Tiny_Toon', 'Tiny Toon Adventures: Buster Busts Loose!'), ('Tokimeki', 'Tokimeki Memorial'), ('Tsuyoshi', 'Tsuyoshi Shikkari Shinasai'), ('Rainbow', 'TwinBee: Rainbow Bell Adventure')]
 ACOUSTIC = set(range(0, 16)) | set(range(20, 50)) | set(range(56, 62)) | set(range(64, 78)) | set(range(104, 118))      # not to be played by a bare wave of a few samples
 
 
-def game(slug): return next((n for k, n in reversed(GAMES) if k in slug and ('Konami' in slug or slug.startswith('fx_'))), re.sub(r'_(19|20)\d\d.*', '', slug).replace('_', ' '))
+def game(slug): return next((n for k, n in reversed(GAMES) if k in slug), re.sub(r'_(19|20)\d\d.*', '', slug).replace('_', ' '))
 
 
 def kind(r):
