@@ -2,7 +2,7 @@
 Left out before that:
   a set of rips that holds another game's ROM (LEFT);
   a song that is another one of the same game once more (a second rip of it, alternative endings, a copy for another menu): its notes would count twice. One rip can also hold a whole module whose songs are there one by one. So a song goes when four fifths of its runs of six notes (keys and distances) occur in the songs kept before it;
-  recordings longer than 3 seconds that do not loop, in songs that are little more than such recordings played from the start: streamed music, not instruments (streams.json lists them)."""
+  recordings longer than 3 seconds that do not loop, in songs that are little more than such recordings (less than a note a second): streamed music, not instruments (streams.json lists them)."""
 import os, sys, pickle, collections, importlib.util, json
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); RATE = 16384.
 def module(name, path): s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); sys.modules[name] = m; s.loader.exec_module(m); return m
@@ -39,7 +39,7 @@ def main(out, *raw):
             inn = sum(c for x, c in q.items() if near(x)) / m; same = 'notes %.2f' % inn if inn > .8 else None
         if same: left['song again'] += 1; AG.append((g, f, same)); continue
         seen[g, f] = a; K |= set(q); long = {k for k, (rate, ls, e, x) in r['rec'].items() if ls is None and len(x) / (rate * RATE) > 3}; t = sum(z[2] for z in r['notes']); share = sum(z[2] for z in r['notes'] if z[4][4:] in long) / max(t, 1)
-        if share > .6: left['stream'] += 1; ST.append((g, f, n, round(share, 2), sorted(long))); continue
+        if share > .6 and n < max(8, r['sec']): left['stream'] += 1; ST.append((g, f, n, round(share, 2), sorted(long))); continue
         keep.append((g, f, r))
     d = os.path.dirname(os.path.abspath(out)); print(dict(left), 'left', LEFT); json.dump(ST, open(d + '/streams.json', 'w'), indent=0); json.dump(AG, open(d + '/again.json', 'w'), indent=0); t = out + '.raw'; pickle.dump(keep, open(t, 'wb')); del RAW, keep
     try: G.main(out, [t])

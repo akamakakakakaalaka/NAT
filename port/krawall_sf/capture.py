@@ -1,6 +1,6 @@
 """capture.py <out.pkl> <Tracks.csv folder>…: every song of the Krawall rips once through, as the notes, songs and recordings that port/gun_sf/gather.py reads
 Works on the games' own rips and on music data put on the published player alike: the player's state (its place in the song, then one record a channel) and the mixer's voices are found in the running program by their form, whatever the build:
-  player   +8 module   +c tempo, row   +10 speed, tick, order   +1d volume   +34 channels, 100 bytes each (96 in the first releases)
+  player   +8 module   +c tempo, row   +10 speed, tick, order (first releases: +c tempo, speed, tick   +10 row, order)   +1d volume   +34 channels, 100 bytes each (96 in the first releases)
   channel  +0 the voice's handle (number << 8 | place), new with every stroke   +c note (+a in the first releases)   +14 sample (+10)   +5b let go
   voice    volume, pan, on, loop   +4 start, place, end, loop length   +14 step (16 bits of fraction)   +18 handle; 44 bytes each (40 in the published player)
 Everything is read after every video frame, until the song comes back to a row it has played, stops, or ends by the rip's length."""
@@ -27,24 +27,23 @@ def whole(f, n):
     return m, np.concatenate([a + 4 * np.arange(c) for a, c in AB])
 
 
-def places(f, frames=(30, 90, 200, 400)):
-    """where this build keeps its things: (player, bytes a channel, voices, bytes a voice), or None"""
+def places(f, frames=(30, 60, 90, 140, 200, 300, 400, 600)):
+    """where this build keeps its things: (player, bytes a channel, voices, bytes a voice), or None. Only voices after the first tell the size of a voice"""
+    S = collections.Counter()
     for n in frames:
-        m, ad = whole(f, n); rom = (m >= BASE) & (m < BASE + 0x2000000); k = len(m) - 200; i = np.arange(k); w = lambda j: m[i + j]
-        c = np.flatnonzero((w(0) < 16) & (w(1) == 2) & rom[i + 2] & rom[i + 5] & rom[i + 9] & rom[i + 10] & (w(9) & 1 == 1) & (w(10) & 1 == 1) & rom[i + 12] & (w(3) & 0xffff >= 32) & (w(3) & 0xffff < 256) & (w(4) & 255 < 32) & (w(4) & 255 > 0))
+        m, ad = whole(f, n); rom = (m >= BASE) & (m < BASE + 0x2000000); i = np.arange(len(m) - 200); w = lambda j: m[i + j]
+        c = np.flatnonzero((w(0) < 16) & (w(1) == 2) & rom[i + 2] & rom[i + 5] & rom[i + 9] & rom[i + 10] & (w(9) & 1 == 1) & (w(10) & 1 == 1) & rom[i + 12] & (w(3) & 0xffff >= 32) & (w(3) & 0xffff < 256))
         for p in c:
             for size in (25, 24):
-                h = m[p + 13:p + 13 + 16 * size:size]; q = m[p + 13 + (5 if size == 25 else 4):][:16 * size:size]; h = [int(x) for x, s in zip(h, q) if x > 255 and x & 255 < 32 and BASE <= s < BASE + 0x2000000]
-                if not h: continue
-                V = collections.Counter()
+                h = m[p + 13:p + 13 + 16 * size:size]; q = m[p + 13 + (5 if size == 25 else 4):][:16 * size:size]; h = [int(x) for x, s in zip(h, q) if x > 255 and 0 < x & 255 < 32 and BASE <= s < BASE + 0x2000000]
                 for x in set(h):
                     for z in np.flatnonzero(m == x):
                         for vs in (11, 10):
                             a = z - 6 - (x & 255) * vs
-                            if a >= 0 and not p <= z < p + 13 + 32 * size and rom[z - 5] and rom[z - 3]: V[int(a), vs] += 1
-                if V:
-                    (a, vs), n2 = V.most_common(1)[0]; return int(ad[p]), size * 4, int(ad[a]), vs * 4
-    return None
+                            if a >= 0 and not p <= z < p + 13 + 32 * size and rom[z - 5] and rom[z - 3]: S[int(ad[p]), size * 4, int(ad[a]), vs * 4, x & 255] += 1
+        V = collections.Counter(k[:4] for k in S).most_common(2)                                                              # by how many different voices it holds
+        if V and V[0][1] >= 3 and (len(V) < 2 or V[0][1] >= V[1][1] + 2): return V[0][0]
+    return V[0][0] if V else None
 
 
 def seconds(s):
@@ -71,9 +70,9 @@ def recording(b, s):
     return ls, len(y), y.tobytes()
 
 
-def once(P):
+def once(P, new):
     """frames until the song stops or comes back to a row it has played (loops inside a pattern do not count)"""
-    o = P[:, 4] >> 16 & 255; r = P[:, 3] >> 16; on = P[:, 1] == 2; go = np.flatnonzero(on)
+    o = P[:, 4] >> (16 if new else 8) & 255; r = P[:, 3] >> 16 if new else P[:, 4] & 255; on = P[:, 1] == 2; go = np.flatnonzero(on)
     if not len(go): return 0, 0
     t0 = int(go[0]); q = np.flatnonzero(~on[t0:]); end = t0 + int(q[0]) if len(q) else len(P); seen = set(); last = None
     for t in range(t0, end):
@@ -88,7 +87,7 @@ def one(a):
     f, length, at = a
     try:
         b = bytes(X.rom_image(f)); p, cs, v, vs = at; new = cs == 100; N = int(min(MAX, length + 2) * X.FPS); q = 5 if new else 4; g = [(p, 4, 8)] + [(p + 0x34 + d, cs, 20 if not new else 32) for d in (0, 12 if new else 8, 4 * q, 4 * q + 4, 88)] + [(v + d, vs, 32) for d in (0, 4, 8, 20, 24)]
-        A = probe(f, N, g); P = A[:, :8]; cuts = np.cumsum([8] + [n for _, _, n in g[1:]])[:-1]; C = [A[:, c:c + n] for c, (_, _, n) in zip(cuts, g[1:])]; hand, note, smp, ins, let = C[:5]; mv, start, place, step, vid = C[5:]; t0, end = once(P)
+        A = probe(f, N, g); P = A[:, :8]; cuts = np.cumsum([8] + [n for _, _, n in g[1:]])[:-1]; C = [A[:, c:c + n] for c, (_, _, n) in zip(cuts, g[1:])]; hand, note, smp, ins, let = C[:5]; mv, start, place, step, vid = C[5:]; t0, end = once(P, new)
         if end - t0 < 30: return f, None, 'does not start'
         mod = int(P[t0 + 2, 2]) - BASE; ch = b[mod]; gv = b[mod + 355] / 128.; gl = (P[:, 7] >> 8 & 255) / 64. * gv; o = Song(); rec = {}; own = {}; c = collections.Counter(); K = []
         for k in range(min(ch, hand.shape[1])):
@@ -114,7 +113,7 @@ def one(a):
         ra = np.array([8363 * 2 ** ((w - 48 + fi / 128) / 12) * 65536 / s for w, fi, s in K if s > 0]); lo = np.log2(ra); hi, ed = np.histogram(lo, np.arange(12, 16.5, .02)); i = int(hi.argmax()); mix = float(2 ** np.median(lo[np.abs(lo - ed[i] - .01) < .03])); c['on pitch'] = int((np.abs(lo - np.log2(mix)) < .05).sum())
         for z in o.N:
             st, m, base = z[7]; cn = 12 * np.log2(np.maximum(st / 65536. * mix, 1) / base) - m; z[7] = o.I(np.clip(np.round(cn * 20), -32000, 32000).astype(np.int16))
-        return f, dict(notes=o.N, traces=o.tr, waves={}, end=end - t0, K=RATE / X.FPS, rec=rec, own=own, count=c, voices=ch, mix=mix, module=mod, order=int(P[t0 + 2, 11 - 7]) >> 16 & 255, inst=b[mod + 358], sec=(end - t0) / X.FPS, cut=end < N), None
+        return f, dict(notes=o.N, traces=o.tr, waves={}, end=end - t0, K=RATE / X.FPS, rec=rec, own=own, count=c, voices=ch, mix=mix, module=mod, inst=b[mod + 358], sec=(end - t0) / X.FPS, cut=end < N), None
     except Exception: import traceback; return f, None, traceback.format_exc()[-600:]
 
 
