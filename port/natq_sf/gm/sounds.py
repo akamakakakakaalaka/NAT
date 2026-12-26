@@ -171,6 +171,9 @@ def main(rp, W):
             s.update(pcm=pcm, rate=p['rate'], loop=loop, pitched=not isdrum and p['midi'] is not None and (p['clear'] > .7 and (many >= 3 or loop is not None or p.get('tonal', False)) or many >= 6), root=float(p['root']), nominal=float(p['nominal']), midi=p['midi'], clear=p['clear'], at=p['at'])
             if not s['pitched']: s['root'] = 60. - float(np.median(np.repeat([m for m in u['keys']], list(u['keys'].values())))) + p['root']          # 60 plays it as the songs do
             if loop is not None and strikes(pcm, p['rate'], loop): s['loop'] = None
+            if p.get('zones') and s['pitched']:                                                                    # an instrument of several recordings: all of them, with the keys they sound at
+                s['zones'] = []; s['root0'] = s['root']
+                for h, r, a, b in p['zones']: q = D['pcm'][h]; x = q['pcm'].astype(np.float32) / 128; s['zones'].append(dict(pcm=x, rate=q['rate'], root=float(r), loop=None if q['loop'] is None or strikes(x, q['rate'], q['loop']) else q['loop'], lo=a, hi=b))
         elif kind == 'noise':
             nz = [i for i in range(len(D['notes'])) if snd[i] == k]; R = [ring(tr(D['notes'][i], 7)[:D['notes'][i][3] if qt else None], tr(D['notes'][i], 9)) for i in nz[:3000]]
             if qt:                                                                          # a macro's usual run of registers; single frames of the hit before it are left out

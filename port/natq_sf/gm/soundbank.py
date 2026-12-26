@@ -10,6 +10,9 @@ STEP = 5; ZONES = list(range(24, 109, STEP))
 
 def zones(s, name):
     """[(recording, lowest, highest key)]"""
+    if len(s.get('zones', ())) > 1:                                                               # several recordings side by side: each up to halfway to the next one's keys
+        z = s['zones']; up = s['root'] - s['root0']; e = [int((a['hi'] + b['lo']) // 2) for a, b in zip(z, z[1:])]; e = [int(x + up) for x in np.maximum.accumulate(e)]
+        return [(sample('%s %d' % (name[:15], i + 1), q['pcm'], q['rate'], q['root'] + up, q['loop']), lo, hi) for i, (q, lo, hi) in enumerate(zip(z, [0] + [x + 1 for x in e], e + [127])) if lo <= hi]
     if 'psg' not in s: return [(sample(name, s['pcm'], s['rate'], s['root'], s['loop']), 0, 127)]
     Z = []
     for i, k in enumerate(ZONES): y, rate, root, loop = SN.zone(s, k); y = np.concatenate([y, np.resize(y[loop[0]:loop[1]], 16)]); Z.append((sample('%s %d' % (name[:15], k), y, rate, root, loop), 0 if i == 0 else k - STEP // 2, 127 if k == ZONES[-1] else k + STEP - STEP // 2 - 1))

@@ -28,7 +28,7 @@ def prepare(a):
     return k, dict(pcm=x.astype(np.float32), rate=rate, loop=loop, cut=cut, fp=(y / (np.linalg.norm(y) + 1e-9)).astype(np.float32), midi=m, clear=c, short=len(x) / rate)
 
 
-FP = None
+FP = None; JOIN = None
 def near(i):
     F = np.conj(np.fft.rfft(FP[i], 4096)); r = np.fft.irfft(np.fft.rfft(FP[i + 1:], 4096, axis=1) * F, 4096, axis=1); r = np.maximum(r[:, :200].max(1), r[:, -200:].max(1)); return [(i, i + 1 + int(j), float(r[j])) for j in np.flatnonzero(r > .8)]
 
@@ -90,6 +90,7 @@ def main(out, raws):
                 h = at.get(same[g, z[4][4:]])
                 if h: keys[h][round(z[3])] += 1; PCM[h]['at'][g] = z[4][4:]
     DR = {h for h, p in PCM.items() if not p['loop'] and (not p['midi'] or p['clear'] < .55) and len([1 for c in keys[h].values() if c > .03 * sum(keys[h].values())]) <= 4}
+    many = splits(RAW, at, same, PCM) if JOIN else {}; kits = JOIN[2] if JOIN else ()
     SONGS = []; NOTES = []; E = {}
     for g, f, r in RAW:                                                                                       # settings: courses of loudness per game and sound
         for i, z in enumerate(r['notes']):
@@ -113,7 +114,8 @@ def main(out, raws):
             if snd.startswith('rec '):
                 h = at.get(same[g, snd[4:]])
                 if h is None: continue
-                snd = 'pcm ' + h; dr = h in DR; PCM[h]['drum'][key] += dr; e = 'x'
+                if (g, z[14], h) in many: q1, up = many[g, z[14], h]; m += up; h = q1                              # one of several recordings of an instrument
+                snd = 'pcm ' + h; dr = h in DR or (g, z[14]) in kits; PCM[h]['drum'][key] += dr; e = 'x'
             else: e = sett[id(z)] if ch < 3 else 'n'
             st = S.setdefault((('env', e), ('vib', wobble(r['traces'][p][:L]) if ch != 3 else None), ('voice', 0)), len(S)); N.append((si, ch, fr, L, m, snd, lev, v, p, q, pan, 0, None, NK[hit(r, z)] if ch == 3 else key, win, dr, st))
         if not N: continue
@@ -122,6 +124,22 @@ def main(out, raws):
     pickle.dump(dict(kind='gun', notes=Z, songs=SONGS, pcm=PCM, wav=WAV), open(out, 'wb'))
     for g in dict.fromkeys(s['game'] for s in SONGS): ix = {i for i, s in enumerate(SONGS) if s['game'] == g}; q = [z for z in Z if z[0] in ix]; print('%-36s songs %3d notes %6d (squares %d %d, wave %d, noise %d)  recordings %d' % (g, len(ix), len(q), *[sum(z[1] == c for z in q) for c in range(4)], sum(g in p['at'] for p in PCM.values())))
     print(len(REC), 'recordings,', len(uniq), 'different,', len(PCM), 'after joining copies;', len(DR), 'struck;', sum(bool(p['loop']) for p in PCM.values()), 'looped;', sum(p['cut'] for p in PCM.values()), 'cut;', len(WAV), 'waves')
+
+
+def splits(RAW, at, same, PCM):
+    """instruments made of several recordings (JOIN: their keys by game and program, the composers' roots, the kits): the most played recording stands for all, PCM[...]['zones'] lists them as (recording, root, lowest, highest sounding key)
+    -> {(game, program, recording): (the one that stands for it, semitones between their roots)}"""
+    sp, own, _ = JOIN; n = collections.Counter((g, z[14], z[4]) for g, f, r in RAW for z in r['notes']); out = {}
+    for (g, p), rec in sorted(sp.items(), key=lambda q: -sum(n[q[0] + (x,)] for x in q[1])):
+        v = [(at[same[g, x[4:]]], float(own[g, x[4:]].most_common(1)[0][0]), ks, n[g, p, x]) for x, ks in rec.items() if ks and at.get(same[g, x[4:]])]; q = []
+        if len({h for h, *_ in v}) < 2: continue
+        d = [round((PCM[h]['midi'] - rt) / 12) * 12 for h, rt, ks, c in v for _ in range(c) if PCM[h]['midi'] and PCM[h]['clear'] > .7]; up = float(np.median(d)) if d else 0.; up = round(up / 12) * 12.
+        for h, rt, ks, c in v:
+            r = rt + up; e = ((PCM[h]['midi'] or r) - r + 6) % 12 - 6; q.append([h, r + (e if PCM[h]['clear'] > .7 and abs(e) < .5 else 0), ks[0] + up, ks[-1] + up, c])       # the measured pitch, in the octave the composer's keys ask for
+        q.sort(key=lambda z: z[2] + z[3]); main = max(q, key=lambda z: z[4]); M = PCM[main[0]]
+        if 'zones' not in M: M['root'] = main[1]; M['zones'] = [tuple(z[:4]) for z in q]
+        for z in q: out[g, p, z[0]] = (main[0], z[1] - main[1])
+    return out
 
 
 def parts(a):
