@@ -25,7 +25,7 @@ def bankat(b,p):
         I.append(q); q+=(U4(b,q)+0x7f)&~3
     for s in so:
         h=b[p+s:p+s+8]
-        if not(1<=h[0]<=32 and h[1] and h[3] and 1<=h[4]<=31 and h[5]>=32): return None
+        if not(1<=h[0]<=32 and h[1] and h[3] and h[4]<=31 and h[5]>=32): return None                # a speed of 0: leftover songs that stand still (Kong)
     return dict(p=p,inst=I,songs=[p+s for s in so],end=q,head=(b[p],b[p+1]))
 def banks(b):
     a=np.frombuffer(b[:len(b)//4*4],'<u4'); n=len(a); c=((a>>16)&255)*((a>>24)&255)>0; nx=np.append(a[1:],0); c&=(nx>4)&(nx<0x1000000)&(nx%4==0)&((nx>>2)>(a>>24)); out=[]; last=0

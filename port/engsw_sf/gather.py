@@ -1,4 +1,4 @@
-"""gather.py <out.pkl> <raw.pkl>: the songs read by capture.py as one body, in the layout of port/natq_sf/gm/roles.py, for port/natq_sf/gm/sounds.py; the work is port/gun_sf/gather.py's
+"""gather.py <out.pkl> <raw.pkl>…: the songs read by capture.py (one file or several) as one body, in the layout of port/natq_sf/gm/roles.py, for port/natq_sf/gm/sounds.py; the work is port/gun_sf/gather.py's
 Left out before that:
   a song that is another one of the same game once more (alternative endings, a copy for another menu): its notes would count twice;
   recordings longer than 3 seconds that do not loop, in songs that are little more than such recordings played from the start: streamed music, not instruments (streams.json lists them)."""
@@ -23,8 +23,8 @@ def one_game(g, f, r):
     return h, f, r
 
 
-def main(out, raw):
-    RAW = [one_game(*q) for q in pickle.load(open(raw, 'rb'))]; keep = []; seen = {}; left = collections.Counter(); ST = []
+def main(out, *raw):
+    RAW = [one_game(*q) for f in raw for q in pickle.load(open(f, 'rb'))]; keep = []; seen = {}; left = collections.Counter(); ST = []
     for g, f, r in RAW:
         n = len(r['notes']); q = collections.Counter((z[4], z[11]) for z in r['notes']); same = next((h for h, c in seen.items() if h[0] == g and sum((q & c).values()) > .9 * max(n, sum(c.values()))), None)
         if same: left['song again'] += 1; continue
