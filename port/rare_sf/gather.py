@@ -1,12 +1,13 @@
 """gather.py <out.pkl> <raw.pkl> [slices.pkl]: the songs read by capture.py as one body, in the layout of port/natq_sf/gm/roles.py, for port/natq_sf/gm/sounds.py; the work is port/gun_sf/gather.py's, with what the Rare driver has beyond it:
 an instrument may have several recordings side by side on the keyboard (key split). It counts as one sound, named by its most played recording, and keeps all recordings the songs use, each with its stretch of keys (PCM[...]['zones']);
-a kit's keys are the composer's drum keys;
+a kit's keys are the composer's drum keys; drums that Sabre Wulf spreads over the keys of a split count one by one (LOOSE);
 Donkey Kong Country 3 (and a few instruments elsewhere) plays loops cut into slices, one per key: many keys in a row with a recording each. Those notes are left out (their keys are not pitches, their recordings no single sounds) and the slices written to slices.pkl."""
 import os, sys, pickle, collections, struct, importlib.util
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H))
 def module(name, path): s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); sys.modules[name] = m; s.loader.exec_module(m); return m
 G = module('gun_gather', R + '/port/gun_sf/gather.py'); G.RATES = (13379.,)
+LOOSE = {('Sabre Wulf', p) for p in (0x0808f19c, 0x0808f2ac, 0x0808f90c)}          # key splits that are no instrument: different drums spread over the keyboard (this game has no kits). Every recording is a sound of its own
 
 
 def programs(RAW):
@@ -37,7 +38,7 @@ def main(out, raw, cuts=None):
         for k, c in r['own'].items():
             for (rate, rt, mode, ln, end), n in c.items(): root[g, k][round(rt - 12 * float(np.log2(rate / r['rec'][k][0] / 13379)), 2)] += n
     for p, K in P.items():
-        if p in SL or kit[p]: continue
+        if p in SL or kit[p] or p in LOOSE: continue
         rec = collections.Counter()
         for k, c in K.items(): rec.update(c)
         rec = {x: n for x, n in rec.items() if n >= .004 * sum(rec.values())}

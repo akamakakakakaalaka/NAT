@@ -1,5 +1,5 @@
 """capture.py <out.pkl> <set dir>…: every song of the rips that use Rare's own GBA driver once through, as the notes, songs and recordings that port/gun_sf/gather.py reads
-The driver (the same machine code in all seven games) mixes up to 96 voices to one 13379 Hz stream and never uses the PSG channels. A song is a set of MIDI-like tracks:
+The driver (the same machine code in all eight games) mixes up to 96 voices to one 13379 Hz stream and never uses the PSG channels. A song is a set of MIDI-like tracks:
   00 tempo(3)   01/02/03 wait (1, 2 or 3 bytes)   c5 note velocity   c6 note velocity (off)   c7 controller value   c8 program   cA bend(2)   0B end          c = MIDI channel
 Instrument, 17 words: type (20 one recording, 22 drum kit, 23 key split), mode (1 once, 2 looped, 3, 4), rate in Hz, root key, start, loop length, end, map of 128 keys, table of instruments, attack, decay, sustain, release (0-99), fine tune (cents), bend range (semitones), 0, vibrato depth.
 In a kit every key plays its recording at the recording's own rate.
@@ -14,7 +14,7 @@ import extract as X
 from psf import load
 RATE = 13379; FRAME = 224; MAX = 150.; BASE = 0x08000000
 MIX = bytes.fromhex('00402de90330c5e5241085e50170c5e5')                     # the first four instructions of "start a voice"
-NAMES = {'BKZE': "Banjo-Kazooie: Grunty's Revenge", 'BAJE': 'Banjo-Pilot', 'A5NE': 'Donkey Kong Country', 'B2DE': 'Donkey Kong Country 2', 'BDQE': 'Donkey Kong Country 3', 'BPIE': "It's Mr. Pants", 'RARE': 'Battletoads (prototype)'}
+NAMES = {'BKZE': "Banjo-Kazooie: Grunty's Revenge", 'BAJE': 'Banjo-Pilot', 'A5NE': 'Donkey Kong Country', 'B2DE': 'Donkey Kong Country 2', 'BDQE': 'Donkey Kong Country 3', 'BPIE': "It's Mr. Pants", 'RARE': 'Battletoads (prototype)', 'AWUE': 'Sabre Wulf'}
 
 
 def layout(r):

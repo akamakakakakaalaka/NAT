@@ -130,6 +130,7 @@ def program(p, c, o):
     """preset p as General MIDI program c (from 0)"""
     if o['slot'][0] == 128: p['zones'][0].update(lo=0, hi=127)
     for z in p['zones']:
+        if o.get('cut') and o['cut'] * z['rate'] < len(z['pcm']): n = int(o['cut'] * z['rate']); w = max(8, min(n // 3, int(.02 * z['rate']))); z['pcm'], z['loop'] = np.array(z['pcm'][:n]), None; z['pcm'][-w:] *= np.linspace(1, 0, w)          # the game never plays on into what follows
         if o.get('reverse'): y = z['pcm'][int(o.get('start', 0) * z['rate']):]; y = y * 10 ** (o['reverse'] * np.arange(len(y)) / z['rate'] / 20); z['pcm'], z['loop'] = (y / np.abs(y).max())[::-1].astype(np.float32), None          # the decay evened out by so many dB a second, then backwards
         if o.get('repeat'): x, n = pattern(z['pcm'], z['rate'], o['repeat']); w = x[n:2 * n]; x[:len(w)] += w; z['pcm'], z['loop'] = np.concatenate([x[:n], x[:8]]), (0, n)
         elif o.get('loop') and not z['loop']: z['pcm'], z['loop'] = autoloop(z['pcm'], z['rate'], 440 * 2 ** ((z['root'] - z['corr'] / 100 - 69) / 12))
