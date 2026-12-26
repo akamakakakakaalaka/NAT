@@ -50,8 +50,8 @@ def click(x, a, b):
     n = min(32, b - a); s = np.concatenate([x[max(0, b - n):b], x[a:a + n]]); d = np.abs(np.diff(s, 2)); m = min(n, b); w = np.diff(x[a:b], 2); return float(d[m - 2:m + 1].max() / (np.sqrt((w ** 2).mean()) * 3 + 1e-6)) if len(w) > 8 else 0.
 
 
-def seam(x, rate, loop):
-    """cross-fades the end of the loop into what comes before its start, at the end where the waves match best. A loop that runs back and forth turns the wave round twice a pass (heard as a beat): its forward half becomes the loop"""
+def seam(x, rate, loop, f0=0):
+    """cross-fades the end of the loop into what comes before its start, at the end where the waves match best. A loop that runs back and forth turns the wave round twice a pass (heard as a beat): its forward half becomes the loop. A loop that holds whole waves of `f0` keeps doing so"""
     a, b = loop; keep = x, loop; turn = mirrored(x, a, b); c0 = click(x, a, b)
     if turn: b = (a + b + 1) // 2; x = x[:b]
     n = b - a; N = int(min(.05 * rate, n // 3))
@@ -60,7 +60,8 @@ def seam(x, rate, loop):
     N = min(N, a)
     if N < 16: return keep
     p = x[a - N:a]; w = int(.45 * n) if turn else int(min(.012 * rate, n // 4)); E = np.arange(max(b - w, a + N), min(len(x), b + (0 if turn else w)) + 1)
-    num = np.correlate(x[E[0] - N:E[-1]], p, 'valid'); cs = np.concatenate([[0], np.cumsum(x[E[0] - N:E[-1]].astype(float) ** 2)]); q = num / np.sqrt((cs[N:] - cs[:-N]) * (p * p).sum() + 1e-9); j = int(np.argmax(q - (.12 * (b - E) / n if turn else .00002 * np.abs(E - b))))
+    part = lambda n: np.abs(n * f0 / rate - np.round(n * f0 / rate)); whole = f0 and not turn and 1.5 < (b - a) * f0 / rate < 60 and part(b - a) < .06; bad = (part(E - a) > .1) * 9 if whole else 0
+    num = np.correlate(x[E[0] - N:E[-1]], p, 'valid'); cs = np.concatenate([[0], np.cumsum(x[E[0] - N:E[-1]].astype(float) ** 2)]); q = num / np.sqrt((cs[N:] - cs[:-N]) * (p * p).sum() + 1e-9); j = int(np.argmax(q - bad - (.12 * (b - E) / n if turn else .00002 * np.abs(E - b))))
     r = float(np.clip(q[j], 0, 1)); e = int(E[j]); t = (np.arange(N) + .5) / N; f = 1 / np.sqrt((1 - t) ** 2 + t ** 2 + 2 * r * t * (1 - t)); k = math.sqrt((x[e - N:e] ** 2).mean() / ((p * p).mean() + 1e-9))
     y = x[:e].copy(); y[e - N:e] = f * ((1 - t) * x[e - N:e] + t * p * (1 + (k - 1) * (1 - t)))
     return (np.concatenate([y, y[a:a + 8]]), (a, e)) if turn or click(y, a, e) <= max(c0, .5) else keep
@@ -134,7 +135,7 @@ def program(p, c, o):
         if o.get('reverse'): y = z['pcm'][int(o.get('start', 0) * z['rate']):]; y = y * 10 ** (o['reverse'] * np.arange(len(y)) / z['rate'] / 20); z['pcm'], z['loop'] = (y / np.abs(y).max())[::-1].astype(np.float32), None          # the decay evened out by so many dB a second, then backwards
         if o.get('repeat'): x, n = pattern(z['pcm'], z['rate'], o['repeat']); w = x[n:2 * n]; x[:len(w)] += w; z['pcm'], z['loop'] = np.concatenate([x[:n], x[:8]]), (0, n)
         elif o.get('loop') and not z['loop']: z['pcm'], z['loop'] = autoloop(z['pcm'], z['rate'], 440 * 2 ** ((z['root'] - z['corr'] / 100 - 69) / 12))
-        elif z['loop']: z['pcm'], z['loop'] = seam(z['pcm'], z['rate'], z['loop'])
+        elif z['loop']: z['pcm'], z['loop'] = seam(z['pcm'], z['rate'], z['loop'], 440 * 2 ** ((z['root'] - z['corr'] / 100 - 69) / 12))
         z['root'] -= o.get('semis', 0); z['corr'] += o.get('tune', 0)
         if z['loop'] and len(z['pcm']) - z['loop'][1] < 8: a, b = z['loop']; z['pcm'] = np.concatenate([z['pcm'][:b], np.resize(z['pcm'][a:b], 8)])                 # players read a few points past the end of a loop
         if z['loop'] and z['loop'][0] < 8: a, b = z['loop']; z['pcm'] = np.concatenate([np.resize(z['pcm'][a:b][::-1], 8)[::-1], z['pcm'][a:]]); z['loop'] = (8, b - a + 8)                              # and a few before it
