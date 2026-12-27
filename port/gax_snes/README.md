@@ -18,7 +18,7 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
 | `emu/brr.c`, `read.py`, `snd.py` | SPC sets as notes; all unique samples with true pitch, level curve and use |
 | `clss.py`, `click.py`, `ssheet.py`, `usheet.py` | what each sample is (networks and nearest labelled sounds of `gax/gm`), defective recordings, review sheets |
-| `tune.py` | the pitch of every sample by two methods (loop length; partials of the played sound) |
+| `tune.py`, `part.py` | the pitch of every sample: loop length for short loops, its own strong partials otherwise, then the tuning of its game |
 | `habit.py` | how each SNES song uses the chip |
 | `aff.py`, `parts.py`, `arr.py` | how well one instrument stands in for another; parts, delayed copies and chords of a song; the arranger |
 | `asm.py`, `drv.asm`, `spcfile.py` | assembler, sound program, SPC writer (repeated stretches become calls) |

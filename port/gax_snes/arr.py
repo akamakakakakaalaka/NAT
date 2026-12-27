@@ -308,7 +308,7 @@ def write(a,scale,tag,mv=112):
             if not lp and t>=L: cur={}; lp=True                                      # everything is set again at the loop point
             r=a['role'](k); g=n['a']/a['gain'][k]*10**(adj.get(r,0)/20)*scale; top=max(top,g); p=a['pan'][k]
             if n.get('ch')=='dbl': p=.75 if a['info']['double']!='octave' else .3
-            det=n.get('det',0); 
+            det=n.get('det',0)+n['k']-int(round(n['k']))                                  # notes between two keys keep their fraction
             if a['info']['double']=='wide' and k==a['lead'] and n.get('ch')!='dbl': p=-.45
             I=a['IN'][k]; g=min(127,g); full=(q(g*(1-max(0,p))),q(g*(1+min(0,p)))); f0=n['vol'][0][1] if n['vol'][0][0]<=t+1 else 1.; lr=full if f0>.97 else tuple(q(x*f0) for x in full); b=bytearray(); eo=int(bool(a['eo'][r] or (n.get('ch')=='pad')) and a['edl']>0)
             if cur.get('i')!=I: b+=bytes([0x60,I]); cur['i']=I

@@ -1,5 +1,6 @@
 """second opinion on the pitch of every sample in use: harmonic comb on the played sound against the stored root -> tune.json"""
 import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+import part as PA
 import json,glob,pickle,collections,numpy as np,sys; from multiprocessing import Pool; import snd as SN
 S=pickle.load(open('snd.pkl','rb')); U=collections.Counter(); C=collections.defaultdict(collections.Counter); OUT=sys.argv[1]
 for f in glob.glob(OUT+'/log/*.json'):
@@ -47,15 +48,19 @@ def offsets():
         z=sum(w*np.exp(2j*np.pi*c) for c,w in L)/sum(w for _,w in L)
         if len(L)>=3 and abs(z)>.75: G[i]=float(np.angle(z)/2/np.pi)
     return G
+def periods(v):
+    p=v['how'].split('/'); return int(p[1].split()[0]) if len(p)>1 else round(v['hz']/(32000/max(1,len(v['brr'])//9*16-v['loop']//9*16)))
 def f(h):
     """-> stored root, better root, why"""
     v=S[h]; m=v['m0']; q=comb(h,m); tail=tuple(q[2:]) if q else (0,0,0,0,0)
-    if v['how'].startswith('loop') and 'body' not in v['how'] and v['hz']:                           # looped: the loop length is the pitch
+    if v['how'].startswith('loop') and 'body' not in v['how'] and v['hz'] and periods(v)<=12:                           # short loop: its length is the pitch (a long one fits several pitches)
         d=wrap(69+12*np.log2(v['hz']/440)-m); b=m+d if abs(d)<.75 else m
         if q and abs(q[1]+m-b)>.12 and q[2]>1.0:
             q2=comb(h,b)
             if q2 and q2[2]>q2[3]+.35 and abs(q2[1])<.6: return (h,m,b+q2[1],'loop+partials',*tail)
         return (h,m,b,'loop',*tail)
+    r=PA.refine(h,m); r=r if r and r[1]<.08 and r[2]>.6 and r[3]>1 else None                          # its own strong partials, when they agree
+    if r: return (h,m,r[0],'partials',*tail)
     c,a=resid(v,m) if len(v['pit'])>3 else (0,0); g=[G[i] for i in v['uses'] if i in G]; g=float(np.mean(g)) if g else 0.; u=pure(h)      # not looped: the game's own tuning
     if a>.6 and abs(wrap2(g-c))<.45: 
         b=m+wrap2(g-c); n=round(wrap(u-b)) if u is not None else 0
