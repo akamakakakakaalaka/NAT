@@ -6,9 +6,12 @@
  * interrupt (or from the timer interrupt when the GBS header asks for it), as a GBS player does.
  * The emulated APU output goes through mGBA's band-limited resampler; nothing is enhanced.
  *
+ * --bank01 uses an MBC3 cartridge instead, where selecting ROM bank 0 gives bank 1 as on the older mappers;
+ * a few rips need that (Sylvanian Melodies is silent without it).
+ *
  * Rips that load below 0x400 (some keep tables where the cartridge header would be) boot from a spare bank.
  *
- * usage: gbs2wav in.gbs out.wav song(1-based) [seconds 150] [fade 10] [rate 48000] [--dmg]
+ * usage: gbs2wav in.gbs out.wav song(1-based) [seconds 150] [fade 10] [rate 48000] [--dmg] [--bank01]
  *        gbs2wav --probe in.gbs out.bin song frames addr count   (count bytes at addr, each frame)
  *        gbs2wav --regs in.gbs out.bin song frames
  *            logs every CPU write to the sound registers 0xFF10-0xFF3F (the frequency registers are
@@ -28,7 +31,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static uint8_t *rom; static uint32_t romSize; static int lowLoad; static uint16_t bootPC = 0x100;
+static uint8_t *rom; static uint32_t romSize; static int lowLoad, bank01; static uint16_t bootPC = 0x100;
 
 static void quietLog(struct mLogger *l, int c, enum mLogLevel lv, const char *fmt, va_list a) {
 	(void)l; (void)c;
@@ -77,7 +80,7 @@ static void build(const char *path, int song) {
 	} else {
 	rom[0x100] = 0x00; rom[0x101] = 0xC3; rom[0x102] = 0x50; rom[0x103] = 0x01;
 	memcpy(rom + 0x134, "GBS2WAV", 7);
-	rom[0x143] = 0x80; rom[0x147] = 0x1B; rom[0x149] = 0x03; /* CGB-compatible, MBC5 + 32 KB RAM (GBS drivers may keep state at A000) */
+	rom[0x143] = 0x80; rom[0x147] = bank01 ? 0x13 : 0x1B; rom[0x149] = 0x03; /* CGB-compatible, MBC5 + 32 KB RAM (GBS drivers may keep state at A000) */
 	{ int c = 0; while ((0x8000u << c) < romSize) c++; rom[0x148] = c; }
 	}
 	uint8_t s[160]; int k = 0;
@@ -166,6 +169,7 @@ static void wr16(FILE *f, uint16_t v) { uint8_t b[2] = { v, v >> 8 }; fwrite(b, 
 int main(int argc, char **argv) {
 	int dmg = 0;
 	for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--dmg")) { dmg = 1; for (int j = i; j < argc - 1; j++) argv[j] = argv[j + 1]; argc--; break; }
+	for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--bank01")) { bank01 = 1; for (int j = i; j < argc - 1; j++) argv[j] = argv[j + 1]; argc--; break; }
 	if (argc > 1 && !strcmp(argv[1], "--probe")) {
 		if (argc < 8) { fprintf(stderr, "usage: --probe in.gbs out.bin song frames addr count\n"); return 1; }
 		build(argv[2], atoi(argv[4]));

@@ -31,7 +31,7 @@ Measured on 149 songs (Hachiemon 13, Telefang 2 66, Medabots AX 18, Medarot Navi
 - delayed copies of a line on the other square at low level; unison riffs; squares that trade pairs of notes
 - one kit per song, taken from one game, with noise-channel hats beside it
 
-Medarot Ni Core could not be measured: no rip of it with this driver was available.
+Medarot Ni Core was not measured and none of its sounds are used.
 
 ## Checks
 
