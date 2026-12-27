@@ -197,6 +197,12 @@ palette.
 
 Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/README.md).
 
+## Power Pro Kun Pocket 3-7 and Pawa Poke Dash arranged for the Game Boy Color
+
+424 GBA songs arranged for the four channels of the Game Boy Color and played by the driver of *Power Pro Kun Pocket 1* and *2*. The
+rules come from tunes that exist in two versions: 42 songs of *Pocket 1&2* (GBA) against their GBC originals, and three full/PSG-only
+pairs in *Pocket 3* and *6*. Tools, checks and findings: [`port/ppk_gbc/`](port/ppk_gbc/README.md).
+
 ## Konami KCEJ "GUN" driver
 
 *Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki* (the one GUN-driver game missing from JoshW's
