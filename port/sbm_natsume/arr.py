@@ -329,7 +329,7 @@ class Song:
 
     def tracks(self):
         """notes per slot; (tracks, loop frame, end frame)"""
-        for s in (0, 1):                                    # a GBA square goes no lower than C2 (64 Hz)
+        for s in (0, 1, 2):                                 # the driver's chip notes go no lower than C2
             for x in self.tr.get(s, []):
                 while x[2] < 36: x[2] += 12
                 while x[2] > 95: x[2] -= 12                 # ... and the driver's table ends at B6

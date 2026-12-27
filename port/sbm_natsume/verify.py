@@ -58,8 +58,9 @@ def main():
     import build, importlib
     cfg = json.load(open(sys.argv[1])); sys.path.append(cfg['source']); import source, songs
     want = [int(x) for x in sys.argv[3:] if x.isdigit()] or sorted(songs.PLANS); B = build.Bank(cfg); J = []
-    for i in want:
-        src = source.load(i); t, lp, end = songs.PLANS[i](src).tracks(); B.song(t, lp, end); J.append((i, src['name'], t, lp, end))
+    for i in sorted(songs.PLANS):                           # all of them: the instrument numbers depend on it
+        src = source.load(i); t, lp, end = songs.PLANS[i](src).tracks(); B.song(t, lp, end)
+        if i in want: J.append((i, src['name'], t, lp, end))
     B.host.finish(); lo = 1
     with ThreadPoolExecutor(3) as ex: R = list(ex.map(lambda j: check(os.path.join(sys.argv[2], j[1] + '.minigsf'), *j[2:], B), J))
     for j, (o, r) in zip(J, R):

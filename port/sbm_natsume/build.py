@@ -7,7 +7,7 @@ config.json (paths of your own rips and of the notes read from them; nothing of 
   natw      pickle made by port/natq_sf (sample hashes -> addresses, roots)
   source    directory with source.py's `load(i)` for The SpongeBob SquarePants Movie's songs
 """
-import glob, json, os, pickle, struct, sys
+import glob, json, os, pickle, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..'), os.path.join(HERE, '..', 'hachi_mp2k')]
 import importlib.util
@@ -45,6 +45,12 @@ class Bank:
         return self.host.add_song(o, loop, end)
 
 
+def title(name):
+    """'05 long_the_desert' -> 'The Desert'"""
+    t = re.sub(r'^\d+ ', '', name); j = t.startswith('jingle_'); t = re.sub(r'^(long|short|jingle|j)_', '', t).replace('_', ' '); t = re.sub(r'\s*0*(\d+)$', r' \1', t).title() if not t.endswith(' 01') else t[:-3].title()
+    return (t.replace('Mindys', "Mindy's").replace('Stageboss', 'Stage Boss').replace('Spongebob', 'SpongeBob').replace('Boss Boss Music', 'Boss').replace('Nojob', 'No Job').replace('Recieve', 'Receive').replace('Gameover', 'Game Over').replace('Hasselhof ', 'Hasselhoff ') + (' (jingle)' if j else '')).strip()
+
+
 def write_set(B, songs, out, game):
     """songs: [(file name, title, song number, loop, end)]"""
     os.makedirs(out, exist_ok=True); img = B.host.finish(); lib = 'sbm_natsume.gsflib'
@@ -60,7 +66,7 @@ def main():
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]; sys.path.append(cfg['source']); import source, songs
     want = [int(x) for x in sys.argv[3:]] or sorted(songs.PLANS); B = Bank(cfg); L = []
     for i in want:
-        src = source.load(i); s = songs.PLANS[i](src); t, lp, end = s.tracks(); L.append((src['name'], src['name'], B.song(t, lp, end), lp, end))
+        src = source.load(i); s = songs.PLANS[i](src); t, lp, end = s.tracks(); L.append((src['name'], title(src['name']), B.song(t, lp, end), lp, end))
     print('image', write_set(B, L, out, 'The SpongeBob SquarePants Movie (Natsume driver)'), 'instruments', len(B.idx), 'songs', len(L))
 
 
