@@ -1,0 +1,43 @@
+# GAX games (GBA) arranged for the Super Nintendo
+
+2,011 tracks of 127 games that use Shin'en's GAX engine (and of 4 prototypes), arranged for the SNES sound chip. Every track is a real SPC
+file: 8 voices, 64 KB of memory, BRR samples, hardware echo, played by the sound program in `drv.asm`.
+
+`games.json` holds the plan: for each game its genre, setting and tone, ten SNES sets that fit (index numbers of the set list), and an eleventh
+set for the tracks that sound unlike the rest of their game. The arranger takes samples *and* habits from those sets: echo settings, which voices
+go through the echo, panning, level of drums / bass / melody, doubling of the lead (delayed voice, detuned voice, octave), number of voices.
+
+No game data is in this directory. You need the GSF sets of the GAX games, the SPC sets and the classifier of `gax/gm`. The scripts expect their
+data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
+
+| file | what it does |
+|---|---|
+| `src.py`, `phr.py`, `style.py` | GAX songs as notes with their GM class, true key, volume and bend curves; recorded riffs and drum loops written out as notes; tempo, key, instruments and the outlier tracks per game |
+| `idx.py`, `idxjson.py`, `fetch.py` | list of the SNES sets; polite download of the chosen ones |
+| `emu/spc.c` | SPC700 and S-DSP emulator: renders a file or logs every key-on with its registers |
+| `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
+| `emu/brr.c`, `read.py`, `snd.py` | SPC sets as notes; all unique samples with true pitch, level curve and use |
+| `clss.py`, `click.py`, `ssheet.py`, `usheet.py` | what each sample is (networks and nearest labelled sounds of `gax/gm`), defective recordings, review sheets |
+| `habit.py` | how each SNES song uses the chip |
+| `aff.py`, `parts.py`, `arr.py` | how well one instrument stands in for another; parts, delayed copies and chords of a song; the arranger |
+| `asm.py`, `drv.asm`, `spcfile.py` | assembler, sound program, SPC writer (repeated stretches become calls) |
+| `run.py`, `used.py`, `pack.py` | all games; what was used for what; one zip per game with SPC, MP3 and a sheet about the set |
+| `chk.py`, `nchk.py`, `gme.py` | audio against the GBA original; notes the chip plays against the notes written; the same file in a second emulator |
+
+Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, the checks, `pack`.
+
+## SNSF to SPC
+
+Two of the chosen sets exist only as SNSF (the game's program instead of the sound chip's memory). In both, the main processor sends every
+note while the song plays, so a snapshot of the sound chip goes silent. `emu/snsf.c` runs the program on a 65816 with the hardware that a music rip needs
+and records each write to the sound chip together with the sample behind each key-on. `snsf/bake.py` sorts the writes into video frames, finds the
+loop, compresses the list and writes an SPC with the game's own samples and `snsf/play.asm` as its player.
+All 40 songs loop; the spectrum over 30 s correlates 0.89 to 0.97 with the console run.
+
+## Rules of the arranger
+
+- The home set of a track is the chosen set whose samples and note density fit it best; sets already used by the game's other tracks count a little less.
+- A part gets the sample that is the same or the nearest instrument, was used by the SNES game in that range, and holds or decays as the part needs.
+- Delayed and detuned copies that the GBA songs make with extra channels are taken out. The echo of the chip does that job, as in the model song.
+- Eight voices: drums keep one or two, then lead, bass, the rest by importance. If all are busy, the most faded or least important note gives way.
+- Quiet recordings are raised by whole doublings through the BRR scale, which leaves the waveform as it is.

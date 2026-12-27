@@ -1,0 +1,2288 @@
+{
+ "Action Man - Robot Atak": {
+  "genre": "action platformer",
+  "setting": "jungle ruins, robot bases",
+  "tone": "heroic, driving",
+  "picks": [
+   241,
+   1083,
+   261,
+   1581,
+   286,
+   1367,
+   616,
+   1019,
+   890,
+   683
+  ],
+  "out": 1755
+ },
+ "American Dragon - Jake Long - Rise of the Huntsclan": {
+  "genre": "action platformer",
+  "setting": "New York, dragons and magic",
+  "tone": "urban with an Asian colour",
+  "picks": [
+   1632,
+   326,
+   1215,
+   1798,
+   22,
+   1655,
+   784,
+   1248,
+   471,
+   905
+  ],
+  "out": 287
+ },
+ "An American Tail - Fievel's Gold Rush": {
+  "genre": "platformer",
+  "setting": "the Old West",
+  "tone": "warm western cartoon",
+  "picks": [
+   46,
+   1384,
+   1660,
+   1765,
+   814,
+   1344,
+   519,
+   1172,
+   1667,
+   893
+  ],
+  "out": 591
+ },
+ "Barbie and the Magic of Pegasus": {
+  "genre": "fairy-tale adventure",
+  "setting": "cloud kingdom, ice, forest",
+  "tone": "romantic orchestra",
+  "picks": [
+   124,
+   36,
+   609,
+   786,
+   1641,
+   829,
+   16,
+   1301,
+   170,
+   1312
+  ],
+  "out": 287
+ },
+ "Barbie as The Princess and the Pauper": {
+  "genre": "fairy-tale platformer",
+  "setting": "palace and village",
+  "tone": "courtly, classical",
+  "picks": [
+   124,
+   49,
+   337,
+   338,
+   336,
+   411,
+   1116,
+   786,
+   1236,
+   36
+  ],
+  "out": 16
+ },
+ "Barbie in the 12 Dancing Princesses": {
+  "genre": "fairy-tale platformer",
+  "setting": "palace, enchanted ballroom",
+  "tone": "waltzes, ballet orchestra",
+  "picks": [
+   124,
+   49,
+   337,
+   335,
+   1641,
+   609,
+   412,
+   1116,
+   1239,
+   1719
+  ],
+  "out": 1419
+ },
+ "Batman Begins": {
+  "genre": "stealth action",
+  "setting": "Gotham City",
+  "tone": "dark orchestral film score",
+  "picks": [
+   102,
+   101,
+   22,
+   1852,
+   1242,
+   471,
+   983,
+   1509,
+   41,
+   984
+  ],
+  "out": 1421
+ },
+ "Bibi Blocksberg - Der Magische Hexenkreis": {
+  "genre": "puzzle adventure",
+  "setting": "a young witch's town",
+  "tone": "light, magical, cheeky",
+  "picks": [
+   826,
+   825,
+   34,
+   1803,
+   833,
+   735,
+   1505,
+   912,
+   1352,
+   741
+  ],
+  "out": 1002
+ },
+ "Bibi und Tina - Ferien auf dem Martinshof": {
+  "genre": "mini-game adventure",
+  "setting": "a riding stable",
+  "tone": "sunny country folk",
+  "picks": [
+   539,
+   55,
+   1649,
+   1505,
+   292,
+   853,
+   710,
+   1783,
+   699,
+   365
+  ],
+  "out": 1384
+ },
+ "Brother Bear": {
+  "genre": "platformer",
+  "setting": "Ice Age Alaska",
+  "tone": "nature, tribal drums, warmth",
+  "picks": [
+   797,
+   679,
+   1083,
+   311,
+   310,
+   356,
+   1641,
+   871,
+   1236,
+   1235
+  ],
+  "out": 609
+ },
+ "Bruce Lee - Return of the Legend": {
+  "genre": "beat 'em up",
+  "setting": "Hong Kong",
+  "tone": "kung-fu film funk",
+  "picks": [
+   326,
+   1428,
+   1374,
+   407,
+   1249,
+   984,
+   784,
+   1422,
+   63,
+   1612
+  ],
+  "out": 1632
+ },
+ "CT Special Forces 2 - Back in the Trenches": {
+  "genre": "run and gun",
+  "setting": "war zones",
+  "tone": "military march and rock",
+  "picks": [
+   241,
+   1726,
+   295,
+   624,
+   1605,
+   1701,
+   1401,
+   1438,
+   261,
+   1581
+  ],
+  "out": 1244
+ },
+ "CT Special Forces": {
+  "genre": "run and gun",
+  "setting": "war zones, hostages",
+  "tone": "tense military action",
+  "picks": [
+   241,
+   680,
+   295,
+   624,
+   1639,
+   791,
+   1571,
+   994,
+   884,
+   1425
+  ],
+  "out": 1701
+ },
+ "Cabbage Patch Kids - The Patch Puppy Rescue": {
+  "genre": "platformer for small children",
+  "setting": "a toy playground",
+  "tone": "cute, music-box",
+  "picks": [
+   1505,
+   1649,
+   710,
+   1227,
+   1063,
+   648,
+   741,
+   1001,
+   1680,
+   1577
+  ],
+  "out": 1682
+ },
+ "Caesars Palace Advance - Millennium Gold Edition": {
+  "genre": "casino",
+  "setting": "Las Vegas",
+  "tone": "lounge jazz, bossa",
+  "picks": [
+   1416,
+   1731,
+   911,
+   1417,
+   751,
+   353,
+   1578,
+   1291,
+   1759,
+   206
+  ],
+  "out": 1535
+ },
+ "Camp Lazlo - Leaky Lake Games": {
+  "genre": "mini-games",
+  "setting": "summer camp",
+  "tone": "silly folk, banjo",
+  "picks": [
+   1157,
+   1179,
+   370,
+   1664,
+   365,
+   310,
+   1298,
+   1250,
+   1755,
+   1172
+  ],
+  "out": 1845
+ },
+ "Cars - Mater-National Championship": {
+  "genre": "racing",
+  "setting": "desert town, race tracks",
+  "tone": "country rock",
+  "picks": [
+   1176,
+   1379,
+   1527,
+   1528,
+   1377,
+   135,
+   1500,
+   899,
+   1101,
+   765
+  ],
+  "out": 1384
+ },
+ "Catwoman": {
+  "genre": "action platformer",
+  "setting": "the city at night",
+  "tone": "sultry, electronic, urban",
+  "picks": [
+   102,
+   101,
+   22,
+   1242,
+   1244,
+   1656,
+   1339,
+   983,
+   1725,
+   416
+  ],
+  "out": 1291
+ },
+ "Chicken Little": {
+  "genre": "platformer",
+  "setting": "small town, alien invasion",
+  "tone": "slapstick orchestra",
+  "picks": [
+   1845,
+   367,
+   1172,
+   1667,
+   370,
+   1129,
+   651,
+   50,
+   1663,
+   1157
+  ],
+  "out": 1360
+ },
+ "Codename - Kids Next Door - Operation S.O.D.A": {
+  "genre": "action platformer",
+  "setting": "tree house, villain bases",
+  "tone": "spoof spy action",
+  "picks": [
+   1845,
+   366,
+   1298,
+   1179,
+   1655,
+   1215,
+   1157,
+   1338,
+   1180,
+   1733
+  ],
+  "out": 884
+ },
+ "Comix Zone": {
+  "genre": "beat 'em up",
+  "setting": "inside a comic book",
+  "tone": "grunge rock",
+  "picks": [
+   1346,
+   1339,
+   657,
+   122,
+   725,
+   416,
+   1176,
+   1347,
+   1722,
+   801
+  ],
+  "out": 784
+ },
+ "Corvette": {
+  "genre": "racing",
+  "setting": "roads and circuits",
+  "tone": "driving rock and dance",
+  "picks": [
+   1673,
+   1672,
+   774,
+   972,
+   1142,
+   1421,
+   1831,
+   1431,
+   976,
+   387
+  ],
+  "out": 1671
+ },
+ "Crash Bandicoot - The Huge Adventure": {
+  "genre": "platformer",
+  "setting": "jungle, snow, sea, space",
+  "tone": "quirky percussion, marimba",
+  "picks": [
+   311,
+   1083,
+   670,
+   1112,
+   367,
+   1085,
+   930,
+   871,
+   1388,
+   893
+  ],
+  "out": 1360
+ },
+ "Crash Bandicoot 2 - N-Tranced": {
+  "genre": "platformer",
+  "setting": "Egypt, Arabia, volcano, space",
+  "tone": "quirky percussion, marimba",
+  "picks": [
+   309,
+   1083,
+   671,
+   36,
+   366,
+   1085,
+   1846,
+   1180,
+   28,
+   1388
+  ],
+  "out": 604
+ },
+ "Crash Bandicoot Purple - Ripto's Rampage": {
+  "genre": "platformer",
+  "setting": "jungle, ice, castle",
+  "tone": "quirky percussion, marimba",
+  "picks": [
+   310,
+   1083,
+   1145,
+   367,
+   930,
+   1112,
+   1846,
+   715,
+   1505,
+   1179
+  ],
+  "out": 1503
+ },
+ "Crash Nitro Kart": {
+  "genre": "kart racing",
+  "setting": "themed planets",
+  "tone": "fast, comic",
+  "picks": [
+   1500,
+   1379,
+   1377,
+   135,
+   1176,
+   1703,
+   899,
+   1107,
+   1724,
+   1343
+  ],
+  "out": 311
+ },
+ "Dark Arena": {
+  "genre": "first-person shooter",
+  "setting": "infested research base",
+  "tone": "dark industrial",
+  "picks": [
+   312,
+   41,
+   42,
+   1780,
+   1509,
+   1174,
+   313,
+   1019,
+   1244,
+   1605
+  ],
+  "out": 1367
+ },
+ "Dexter's Laboratory - Deesaster Strikes!": {
+  "genre": "platformer",
+  "setting": "secret laboratory",
+  "tone": "cartoon science",
+  "picks": [
+   366,
+   1158,
+   651,
+   50,
+   370,
+   1655,
+   869,
+   1179,
+   1298,
+   1687
+  ],
+  "out": 884
+ },
+ "Die Wilden Fussball-Kerle - Entscheidung im Teufelstopf": {
+  "genre": "street football",
+  "setting": "wild football gang's pitch",
+  "tone": "rough guitar pop",
+  "picks": [
+   859,
+   544,
+   1564,
+   122,
+   1376,
+   914,
+   396,
+   199,
+   125,
+   1176
+  ],
+  "out": 1755
+ },
+ "Die Wilden Fussball-Kerle - Gefahr im Wilde Kerle Land": {
+  "genre": "football adventure",
+  "setting": "wild football gang's town",
+  "tone": "rough guitar pop",
+  "picks": [
+   859,
+   196,
+   1279,
+   1265,
+   1376,
+   1180,
+   1664,
+   125,
+   1346,
+   620
+  ],
+  "out": 135
+ },
+ "Disney's Extreme Skate Adventure": {
+  "genre": "skateboarding",
+  "setting": "Toy Story, Lion King, Tarzan parks",
+  "tone": "skate punk pop",
+  "picks": [
+   1176,
+   914,
+   1180,
+   1755,
+   1376,
+   1724,
+   1680,
+   135,
+   1839,
+   1733
+  ],
+  "out": 797
+ },
+ "Downforce": {
+  "genre": "racing",
+  "setting": "open-wheel circuits",
+  "tone": "techno, rock",
+  "picks": [
+   390,
+   388,
+   982,
+   1433,
+   596,
+   385,
+   387,
+   1671,
+   891,
+   1154
+  ],
+  "out": 1161
+ },
+ "Dr. Seuss' The Cat in the Hat (NewKidCo)": {
+  "genre": "platformer",
+  "setting": "a house turned upside down",
+  "tone": "playful, jazzy",
+  "picks": [
+   50,
+   1036,
+   1667,
+   893,
+   366,
+   1505,
+   1060,
+   1682,
+   1085,
+   244
+  ],
+  "out": 1298
+ },
+ "Drake & Josh": {
+  "genre": "action platformer",
+  "setting": "school, home, town",
+  "tone": "sitcom pop rock",
+  "picks": [
+   580,
+   1755,
+   1839,
+   365,
+   914,
+   126,
+   579,
+   1180,
+   1291,
+   790
+  ],
+  "out": 1157
+ },
+ "Earthworm Jim": {
+  "genre": "run and gun platformer",
+  "setting": "junkyard, hell, space",
+  "tone": "absurd, funky",
+  "picks": [
+   366,
+   367,
+   1085,
+   264,
+   1655,
+   1158,
+   1845,
+   1846,
+   1733,
+   1338
+  ],
+  "out": 1083
+ },
+ "Ed, Edd n Eddy - The Mis-Edventures": {
+  "genre": "platformer",
+  "setting": "suburban cul-de-sac",
+  "tone": "goofy jazz, surf",
+  "picks": [
+   1157,
+   1179,
+   370,
+   1298,
+   1839,
+   365,
+   1667,
+   1664,
+   1172,
+   1733
+  ],
+  "out": 1845
+ },
+ "Enchanted - Once Upon Andalasia": {
+  "genre": "fairy-tale platformer",
+  "setting": "fairy kingdom, New York",
+  "tone": "musical-film orchestra",
+  "picks": [
+   124,
+   36,
+   1312,
+   1079,
+   893,
+   1641,
+   1236,
+   786,
+   1061,
+   1505
+  ],
+  "out": 1725
+ },
+ "European Super League": {
+  "genre": "football",
+  "setting": "stadiums",
+  "tone": "sporty dance pop",
+  "picks": [
+   620,
+   619,
+   1564,
+   392,
+   394,
+   1789,
+   374,
+   205,
+   1563,
+   1458
+  ],
+  "out": 859
+ },
+ "F-14 Tomcat": {
+  "genre": "flight combat",
+  "setting": "carrier, enemy airspace",
+  "tone": "military synth rock",
+  "picks": [
+   1698,
+   1571,
+   1701,
+   8,
+   1768,
+   1368,
+   1389,
+   216,
+   27,
+   802
+  ],
+  "out": 1767
+ },
+ "F1 2002": {
+  "genre": "racing",
+  "setting": "grand prix circuits",
+  "tone": "sporty electronic rock",
+  "picks": [
+   390,
+   389,
+   982,
+   1435,
+   595,
+   383,
+   386,
+   976,
+   1433,
+   451
+  ],
+  "out": 387
+ },
+ "FILA Decathlon": {
+  "genre": "athletics",
+  "setting": "stadium",
+  "tone": "sporty, energetic",
+  "picks": [
+   1012,
+   629,
+   1391,
+   1755,
+   981,
+   1772,
+   1771,
+   1664,
+   620,
+   296
+  ],
+  "out": 1542
+ },
+ "Finding Nemo": {
+  "genre": "platformer",
+  "setting": "coral reef, deep sea",
+  "tone": "gentle, watery, tropical",
+  "picks": [
+   311,
+   309,
+   1391,
+   1388,
+   741,
+   1234,
+   871,
+   244,
+   1505,
+   1717
+  ],
+  "out": 1509
+ },
+ "Ford Racing 3": {
+  "genre": "racing",
+  "setting": "roads and tracks",
+  "tone": "driving rock",
+  "picks": [
+   1673,
+   1671,
+   1527,
+   1421,
+   1831,
+   441,
+   1171,
+   1101,
+   359,
+   1176
+  ],
+  "out": 765
+ },
+ "Fortress": {
+  "genre": "castle-building puzzle",
+  "setting": "castles through the ages",
+  "tone": "epic, playful",
+  "picks": [
+   1147,
+   1418,
+   1574,
+   1576,
+   1646,
+   885,
+   881,
+   728,
+   1644,
+   1643
+  ],
+  "out": 1438
+ },
+ "Foster's Home for Imaginary Friends": {
+  "genre": "platformer",
+  "setting": "a huge old mansion",
+  "tone": "ragtime piano",
+  "picks": [
+   50,
+   20,
+   1036,
+   893,
+   1085,
+   1667,
+   21,
+   1663,
+   1845,
+   1660
+  ],
+  "out": 735
+ },
+ "Frogger Advance - The Great Quest": {
+  "genre": "platformer",
+  "setting": "swamp, castle, village",
+  "tone": "light fairy tale",
+  "picks": [
+   644,
+   1505,
+   786,
+   1388,
+   930,
+   1083,
+   1112,
+   1814,
+   1310,
+   1129
+  ],
+  "out": 287
+ },
+ "Happy Feet": {
+  "genre": "mini-games",
+  "setting": "Antarctica",
+  "tone": "dance, funk, soul",
+  "picks": [
+   280,
+   310,
+   1391,
+   942,
+   126,
+   1771,
+   806,
+   1664,
+   1505,
+   1682
+  ],
+  "out": 1509
+ },
+ "Harry Potter and the Goblet of Fire": {
+  "genre": "action adventure",
+  "setting": "Hogwarts",
+  "tone": "film orchestra",
+  "picks": [
+   591,
+   1568,
+   616,
+   1567,
+   786,
+   1235,
+   1641,
+   1814,
+   1061,
+   1419
+  ],
+  "out": 231
+ },
+ "Herbie - Fully Loaded": {
+  "genre": "racing",
+  "setting": "streets, NASCAR, demolition derby",
+  "tone": "surf and garage rock",
+  "picks": [
+   1500,
+   1379,
+   1377,
+   1343,
+   765,
+   1528,
+   899,
+   1176,
+   1755,
+   1527
+  ],
+  "out": 244
+ },
+ "Home on the Range": {
+  "genre": "platformer",
+  "setting": "the Old West, a farm",
+  "tone": "western cartoon",
+  "picks": [
+   46,
+   1384,
+   1660,
+   1765,
+   814,
+   1344,
+   519,
+   1172,
+   539,
+   1667
+  ],
+  "out": 1157
+ },
+ "Ice Age": {
+  "genre": "platformer",
+  "setting": "the Ice Age",
+  "tone": "comic prehistoric percussion",
+  "picks": [
+   1112,
+   670,
+   671,
+   1145,
+   356,
+   311,
+   1083,
+   1180,
+   430,
+   240
+  ],
+  "out": 280
+ },
+ "Iridion 3D": {
+  "genre": "shoot 'em up",
+  "setting": "space, alien Earth",
+  "tone": "trance and techno",
+  "picks": [
+   1360,
+   1335,
+   1139,
+   72,
+   604,
+   1582,
+   1161,
+   508,
+   1735,
+   1070
+  ],
+  "out": 1509
+ },
+ "Iridion II": {
+  "genre": "shoot 'em up",
+  "setting": "space, planets",
+  "tone": "trance, synth anthem",
+  "picks": [
+   1161,
+   1582,
+   72,
+   1335,
+   1139,
+   658,
+   1546,
+   1877,
+   139,
+   604
+  ],
+  "out": 1361
+ },
+ "Jackie Chan Adventures - Legend of the Dark Hand": {
+  "genre": "beat 'em up",
+  "setting": "Asia, San Francisco",
+  "tone": "Chinese and action",
+  "picks": [
+   326,
+   1428,
+   1632,
+   784,
+   1249,
+   407,
+   22,
+   1422,
+   616,
+   1374
+  ],
+  "out": 287
+ },
+ "Jazz Jackrabbit": {
+  "genre": "run and gun platformer",
+  "setting": "sci-fi worlds",
+  "tone": "funk, blaxploitation, techno",
+  "picks": [
+   1581,
+   367,
+   1338,
+   1846,
+   1085,
+   28,
+   1177,
+   1413,
+   1215,
+   1839
+  ],
+  "out": 1360
+ },
+ "Jet Grind Radio": {
+  "genre": "graffiti skating",
+  "setting": "Tokyo-to",
+  "tone": "hip hop, funk, J-pop",
+  "picks": [
+   1152,
+   126,
+   646,
+   943,
+   1631,
+   914,
+   1724,
+   1248,
+   941,
+   1376
+  ],
+  "out": 1346
+ },
+ "Justice League Heroes - The Flash": {
+  "genre": "beat 'em up",
+  "setting": "Central City, bases",
+  "tone": "superhero orchestra and rock",
+  "picks": [
+   685,
+   284,
+   862,
+   1798,
+   22,
+   1215,
+   615,
+   1655,
+   193,
+   1256
+  ],
+  "out": 261
+ },
+ "Kill Switch": {
+  "genre": "tactical shooter",
+  "setting": "bases, war zones",
+  "tone": "low, tense, electronic",
+  "picks": [
+   1726,
+   680,
+   994,
+   1639,
+   1605,
+   1019,
+   1509,
+   261,
+   241,
+   677
+  ],
+  "out": 1242
+ },
+ "Kim Possible 2 - Drakken's Demise": {
+  "genre": "action platformer",
+  "setting": "spy missions round the world",
+  "tone": "spy surf and techno",
+  "picks": [
+   1661,
+   22,
+   1215,
+   244,
+   1655,
+   1338,
+   1632,
+   644,
+   984,
+   1256
+  ],
+  "out": 36
+ },
+ "Kim Possible 3 - Team Possible": {
+  "genre": "action platformer",
+  "setting": "spy missions round the world",
+  "tone": "spy surf and techno",
+  "picks": [
+   1661,
+   1215,
+   22,
+   1177,
+   1655,
+   1798,
+   1180,
+   1244,
+   1338,
+   1317
+  ],
+  "out": 1509
+ },
+ "Kong - King of Atlantis": {
+  "genre": "action platformer",
+  "setting": "Kong Island, Atlantis",
+  "tone": "jungle and myth adventure",
+  "picks": [
+   311,
+   1083,
+   1235,
+   356,
+   1641,
+   616,
+   1301,
+   16,
+   871,
+   1367
+  ],
+  "out": 1465
+ },
+ "Lizzie McGuire 2 - Lizzie Diaries": {
+  "genre": "mini-games",
+  "setting": "school, home",
+  "tone": "teen pop",
+  "picks": [
+   94,
+   95,
+   861,
+   1665,
+   365,
+   142,
+   1758,
+   853,
+   126,
+   1291
+  ],
+  "out": 1724
+ },
+ "Looney Tunes Double Pack": {
+  "genre": "racing and puzzle platformer",
+  "setting": "cartoon desert, Acme",
+  "tone": "cartoon orchestra, ragtime",
+  "picks": [
+   180,
+   264,
+   1172,
+   1344,
+   1100,
+   11,
+   806,
+   1379,
+   1667,
+   50
+  ],
+  "out": 1377
+ },
+ "M&M's Blast!": {
+  "genre": "party mini-games",
+  "setting": "a candy fair",
+  "tone": "bright, bouncy",
+  "picks": [
+   244,
+   211,
+   212,
+   735,
+   739,
+   1664,
+   1682,
+   1037,
+   184,
+   1499
+  ],
+  "out": 1724
+ },
+ "Madagascar - Operation Penguin": {
+  "genre": "action platformer",
+  "setting": "New York, a ship, Antarctica",
+  "tone": "spy jazz",
+  "picks": [
+   1725,
+   22,
+   1661,
+   280,
+   50,
+   244,
+   644,
+   893,
+   811,
+   1036
+  ],
+  "out": 1242
+ },
+ "Madagascar": {
+  "genre": "platformer",
+  "setting": "New York zoo, Madagascar",
+  "tone": "comic, tropical",
+  "picks": [
+   311,
+   1083,
+   679,
+   1659,
+   871,
+   50,
+   310,
+   1623,
+   1388,
+   1663
+  ],
+  "out": 1725
+ },
+ "Maya the Bee - Sweet Gold": {
+  "genre": "platformer",
+  "setting": "meadow, hive",
+  "tone": "sunny synth pop",
+  "picks": [
+   1699,
+   1094,
+   1293,
+   1505,
+   1310,
+   930,
+   1085,
+   735,
+   648,
+   1352
+  ],
+  "out": 1161
+ },
+ "Maya the Bee - The Great Adventure": {
+  "genre": "platformer",
+  "setting": "meadow, hive, caves",
+  "tone": "sunny synth pop",
+  "picks": [
+   1699,
+   1094,
+   741,
+   1310,
+   1505,
+   930,
+   1577,
+   1388,
+   1846,
+   1037
+  ],
+  "out": 658
+ },
+ "Mighty Beanz - Pocket Puzzles": {
+  "genre": "falling-block puzzle",
+  "setting": "toy beans",
+  "tone": "bouncy",
+  "picks": [
+   1645,
+   184,
+   831,
+   1749,
+   739,
+   1544,
+   1847,
+   1811,
+   1412,
+   735
+  ],
+  "out": 1724
+ },
+ "Mike Tyson Boxing": {
+  "genre": "boxing",
+  "setting": "boxing ring",
+  "tone": "hip hop, tough",
+  "picks": [
+   1542,
+   483,
+   434,
+   1165,
+   161,
+   1606,
+   1017,
+   1152,
+   646,
+   943
+  ],
+  "out": 1725
+ },
+ "Monster House": {
+  "genre": "action adventure",
+  "setting": "a haunted house",
+  "tone": "spooky film orchestra",
+  "picks": [
+   1845,
+   20,
+   21,
+   488,
+   202,
+   1233,
+   19,
+   231,
+   1002,
+   1419
+  ],
+  "out": 578
+ },
+ "Monster Truck Madness": {
+  "genre": "racing",
+  "setting": "dirt tracks",
+  "tone": "hard rock",
+  "picks": [
+   1176,
+   1527,
+   1528,
+   1171,
+   1379,
+   441,
+   104,
+   1101,
+   135,
+   1346
+  ],
+  "out": 1343
+ },
+ "Mortal Kombat Advance": {
+  "genre": "fighting",
+  "setting": "Outworld",
+  "tone": "dark, eastern, electronic",
+  "picks": [
+   924,
+   923,
+   922,
+   757,
+   725,
+   1113,
+   1222,
+   1612,
+   1339,
+   1169
+  ],
+  "out": 326
+ },
+ "My Animal Centre in Africa": {
+  "genre": "vet simulation",
+  "setting": "African savannah",
+  "tone": "calm, African",
+  "picks": [
+   797,
+   1659,
+   679,
+   682,
+   311,
+   1622,
+   539,
+   1294,
+   1235,
+   1083
+  ],
+  "out": 853
+ },
+ "NBA Jam 2002": {
+  "genre": "basketball",
+  "setting": "arenas",
+  "tone": "funk, hip hop",
+  "picks": [
+   942,
+   943,
+   941,
+   940,
+   806,
+   235,
+   646,
+   1152,
+   96,
+   1303
+  ],
+  "out": 1560
+ },
+ "Next Generation Tennis": {
+  "genre": "tennis",
+  "setting": "Roland Garros and others",
+  "tone": "light sporty pop",
+  "picks": [
+   48,
+   1573,
+   278,
+   1441,
+   279,
+   659,
+   621,
+   1448,
+   14,
+   1755
+  ],
+  "out": 859
+ },
+ "Over the Hedge - Hammy Goes Nuts": {
+  "genre": "platformer",
+  "setting": "suburbia and forest",
+  "tone": "cartoon caper",
+  "picks": [
+   1060,
+   1180,
+   930,
+   1655,
+   1845,
+   1179,
+   50,
+   1172,
+   893,
+   28
+  ],
+  "out": 1661
+ },
+ "Over the Hedge": {
+  "genre": "action puzzle",
+  "setting": "suburbia and forest",
+  "tone": "cartoon caper",
+  "picks": [
+   930,
+   1180,
+   1172,
+   370,
+   1667,
+   50,
+   578,
+   244,
+   1839,
+   1129
+  ],
+  "out": 1661
+ },
+ "Pinky and the Brain - The Master Plan": {
+  "genre": "platformer",
+  "setting": "Acme Labs, world domination",
+  "tone": "cartoon, electronic",
+  "picks": [
+   50,
+   366,
+   1157,
+   651,
+   1085,
+   1655,
+   1845,
+   1663,
+   869,
+   1682
+  ],
+  "out": 1174
+ },
+ "Planet of the Apes": {
+  "genre": "action platformer",
+  "setting": "ape cities, ruins",
+  "tone": "tribal, bleak",
+  "picks": [
+   1367,
+   1235,
+   356,
+   17,
+   1083,
+   1027,
+   1113,
+   1797,
+   1639,
+   683
+  ],
+  "out": 287
+ },
+ "Power Rangers - Time Force": {
+  "genre": "action platformer",
+  "setting": "city, future",
+  "tone": "heroic rock and techno",
+  "picks": [
+   905,
+   906,
+   907,
+   1107,
+   1256,
+   1631,
+   1318,
+   1317,
+   1715,
+   261
+  ],
+  "out": 1379
+ },
+ "Rayman Raving Rabbids": {
+  "genre": "platformer",
+  "setting": "fairy glades, sweets, rabbit prison",
+  "tone": "odd, comic, groovy",
+  "picks": [
+   1505,
+   1664,
+   811,
+   1085,
+   1158,
+   1846,
+   228,
+   1682,
+   365,
+   1298
+  ],
+  "out": 1384
+ },
+ "SSX 3": {
+  "genre": "snowboarding",
+  "setting": "a mountain",
+  "tone": "breakbeat, club",
+  "picks": [
+   1724,
+   1771,
+   1669,
+   1152,
+   1161,
+   1379,
+   646,
+   1248,
+   1743,
+   1703
+  ],
+  "out": 1582
+ },
+ "Salt Lake 2002": {
+  "genre": "winter sports",
+  "setting": "Olympic venues",
+  "tone": "sporty",
+  "picks": [
+   1772,
+   1771,
+   1669,
+   1440,
+   1743,
+   1012,
+   629,
+   1391,
+   981,
+   620
+  ],
+  "out": 1500
+ },
+ "Santa Claus Junior": {
+  "genre": "platformer",
+  "setting": "snowy Christmas worlds",
+  "tone": "Christmas, cheerful",
+  "picks": [
+   280,
+   1505,
+   735,
+   579,
+   578,
+   1577,
+   1310,
+   1352,
+   1680,
+   1682
+  ],
+  "out": 1388
+ },
+ "Scooby-Doo! - Mystery Mayhem": {
+  "genre": "mystery adventure",
+  "setting": "haunted places",
+  "tone": "spooky cartoon, 60s pop",
+  "picks": [
+   1233,
+   1845,
+   20,
+   202,
+   488,
+   1667,
+   50,
+   651,
+   430,
+   1179
+  ],
+  "out": 1244
+ },
+ "Scooby-Doo! - Unmasked": {
+  "genre": "platformer",
+  "setting": "Chinatown, animal park, museum",
+  "tone": "spooky cartoon, 60s pop",
+  "picks": [
+   1233,
+   21,
+   1845,
+   19,
+   1036,
+   370,
+   1298,
+   431,
+   202,
+   471
+  ],
+  "out": 784
+ },
+ "Shark Tale": {
+  "genre": "platformer",
+  "setting": "reef city",
+  "tone": "hip hop, soul, underwater",
+  "picks": [
+   126,
+   644,
+   1391,
+   806,
+   1248,
+   942,
+   1234,
+   309,
+   1682,
+   244
+  ],
+  "out": 1725
+ },
+ "Shrek 2 - Beg for Mercy": {
+  "genre": "platformer",
+  "setting": "fairy-tale kingdom",
+  "tone": "comic fairy tale",
+  "picks": [
+   1061,
+   728,
+   811,
+   36,
+   124,
+   1310,
+   598,
+   1503,
+   1352,
+   1814
+  ],
+  "out": 1384
+ },
+ "Shrek 2": {
+  "genre": "platformer",
+  "setting": "fairy-tale kingdom",
+  "tone": "comic fairy tale",
+  "picks": [
+   727,
+   728,
+   811,
+   1061,
+   124,
+   1310,
+   1814,
+   930,
+   1235,
+   1503
+  ],
+  "out": 126
+ },
+ "Shrek the Third": {
+  "genre": "platformer",
+  "setting": "fairy-tale kingdom",
+  "tone": "comic fairy tale",
+  "picks": [
+   727,
+   811,
+   809,
+   1352,
+   1061,
+   1505,
+   786,
+   815,
+   1097,
+   1129
+  ],
+  "out": 1081
+ },
+ "Sigma Star Saga": {
+  "genre": "shoot 'em up and RPG",
+  "setting": "alien planets, starships",
+  "tone": "dark sci-fi orchestra",
+  "picks": [
+   1361,
+   221,
+   72,
+   1139,
+   1509,
+   1360,
+   508,
+   439,
+   1335,
+   440
+  ],
+  "out": 1802
+ },
+ "Spider-Man - Mysterio's Menace": {
+  "genre": "action platformer",
+  "setting": "New York, funfair, docks",
+  "tone": "superhero rock and techno",
+  "picks": [
+   1349,
+   1348,
+   1346,
+   1347,
+   1350,
+   1655,
+   22,
+   862,
+   1798,
+   1215
+  ],
+  "out": 1845
+ },
+ "Spider-Man 3": {
+  "genre": "beat 'em up",
+  "setting": "New York",
+  "tone": "superhero orchestra",
+  "picks": [
+   102,
+   862,
+   1349,
+   1348,
+   685,
+   284,
+   1242,
+   471,
+   1798,
+   1346
+  ],
+  "out": 1509
+ },
+ "SpongeBob SquarePants - Battle for Bikini Bottom": {
+  "genre": "platformer",
+  "setting": "Bikini Bottom, robots",
+  "tone": "nautical, Hawaiian, goofy",
+  "picks": [
+   1505,
+   309,
+   244,
+   1388,
+   871,
+   1717,
+   644,
+   1157,
+   1179,
+   1085
+  ],
+  "out": 1174
+ },
+ "SpongeBob SquarePants - Creature from the Krusty Krab": {
+  "genre": "platformer",
+  "setting": "dreams: race, film noir, giant city",
+  "tone": "nautical, genre parodies",
+  "picks": [
+   367,
+   1298,
+   1158,
+   1413,
+   1391,
+   309,
+   1655,
+   715,
+   1503,
+   1384
+  ],
+  "out": 1176
+ },
+ "SpongeBob SquarePants - Lights, Camera, Pants": {
+  "genre": "mini-games",
+  "setting": "Bikini Bottom film set",
+  "tone": "nautical, Hawaiian, goofy",
+  "picks": [
+   1157,
+   1179,
+   1388,
+   244,
+   1664,
+   1391,
+   1172,
+   367,
+   310,
+   1733
+  ],
+  "out": 1755
+ },
+ "SpongeBob SquarePants - Revenge of The Flying Dutchman": {
+  "genre": "platformer",
+  "setting": "Bikini Bottom, ghost ship",
+  "tone": "nautical, pirate, spooky",
+  "picks": [
+   1388,
+   309,
+   591,
+   257,
+   1081,
+   1505,
+   244,
+   1310,
+   1577,
+   1157
+  ],
+  "out": 1845
+ },
+ "Spyro Orange - The Cortex Conspiracy": {
+  "genre": "platformer",
+  "setting": "dragon worlds",
+  "tone": "light fantasy",
+  "picks": [
+   1388,
+   1503,
+   1083,
+   1236,
+   930,
+   1310,
+   1112,
+   1145,
+   1301,
+   735
+  ],
+  "out": 604
+ },
+ "Tak - The Great Juju Challenge": {
+  "genre": "platformer",
+  "setting": "jungle villages, dream world",
+  "tone": "tribal, magical",
+  "picks": [
+   311,
+   1083,
+   670,
+   1235,
+   871,
+   1388,
+   1112,
+   682,
+   797,
+   1623
+  ],
+  "out": 1641
+ },
+ "Tang Tang": {
+  "genre": "puzzle platformer",
+  "setting": "crystal rooms",
+  "tone": "fast arcade",
+  "picks": [
+   249,
+   1687,
+   787,
+   1412,
+   62,
+   1103,
+   803,
+   163,
+   184,
+   831
+  ],
+  "out": 1161
+ },
+ "Teen Titans 2": {
+  "genre": "fighting",
+  "setting": "Jump City, dimensions",
+  "tone": "superhero techno rock",
+  "picks": [
+   1631,
+   1215,
+   1373,
+   1317,
+   657,
+   907,
+   685,
+   1256,
+   1346,
+   284
+  ],
+  "out": 287
+ },
+ "Teen Titans": {
+  "genre": "action platformer",
+  "setting": "Jump City",
+  "tone": "superhero techno rock",
+  "picks": [
+   1215,
+   1632,
+   1256,
+   1798,
+   22,
+   862,
+   905,
+   1655,
+   1177,
+   725
+  ],
+  "out": 1845
+ },
+ "That's So Raven 2 - Supernatural Style": {
+  "genre": "platformer",
+  "setting": "school, fashion",
+  "tone": "R&B, pop",
+  "picks": [
+   126,
+   94,
+   95,
+   1152,
+   861,
+   1665,
+   853,
+   580,
+   646,
+   1682
+  ],
+  "out": 1845
+ },
+ "That's So Raven": {
+  "genre": "stealth adventure",
+  "setting": "school",
+  "tone": "R&B, funk",
+  "picks": [
+   126,
+   94,
+   95,
+   646,
+   943,
+   365,
+   580,
+   1839,
+   1682,
+   1291
+  ],
+  "out": 1845
+ },
+ "The Adventures of Jimmy Neutron Boy Genius - Attack of the Twonkies": {
+  "genre": "platformer",
+  "setting": "Retroville, a comet",
+  "tone": "cartoon science fiction",
+  "picks": [
+   366,
+   651,
+   1655,
+   1360,
+   869,
+   1845,
+   1129,
+   1179,
+   1338,
+   1298
+  ],
+  "out": 884
+ },
+ "The Ant Bully": {
+  "genre": "platformer",
+  "setting": "an ant hill, a lawn",
+  "tone": "film adventure in miniature",
+  "picks": [
+   1293,
+   1680,
+   1845,
+   1083,
+   311,
+   930,
+   1061,
+   1505,
+   616,
+   1682
+  ],
+  "out": 1235
+ },
+ "The Lion King 1½": {
+  "genre": "platformer",
+  "setting": "African savannah, jungle",
+  "tone": "African, comic",
+  "picks": [
+   797,
+   1659,
+   679,
+   311,
+   1083,
+   682,
+   1622,
+   1623,
+   893,
+   871
+  ],
+  "out": 1384
+ },
+ "The Polar Express": {
+  "genre": "platformer",
+  "setting": "a train to the North Pole",
+  "tone": "Christmas film orchestra",
+  "picks": [
+   280,
+   579,
+   1061,
+   1649,
+   591,
+   578,
+   1682,
+   1680,
+   124,
+   1079
+  ],
+  "out": 616
+ },
+ "The Powerpuff Girls - Him and Seek": {
+  "genre": "adventure",
+  "setting": "Townsville",
+  "tone": "cute techno, drum and bass",
+  "picks": [
+   145,
+   735,
+   1413,
+   1317,
+   365,
+   1655,
+   1846,
+   1663,
+   1094,
+   1161
+  ],
+  "out": 287
+ },
+ "The Powerpuff Girls - Mojo Jojo A-Go-Go": {
+  "genre": "shoot 'em up",
+  "setting": "Townsville",
+  "tone": "cute techno, drum and bass",
+  "picks": [
+   144,
+   735,
+   1318,
+   1215,
+   1846,
+   1655,
+   1179,
+   1085,
+   1338,
+   66
+  ],
+  "out": 1161
+ },
+ "The Sims 2 - Pets": {
+  "genre": "life simulation",
+  "setting": "town, home, pets",
+  "tone": "light bossa, pop",
+  "picks": [
+   1294,
+   1296,
+   365,
+   1648,
+   853,
+   539,
+   1291,
+   1783,
+   1512,
+   1755
+  ],
+  "out": 1724
+ },
+ "The SpongeBob SquarePants Movie": {
+  "genre": "platformer",
+  "setting": "sea floor road trip",
+  "tone": "rock, nautical, goofy",
+  "picks": [
+   309,
+   1388,
+   1157,
+   244,
+   1179,
+   1391,
+   1503,
+   1505,
+   1176,
+   371
+  ],
+  "out": 1384
+ },
+ "The Suite Life of Zack & Cody - Tipton Caper": {
+  "genre": "action platformer",
+  "setting": "a grand hotel",
+  "tone": "sitcom pop rock",
+  "picks": [
+   578,
+   579,
+   580,
+   1755,
+   1839,
+   914,
+   365,
+   1416,
+   1291,
+   126
+  ],
+  "out": 1661
+ },
+ "Tony Hawk's American Sk8land": {
+  "genre": "skateboarding",
+  "setting": "Los Angeles",
+  "tone": "punk, hip hop",
+  "picks": [
+   1152,
+   1724,
+   1176,
+   1376,
+   646,
+   914,
+   125,
+   1755,
+   942,
+   1180
+  ],
+  "out": 1248
+ },
+ "Tony Hawk's Pro Skater 2": {
+  "genre": "skateboarding",
+  "setting": "skate parks, cities",
+  "tone": "breakbeat, punk",
+  "picks": [
+   1724,
+   1152,
+   1376,
+   914,
+   122,
+   1176,
+   646,
+   1180,
+   1755,
+   1248
+  ],
+  "out": 1161
+ },
+ "Tony Hawk's Pro Skater 3": {
+  "genre": "skateboarding",
+  "setting": "skate parks, cities",
+  "tone": "punk, hip hop",
+  "picks": [
+   1176,
+   1346,
+   914,
+   1376,
+   1152,
+   126,
+   1180,
+   941,
+   135,
+   125
+  ],
+  "out": 1724
+ },
+ "Tony Hawk's Pro Skater 4": {
+  "genre": "skateboarding",
+  "setting": "skate parks, cities",
+  "tone": "punk, hip hop",
+  "picks": [
+   1176,
+   122,
+   1346,
+   646,
+   1724,
+   1839,
+   1631,
+   1755,
+   416,
+   1376
+  ],
+  "out": 1152
+ },
+ "Tony Hawk's Underground": {
+  "genre": "skateboarding",
+  "setting": "cities round the world",
+  "tone": "punk, hip hop",
+  "picks": [
+   1152,
+   1176,
+   914,
+   1248,
+   126,
+   1346,
+   943,
+   1180,
+   1724,
+   122
+  ],
+  "out": 135
+ },
+ "Top Gear Rally": {
+  "genre": "rally racing",
+  "setting": "dirt, snow, jungle",
+  "tone": "driving electronic rock",
+  "picks": [
+   1673,
+   1671,
+   1672,
+   972,
+   642,
+   1431,
+   1101,
+   387,
+   1678,
+   1597
+  ],
+  "out": 1176
+ },
+ "Treasure Planet": {
+  "genre": "action, shooter",
+  "setting": "space galleons, planets",
+  "tone": "swashbuckling orchestra",
+  "picks": [
+   591,
+   257,
+   1081,
+   1360,
+   1301,
+   1567,
+   1719,
+   1641,
+   1361,
+   1235
+  ],
+  "out": 604
+ },
+ "Trick Star": {
+  "genre": "futuristic stunt racing",
+  "setting": "one-wheeled bikes",
+  "tone": "breakbeat, rock",
+  "picks": [
+   1724,
+   387,
+   1703,
+   1376,
+   1379,
+   1672,
+   1176,
+   1755,
+   604,
+   1152
+  ],
+  "out": 1582
+ },
+ "Ultimate Spider-Man": {
+  "genre": "action platformer",
+  "setting": "New York",
+  "tone": "comic-book rock, hip hop",
+  "picks": [
+   1346,
+   1347,
+   1348,
+   1350,
+   862,
+   22,
+   1339,
+   416,
+   1655,
+   1798
+  ],
+  "out": 884
+ },
+ "Unfabulous": {
+  "genre": "adventure",
+  "setting": "school",
+  "tone": "teen guitar pop",
+  "picks": [
+   94,
+   95,
+   861,
+   365,
+   1665,
+   580,
+   853,
+   1755,
+   1291,
+   126
+  ],
+  "out": 1724
+ },
+ "X-Men - The Official Game": {
+  "genre": "action",
+  "setting": "Weapon X lab, Alcatraz",
+  "tone": "superhero orchestra, industrial",
+  "picks": [
+   1798,
+   1350,
+   1782,
+   862,
+   685,
+   657,
+   1509,
+   1174,
+   284,
+   101
+  ],
+  "out": 1291
+ },
+ "X-Men 2 - Wolverine's Revenge": {
+  "genre": "action platformer",
+  "setting": "Weapon X lab, snow",
+  "tone": "industrial, savage",
+  "picks": [
+   1782,
+   1798,
+   862,
+   1349,
+   683,
+   41,
+   1174,
+   657,
+   1605,
+   1339
+  ],
+  "out": 616
+ },
+ "everGirl": {
+  "genre": "activity adventure",
+  "setting": "school, sport, fashion",
+  "tone": "girls' pop",
+  "picks": [
+   94,
+   95,
+   861,
+   1758,
+   14,
+   1152,
+   1665,
+   912,
+   853,
+   1755
+  ],
+  "out": 1724
+ }
+}
