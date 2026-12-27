@@ -21,7 +21,7 @@ for f in sorted(glob.glob(OUT+'/log/*.json')):
     g=os.path.basename(f)[:-5]; R=json.load(open(f)); x=G[g.replace(' (Prototype)','')]; d=D+'/'+g; os.makedirs(d+'/SPC'); P={p['si']:p for p in ST.get(g,[])}; ok=[r for r in R if 'peak' in r]; C=collections.Counter(r['home'] for r in ok); used=collections.Counter()
     for r in ok:
         for h,_ in r['pal'].values():
-            for i in map(int,x['picks']+[x['out']]):
+            for i in [int(r['out'])]*bool(r['out'])+[int(k) for k in x['picks']]:
                 if i in S[h]['uses']: used[i]+=1; break
     q=list(P.values()); bpm=[p['bpm'] for p in q if p['sec']>8]; fam=collections.Counter()
     for p in q:
@@ -35,19 +35,19 @@ for f in sorted(glob.glob(OUT+'/log/*.json')):
     for r in ok: sp=d+'/SPC/'+NM[r['i']]+'.spc'; shutil.copy('%s/%s/%s'%(OUT,g,r['file']),sp); J.append((sp,d+'/MP3/'+NM[r['i']]+'.mp3',r['title'],g,r['i']+1,r['sec'],r['once']))
     t=sum(fam.values()) or 1; L=[g+' - arranged for the Super Nintendo','='*(len(g)+36),'','Genre:   '+x['genre'],'Setting: '+x['setting'],'Tone:    '+x['tone']]
     if bpm: L.append('Measured: %d tracks, tempo %d-%d BPM (middle %d), %d%% major keys, mostly %s'%(len(ok),min(bpm),max(bpm),np.median(bpm),100*np.mean([p['mode']=='maj' for p in q if p['sec']>8]),', '.join(k for k,v in fam.most_common(4) if v/t>.05)))
-    L+=['','The ten SNES sets it draws on (samples, echo, panning, doubling, balance):']+['  %2d. %s'%(k+1,nice(i)) for k,i in enumerate(x['picks'])]+['   +  %s  <- for the outlier tracks, marked * below'%nice(x['out']),'','Tracks ("model" = the SNES set whose sound the track takes first):','']
+    L+=['','The ten SNES sets it draws on (samples, echo, panning, doubling, balance):']+['  %2d. %s'%(k+1,nice(i)) for k,i in enumerate(x['picks'])]+['']+(['Tracks unlike the rest of the game, each with an SNES game of its own (* below):']+['   +  %s  <-  %s'%(nice(r['out']),NM[r['i']]) for r in R if r['out'] and 'peak' in r] if any(r['out'] for r in R) else ['No track stands far enough apart from the others to need an SNES game of its own.'])+['','Tracks ("model" = the SNES set whose sound the track takes first):','']
     w=max(map(len,NM.values()))
     for r in R:
         if 'peak' not in r: L.append('  %s   (empty in the original game too)'%NM[r['i']]); continue
         p=P.get(r['i'],{}); L.append(' %s%-*s  %5s  %s'%('*' if r['out'] else ' ',w,NM[r['i']],mmss(r['sec']),nice(r['home'])))
-    open(d+'/About this set.txt','w').write('\r\n'.join(L)+'\r\n'); ov.append((g,len(ok),x,C)); tot+=len(ok)
+    open(d+'/About this set.txt','w').write('\r\n'.join(L)+'\r\n'); ov.append((g,len(ok),x,C,[(r['title'],r['out']) for r in ok if r['out']])); tot+=len(ok)
 O=['# GAX games arranged for the Super Nintendo','','%d tracks in %d sets, one folder per game. Every file is a real SPC: 8 voices, 64 KB of sound memory, played by its own sound program.'%(tot,len(ov)),'']
-for g,n,x,C in ov: O+=['## %s (%d)'%(g,n),'%s; %s; %s'%(x['genre'],x['setting'],x['tone']),'SNES sets: '+', '.join(nice(i) for i in x['picks']),'Outlier tracks: '+nice(x['out']),'']
+for g,n,x,C,X in ov: O+=['## %s (%d)'%(g,n),'%s; %s; %s'%(x['genre'],x['setting'],x['tone']),'SNES sets: '+', '.join(nice(i) for i in x['picks']),('Outlier tracks: '+'; '.join('%s <- %s'%(t,nice(o)) for t,o in X)) if X else 'Outlier tracks: none','']
 open(D+'/Overview.md','w').write('\n'.join(O)); Z='deliver/zips'
 if os.path.isdir(Z): shutil.rmtree(Z)
 os.makedirs(Z); big=0; hrs=0; by=collections.defaultdict(list); [by[j[3]].append(j) for j in J]
 with Pool(4) as p:
-    for g,_,_,_ in ov:
+    for g,*_ in ov:
         if 'nomp3' not in sys.argv: os.makedirs(D+'/'+g+'/MP3'); hrs+=sum(p.map(mp3,by[g],chunksize=2))/3600
         F=sorted(os.path.join(r,f) for r,_,fs in os.walk(D+'/'+g) for f in fs); F.sort(key=lambda q:('/MP3/' in q,q)); parts=[[]]; n=0
         for q in F:

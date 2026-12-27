@@ -13,6 +13,7 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | file | what it does |
 |---|---|
 | `src.py`, `phr.py`, `style.py` | GAX songs as notes with their GM class, true key, volume and bend curves; recorded riffs and drum loops written out as notes; tempo, key, instruments and the outlier tracks per game |
+| `outl.py`, `own.json` | every track unlike the rest of its game gets an SNES game of its own: all sets ranked by how well their sounds and songs match it, then one picked by hand from the best |
 | `idx.py`, `idxjson.py`, `fetch.py` | list of the SNES sets; polite download of the chosen ones |
 | `emu/spc.c` | SPC700 and S-DSP emulator: renders a file or logs every key-on with its registers |
 | `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
