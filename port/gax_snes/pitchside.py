@@ -10,5 +10,5 @@ def f(r):
     c=[(chk.corr(chk.nc(A),chk.nc(np.roll(W,z,1))),z) for z in range(12)]; e=[(chk.corr(chk.nc(B),chk.nc(np.roll(W,z,1))),z) for z in range(12)]
     return '%-20s %2d harm %.2f(+%d %.2f) | GBA vs notes %.2f best %+d %.2f | SNES vs notes %.2f best %+d %.2f'%(r['g'][:20],r['i'],r['harm'],r['tr'],r['trc'],c[0][0],max(c)[1],max(c)[0],e[0][0],max(e)[1],max(e)[0])
 if __name__=='__main__':
-    R=[r for r in json.load(open(sys.argv[2])) if r['harm']<.36 or r['tr']]
+    R=[r for r in json.load(open(sys.argv[2])) if len(sys.argv)>3 or r["harm"]<.36 or r["tr"]]
     with Pool(4) as p: print('\n'.join(p.map(f,sorted(R,key=lambda r:r['harm']-r['trc']))))

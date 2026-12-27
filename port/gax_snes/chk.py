@@ -24,7 +24,7 @@ def one(j):
     except Exception as e: return dict(g=g,i=i,err=repr(e)[:90])
     r=subprocess.run([HH+'emu/spc','render',spc,'-',str(s)],capture_output=True); y=np.frombuffer(r.stdout,'<i2').reshape(-1,2).astype(float)/32768; B,ob,Bb=feat(y,32000)
     # time offset from onsets, then harmony
-    n=min(len(oa),len(ob)); lag=max((corr(oa[max(0,l):n]-oa.mean(),ob[max(0,-l):n]-ob.mean()),l) for l in range(-60,61)); l=int(round(lag[1]/10)); a=nc(A)[max(0,l):]; b=nc(B)[max(0,-l):]
+    n=min(len(oa),len(ob)); lag=max((corr(oa[max(0,l):n]-oa.mean(),ob[max(0,-l):n]-ob.mean()),l) for l in range(-2,16)); l=int(round(lag[1]/10)); a=nc(A)[max(0,l):]; b=nc(B)[max(0,-l):]
     c=corr(a,b); st=max((corr(a,b[np.minimum(len(b)-1,(np.arange(int(len(b)/z))*z).astype(int))]),z) for z in (.96,.98,.99,1,1.01,1.02,1.04)); tr=[corr(a,np.roll(b,z,1)) for z in range(12)]
     return dict(g=g,i=i,harm=round(c,3),on=round(lag[0],3),lag=lag[1],st=st[1] if st[0]>c+.01 else 1,tr=int(np.argmax(tr)),trc=round(max(tr),3),band=[round(x,1) for x in Bb-Ba],rms=round(float(np.sqrt((y**2).mean())),4))
 if __name__=='__main__':

@@ -32,22 +32,39 @@ def pure(h):
     if len(y)<2400 or np.abs(y).max()<1: return None
     F=np.abs(np.fft.rfft(y*np.hanning(len(y)),1<<17))**2; i=int(F[80:].argmax())+80; a=int(i*.06)+40; e=F[max(0,i-a):i+a].sum()/F.sum(); return 69+12*np.log2(i*32000/(1<<17)/440) if e>.9 else None
 wrap=lambda x:(x+6)%12-6
+def resid(v,m):
+    """where the played notes fall between the keys for a root, and how sure"""
+    z=np.exp(2j*np.pi*((12*np.log2(np.array(v['pit'],float)/4096)+m)%1)).mean(); return float(np.angle(z)/2/np.pi),float(abs(z))
+def offsets():
+    """tuning of each SNES game against concert pitch, from its looped samples, whose pitch is exact"""
+    X=collections.defaultdict(list); G={}
+    for h,v in S.items():
+        if v['pitched'] and v['how'].startswith('loop') and 'body' not in v['how'] and v['hz'] and len(v['pit'])>8:
+            c,a=resid(v,69+12*np.log2(v['hz']/440))
+            if a>.8:
+                for i in v['uses']: X[i].append((c,min(len(v['pit']),200)**.5))
+    for i,L in X.items():
+        z=sum(w*np.exp(2j*np.pi*c) for c,w in L)/sum(w for _,w in L)
+        if len(L)>=3 and abs(z)>.75: G[i]=float(np.angle(z)/2/np.pi)
+    return G
 def f(h):
     """-> stored root, better root, why"""
-    v=S[h]; m=v['m0']; q=comb(h,m)
-    u=pure(h)
-    if u is not None and .06<abs(wrap(u-m))<1.6 and not v['how'].startswith('loop'): return h,m,m+wrap(u-m),'pure',*(q[2:] if q else (0,0,0,0,0))
-    lp=v['how'].startswith('loop') and 'body' not in v['how'] and v['hz']
-    if lp:
+    v=S[h]; m=v['m0']; q=comb(h,m); tail=tuple(q[2:]) if q else (0,0,0,0,0)
+    if v['how'].startswith('loop') and 'body' not in v['how'] and v['hz']:                           # looped: the loop length is the pitch
         d=wrap(69+12*np.log2(v['hz']/440)-m); b=m+d if abs(d)<.75 else m
-        if q:
-            z=q[1]+m-b                                                     # second method against the loop pitch
-            if abs(z)>.12 and q[2]>1.0:
-                q2=comb(h,b)
-                if q2 and q2[2]>q2[3]+.35 and abs(q2[1])<1.4: return h,m,b+q2[1],'second',q2[2],q2[3],q[4],q[5],q[6]
-        return h,m,b,'loop',q[2] if q else 0,q[3] if q else 0,q[4] if q else 0,q[5] if q else 0,q[6] if q else 0
-    if q and q[2]>q[3]+.12 and q[6]<.45 and abs(q[1])<1.4: return h,m,m+q[1],'second',*q[2:]
-    return h,m,m,'as before',*(q[2:] if q else (0,0,0,0,0))
+        if q and abs(q[1]+m-b)>.12 and q[2]>1.0:
+            q2=comb(h,b)
+            if q2 and q2[2]>q2[3]+.35 and abs(q2[1])<.6: return (h,m,b+q2[1],'loop+partials',*tail)
+        return (h,m,b,'loop',*tail)
+    c,a=resid(v,m) if len(v['pit'])>3 else (0,0); g=[G[i] for i in v['uses'] if i in G]; g=float(np.mean(g)) if g else 0.; u=pure(h)      # not looped: the game's own tuning
+    if a>.6 and abs(wrap2(g-c))<.45: 
+        b=m+wrap2(g-c); n=round(wrap(u-b)) if u is not None else 0
+        return (h,m,b+n if abs(n)==1 and abs(wrap(u-b)-n)<.35 else b,'pure tone' if n else 'game',*tail)
+    if u is not None and abs(wrap(u-m))<1.6: return (h,m,m+wrap(u-m),'pure tone',*tail)
+    if q and q[2]>q[3]+.12 and q[6]<.45 and abs(q[1])<.6: return (h,m,m+q[1],'partials',*tail)
+    return (h,m,m,'as before',*tail)
+wrap2=lambda x:(x+.5)%1-.5
+G=offsets()
 if __name__=='__main__':
     with Pool(4) as p: R=[r for r in p.imap_unordered(f,list(U),chunksize=8) if r]
     json.dump({r[0]:round(r[2],3) for r in R},open('tune.json','w')); json.dump(R,open('tune_all.json','w'))
