@@ -82,10 +82,10 @@ def drums(D,G,H,B,home,info,ens={}):
         e=tot/sum(cnt.values())+.22*abs(math.log(g['dur']/G.dur))-.9*ens.get(g['song'],0)
         if best is None or e<best[0]: best=(e,g,pick)
     if best is None: return None,None
-    e,g,pick=best; ag=collections.defaultdict(list); [ag[grp(k)].append(a) for t,k,a in D]; ag={k:float(np.median(v)) for k,v in ag.items()}; base=ag.get('K') or ag.get('S') or float(np.median([a for *_,a in D])); en=lambda h,p:B.energy(h,12*math.log2(max(1,p)/4096)); hl={}
+    e,g,pick=best; ag=collections.defaultdict(list); [ag[grp(k)].append(a) for t,k,a in D]; ag={k:float(np.median(v)) for k,v in ag.items()}; base=ag.get('K') or ag.get('S') or float(np.median([a for *_,a in D])); tp=lambda h,p:p if p>B.S[h]['med']/8 else B.S[h]['med']; en=lambda h,p:B.energy(h,12*math.log2(tp(h,p)/4096)); hl={}      # some games set the pitch just after the key-on: then the sound's usual one
     for n,p,ev in g['db']:
         for s,k,h,p2,l in ev: hl.setdefault(grp(k),[]).append(l*en(h,p2))
-    hl={k:float(np.median(v)) for k,v in hl.items()}; hk=hl.get('K') or hl.get('S') or max(hl.values()); new=0; keep=0
+    hl={k:float(np.median(v)) for k,v in hl.items()}; hk=hl.get('K') or hl.get('S') or max(hl.values()) or 1e-9; new=0; keep=0
     lay={k:(ag[k] if k in ag else base)*float(np.clip((hl[k]/hk)/(ag.get(k,base)/base),.6,1.5)) if k in ag else base*float(np.clip(hl[k]/hk,.2,.8)) for k in hl}
     used=set()
     for b,L in bars.items():
@@ -100,7 +100,7 @@ def drums(D,G,H,B,home,info,ens={}):
         for s,k,h,p,l in ev:
             x=grp(k)
             if x=='C' or x not in m or not lo<=s<hi or (hyb and x not in MET): continue
-            out.append((G.tick(b,s),k,lay[x]*float(np.clip(l*en(h,p)/hl[x],.35,1.5)),h,round(12*math.log2(max(1,p)/B.S[h]['med']),1))); new+=1
+            out.append((G.tick(b,s),k,lay[x]*float(np.clip(l*en(h,p)/max(hl[x],1e-9),.35,1.5)),h,round(12*math.log2(tp(h,p)/B.S[h]['med']),1))); new+=1
     info.update(groove=g['song'],gfit=round(e+.9*ens.get(g['song'],0),2),gnew=round(new/max(1,new+keep),2)); q={}
     for d in out:
         if d[0]>=0: z=(d[0],d[1]); q[z]=max(q.get(z,d),d,key=lambda x:x[2])
