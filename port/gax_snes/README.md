@@ -19,15 +19,15 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
 | `emu/brr.c`, `read.py`, `snd.py` | SPC sets as notes; all unique samples with true pitch, level curve and use |
 | `clss.py`, `click.py`, `ssheet.py`, `usheet.py` | what each sample is (networks and nearest labelled sounds of `gax/gm`), defective recordings, review sheets |
-| `tune.py`, `part.py` | the pitch of every sample: loop length for short loops, its own strong partials otherwise, then the tuning of its game |
+| `tune.py`, `part.py`, `settle.py` | the pitch of every sample: loop length for short loops, its own strong partials otherwise, then the tuning of its game; a partial that stands alone (timpani) is the pitch one hears |
 | `habit.py` | how each SNES song uses the chip |
 | `aff.py`, `parts.py`, `arr.py` | how well one instrument stands in for another; parts, delayed copies and chords of a song; the arranger |
 | `asm.py`, `drv.asm`, `spcfile.py` | assembler, sound program, SPC writer (repeated stretches become calls) |
 | `run.py`, `used.py`, `pack.py` | all games; what was used for what; one zip per game with SPC, MP3 and a sheet about the set |
 | `chk.py`, `nchk.py`, `gme.py` | audio against the GBA original; notes the chip plays against the notes written; the same file in a second emulator |
-| `pitchside.py`, `drift.py` | which side is off when harmony differs, the notes or the sample; does the tempo drift |
+| `pitchside.py`, `drift.py`, `hollow.py` | which side is off when harmony differs, the notes or the sample; does the tempo drift; samples whose own key hardly shows |
 
-Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, `tune`, `run` again, the checks, `pack`.
+Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, `tune`, `settle`, `outl`, `run` again, the checks, `pack`.
 
 ## SNSF to SPC
 

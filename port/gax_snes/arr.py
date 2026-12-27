@@ -45,7 +45,7 @@ def attack(x,p):
 NOISY=(119,120,121,122,125,126,127)
 class Bank:
     def __init__(s):
-        s.S=pickle.load(open(HH+'/snd.pkl','rb')); s.P=np.load(HH+'/cls_snes.npz')['both']; f=HH+'/mylab.json'; s.my=json.load(open(f)) if os.path.exists(f) else {}; bad=set(); f=HH+'/tune.json'; s.tune=json.load(open(f)) if os.path.exists(f) else {}
+        s.S=pickle.load(open(HH+'/snd.pkl','rb')); s.P=np.load(HH+'/cls_snes.npz')['both']; f=HH+'/mylab.json'; s.my=json.load(open(f)) if os.path.exists(f) else {}; bad=set(); f=HH+'/tune.json'; s.tune=json.load(open(f)) if os.path.exists(f) else {}; f=HH+'/own_key.json'; s.own=json.load(open(f)) if os.path.exists(f) else {}
         for h,v in s.S.items():
             p=np.zeros(256); p[:128]=s.P[v['x'],:128]; q=s.P[v['x'],128:]; p[128:128+len(q)]=q; m=s.my.get(h)
             if m:
@@ -55,7 +55,7 @@ class Bank:
                 if 'rot' in m: v['m0']+=m['rot']
                 if 'pitched' in m: v['pitched']=m['pitched']
             v['m0']=s.tune.get(h,v['m0']) if not (m and 'rot' in m) else v['m0']
-            boost(v); v['aff']=p@A; u=v['uses']; v['nn']=sum(x['n'] for x in u.values()); c=collections.Counter()
+            v['key']=s.own.get(h,(1.,0.)); boost(v); v['aff']=p@A; u=v['uses']; v['nn']=sum(x['n'] for x in u.values()); c=collections.Counter()
             for x in u.values():
                 for a,k in x['adsr']: c[a]+=k
             (a1,a2,g),_=c.most_common(1)[0]; e=v['cur'][3][:max(1,min(int(v['cur'][4]),250))].astype(float); soft=len(e)>20 and e.min()<.55*e.max()
@@ -82,6 +82,7 @@ class Bank:
             if p['c'] in SUST: a-=.4*min(1,max(0,-lv-9)/25)
             elif L>.45 and v['lv'][4]>-3: a-=.12
         else: a-=.05*(v['pitched'] and v['clear']>.97 and p['c'] in(35,36,38,40,42,44,46,49,57))
+        if not p['drum'] and v['pitched'] and p['c'] not in NOISY and p['c']!=47: a-=(0 if p['c'] in(6,7,16,17,18,19,20,29,30) else .35)*max(0,.8-v['key'][0])+.25*(v['key'][1]>.5)      # its own key must be heard
         a-=.06*(v['nn']<8); return float(a)
 BK=None
 def bank():
