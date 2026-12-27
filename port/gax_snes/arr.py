@@ -45,7 +45,7 @@ def attack(x,p):
 NOISY=(119,120,121,122,125,126,127)
 class Bank:
     def __init__(s):
-        s.S=pickle.load(open(HH+'/snd.pkl','rb')); s.P=np.load(HH+'/cls_snes.npz')['both']; f=HH+'/mylab.json'; s.my=json.load(open(f)) if os.path.exists(f) else {}; bad=set()
+        s.S=pickle.load(open(HH+'/snd.pkl','rb')); s.P=np.load(HH+'/cls_snes.npz')['both']; f=HH+'/mylab.json'; s.my=json.load(open(f)) if os.path.exists(f) else {}; bad=set(); f=HH+'/tune.json'; s.tune=json.load(open(f)) if os.path.exists(f) else {}
         for h,v in s.S.items():
             p=np.zeros(256); p[:128]=s.P[v['x'],:128]; q=s.P[v['x'],128:]; p[128:128+len(q)]=q; m=s.my.get(h)
             if m:
@@ -54,6 +54,7 @@ class Bank:
                 if m.get('bad'): bad.add(h)
                 if 'rot' in m: v['m0']+=m['rot']
                 if 'pitched' in m: v['pitched']=m['pitched']
+            v['m0']=s.tune.get(h,v['m0']) if not (m and 'rot' in m) else v['m0']
             boost(v); v['aff']=p@A; u=v['uses']; v['nn']=sum(x['n'] for x in u.values()); c=collections.Counter()
             for x in u.values():
                 for a,k in x['adsr']: c[a]+=k
@@ -138,11 +139,33 @@ def model(N,D,E,sets,used,P):
         o.append((f-.07*d-.05*used[i],i,m))
     if not o: return None
     o.sort(key=lambda x:-x[0]); return o[0]
+def unison(N):
+    """one instrument striking one key twice at once is one louder note"""
+    at={}; o=[]
+    for n in sorted(N,key=lambda n:(n['t'],-n['a'])):
+        q=(n['c'],n['e'],round(n['k'])); m=at.get(q)
+        if m and n['t']-m['t']<=2 and abs(n['z']-m['z'])<=max(6,.3*(m['z']-m['t'])): m['a']=float(min(1.41*max(m['a'],n['a']),math.hypot(m['a'],n['a']))); continue
+        n=dict(n); at[q]=n; o.append(n)
+    return o
+def doubled(N,prio,own):
+    """notes at a pitch that a more important part strikes at the same moment"""
+    at=collections.defaultdict(list); [at[round(n['k'])].append(n) for n in N]; D=set()
+    for L in at.values():
+        L.sort(key=lambda n:n['t'])
+        for i,n in enumerate(L):
+            for d in (-1,1):
+                j=i+d
+                while 0<=j<len(L) and abs(L[j]['t']-n['t'])<=2:
+                    m=L[j]
+                    if (prio[own(m)],m['a'],-id(m))>(prio[own(n)],n['a'],-id(n)): D.add(id(n))
+                    j+=d
+    return D
 def arrange(s,sets,used,kref,opt={}):
     """-> dict(voices events, instruments, samples, echo ...)"""
     B=bank(); N,D=PT.load(s,kref); E=s['end']; L=s['loop'] or 0; sec=E/PT.FR; info={}
     if not N and not D: return None
-    N,ech,dl=PT.copies(N); P=describe(N,D); md=model(N,D,E,sets,used,P)
+    N=[dict(n,a=n['a']*m,vol=[(t,x/m) for t,x in n['vol']]) if m>1.02 else n for n in N for m in [max(x for _,x in n['vol'])]]      # a swell counts by its loudest point
+    N,ech,dl=PT.copies(N); N=unison(N); P=describe(N,D); md=model(N,D,E,sets,used,P)
     f,home,H=md; info.update(home=home,fit=round(f,3)); once=sec<12.5
     beat=s['tempi'][0][1]/1e6*PT.FR if s['tempi'] else 30.
     while beat<22: beat*=2
@@ -243,14 +266,15 @@ def arrange(s,sets,used,kref,opt={}):
     if edl and not any(eo.values()): eo['m']=True
     # notes onto voices
     V=[dict(u=-1,k=None,pr=0,ev=[],n=None,t=-9) for _ in range(8)]; J=[]
-    for n in N: J.append((n['t'],-prio[own(n)],n['k'],own(n),n))
+    dd=doubled(N,prio,own); dlost=0
+    for n in N: J.append((n['t'],-prio[own(n)]+(1.6 if id(n) in dd else 0),n['k'],own(n),n))
     for n in extra: J.append((n['t'],0 if n['ch']=='dbl' else -.5,n['k'],own(n),n))
     ring={49:200,57:200,55:90,52:200,51:60,59:60,53:60,46:30}
     for t,k,a in D: J.append((t,-prio[(k,0,1)],60,(k,0,1),dict(t=t,z=min(E,t+ring.get(k,24)),k=60,a=a,bend=[(t,0.)],vol=[(t,1.)],drum=1)))
     J.sort(key=lambda x:(x[0],x[1],x[2])); lost=0; tot=0; cut=0
     for t,pr,_,k,n in J:
         if t>=E: continue
-        dr=n.get('drum'); ad=pr>-1; z=min(n['z'],E); tag=(k,n.get('ch') if not dr else 'd')
+        dr=n.get('drum'); ad=not dr and n.get("ch") in("dbl","pad"); z=min(n['z'],E); tag=(k,n.get('ch') if not dr else 'd')
         if z<=t: continue
         c=[v for v in V if v['u']<=t]; ch=None
         if dr:
@@ -266,11 +290,11 @@ def arrange(s,sets,used,kref,opt={}):
             if ad: continue
             fade=lambda v:v['pr']-min(2.6,(t-v['t'])/(200. if v['k'][0][0] in SUST and not v['k'][0][2] else 22.))          # nothing free: the least important or most faded note gives way
             w=[v for v in V if v['t']<t and fade(v)<=-pr-.15]
-            if not w: lost+=1; continue
+            if not w: lost+=id(n) not in dd; dlost+=id(n) in dd; continue
             ch=min(w,key=fade); cut+=1
         if ch['n'] is not None and ch['u']>t: ch['ev'][-1][1]=t
         ch['ev'].append([t,z,k,n]); ch.update(u=z,k=tag,pr=-pr,n=n,t=t)
-    info.update(notes=tot,lost=lost,cut=cut,parts=len(P)); 
+    info.update(notes=tot,lost=lost,dlost=dlost,cut=cut,parts=len(P)); 
     return dict(V=V,I=I,SM=SM,IN=IN,gain=gain,pan=pan,off=off,role=role,eo=eo,H=H,edl=edl,E=E,L=L,once=once,info=info,pal=pal,P=P2,r0=r0,r1=r1,lead=lead,bass=bass,sec=sec)
 def write(a,scale,tag,mv=112):
     """events -> SPC bytes"""
@@ -286,7 +310,7 @@ def write(a,scale,tag,mv=112):
             if n.get('ch')=='dbl': p=.75 if a['info']['double']!='octave' else .3
             det=n.get('det',0); 
             if a['info']['double']=='wide' and k==a['lead'] and n.get('ch')!='dbl': p=-.45
-            I=a['IN'][k]; g=min(127,g); lr=(q(g*(1-max(0,p))),q(g*(1+min(0,p)))); b=bytearray(); eo=int(bool(a['eo'][r] or (n.get('ch')=='pad')) and a['edl']>0)
+            I=a['IN'][k]; g=min(127,g); full=(q(g*(1-max(0,p))),q(g*(1+min(0,p)))); f0=n['vol'][0][1] if n['vol'][0][0]<=t+1 else 1.; lr=full if f0>.97 else tuple(q(x*f0) for x in full); b=bytearray(); eo=int(bool(a['eo'][r] or (n.get('ch')=='pad')) and a['edl']>0)
             if cur.get('i')!=I: b+=bytes([0x60,I]); cur['i']=I
             if cur.get('v')!=lr: b+=bytes([0x61,*lr]); cur['v']=lr
             if a['edl'] and cur.get('e')!=eo: b+=bytes([0x6c,eo]); cur['e']=eo
@@ -306,7 +330,7 @@ def write(a,scale,tag,mv=112):
             for (t0,b0),(t1,b1) in zip(W,W[1:]):
                 if t1>=z or t0<t: break
                 if abs(b1-b0)<.03: continue
-                l1=[max(0,min(127,int(round(x*b1)))) for x in lr]; d=min(255,t1-t0); st=[int(round((y-x)*256/d))&0xffff for x,y in zip(c,l1)]; o.append((t0,bytes([0x63,d,st[0]&255,st[0]>>8,st[1]&255,st[1]>>8]))); c=l1; cur['v']=None
+                l1=[max(0,min(127,int(round(x*b1)))) for x in full]; d=min(255,t1-t0); st=[int(round((y-x)*256/d))&0xffff for x,y in zip(c,l1)]; o.append((t0,bytes([0x63,d,st[0]&255,st[0]>>8,st[1]&255,st[1]>>8]))); c=l1; cur['v']=None
             nx=v['ev'][i+1][0] if i+1<len(v['ev']) else (E if not one else 1<<30)
             if z<nx: o.append((z,b'\x62'))
         o.sort(key=lambda x:x[0]); o=[x for x in o if x[0]<E]; 

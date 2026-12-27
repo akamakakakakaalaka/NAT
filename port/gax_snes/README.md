@@ -18,13 +18,15 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
 | `emu/brr.c`, `read.py`, `snd.py` | SPC sets as notes; all unique samples with true pitch, level curve and use |
 | `clss.py`, `click.py`, `ssheet.py`, `usheet.py` | what each sample is (networks and nearest labelled sounds of `gax/gm`), defective recordings, review sheets |
+| `tune.py` | the pitch of every sample by two methods (loop length; partials of the played sound) |
 | `habit.py` | how each SNES song uses the chip |
 | `aff.py`, `parts.py`, `arr.py` | how well one instrument stands in for another; parts, delayed copies and chords of a song; the arranger |
 | `asm.py`, `drv.asm`, `spcfile.py` | assembler, sound program, SPC writer (repeated stretches become calls) |
 | `run.py`, `used.py`, `pack.py` | all games; what was used for what; one zip per game with SPC, MP3 and a sheet about the set |
 | `chk.py`, `nchk.py`, `gme.py` | audio against the GBA original; notes the chip plays against the notes written; the same file in a second emulator |
+| `pitchside.py`, `drift.py` | which side is off when harmony differs, the notes or the sample; does the tempo drift |
 
-Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, the checks, `pack`.
+Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, `tune`, `run` again, the checks, `pack`.
 
 ## SNSF to SPC
 
@@ -40,4 +42,6 @@ All 40 songs loop; the spectrum over 30 s correlates 0.89 to 0.97 with the conso
 - A part gets the sample that is the same or the nearest instrument, was used by the SNES game in that range, and holds or decays as the part needs.
 - Delayed and detuned copies that the GBA songs make with extra channels are taken out. The echo of the chip does that job, as in the model song.
 - Eight voices: drums keep one or two, then lead, bass, the rest by importance. If all are busy, the most faded or least important note gives way.
+- One instrument that strikes a key twice at once becomes one louder note. Other doublings are the first to give way.
+- Struck and plucked parts start at once, also when the SNES game used the sample with a slow swell.
 - Quiet recordings are raised by whole doublings through the BRR scale, which leaves the waveform as it is.

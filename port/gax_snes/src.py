@@ -46,11 +46,14 @@ def boot():
     new=ents(MK); f=HERE+'/pg/labels.txt'
     if os.path.exists(f): MK.LB.put(MK.E,MK.L,open(f).read())
     return MK,new
+# songs that hold several versions of each part of which the game plays one: channels that sound
+LAYERS={('Iridion II','024 Title'):{0,4,5,12,16}}
 def dump(MK,g,pg=False):
     import build as BD, kits as K, midi as MI
     if pg: MK.S=HERE+'/pg'
     out=[]
     def song(F,H,EV,si,s,q,path,title):
+        keep=LAYERS.get((g,(title or '')[:9])); q=dict(q,chans=[L if keep is None or i in keep else [] for i,L in enumerate(q['chans'])])
         clock=MI.Clock(q['rows']); N=[]; D=[]; U=MK_U[0]; W=MK.W[g]
         def route(k): return F.route.get(k+(1,)) if (si,k) in F.tuned else F.route.get(k)
         rows={tuple(x['slot']):x for x in F.rows}; lo={}
@@ -66,7 +69,9 @@ def dump(MK,g,pg=False):
                 x=rows.get(tuple(r['slot'][:2])); pt=x['patch'] if x else None
                 for a,z,key,vc,bc in MI.notes_of(v,r,r['hold']):
                     N.append(dict(ch=ci,t=a,z=z,key=int(round(key+r['sh'])),cls=pt.cls if pt else r['slot'][1],kind=pt.kind if pt else None,word=str(pt.word) if pt else '',slot=tuple(r['slot'][:2]),ins=v['ins'],ent=W[k][0],macro=W[k][1],vol=vc,bend=bc,loud=lo[k],off=v['off'] is not None,end=v['end']))
+        heard={(v['t0'],v['ins']) for L in q['chans'] for v in L} if keep else None
         for t,hk,vol,k in EV.get(si,[]):
+            if heard is not None and (t,k[1]) not in heard: continue
             h=H[hk]
             try: l=float(K.loud_of(h['u'],h['note']))
             except Exception: l=.1
