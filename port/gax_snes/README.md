@@ -7,6 +7,10 @@ file: 8 voices, 64 KB of memory, BRR samples, hardware echo, played by the sound
 set for the tracks that sound unlike the rest of their game. The arranger takes samples *and* habits from those sets: echo settings, which voices
 go through the echo, panning, level of drums / bass / melody, doubling of the lead (delayed voice, detuned voice, octave), number of voices.
 
+Each track is meant to sound as if it came out of *one* SNES game, its home. It uses only the samples of that game, plays the game's own drum
+grooves, bass lines and backing figures, and takes the whole set-up of one real song of it: which sounds carry tune and bass, their register, level,
+place, echo, envelope, vibrato and how long the notes are held. The GBA song keeps its tune, chords, key, tempo and form.
+
 No game data is in this directory. You need the GSF sets of the GAX games, the SPC sets and the classifier of `gax/gm`. The scripts expect their
 data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 
@@ -23,11 +27,15 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | `habit.py` | how each SNES song uses the chip |
 | `aff.py`, `parts.py`, `arr.py` | how well one instrument stands in for another; parts, delayed copies and chords of a song; the arranger |
 | `asm.py`, `drv.asm`, `spcfile.py` | assembler, sound program, SPC writer (repeated stretches become calls) |
+| `pat.py`, `restyle.py` | every bar of drums, bass and backing the SNES games play, on a step grid; each bar of a GAX song played with the nearest bar of its home game, on the song's own chords |
+| `use.py`, `mixq.py` | the set-up of every real song, sound by sound: level, place, echo, envelope, note length, vibrato |
+| `like.py`, `ceil.py`, `gap.py`, `setup.py`, `rlook.py` | does a track sound like its own SNES game? Rank of that game among 431 by whitened audio features; the same for the real songs, and for real songs played through `drv.asm`; which features and which settings still differ; share of own samples and grooves |
+| `mel.py` | is every note of the tune and the bass still there at its moment |
 | `run.py`, `used.py`, `pack.py` | all games; what was used for what; one zip per game with SPC, MP3 and a sheet about the set |
 | `chk.py`, `nchk.py`, `gme.py` | audio against the GBA original; notes the chip plays against the notes written; the same file in a second emulator |
 | `pitchside.py`, `drift.py`, `hollow.py` | which side is off when harmony differs, the notes or the sample; does the tempo drift; samples whose own key hardly shows |
 
-Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, `tune`, `settle`, `outl`, `run` again, the checks, `pack`.
+Order: `src`, `phr`, `style`, `idx`, `idxjson`, `fetch`, `read all 4`, `refresh.sh`, `click`, `run`, `tune`, `settle`, `outl`, `pat`, `use`, `mixq`, `like ref`, `run` again, the checks, `pack`.
 
 ## SNSF to SPC
 
@@ -39,7 +47,10 @@ All 40 songs loop; the spectrum over 30 s correlates 0.89 to 0.97 with the conso
 
 ## Rules of the arranger
 
-- The home set of a track is the chosen set whose samples and note density fit it best; sets already used by the game's other tracks count a little less.
+- The home set of a track is the chosen set whose samples, note density and best real song fit it best; sets already used by the game's other tracks count a little less.
+- Audition: up to eight versions are made, after different real songs of the likely home games, and played on the emulated chip. The one that sounds
+  most like its game's real songs wins, unless its sounds fit the parts clearly worse. The gain holds on songs that the audition did not know (every
+  second song left out of its memory): the home game ranks 11th of 424 at the median, 50th without the audition, 8th for the game's real songs.
 - A part gets the sample that is the same or the nearest instrument, was used by the SNES game in that range, and holds or decays as the part needs.
 - Delayed and detuned copies that the GBA songs make with extra channels are taken out. The echo of the chip does that job, as in the model song.
 - Eight voices: drums keep one or two, then lead, bass, the rest by importance. If all are busy, the most faded or least important note gives way.

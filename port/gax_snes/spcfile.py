@@ -21,13 +21,13 @@ def squeeze(voices,subs_max=120):
                 else: seq.append(ids.setdefault(t,len(ids))); ln.append(len(t))
                 pos.append((a,b))
             seq.append(-1-len(seq)); ln.append(0); pos.append((a,len(v)))
-        n=len(seq); s=np.array(seq); L=np.concatenate([[0],np.cumsum(ln)]); r=np.unique(s,return_inverse=True)[1].astype(np.int64); k=1; best=(0,)
+        n=len(seq); s=np.array(seq); L=np.concatenate([[0],np.cumsum(ln)]); r=np.unique(s,return_inverse=True)[1].astype(np.int64); k=1; best=(0,); neg=np.concatenate([[0],np.cumsum(s<0)])
         while k<n:                                                             # repeats of length k, 2k, ... by doubling ranks
             cnt=np.bincount(r); 
             if cnt.max()<2: break
             i=np.nonzero((cnt[r]>1)&(s>=0))[0]
             if not len(i): break
-            i=i[i+k<=n]; ok=np.array([s[a:a+k].min()>=0 for a in i]) if len(i)<4000 else (np.concatenate([[0],np.cumsum(s<0)])[np.minimum(i+k,n)]-np.concatenate([[0],np.cumsum(s<0)])[i]==0); i=i[ok]
+            i=i[i+k<=n]; i=i[neg[i+k]==neg[i]]
             if not len(i): break
             by=L[i+k]-L[i]; o=np.lexsort((i,r[i])); i=i[o]; by=by[o]; q=r[i]; st=np.nonzero(np.concatenate([[True],q[1:]!=q[:-1]]))[0]; en=np.concatenate([st[1:],[len(i)]])
             for a,b in zip(st,en):
