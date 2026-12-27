@@ -4,8 +4,8 @@ import sys,json,glob,shutil,re,zipfile,collections,pickle,subprocess,numpy as np
 OUT=sys.argv[1]; D='deliver/GAX_SNES'; G=json.load(open('games.json')); IX=json.load(open('snes_index.json')); ST=json.load(open('style.json'))
 sys.path[:0]=['work/gm/bin','/home/user/NAT/gax/gm','/home/user/NAT/port/kceo_sf']
 nm=lambda i:re.sub(r'\s*\[.*?\]','',IX[int(i)]['name']).strip()
-def nice(i): 
-    n=nm(i); m=re.match(r'(.*?)\s*\((\d{4})',n); return ('%s (%s)'%(m[1].strip(),m[2]) if m else n.split('(')[0].strip())
+def nice(i):
+    n=nm(i); m=re.match(r'(.*?)\s*\((\d{4})',n); t=m[1].strip() if m else n.split('(')[0].strip(); k=re.match(r'(.*?), (The|A|An)\b(.*)$',t); t=k[2]+' '+k[1]+k[3] if k else t; return '%s (%s)'%(t,m[2]) if m else t
 KEY=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B']; mmss=lambda s:'%d:%02d'%divmod(int(round(s)),60)
 LIM=95e6
 def mp3(a):
