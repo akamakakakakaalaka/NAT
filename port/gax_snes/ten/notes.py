@@ -98,7 +98,7 @@ def sounds(W, game, E):
 
 
 def song(g, X, s):
-    N = []; D = []; end = s['end']; nxt = {}
+    N = []; D = []; TN = []; TD = []; end = s['end']; nxt = {}; LS = float(s.get('loop') or 0)
     for n in s['notes']: nxt.setdefault(n['ch'], []).append(n['t'])
     for v in nxt.values(): v.sort()
     import bisect
@@ -107,19 +107,21 @@ def song(g, X, s):
         if x is None or n['t'] >= end: continue
         vol = [(n['t'], n['vol'])] + [tuple(q) for q in n['vols']]; v0 = max(v for _, v in vol)
         if v0 <= 0 or n['aud'] <= n['t']: continue
+        if x.q['loop'] and 2990 <= n['aud'] - n['t'] <= 3010 and n['z'] - n['t'] > 3010: n = dict(n, aud=n['z'])      # the measurement ended there, not the sound
         L = nxt[n['ch']]; i = bisect.bisect_right(L, n['t']); room = (L[i] if i < len(L) else end + 60) - n['t']
         a = x.lo * v0 / 255; k = n['k'] - x.med + x.midi if not x.u['fixed'] or x.ph or x.macro else x.midi; off = n['off']; z = min(n['z'], n['t'] + room); held = (off if off is not None else z) - n['t']; vc = [(t, v / v0) for t, v in vol if t < z]; bd = [(t, b - n['k']) for t, b in n['bend'] if t < z]
         if x.ph and x.ph['kind'] in ('riff', 'loop'):
-            r = 2 ** ((n['k'] - x.refmed) / 12); sec = x.ph['sec']
+            r = 2 ** ((n['k'] - x.refmed) / 12); sec = x.ph['sec']; room = min(room, end + 60 - n['t'])
+            if x.q['loop'] and i >= len(L) and n['z'] >= end - 1 and not s.get('once'): z = end + (next((t for t in L if t >= LS - 1), end) - LS); room = max(room, z - n['t'])       # goes on over the loop point until the channel has its next note
             reps = max(1, int(math.ceil((z - n['t']) / (sec / r * FPS)))) if x.q['loop'] else 1
             for c in range(min(reps, 64)):
                 o = n['t'] + c * sec / r * FPS
                 for b, l, m, st in x.ph['ev']:
                     t = o + b / r * FPS; e = min(z, t + max(4, l / r * FPS))
-                    if t < z - 1: N.append(dict(t=t, z=e, k=m - x.refmed + n['k'], a=a * min(1, st / .7) * .8, u=n['ins'], src='riff', bend=[], vol=[(t, 1.)], cut=False, rel=8., ch=n['ch'], lim=n['t'] + room))
+                    if t < z - 1: (TN if t >= end else N).append(dict(t=t, z=e, k=m - x.refmed + n['k'], a=a * min(1, st / .7) * .8, u=n['ins'], src='riff', bend=[], vol=[(t, 1.)], cut=False, rel=8., ch=n['ch'], lim=n['t'] + room))
                 for b, w, st in x.ph['hits']:
                     t = o + b / r * FPS
-                    if t < z - 1: D.append(dict(t=t, u=n['ins'], a=a * max(.35, st), cls=w, k=60., room=30, aud=0))
+                    if t < z - 1: (TD if t >= end else D).append(dict(t=t, u=n['ins'], a=a * max(.35, st), cls=w, k=60., room=30, aud=0))
             continue
         if x.drum:
             u = x.u; D.append(dict(t=n['t'], u=n['ins'], a=a * vol[0][1] / v0 if vol[0][1] else a, cls=None, k=(x.midi if u['fixed'] else k), room=room, held=held, aud=n['aud'] - n['t'], ch=n['ch'])); continue
@@ -137,7 +139,7 @@ def song(g, X, s):
             continue
         N.append(dict(base, t=n['t'], z=max(e, n['t'] + 2), k=k, a=a, src='note'))
     N.sort(key=lambda n: (n['t'], n['k'])); D.sort(key=lambda d: d['t'])
-    return dict(N=N, D=D, end=end, loop=s['loop'], rows=s['rows'], title=s['title'], name=s['name'], file=s['file'], echo=s['echo'], nch=s['nch'], path=s['path'], length=s['length'])
+    return {'tail': TN, 'tail hits': TD, **dict(N=N, D=D, end=end, loop=s['loop'], rows=s['rows'], title=s['title'], name=s['name'], file=s['file'], echo=s['echo'], nch=s['nch'], path=s['path'], length=s['length'])}
 
 
 if __name__ == '__main__':

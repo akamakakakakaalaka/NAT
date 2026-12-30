@@ -4,7 +4,7 @@ The tune, the chords, the bass line, the beat and every note's attack, decay and
 import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import sys, json, math, pickle, glob, ctypes, zlib, collections, subprocess, re, types, numpy as np
 H0 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(H0), H0]
-import env as EN, notes as NT, snd as SN, parts as PT
+import env as EN, notes as NT, snd as SN, parts as PT, ride as RD
 import restyle as RS
 from pat import grp
 from aff import A as AF, SUST
@@ -291,7 +291,11 @@ def arrange(P, g, X, s):
     info['tune'] = round(tune(N, X), 2) if N else 0; V = cast(P, game, X, N, D, None); R, I, tot = roles([n for n in N], V, r['end']) if N else ({}, {}, 1); info['echo'] = echoes(N)
     x = Extra(P, dict(rows=r['rows'], end=r['end']), N, D, V, R, I, seed); info['ext'] = x.info; N = x.bass(N, V); ref = float(np.median([n['a'] for n in N if R.get(n['u']) == 'lead' and not n.get('cp')] or [n['a'] for n in N] or [d['a'] for d in D])); act = x.alive[:int(r['end'])].mean(); o = []
     bk = sorted([u for u in R if R[u] == 'back'], key=lambda u: -I[u]['w']); PAN = {u: (-.6, .6, -.35, .35, -.75, .75)[i % 6] * (1 if seed & 1 else -1) for i, u in enumerate(bk)}; LP = {u: (0, .3, -.3)[i % 3] for i, u in enumerate([u for u in R if R[u] == 'lead'])}
-    for n in N:
+    tail = []                                                            # a phrase sample still running when the song jumps back goes on over the start of the loop
+    for n in r['tail']:
+        L = [m['k'] - m['k0'] for m in N if m['u'] == n['u'] and 'k0' in m]
+        if L: tail.append(dict(n, k=float(round(n['k'] + np.median(L)))))
+    for n in N + tail:
         u = n['u']; role = R[u]; v = V[u]; pan = 0. if role == 'bass' else LP[u] if role == 'lead' else PAN[u]; pr = dict(bass=4.5, lead=5., back=3.)[role]; cp = n.get('cp')
         if cp == 'echo': pr = 1.4; pan = -pan if abs(pan) > .1 else .7
         elif cp: pr = .8 if cp == 'twin' else 2.; pan = -pan if abs(pan) > .1 else pan
@@ -306,7 +310,7 @@ def arrange(P, g, X, s):
         for q in L[1:]:
             if not q.get('cp'): q['cp'] = 'twin'; q['prio'] = .8
     cl = {}
-    for d in D:
+    for d in D + [d for d in r['tail hits'] if d['u'] in V]:
         v = V[d['u']]; k = grp(KEYS[d['cls']] if d['cls'] else v.dk); h = P.kit[d['cls']] if d['cls'] else v.h; key = P.S[h]['m0'] + 12 * math.log2(P.S[h]['med'] / 4096) if d['cls'] else v.native + (float(np.clip(d['k'] - v.x.midi, -14, 14)) if v.x.u['midi'] is not None and not v.x.u['fixed'] else 0)
         if v.e['P'][128:].sum() < .3 and not d['cls']: k = 'P'
         pan = dict(K=0., S=0., H=.45, O=.45, C=-.5, R=-.5, T=float(np.clip((v.native - key) / 12, -.5, .5)), P=(-.55, .55, .3)[zlib.crc32(repr(d['u']).encode()) % 3])[k]; q = (int(round(d['t'])), h)
@@ -322,7 +326,7 @@ def arrange(P, g, X, s):
             if n['z'] - t > 3: lay.append(dict(n, t=t, det=.07, a=n['a'] * .4, prio=.6, pan=-.8 if n['pan'] >= 0 else .8, vol=[(max(t, a), b) for a, b in n['vol']], layer=1))
         info['double'] = 1
     # performance: the song, then its loop once or more (from the loop point the game has); what the SNES games add on top comes in the second time
-    E = r['end']; LS, once = form(s, N, D, E); times = 1; sec = E / FPS; fade = 0 if once else 7.; full = min(E, max([n['z'] for n in o] + [0]) + 40) if once else E
+    E = r['end']; LS, once = form(s, N, D, E); o = [n for n in o if n['t'] < E or not once]; times = 1; sec = E / FPS; fade = 0 if once else 7.; full = min(E, max([n['z'] for n in o] + [0]) + 40) if once else E
     if not once:
         ls = (E - LS) / FPS; times = 1 if sec > 100 else 1 + max(1, int(math.ceil((32 if sec < 28 else 20) / ls - .2))) if ls < 28 else 2; full = E + (times - 1) * (E - LS) + fade * FPS
     info.update(once=bool(once), times=times, sec=round(sec, 1), loop=round(LS / FPS, 1), act=round(float(act), 1), roles={str(k): v for k, v in R.items()}); Q = []; c = 0
@@ -331,7 +335,7 @@ def arrange(P, g, X, s):
         if n['t'] >= LS - 1: on[n['ch']] = min(n['t'], on.get(n['ch'], 1e9))
     for n in o:
         ch = n.get('gch', n.get('ch')) if n['role'] == 'drum' else n.get('ch')
-        if not once and ch is not None and n['z'] >= E - 1.5 and n['z'] - n['t'] > 30 and not (n['role'] == 'drum' and n.get('add')):
+        if not once and ch is not None and n['t'] < E and n['src' if 'src' in n else 'role'] != 'riff' and n['z'] >= E - 1.5 and n['z'] - n['t'] > 30 and not (n['role'] == 'drum' and n.get('add')):
             x = (on[ch] - LS) if ch in on else full
             if x > 3: n['z'] = E + x; n['lim'] = n['z'] + 3
     while c * (E - LS) + (LS if c else 0) < full and c < 60:
@@ -474,7 +478,7 @@ def game(W, name, out, part='', wav=False, every=1):
         try:
             A, info = arrange(P, g, X, s); info['name'] = nm[i]; info['i'] = i
             if A is None: info['empty'] = 1; log.append(info); continue
-            y, st = perform(P, A); info['st'] = st; y = master(y, A)
+            y, st = perform(P, A); info['st'] = st; y, info['ride'] = RD.ride(y, W, s['path'], A['fade']); y = master(y, A)
             if y is None: info['empty'] = 1; log.append(info); continue
             info['len'] = round(len(y) / FS, 1); f = '%s/%s.mp3' % (d, nm[i]); mp3(y, f + '.t.mp3', dict(title=s['title'], album=g['game'] + ' (SNES arrangement)', track=i + 1)); os.replace(f + '.t.mp3', f)
             if wav: np.save(f[:-4] + '.npy', (y * 32767).astype(np.int16))
