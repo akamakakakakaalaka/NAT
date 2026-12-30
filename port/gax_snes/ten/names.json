@@ -1,0 +1,51 @@
+{
+ "Madagascar": {
+  "01. Title Screen": "01. Title Theme",
+  "02. File Select": "02. Main Menu",
+  "03. Training": "03. Training",
+  "04. Cutscene 1-Madagascarian Beach": "07. On the Beach",
+  "05. Central Park Zoo": "04. Daily Grind",
+  "06. Success (Level Clear)": "15. Victory",
+  "07. Failure": "16. Failure",
+  "08. Cutscene 2": "12. Marty to the Rescue",
+  "09. Metro Maniacs": "06. Subway Surfers",
+  "10. Escape the Zoo-Boat Infiltration": "05. Operation",
+  "11. Melman Mambo (Minigame)-Staff Credits": "09. Lemur Rave",
+  "12. Madagascarian Jungle": "08. Jungle Dub",
+  "13. Tension in the Tropics": "10. Lemur Liberation",
+  "14. Foosa Arena Tutorial": "13. Foosa Arena (Intro)",
+  "15. Foosa Arena": "14. Foosa Arena",
+  "16. Ending Cutscene": "11. Wild World (Intro)"
+ },
+ "Over the Hedge": {
+  "01. Action Levels": "08. Boss Battle",
+  "02. Backyards With Animals": "06. Backyards with Enemies",
+  "03. Backyards With Traps": "10. Backyards with Traps",
+  "04. Catchy And Fun": "01. Title Theme",
+  "05. Defeated": "13. Defeated",
+  "06. Forest Mazes": "04. Forest Mazes",
+  "07. Intro": "09. Timed Levels",
+  "08. Relaxed": "03. Hub Area",
+  "09. Rj Complete": "12. Level Complete (RJ)",
+  "10. Sidewalk Stealth": "07. Human Houses",
+  "11. Suburban Streets": "05. Suburban Streets",
+  "12. Title": "02. File Select",
+  "13. Verne Complete": "11. Level Complete (Verne, Hammy and Ozzie)"
+ },
+ "Shrek 2 - Beg for Mercy": {
+  "01. Boss Battle 01": "12. Tweedle Dum and Dumber",
+  "02. Castle Bighttime 01": "09. Kickback",
+  "03. Castle Daytime 02": "05. Strength of an Ogre",
+  "04. Haunted Woods 01": "03. Into the Forest",
+  "05. Loose Jingle 01": "14. Lose Jingle",
+  "06. Menu 01": "02. Main Menu ~ Cutscenes",
+  "07. Mines 02": "06. Fire and Brimstone",
+  "08. Mines Trophy 02": "07. Water Slide",
+  "09. Poison Apple 02": "04. Swamp Cat",
+  "10. Title 01": "01. Title Screen",
+  "11. Vengance Outside": "10. Paws of Fury",
+  "12. Vengenca Inside01": "11. Gatecrasher",
+  "13. Win Jingle 01": "13. Win Jingle",
+  "14. Woods 02": "08. Get to the Grove"
+ }
+}

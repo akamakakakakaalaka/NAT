@@ -24,6 +24,7 @@ Sounds, stereo picture, echo, drum grooves, bass rhythms, backing figures and vi
 | `env.py` | the measured level curve of a GBA sound turned into ADSR and GAIN settings of the SNES chip |
 | `make.py` | the arranger; eight voices with priorities; DSP with 32 kHz, BRR samples, gaussian filter and echo; mastering |
 | `run.py`, `check.py`, `ears.py`, `look.py`, `pack.py` | all games; every version against the sound of its original; silence, clipping and holes; what became of each instrument; one zip per game |
+| `names.py`, `names.json` | other track names for a finished game, run before `pack.py`: Madagascar, Over the Hedge and Shrek 2 - Beg for Mercy carry the names of the JoshW sets |
 
 Order: `gba`, `heard`, `stream`, `root`, `match <work> table`, `../fetch`, `../read`, `pool samples`, `pool habits`, `choose <work> write`, `pal`, `run`, `check`,
 `ears`, `pack`. Songs go back to the loop point the game has. Additions of the arranger start with the second time round.
