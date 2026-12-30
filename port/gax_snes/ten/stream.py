@@ -52,7 +52,9 @@ def laid(e, grid, fps=S2 / 220):
 
 def bars(P, T, fps):
     """rolls (time x keys) of like bars averaged: what comes back every time is music, the rest separation noise; T: bar lines in seconds"""
-    n = len(P[0]); e = np.asarray(T) * fps; nb = len(e) - 1; m = int(np.median(np.diff(e))); ix = [np.clip((e[b] + np.arange(m) / m * (e[b + 1] - e[b])).astype(int), 0, n - 1) for b in range(nb)]; A = [np.stack([p[i] for i in ix]) for p in P]; k = np.hanning(7); V = A[0].copy(); V = np.maximum(0, V - .2); V = np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), 1, V); on = V.reshape(nb, -1).sum(1) > 1; V = V.reshape(nb, -1); V = V - V.mean(1, keepdims=True); V = V / (np.linalg.norm(V, axis=1, keepdims=True) + 1e-3); C = V @ V.T; out = [p.copy() for p in P]; R = []
+    n = len(P[0]); e = np.asarray(T) * fps; nb = len(e) - 1
+    if nb < 2: return [p.copy() for p in P], [1]
+    m = int(np.median(np.diff(e))); ix = [np.clip((e[b] + np.arange(m) / m * (e[b + 1] - e[b])).astype(int), 0, n - 1) for b in range(nb)]; A = [np.stack([p[i] for i in ix]) for p in P]; k = np.hanning(7); V = A[0].copy(); V = np.maximum(0, V - .2); V = np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), 1, V); on = V.reshape(nb, -1).sum(1) > 1; V = V.reshape(nb, -1); V = V - V.mean(1, keepdims=True); V = V / (np.linalg.norm(V, axis=1, keepdims=True) + 1e-3); C = V @ V.T; out = [p.copy() for p in P]; R = []
     for b in range(nb):
         L = [c for c in range(nb) if on[b] and on[c] and C[b, c] > .55 or c == b]; R.append(len(L)); w = np.array([1.5 if c == b else 1. for c in L]); w /= w.sum()
         i = np.arange(max(0, int(e[b])), min(n, int(e[b + 1]))); j = np.clip(((i - e[b]) / (e[b + 1] - e[b]) * m).astype(int), 0, m - 1)
@@ -71,7 +73,7 @@ def song(a):
         while BT[0] > P0: BT = np.concatenate([[BT[0] - P0], BT])
         while BT[-1] < sec - P0 * .3: BT = np.concatenate([BT, [BT[-1] + P0]])
     pos = lambda t: np.interp(t, BT, np.arange(len(BT))) * 4 if BT[0] <= t <= BT[-1] else (t - BT[0]) / P0 * 4 if t < BT[0] else (len(BT) - 1 + (t - BT[-1]) / P0) * 4
-    tim = lambda x: float(np.interp(x / 4, np.arange(len(BT)), BT)) if x / 4 <= len(BT) - 1 or not grid else float(BT[-1] + (x / 4 - len(BT) + 1) * P0); dr = st[0]; O = HD.onsets(resample_poly(dr, 1, 2)); G = {}; rd = math.sqrt((dr ** 2).mean()) / tot
+    tim = lambda x: float(np.interp(x / 4, np.arange(len(BT)), BT)) if x / 4 <= len(BT) - 1 else float(BT[-1] + (x / 4 - len(BT) + 1) * P0); dr = st[0]; O = HD.onsets(resample_poly(dr, 1, 2)); G = {}; rd = math.sqrt((dr ** 2).mean()) / tot
     for k, n in enumerate(STEMS):
         if n == 'drums': continue
         y = st[k]; r = math.sqrt((y ** 2).mean())
@@ -93,7 +95,7 @@ def song(a):
         for t, e, k, s, q in L:
             if e - t > 20: ch[int(round(pos(t / bp.FPS))) % 16] += s * (2 if n == 'bass' else 1)
     ch /= max(1, ch.sum()); score = lambda r: w[r % 16, 0] * 1.2 + w[(r + 8) % 16, 0] * .6 + (w[(r + 4) % 16, 1] + w[(r + 12) % 16, 1]) - .8 * (w[r % 16, 1] + w[(r + 8) % 16, 1]) + 1.5 * ch[r % 16]; sh = max(range(0, 16, 4), key=lambda r: score(r) + (.7 if grid and r == 0 else 0))
-    x0 = min([pos(o[0]) for o in O] + [pos(L[0][0] / bp.FPS) for L in TR.values() if L]); b0 = sh + 16 * math.floor((x0 - sh + 1) / 16); b0 = b0 if b0 >= 0 else b0 + 16; nb = int((min(pos(sec - 1.2), len(BT) * 4) - b0) // 16) if not grid else int(math.ceil((len(BT) - 1) * 4 / 16 - 1e-6)); b0 = 0 if grid else b0; lines = [tim(b0 + 16 * b) for b in range(nb + 1)]; T0 = lines[0]; end = int(round((lines[-1] - T0) * FPS)); I = {}
+    x0 = min([pos(o[0]) for o in O] + [pos(L[0][0] / bp.FPS) for L in TR.values() if L]); b0 = sh + 16 * math.floor((x0 - sh + 1) / 16); b0 = b0 if b0 >= 0 else b0 + 16; nb = max(1, int(math.ceil((pos(sec) - b0) / 16 - .05)) if once else int((min(pos(sec - 1.2), len(BT) * 4) - b0) // 16)) if not grid else int(math.ceil((len(BT) - 1) * 4 / 16 - 1e-6)); b0 = 0 if grid else b0; lines = [tim(b0 + 16 * b) for b in range(nb + 1)]; T0 = lines[0]; end = int(round((lines[-1] - T0) * FPS)); I = {}
     odd = [x - round(x) for x, v, s, _ in D if round(x) % 2]; sw = float(np.clip(np.median(odd), -.05, .34)) if len(odd) > 12 else 0.
     def snap(x):
         r = round(x); o = r + (sw if r % 2 else 0)
@@ -114,7 +116,7 @@ def song(a):
         for i, v in enumerate('KSH'):
             L = [(b * 16 + q / 2 + (sw if q % 4 == 2 else 0), Z[b, i * 32 + q] ** 2) for b in range(nb) for q in range(32) if Z[b, i * 32 + q] > 0]
             if len(L) < 6: continue
-            on = [o for x, q, s, o in D if q == v and (v != 'K' or o[4] < .75) and (v != 'S' or o[2] < .7) and (v != 'H' or o[2] < .15 and o[3] < .35)] or [o for x, q, s, o in D if q == v]; on = sorted(on, key=lambda o: -o[1])[:max(1, len(on) // 2)]; gap = lambda o: min([b[0] - o[0] for b in O if b[0] > o[0] + .02], default=1.); o = max(on, key=lambda o: min(gap(o), .5) + .3 * o[1]); n = int(min(gap(o) - .012, .6) * SR); k = int(max(0, o[0] - .008) * SR); y = dr[k:k + max(1500, n)].copy(); y[-600:] *= np.linspace(1, 0, 600); I[('drums', v)] = (y, None, None, None, [(q, .5, 60., s * md / o[1]) for q, s in L])
+            on = [o for x, q, s, o in D if q == v and (v != 'K' or o[4] < .75) and (v != 'S' or o[2] < .7) and (v != 'H' or o[2] < .15 and o[3] < .35)] or [o for x, q, s, o in D if q == v]; on = sorted(on, key=lambda o: -o[1])[:max(1, len(on) // 2)]; gap = lambda o: min([b[0] - o[0] for b in O if b[0] > o[0] + .02], default=1.); o = max(on, key=lambda o: min(gap(o), .5) + .3 * o[1]); n = int(min(gap(o) - .012, .6) * SR); k = int(max(0, o[0] - .008) * SR); y = np.pad(dr[k:k + max(1500, n)], (0, 600)); y[-600:] *= np.linspace(1, 0, 600); I[('drums', v)] = (y, None, None, None, [(q, .5, 60., s * md / o[1]) for q, s in L])
     for n, (y, f, o) in G.items():
         (f, o), like = bars([f, o], lines, bp.FPS); info[n] = round(float(np.mean(like)), 1); L = [(t / bp.FPS, e / bp.FPS, k, a, q) for t, e, k, a, q in bp.track(f, o, .42, .3, 6) if T0 - .05 <= t / bp.FPS < lines[-1] - .05]; L = PH.clean(L); mx = np.percentile([x[3] for x in L], 90) if L else 0; L = [x for x in L if x[3] > .55 * mx and x[1] - x[0] > .05]; lv = level(y); on = lambda x: float(lv[int(x[0] * FPS):int(x[0] * FPS) + 8].max(initial=0)); ql = np.percentile([on(x) for x in L], 75) if L else 0; L = [x for x in L if on(x) > .15 * ql]
         if len(L) < 6: continue
@@ -146,6 +148,15 @@ def song(a):
             for x in L:
                 l = lv[int(x[0] * FPS):int(x[0] * FPS) + 8].max(initial=1e-6) / l0; m = [z[3] for z in L if abs(z[0] - x[0]) < .05]; q = snap(pos(x[0])) - b0; E.append((max(0, q), max(.4, pos(x[1]) - pos(x[0])), float(x[2]), min(1.6, l) * x[3] / math.sqrt(sum(v * v for v in m))))
             I[(n, pn)] = (y2, c[2], h, rel, E)
+    ml = np.convolve(level(mix), np.ones(30) / 30, 'same'); w = ml[30:-30] if len(ml) > 120 else ml
+    if not any(k[0] != 'drums' for k in I) and np.percentile(w, 5) > .4 * np.percentile(w, 95):                       # a rumble: neither tune nor beat -> a held low cluster that swells as it does
+        z = mix[:int(12 * SR)]; S = np.abs(np.fft.rfft(z * np.hanning(len(z)))); f = np.fft.rfftfreq(len(z), 1 / SR); S[(f < 55) | (f > 220)] = 0; pk = []
+        while len(pk) < 3: i = int(S.argmax()); m = round(12 * math.log2(f[i] / 440) + 69); pk.append(m); S[(f > f[i] * .82) & (f < f[i] * 1.22)] = 0
+        I.clear(); T = np.arange(int(1.6 * SR)) / SR; tot = (len(BT) - 1) * 4 if grid else 16 * nb
+        for m, nm in zip(sorted(pk), ('bass', 'other', 'other2')):
+            hz = 440 * 2 ** ((m - 69) / 12); y2 = sum(np.sin(2 * np.pi * hz * h * T * (1 + .002 * d)) / h ** 1.6 for h in range(1, 9) for d in (-1, 1)).astype(np.float32) * .12 * np.minimum(1, T / .15)
+            I[(nm, nm)] = (y2, float(m), np.minimum(1, np.arange(120) / 9 + .1), 20., [(q, 8.6, float(m), float(ml[int(tim(b0 + q) * FPS):int(tim(b0 + q + 8) * FPS)].mean() / np.percentile(w, 95))) for q in range(0, tot, 8)])
+        info['rumble'] = pk
     n16 = (len(BT) - 1) * 4 if grid else 16 * nb; xs = [tim(b0 + i) - T0 for i in range(n16 + 1)]; tk = [int(round(t * FPS)) for t in xs]; end = tk[-1]; rows = [(i // 64, i % 64, tk[i], tk[i + 1] - tk[i]) for i in range(n16)]
     info.update(bpm=round(60 / P0, 1), drift=round(float(np.std(np.diff(BT)) / P0), 3), swing=round(sw, 2), first=round(T0, 2), bars=nb); return j, I, dict(rows=rows, end=end, xs=xs, step=P0 / 4, loop=float(d['loop']) * FPS if 'loop' in d else 0, once=once), info
 

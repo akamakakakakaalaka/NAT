@@ -279,7 +279,7 @@ def vibrato(n, k0):
 
 def arrange(P, g, X, s):
     """one song -> list of chip notes over the whole performance"""
-    r = NT.song(g, X, s); N, D = r['N'], r['D']; game = g['game']; seed = zlib.crc32((game + s['title']).encode()); info = dict(title=s['title'], file=s['file'])
+    s = trim(s); r = NT.song(g, X, s); N, D = r['N'], r['D']; game = g['game']; seed = zlib.crc32((game + s['title']).encode()); info = dict(title=s['title'], file=s['file'])
     if not N and not D: return None, info
     info['tune'] = round(tune(N, X), 2) if N else 0; V = cast(P, game, X, N, D, None); R, I, tot = roles([n for n in N], V, r['end']) if N else ({}, {}, 1); info['echo'] = echoes(N)
     x = Extra(P, dict(rows=r['rows'], end=r['end']), N, D, V, R, I, seed); info['ext'] = x.info; N = x.bass(N, V); ref = float(np.median([n['a'] for n in N if R.get(n['u']) == 'lead' and not n.get('cp')] or [n['a'] for n in N] or [d['a'] for d in D])); act = x.alive[:int(r['end'])].mean(); o = []
@@ -418,12 +418,24 @@ def mp3(y, o, tags):
     subprocess.run(a + [o], input=(y * 32767).astype('<i2').tobytes(), check=True)
 
 
+def trim(s):
+    """a song followed by empty patterns (the game stops or restarts it before): it ends with the pattern of its last note"""
+    N = s['notes']; R = s['rows']; E = s['end']
+    if len(N) < 30: return s
+    l = max(n['t'] for n in N); b = [x[2] for i, x in enumerate(R) if i and x[0] != R[i - 1][0]]; e = next((t for t in b if t >= l + 1), E)
+    if E - l < 8 * FPS or E - e < 8 * FPS or e < 20 * FPS or s.get('loop', 0) >= e: return s
+    m = re.match(r'(?:(\d+):)?(\d+(?:\.\d+)?)', str(s['length'] or '')); tag = (int(m[1] or 0) * 60 + float(m[2])) if m else 0
+    if tag and tag < l / FPS + 5: return dict(s, once=True)
+    return dict(s, end=e, rows=[x for x in R if x[2] < e], notes=[dict(n, z=min(n['z'], e + 30), aud=min(n['aud'], e + 30)) for n in N])
+
+
 def form(s, N, D, E):
     """loop point in ticks, and whether the piece plays only once (a jingle: nothing new after the loop point, a long silence at the end, or a length tag that says so)"""
     LS = float(s.get('loop') or 0); LS = LS if 0 < LS < E - 60 else 0.; T = sorted([n['t'] for n in N] + [d['t'] for d in D]); sec = E / FPS
     if not T: return LS, True
     if s.get('once') or (LS and not any(t >= LS - 1 for t in T)): return 0., True
     last = max([min(n['z'], E) for n in N] + [d['t'] + 12 for d in D]); m = re.match(r'(?:(\d+):)?(\d+(?:\.\d+)?)', str(s['length'] or '')); tag = (int(m[1] or 0) * 60 + float(m[2])) if m else 2 * sec
+    if tag and tag < last / FPS + 4 and E - last > 1.5 * FPS: return 0., True                                          # the end is silence, and the tag knows
     return LS, bool(sec < 40 and (tag < 1.45 * sec or (sec < 11 and re.search(r'jingle|fanfare|victory|timeout|cunning|stage clear|level complete', s['title'], re.I)) or (sec < 26 and last < .8 * E and T[-1] < .7 * E) or len(set(T)) < 3))
 
 
