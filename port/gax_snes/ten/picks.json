@@ -172,7 +172,6 @@
 "739": "Kirby's Avalanche",
 "741": "Kirby's Dream Land 3",
 "751": "Kouryaku Casino Bar",
-"757": "Kousoku Shikou Shougi Ou",
 "765": "Kyle Petty's No Fear Racing",
 "774": "Lamborghini - American Challenge",
 "784": "Legend of The Mystical Ninja, The",
@@ -443,7 +442,8 @@
 "1846": "Zool - Ninja of the ''Nth'' Dimension",
 "1847": "Zoop",
 "1852": "Batman - Revenge of the Joker",
-"1877": "Star Fox 2"
+"1877": "Star Fox 2",
+"1757": "WeaponLord"
 },
 "picks": {
 "Action Man - Robot Atak": [
@@ -1338,7 +1338,7 @@
 924,
 923,
 922,
-757,
+1757,
 725,
 1113,
 1222,
