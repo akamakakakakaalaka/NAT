@@ -31,17 +31,22 @@ class Palette:
         return p.L[q]
 
 
+LONG = 10 ** 6; HOLD = 200                                                # a held note stays at the level it has after this many ticks
+
+
 class Voice:
     """an instrument of the song on its SNES sample"""
     def __init__(v, P, x, e, h, shift, drum):
         v.P = P; v.x = x; v.e = e; v.h = h; v.drum = drum; s = P.S[h]; v.s = s; v.native = s['m0'] + 12 * math.log2(s['med'] / 4096) + shift; v.c = {}; v.gm = int(e['P'][:128].argmax()); v.dk = int(e['P'][128:].argmax()); v.scaled = x.env is None
     def shape(v, k, n):
-        """envelope for a note at key k, n ticks long: adsr, software steps, last audible tick"""
+        """envelope for a note at key k, n ticks long: adsr, software steps, last audible tick (LONG: it sounds as long as it is held), error in dB"""
         b = int(round(k / 4)); q = (b, 24 if n <= 24 else 60 if n <= 60 else 120 if n <= 120 else 200)
         if q not in v.c:
             r = 2 ** ((k - v.s['key']) / 12) if not v.drum else 2 ** ((k - (v.s['m0'] + 12 * math.log2(v.s['med'] / 4096))) / 12); raw = EN.stretch(v.s['raw'].astype(float), r, v.s['loop'] >= 0); w = np.asarray(v.x.shape, float)
             if v.scaled and not v.drum: d = 2 ** (np.clip(k - v.x.midi, -18, 18) / 12); w = np.interp(np.arange(EN.T) * d, np.arange(len(w)), w)
-            a1, a2, c, err = EN.fit(w, raw, q[1]); z = EN.db(w, -60); i = np.nonzero(z > -36)[0]; aud = int(i[-1]) + 1 if len(i) else 6; y = EN.db(raw, -60) if v.s['loop'] < 0 else None
+            a1, a2, c, err = EN.fit(w, raw, q[1]); z = EN.db(w, -60); i = np.nonzero(z > -36)[0]; aud = int(i[-1]) + 1 if len(i) else 6; m = max(3, len(z) // 4); e = z[-m:].mean(); f = max(0., (z[-2 * m:-m].mean() - e) / m)
+            if e > -34: aud = LONG if f * FPS < 1.5 else int(min(LONG - 1, len(z) + (36 + e) / f))                          # still sounding when the measurement ended
+            y = EN.db(raw, -60) if v.s['loop'] < 0 else None
             if y is not None: i = np.nonzero(y > -45)[0]; aud = min(aud, int(i[-1]) + 2 if len(i) else 6)
             v.c[q] = ((a1, a2), EN.soften(c, q[1]) if err > 1.6 else [], aud, err)
         return v.c[q]
@@ -303,7 +308,7 @@ def arrange(P, g, X, s):
         v = V[d['u']]; k = grp(KEYS[d['cls']] if d['cls'] else v.dk); h = P.kit[d['cls']] if d['cls'] else v.h; key = P.S[h]['m0'] + 12 * math.log2(P.S[h]['med'] / 4096) if d['cls'] else v.native + (float(np.clip(d['k'] - v.x.midi, -14, 14)) if v.x.u['midi'] is not None and not v.x.u['fixed'] else 0)
         if v.e['P'][128:].sum() < .3 and not d['cls']: k = 'P'
         pan = dict(K=0., S=0., H=.45, O=.45, C=-.5, R=-.5, T=float(np.clip((v.native - key) / 12, -.5, .5)), P=(-.55, .55, .3)[zlib.crc32(repr(d['u']).encode()) % 3])[k]; q = (int(round(d['t'])), h)
-        n = note(d['t'], d['t'] + min(d['room'], 200), key, d['a'], h, dict(K=4.6, S=4.7, H=2.2, O=2.4, C=3.2, R=2.3, T=3.4, P=2.1)[k], pan, 'drum', drum=1, g=k, v=v if not d['cls'] else None, add=0, lim=d['t'] + d['room'], ch=None)
+        n = note(d['t'], d['t'] + min(d['room'], max(200, d['aud'])), key, d['a'], h, dict(K=4.6, S=4.7, H=2.2, O=2.4, C=3.2, R=2.3, T=3.4, P=2.1)[k], pan, 'drum', drum=1, g=k, v=v if not d['cls'] else None, add=0, lim=d['t'] + d['room'], ch=None, gch=d.get('ch'))
         if q in cl:
             if cl[q]['a'] < n['a']: cl[q].update(n)
             continue
@@ -319,6 +324,14 @@ def arrange(P, g, X, s):
     if not once:
         ls = (E - LS) / FPS; times = 1 if sec > 100 else 1 + max(1, int(math.ceil((32 if sec < 28 else 20) / ls - .2))) if ls < 28 else 2; full = E + (times - 1) * (E - LS) + fade * FPS
     info.update(once=bool(once), times=times, sec=round(sec, 1), loop=round(LS / FPS, 1), act=round(float(act), 1), roles={str(k): v for k, v in R.items()}); Q = []; c = 0
+    on = {}                                                              # a note still held when the song jumps back goes on until its channel has the next one
+    for n in s['notes']:
+        if n['t'] >= LS - 1: on[n['ch']] = min(n['t'], on.get(n['ch'], 1e9))
+    for n in o:
+        ch = n.get('gch', n.get('ch')) if n['role'] == 'drum' else n.get('ch')
+        if not once and ch is not None and n['z'] >= E - 1.5 and n['z'] - n['t'] > 30 and not (n['role'] == 'drum' and n.get('add')):
+            x = (on[ch] - LS) if ch in on else full
+            if x > 3: n['z'] = E + x; n['lim'] = n['z'] + 3
     while c * (E - LS) + (LS if c else 0) < full and c < 60:
         t0 = c * (E - LS)
         for n in o + (lay if c > 0 or times == 1 else []):
@@ -346,9 +359,9 @@ def perform(P, A):
         elif n.get('drum'): a, sw, aud = (0x8f, 0xe0), [], (min(200, s['life'][2] + 6))
         else:
             c = collections.Counter(); [c.update({y[0]: y[1]}) for u in s['uses'].values() for y in u['adsr']]; (a1, a2, _), _ = c.most_common(1)[0]
-            a = (a1 | 0x80, a2) if a1 & 128 else (0x8f, 0xe0); a = (a[0] & 0xf0 | (max(a[0] & 15, 13) if not n.get('slow') else min(a[0] & 15, 9)), a[1]); sw, aud = [], 240
+            a = (a1 | 0x80, a2) if a1 & 128 else (0x8f, 0xe0); a = (a[0] & 0xf0 | (max(a[0] & 15, 13) if not n.get('slow') else min(a[0] & 15, 9)), a[1]); sw, aud = [], 240 if s['loop'] < 0 else LONG
             if (a[0] & 0xf0, a[1]) not in EN.ENV: a = (0x8f, 0xe0)
-        n['adsr'] = a; n['sw'] = sw; n['z'] = min(n['z'], n['t'] + aud); n['fin'] = min(n['z'] + n['rel'], max(n['lim'], n['z'] + 1.5)); n['lo'] = n['a'] / P.loud(h, k, a)
+        n['adsr'] = a; n['sw'] = sw; n['hold'] = aud == LONG and v is not None and v.h == h; n['z'] = min(n['z'], n['t'] + aud); n['fin'] = min(n['z'] + n['rel'], max(n['lim'], n['z'] + 1.5)); n['lo'] = n['a'] / P.loud(h, k, a)
     # allocation
     for n in Q:
         t = n['tt']; best = None
@@ -381,6 +394,7 @@ def perform(P, A):
                 g1 = [g for q, g in sw if q <= t]; g2 = [g for q, g in vv if q <= t]; x = L((g1[-1] if g1 else 1.) * (g2[-1] if g2 else vv[0][1] if vv else 1.))
                 if x != pv: E.append((tk(t), 2, i, 2, *x)); pv = x
             E += [(t0, 3, i, 3, a[0] | a[1] << 8, 0), (t0, 4, i, 6, int(bool(wet)), 0), (t0, 5, i, 0, ix[n['h']], 0)]; pb = None
+            if n['hold'] and n['z'] - n['tt'] > HOLD: E.append((tk(n['tt'] + HOLD), 6, i, 3, a[0] | (a[1] & 0xe0) << 8, 0))         # sustain rate 0
             for t, b in n['bend']:
                 if n['tt'] < t < n['fin']:
                     p = int(round(p0 * 2 ** (b / 12)))

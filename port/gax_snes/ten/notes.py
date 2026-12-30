@@ -119,10 +119,10 @@ def song(g, X, s):
                     if t < z - 1: N.append(dict(t=t, z=e, k=m - x.refmed + n['k'], a=a * min(1, st / .7) * .8, u=n['ins'], src='riff', bend=[], vol=[(t, 1.)], cut=False, rel=8., ch=n['ch'], lim=n['t'] + room))
                 for b, w, st in x.ph['hits']:
                     t = o + b / r * FPS
-                    if t < z - 1: D.append(dict(t=t, u=n['ins'], a=a * max(.35, st), cls=w, k=60., room=30))
+                    if t < z - 1: D.append(dict(t=t, u=n['ins'], a=a * max(.35, st), cls=w, k=60., room=30, aud=0))
             continue
         if x.drum:
-            u = x.u; D.append(dict(t=n['t'], u=n['ins'], a=a * vol[0][1] / v0 if vol[0][1] else a, cls=None, k=(x.midi if u['fixed'] else k), room=room, held=held)); continue
+            u = x.u; D.append(dict(t=n['t'], u=n['ins'], a=a * vol[0][1] / v0 if vol[0][1] else a, cls=None, k=(x.midi if u['fixed'] else k), room=room, held=held, aud=n['aud'] - n['t'], ch=n['ch'])); continue
         rel = 1.5 if off is None and n['cut'] else (x.release(held) if off is not None else 4.)
         e = n['aud'] if off is None else min(z, off)
         base = dict(u=n['ins'], ch=n['ch'], bend=bd, vol=vc, cut=off is None and n['cut'], rel=rel, end=min(z, n['aud']), lim=n['t'] + room)

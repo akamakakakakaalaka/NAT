@@ -13,6 +13,7 @@ release of every note come from the GBA game. Sounds, stereo picture, echo, drum
 | `gba.py`, `xm.py` | GAX songs note by note, every instrument played by itself and measured |
 | `stream.py`, `bp.py` | songs that are recordings: split into stems, beat laid on the grid on which the game strings its loops together, notes and hits written out, a sound per stem with its level curve and release |
 | `heard.py`, `feats.py` | what every GBA sound is; onsets and notes inside recordings |
+| `root.py` | the root key of bells, bars and sounds without their own fundamental, corrected where that puts them in tune with their songs (run after `heard.py`, before `match.py`) |
 | `match.py`, `pal.py` | how well each SNES sample stands in for each GBA sound; the palette (120 melodic samples, 48 drums) and eight candidates per GBA sound |
 | `phrase.py`, `notes.py` | recorded riffs, chords, drum loops and arpeggio macros written out as notes and hits; release measured |
 | `lib.py` | grooves, bass lines, figures, levels and echo of the ten games |

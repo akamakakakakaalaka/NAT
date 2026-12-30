@@ -149,8 +149,9 @@ def song(a):
                 l = lv[int(x[0] * FPS):int(x[0] * FPS) + 8].max(initial=1e-6) / l0; m = [z[3] for z in L if abs(z[0] - x[0]) < .05]; q = snap(pos(x[0])) - b0; E.append((max(0, q), max(.4, pos(x[1]) - pos(x[0])), float(x[2]), min(1.6, l) * x[3] / math.sqrt(sum(v * v for v in m))))
             I[(n, pn)] = (y2, c[2], h, rel, E)
     ml = np.convolve(level(mix), np.ones(30) / 30, 'same'); w = ml[30:-30] if len(ml) > 120 else ml
-    if not any(k[0] != 'drums' for k in I) and np.percentile(w, 5) > .4 * np.percentile(w, 95):                       # a rumble: neither tune nor beat -> a held low cluster that swells as it does
-        z = mix[:int(12 * SR)]; S = np.abs(np.fft.rfft(z * np.hanning(len(z)))); f = np.fft.rfftfreq(len(z), 1 / SR); S[(f < 55) | (f > 220)] = 0; pk = []
+    few = sum(len(v[4]) for v in I.values()) < sec / 2 and sec > 30                                                # hardly a note in half a minute: water, wind
+    if few or not any(k[0] != 'drums' for k in I) and np.percentile(w, 5) > .4 * np.percentile(w, 95):                       # a rumble: neither tune nor beat -> a held low cluster that swells as it does
+        z = mix[:int(60 * SR)]; S = np.abs(np.fft.rfft(z * np.hanning(len(z)))); f = np.fft.rfftfreq(len(z), 1 / SR); S[(f < 55) | (f > 220)] = 0; pk = []
         while len(pk) < 3: i = int(S.argmax()); m = round(12 * math.log2(f[i] / 440) + 69); pk.append(m); S[(f > f[i] * .82) & (f < f[i] * 1.22)] = 0
         I.clear(); T = np.arange(int(1.6 * SR)) / SR; tot = (len(BT) - 1) * 4 if grid else 16 * nb
         for m, nm in zip(sorted(pk), ('bass', 'other', 'other2')):
