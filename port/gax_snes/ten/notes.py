@@ -32,7 +32,7 @@ class Sound:
     def __init__(x, u, q, ref, drum):
         x.u = u; x.q = q; x.drum = drum; x.midi = u['midi'] if u['midi'] is not None else 60.; x.lo = loud(u['clip'], 22050); x.top = max(1e-6, float(np.max(u['held']))); x.shape = np.asarray(u['held'], float) / x.top; x.parts = None; x.kind = 'note'; x.shift = 0.; x.med = u['med']
         x.sh = None; e = q['rec']
-        ph = None if e in ONE else PH.rec(dict(q, bp=[(a, b, c - (ref['midi'] or 60) + x.midi if ref['midi'] is not None else c, d, o) for a, b, c, d, o in q['bp']]) if False else q, ref)
+        ph = None if e in ONE else PH.rec(q, ref)                    # times and keys at the speed of the instrument it was heard with
         if ph and ph['kind'] == 'chord':
             ks = sorted({n[2] for n in ph['ev']}); iv = {(k - ks[0]) % 12 for k in ks}
             if iv <= {0, 7} or iv <= {0, 5}: ph = None                     # power chord: guitars of the SNES games are sampled the same way
@@ -49,11 +49,9 @@ class Sound:
         if not P: return None
         T = len(u['steps']); L = [(r[0], r[1] if r[1] is not None else T, r[2], r[4], r[5], r[6]) for r in R]
         # what sounds longest is the note itself
-        w = collections.Counter(); [w.update({round(r[2] * 2) / 2: (r[1] - r[0]) * r[3]}) for r in L if r[2] is not None]; main = w.most_common(1)[0][0]
+        w = collections.Counter(); [w.update({round(r[2] * 2) / 2: (r[1] - r[0]) * r[3]}) for r in L if r[2] is not None]; main = w.most_common(1)[0][0]                 
         steps = [r[1] - r[0] for r in L[:-1]]; fast = np.median(steps); keys = [r[2] for r in L if r[2] is not None]; dk = sorted({int(round(k - main)) for k in keys}); mono = all(b <= a + .1 for a, b in zip(keys, keys[1:])) or all(b >= a - .1 for a, b in zip(keys, keys[1:]))
-        base = x.midi - (keys[0] if False else main)                        # sounding key of the main step at the middle note is x.midi's own octave
-        x.sh = main - u['med'] - (x.midi - u['med'])                         # main step against the measured key
-        if abs(x.sh) > 30: x.sh = 0.
+        x.sh = float(round((main - x.midi) / 12) * 12) if abs(main - x.midi) < 30 else 0.          # main step against the measured key: another octave at most
         if len(L) >= 2 and L[0][1] - L[0][0] <= 3 and len(dk) <= 2 and len({int(round(r[2] - main)) for r in L[1:] if r[2] is not None}) == 1 and not any(r[4] for r in L[2:]): return None     # chiff before the note
         if len(L) >= 4 and mono and all(abs(b - a) <= 3 for a, b in zip(keys, keys[1:])) and not any(r[4] for r in L[1:]): return None                                                     # slide
         if fast <= 4 and len(dk) >= 2 and len(L) >= 4:                       # flutters through a chord: hold it
@@ -110,7 +108,7 @@ def song(g, X, s):
         vol = [(n['t'], n['vol'])] + [tuple(q) for q in n['vols']]; v0 = max(v for _, v in vol)
         if v0 <= 0 or n['aud'] <= n['t']: continue
         L = nxt[n['ch']]; i = bisect.bisect_right(L, n['t']); room = (L[i] if i < len(L) else end + 60) - n['t']
-        a = x.lo * v0 / 255; k = n['k'] - x.med + x.midi; off = n['off']; z = min(n['z'], n['t'] + room); held = (off if off is not None else z) - n['t']; vc = [(t, v / v0) for t, v in vol if t < z]; bd = [(t, b - n['k']) for t, b in n['bend'] if t < z]
+        a = x.lo * v0 / 255; k = n['k'] - x.med + x.midi if not x.u['fixed'] or x.ph or x.macro else x.midi; off = n['off']; z = min(n['z'], n['t'] + room); held = (off if off is not None else z) - n['t']; vc = [(t, v / v0) for t, v in vol if t < z]; bd = [(t, b - n['k']) for t, b in n['bend'] if t < z]
         if x.ph and x.ph['kind'] in ('riff', 'loop'):
             r = 2 ** ((n['k'] - x.refmed) / 12); sec = x.ph['sec']
             reps = max(1, int(math.ceil((z - n['t']) / (sec / r * FPS)))) if x.q['loop'] else 1
@@ -118,7 +116,7 @@ def song(g, X, s):
                 o = n['t'] + c * sec / r * FPS
                 for b, l, m, st in x.ph['ev']:
                     t = o + b / r * FPS; e = min(z, t + max(4, l / r * FPS))
-                    if t < z - 1: N.append(dict(t=t, z=e, k=m - x.refmed + n['k'], a=a * min(1, st / .7) * .8, u=n['ins'], src='riff', bend=[], vol=[(t, 1.)], cut=False, rel=8., ch=n['ch']))
+                    if t < z - 1: N.append(dict(t=t, z=e, k=m - x.refmed + n['k'], a=a * min(1, st / .7) * .8, u=n['ins'], src='riff', bend=[], vol=[(t, 1.)], cut=False, rel=8., ch=n['ch'], lim=n['t'] + room))
                 for b, w, st in x.ph['hits']:
                     t = o + b / r * FPS
                     if t < z - 1: D.append(dict(t=t, u=n['ins'], a=a * max(.35, st), cls=w, k=60., room=30))
@@ -127,7 +125,7 @@ def song(g, X, s):
             u = x.u; D.append(dict(t=n['t'], u=n['ins'], a=a * vol[0][1] / v0 if vol[0][1] else a, cls=None, k=(x.midi if u['fixed'] else k), room=room, held=held)); continue
         rel = 1.5 if off is None and n['cut'] else (x.release(held) if off is not None else 4.)
         e = n['aud'] if off is None else min(z, off)
-        base = dict(u=n['ins'], ch=n['ch'], bend=bd, vol=vc, cut=off is None and n['cut'], rel=rel, end=min(z, n['aud']))
+        base = dict(u=n['ins'], ch=n['ch'], bend=bd, vol=vc, cut=off is None and n['cut'], rel=rel, end=min(z, n['aud']), lim=n['t'] + room)
         if x.ph and x.ph['kind'] == 'chord':
             for _, _, m, st in x.ph['ev']: N.append(dict(base, t=n['t'], z=e, k=m - x.refmed + n['k'], a=a * .72, src='chord'))
             continue

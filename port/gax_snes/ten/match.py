@@ -38,6 +38,7 @@ def life(l):
 
 def isdrum(u, p):
     d = float(p[128:].sum()); r = u['role']; tone = (r.get('poly', 0) + r.get('bass', 0) + r.get('top', 0)) / max(1, r.get('n', 1)); K = len([k for k, c in u['keys'].items() if c >= .04 * u['n']])
+    if u['clear'] > .78 and life(u['held'])[1] > 60 and d < .7: return False                     # a held tone, even if it always plays the same key
     return bool(u['fixed'] or (tone < .1 and d > .3) or (u['clear'] < .6 and d > .35) or (d > .75 and u['clear'] < .8) or (d > .8 and K <= 2) or u['clear'] < .3)
 
 
