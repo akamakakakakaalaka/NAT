@@ -1,23 +1,24 @@
-"""GAX songs arranged for the SNES sound chip with one palette and one set of habits, those of ten SNES games together.
+"""GAX songs arranged for the SNES sound chip each game with the sounds and habits of its own ten SNES games (picks.json, pal.py).
 usage: make.py <work dir> <game part> [song part] [-o out dir]      one game (or song) -> MP3 files and a log
 The tune, the chords, the bass line, the beat and every note's attack, decay and release come from the GBA; sounds, stereo picture, echo, grooves, fills, comping figures, bass rhythms and vibrato from the SNES games."""
 import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import sys, json, math, pickle, glob, ctypes, zlib, collections, subprocess, re, types, numpy as np
 H0 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(H0), H0]
 import env as EN, notes as NT, snd as SN, parts as PT
-import lib as LB, restyle as RS
+import restyle as RS
 from pat import grp
 from aff import A as AF, SUST
 FPS = 59.7275; FS = 32000; SPT = FS / FPS
+NAME = {int(i): n for i, n in json.load(open(H0 + '/picks.json'))['names'].items()}
 KEYS = dict(K=36, S=38, H=42, O=46, C=49, R=51, T=45)
 
 
 class Palette:
-    def __init__(p, W):
-        p.S = pickle.load(open(W + '/ten/snd2.pkl', 'rb')); q = pickle.load(open(W + '/ten/pal.pkl', 'rb')); p.map = q['map']; p.lib = pickle.load(open(W + '/ten/lib.pkl', 'rb')); p.E = {(e['game'], e['k']): e for e in pickle.load(open(W + '/ten/gba.pkl', 'rb'))}; p.X = {}; p.L = {}; p.C = {}
-        RS.PAT = p.lib['pat']; RS.HOME = {}; p.pat = [dict(g, home=i) for i in LB.TEN for g in RS.pats(i)]; p.kit = {}
-        for k in KEYS:                                                   # the palette's usual sound for each kind of hit
-            c = [(p.S[h]['P'][128 + KEYS[k]] * math.log(1 + sum(u['n'] for u in p.S[h]['uses'].values())), h) for h in q['drums']]; p.kit[k] = max(c)[1]
+    """sounds, bars and echo of a game's own ten SNES games (pal.py)"""
+    def __init__(p, W, game):
+        q = pickle.load(open(W + '/ten/pal/%s.pkl' % game, 'rb')); p.game = game; p.ten = q['ten']; p.S = q['S']; p.map = q['map']; p.E = q['E']; p.kit = {k: v[0] for k, v in q['kit'].items()}; p.sure = {k: v[1] for k, v in q['kit'].items()}; p.pad = q['pad']; p.X = {}; p.L = {}
+        RS.PAT = q['pat']; RS.HOME = {}; p.pat = [dict(g, home=i) for i in p.ten for g in RS.pats(i)]; e = q['echo'] or (4, 58, 34)
+        d, f, v = float(np.clip(e[0], 2.6, 6)), float(np.clip(e[1], 34, 76)), float(np.clip(e[2], 20, 46)); p.echo = {m: (int(round(np.clip(d + a, 2, 7))), int(np.clip(f * b, 24, 84)), int(np.clip(v * c, 16, 54))) for m, a, b, c in (('slow', .8, 1.22, 1.28), ('mid', 0, 1, 1), ('busy', -.8, .78, .72))}
         p.dsp = ctypes.CDLL(W + '/ten/dsp.so'); p.dsp.render.restype = ctypes.c_int
     def pcm(p, h):
         if h not in p.X:
@@ -164,7 +165,7 @@ class Extra:
         """hats, shakers, rides from the SNES song's own bars where the GBA beat is only kick and snare; fills and a crash at the turn of eight bars"""
         m = x.match(); o = []
         if not m: return o
-        e, g, pick = m; ks = [L for L in x.bars.values() if any(s[1] in 'KS' for s in L)]; bare = np.mean([sum(s[1] in 'HORP' for s in L) < 3 for L in ks]); ref = np.median([s[3] for L in ks for s in L if s[1] in 'KS']); x.info.update(groove=g['song'], home=LB.NAME[g['home']], gfit=round(e, 2), bare=round(float(bare), 2)); lv = {}
+        e, g, pick = m; ks = [L for L in x.bars.values() if any(s[1] in 'KS' for s in L)]; bare = np.mean([sum(s[1] in 'HORP' for s in L) < 3 for L in ks]); ref = np.median([s[3] for L in ks for s in L if s[1] in 'KS']); x.info.update(groove=g['song'], home=NAME[g['home']], gfit=round(e, 2), bare=round(float(bare), 2)); lv = {}
         for _, _, ev in g['db']:
             for s, k, h, p, l in ev: lv.setdefault(grp(k), []).append(l)
         lv = {k: float(np.median(v)) for k, v in lv.items()}; AMP = dict(H=.36, O=.36, R=.33, P=.33, T=.75, S=.8, C=.7)
@@ -189,7 +190,7 @@ class Extra:
                 if b in x.bars and b + 1 in x.bars and not any(s[1] == 'T' for s in x.bars[b]) and len(x.bars[b]) >= 3:
                     for s, k, h, p, l in f: o.append(hit(x.G.tick(b, s), h, p, 'T', ref * .62 * float(np.clip(l / lv.get(grp(k), 1.), .6, 1.2)), float(np.clip((60 - k) / 14 * .4, -.4, .4))))
                     x.info['fills'] = x.info.get('fills', 0) + 1
-                    if not any(s[1] == 'C' for s in x.bars[b + 1]): h = x.P.kit['C']; o.append(hit(x.G.tick(b + 1, 0), h, x.P.S[h]['med'], 'C', ref * .5, -.3))
+                    if x.P.sure['C'] > .15 and not any(s[1] == 'C' for s in x.bars[b + 1]): h = x.P.kit['C']; o.append(hit(x.G.tick(b + 1, 0), h, x.P.S[h]['med'], 'C', ref * .5, -.3))
         return o
     def figure(x, V, R, ref):
         """a comping figure of one of the ten games on the song's own chords, where the GBA track leaves room"""
@@ -201,7 +202,7 @@ class Extra:
             if g['S'] != x.G.S or not .65 < g['dur'] / x.G.dur < 1.55: continue
             for v in g['back']:
                 h = v['h']
-                if v['lead'] or v['inn'] < .8 or v['n'] < max(4, .3 * g['nb']) or not 50 <= v['med'] <= 82 or h not in x.P.S or not x.P.S[h]['pitched'] or x.P.S[h]['clear'] < .8 or h[:6] in BAD or v['poly'] > 3.2: continue
+                if v['lead'] or v['inn'] < .8 or v['n'] < max(4, .3 * g['nb']) or not 50 <= v['med'] <= 82 or h not in x.P.S or not x.P.S[h]['pitched'] or x.P.S[h]['clear'] < .8 or v['poly'] > 3.2: continue
                 C.append((v['inn'] + .3 * min(1, v['n'] / g['nb']) - .5 * abs(math.log(g['dur'] / x.G.dur)) - .05 * max(0, v['ons'] - 8), len(C), g, v))
         C = sorted(C, reverse=True)[:6]
         if not C: return []
@@ -213,14 +214,15 @@ class Extra:
                 if not 0 <= t < x.end or not z or z[4] < .66 or z[5] < 2 or dg >= 3: continue
                 pc = (z[2] + (PT.MAJ if z[3] == 'maj' else PT.MIN)[dg]) % 12; kk = min((pc + 12 * e for e in range(3, 8)), key=lambda q: abs(q - min(ky, 76)))
                 o.append(note(t, max(t + 3, min(x.end, x.G.tick(b, s + min(d, x.G.S)))), kk, ref * .36 * float(np.clip(l / lm, .6, 1.3)), v['h'], 1.2, (-1) ** x.seed * .65, 'fig', rel=8., layer=1))
-        if o: x.info.update(figure=g['song'], fhome=LB.NAME[g['home']], fnotes=len(o))
+        if o: x.info.update(figure=g['song'], fhome=NAME[g['home']], fnotes=len(o))
         return o
     def pad(x, V, R, ref):
         """soft strings on the chords when nothing in the song is held"""
         if not x.ok or x.nb < 6 or not x.ch: return []
         held = sum((n['z'] - n['t']) for n in x.M if n['c'] in SUST and n['z'] - n['t'] > 40) / max(1, x.end)
         if held > .5 or np.mean([c[4] > .7 and c[5] >= 2 for c in x.ch]) < .5 or x.alive[:int(x.end)].mean() > 3.6: return []
-        h = next(k for k in x.P.S if k.startswith('d4cf3f')); o = []; run = []
+        h = x.P.pad; o = []; run = []
+        if h is None: return []
         for c in x.ch:
             if c[4] < .66 or c[5] < 2: run.append(None); continue
             if run and run[-1] and run[-1][2:4] == c[2:4] and run[-1][1] >= c[0] - 1: run[-1] = (run[-1][0], c[1]) + run[-1][2:]
@@ -252,9 +254,6 @@ class Extra:
                     if t < t1 - 3: out.append(dict(n, t=t, z=min(t1, max(t + 4, min(nx - 1, x.G.tick(bb, st + d)))), k=n['k'] + (iv if n['k'] + iv < 60 else 0), a=n['a'] * (1. if i == 0 else .9), vol=[(t, 1.)], bend=[], rel=min(n['rel'], 5.), lim=1e9))
         if done: x.info['bassbars'] = done
         return [n for n in N if id(n) not in ids] + out
-
-
-BAD = set('d5b164 1ecdc1 9f87dd 12879c ab398e 9e03a7 2011aa e0f4dd d3361f'.split())
 
 
 def cast(P, game, X, N, D, I):
@@ -345,7 +344,7 @@ def arrange(P, g, X, s):
     return dict(Q=Q, full=full + (0 if fade else 90), fade=fade, once=once, mood=info['set'], V=V), info
 
 
-FIR = [12, 33, 43, 43, 19, -2, -13, -7]; ECHO = dict(slow=(5, 72, 44), mid=(4, 58, 34), busy=(3, 44, 24)); WET = dict(lead=1, back=1, fig=1, pad=1, bass=0, drum=0)
+FIR = [12, 33, 43, 43, 19, -2, -13, -7]; WET = dict(lead=1, back=1, fig=1, pad=1, bass=0, drum=0)
 
 
 def perform(P, A):
@@ -402,7 +401,7 @@ def perform(P, A):
                 elif t <= n['tt'] and b: E.append((t0, 6, i, 1, int(round(p0 * 2 ** (b / 12))), 0))
             r = EN.release(max(1., n['rel'])) if n['fin'] > n['z'] + 1 else None; z = tk(n['z']); E.append((z, 7, i, 4, r, 0) if r else (max(t0 + 64, z - 200), 7, i, 5, 0, 0))
         E.sort(); return np.array([(max(0, t), i, op, a, b) for t, _, i, op, a, b in E], np.int32)
-    e = ECHO[A['mood']]; ec = np.array([e[0], e[1], e[2], e[2]] + FIR, np.int32); C = ctypes.c_void_p; q = lambda a: a.ctypes.data_as(C)
+    e = P.echo[A['mood']]; ec = np.array([e[0], e[1], e[2], e[2]] + FIR, np.int32); C = ctypes.c_void_p; q = lambda a: a.ctypes.data_as(C)
     for _ in range(4):
         E = build(G); out = np.zeros(nn * 2, np.int16); clip = P.dsp.render(q(pcm), q(off), q(ln), q(lp), q(E), len(E), nn, 127, q(ec), 255, q(out), None); pk = abs(out.astype(int)).max()
         if clip > 3 or pk > 31500: G *= .72 if clip > 200 else .86; continue
@@ -465,8 +464,8 @@ def nice(S):
     return o
 
 
-def game(P, W, name, out, part='', wav=False, every=1):
-    g, X = NT.sounds(W, name, P.E); d = '%s/%s' % (out, name); os.makedirs(d, exist_ok=True); log = []; nm = nice(g['songs'])
+def game(W, name, out, part='', wav=False, every=1):
+    P = Palette(W, name); g, X = NT.sounds(W, name, P.E); d = '%s/%s' % (out, name); os.makedirs(d, exist_ok=True); log = []; nm = nice(g['songs'])
     for i, s in enumerate(g['songs']):
         if (part and part.lower() not in s['title'].lower()) or i % every: continue
         try:
@@ -486,8 +485,8 @@ def game(P, W, name, out, part='', wav=False, every=1):
 if __name__ == '__main__':
     a = sys.argv[1:]; out = 'out/try'; wav = '-w' in a; a = [q for q in a if q != '-w']
     if '-o' in a: j = a.index('-o'); out = a[j + 1]; a = a[:j] + a[j + 2:]
-    W = os.path.abspath(a[0]); os.chdir(os.path.dirname(W)); P = Palette(W)
+    W = os.path.abspath(a[0]); os.chdir(os.path.dirname(W))
     for p in sorted(glob.glob(W + '/gba/*.pkl')):
         n = os.path.basename(p)[:-4]
         if a[1].lower() in n.lower():
-            for r in game(P, W, n, out, a[2] if len(a) > 2 else '', wav): print(json.dumps({k: v for k, v in r.items() if k not in ('roles', 'kits')}, default=str)[:900])
+            for r in game(W, n, out, a[2] if len(a) > 2 else '', wav): print(json.dumps({k: v for k, v in r.items() if k not in ('roles', 'kits')}, default=str)[:900])

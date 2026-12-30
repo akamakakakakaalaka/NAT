@@ -60,17 +60,21 @@ def gba(W):
     return out
 
 
-def snes(W):
+def sound(s):
+    """what the comparison needs from a sample: overtones, bands, its own level curve, how long it lasts, the key it is usually read at"""
     import snd as S
+    x, ls = S.unroll(s['brr'], s['loop']); y = x.astype(float); r = s['med'] / 4096
+    s['H'] = harm(y, 32000, s['hz'] if s['pitched'] else 0, 0, .8) if len(y) > 300 else np.full(len(HB), -50.)
+    if s['pitched'] and ls >= 0 and len(x) < 6000: z = np.concatenate([y, np.tile(y[ls:], 1 + 9000 // max(1, len(y) - ls))]); s['H'] = harm(z, 32000, s['hz'], 0, .3)
+    s['B'] = bands(s['clip'].astype(float), 22050)
+    t = S.play(x, len(x), ls, 4096 * r, int(2.5 * 32000)); c = np.concatenate([[0], np.cumsum(t.astype(float) ** 2)]); w = 32000 / FPS; s['raw'] = np.array([math.sqrt(max(0, c[int(min(len(t), (i + 1.5) * w))] - c[int(max(0, (i - .5) * w))]) / (2 * w)) for i in range(int(2.4 * FPS))]); s['life'] = life(s['raw'])
+    s['key'] = s['m0'] + 12 * math.log2(s['med'] / 4096)
+
+
+def snes(W):
     from train import Ear
     P = pickle.load(open(W + '/ten/snd.pkl', 'rb')); X = np.load(W + '/ten/feats.npz')['X']; E = Ear(W + '/ear'); Q = E(X); V = E.emb(X)
-    for h, s in P.items():
-        x, ls = S.unroll(s['brr'], s['loop']); y = x.astype(float); s['P'] = Q[s['x']]; s['V'] = V[s['x']]; r = s['med'] / 4096
-        s['H'] = harm(y if ls < 0 else np.tile(y, 1), 32000, s['hz'] if s['pitched'] else 0, 0, .8) if len(y) > 300 else np.full(len(HB), -50.)
-        if s['pitched'] and ls >= 0 and len(x) < 6000: z = np.concatenate([y, np.tile(y[ls:], 1 + 9000 // max(1, len(y) - ls))]); s['H'] = harm(z, 32000, s['hz'], 0, .3)
-        s['B'] = bands(s['clip'].astype(float), 22050)
-        t = S.play(x, len(x), ls, 4096 * r, int(2.5 * 32000)); c = np.concatenate([[0], np.cumsum(t.astype(float) ** 2)]); w = 32000 / FPS; s['raw'] = np.array([math.sqrt(max(0, c[int(min(len(t), (i + 1.5) * w))] - c[int(max(0, (i - .5) * w))]) / (2 * w)) for i in range(int(2.4 * FPS))]); s['life'] = life(s['raw'])
-        s['key'] = s['m0'] + 12 * math.log2(s['med'] / 4096)
+    for h, s in P.items(): s['P'] = Q[s['x']]; s['V'] = V[s['x']]; sound(s)
     return P
 
 
