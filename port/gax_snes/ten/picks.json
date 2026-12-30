@@ -45,7 +45,6 @@
 "165": "Brandish",
 "170": "Breath of Fire",
 "184": "Bust-A-Move",
-"188": "California Games II",
 "193": "Captain America and the Avengers",
 "196": "Captain Tsubasa III - Koutei no Chousen",
 "199": "Captain Tsubasa V - Hasha no Shougou Champion",
@@ -136,7 +135,6 @@
 "598": "Hunchback of Notre Dame",
 "604": "HyperZone",
 "609": "Illusion of Gaia",
-"614": "Incredible Crash Dummies, The",
 "615": "Incredible Hulk, The",
 "616": "Indiana Jones' Greatest Adventures",
 "619": "International Superstar Soccer Deluxe",
@@ -145,7 +143,6 @@
 "624": "Iron Commando - Kotetsu no Senshi",
 "629": "Izzy's Quest for the Olympic Rings",
 "642": "Jaleco Rally Big Run - The Supreme 4WD Challenge",
-"643": "James Bond Jr.",
 "644": "James Pond 3 - Operation Starfish",
 "646": "Jammit",
 "648": "Jelly Boy",
@@ -422,7 +419,6 @@
 "1755": "Wayne's World",
 "1758": "Wedding Peach",
 "1759": "Wheel of Fortune - Deluxe Edition",
-"1760": "Where in Time is Carmen Sandiego",
 "1765": "Wild Guns",
 "1768": "Wings 2 - Aces High",
 "1771": "Winter Gold",
@@ -2103,16 +2099,16 @@
 765
 ],
 "Spy Kids Challenger": [
-643,
+1661,
 22,
-1760,
+1725,
 1338,
 1798,
 367,
 1503,
 878,
 1178,
-614
+1215
 ],
 "Tony Hawk's Downhill Jam": [
 1724,
@@ -2124,7 +2120,7 @@
 1180,
 943,
 1248,
-188
+1755
 ],
 "Tony Hawk's Underground 2": [
 1176,
