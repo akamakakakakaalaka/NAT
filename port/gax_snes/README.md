@@ -3,10 +3,11 @@
 Two versions. **`ten/`** (below) is the current one: one shared palette from ten SNES games for the whole collection, MP3 only. The version in
 which every track is modelled on one SNES game, with real SPC files, is described after it.
 
-## One palette from ten SNES games (`ten/`)
+## Every game with its own ten SNES games (`ten/`)
 
-2,079 tracks of 137 games. The ten games stand together as one sound set and one book of habits. Tune, chords, bass line, beat and the attack, decay and
-release of every note come from the GBA game. Sounds, stereo picture, echo, drum grooves, bass rhythms, backing figures and vibrato come from the ten.
+2,079 tracks of 137 games. Each GBA game has ten SNES games of its own, picked by genre, setting and tone (`picks.json`). The ten stand together as one
+sound set and one book of habits for that game. Tune, chords, bass line, beat and the attack, decay and release of every note come from the GBA game.
+Sounds, stereo picture, echo, drum grooves, bass rhythms, backing figures and vibrato come from its ten.
 
 | file | what it does |
 |---|---|
@@ -14,15 +15,18 @@ release of every note come from the GBA game. Sounds, stereo picture, echo, drum
 | `stream.py`, `bp.py` | songs that are recordings: split into stems, beat laid on the grid on which the game strings its loops together, notes and hits written out, a sound per stem with its level curve and release |
 | `heard.py`, `feats.py` | what every GBA sound is; onsets and notes inside recordings |
 | `root.py` | the root key of bells, bars and sounds without their own fundamental, corrected where that puts them in tune with their songs (run after `heard.py`, before `match.py`) |
-| `match.py`, `pal.py` | how well each SNES sample stands in for each GBA sound; the palette (120 melodic samples, 48 drums) and eight candidates per GBA sound |
+| `match.py` | how well an SNES sample stands in for a GBA sound |
 | `phrase.py`, `notes.py` | recorded riffs, chords, drum loops and arpeggio macros written out as notes and hits; release measured |
-| `lib.py` | grooves, bass lines, figures, levels and echo of the ten games |
+| `picks.json` | the ten SNES sets of every game (numbers of the set list, with names) |
+| `pool.py` | `samples`: every unique sample of the chosen sets with true root, use, level curve, class and flaws (click, two sounds, off key); `habits`: drum, bass and backing bars and the set-up of every song |
+| `choose.py` | checks that the ten have the sounds the game needs. A pick that hardly helps makes room for one that games of the same kind picked; at most three per game, never the first three |
+| `pal.py` | the palette of each game: up to 64 melodic samples and 28 drums, eight candidates per GBA sound, each of the ten games heard; usual drums, pad sound and echo of the ten |
 | `env.py` | the measured level curve of a GBA sound turned into ADSR and GAIN settings of the SNES chip |
 | `make.py` | the arranger; eight voices with priorities; DSP with 32 kHz, BRR samples, gaussian filter and echo; mastering |
 | `run.py`, `check.py`, `ears.py`, `look.py`, `pack.py` | all games; every version against the sound of its original; silence, clipping and holes; what became of each instrument; one zip per game |
 
-Order: `gba`, `heard`, `stream`, `match <work> table`, `pal`, `lib`, `run`, `check`, `ears`, `pack`. Songs go back to the loop point the game has.
-Additions of the arranger start with the second time round.
+Order: `gba`, `heard`, `stream`, `root`, `match <work> table`, `../fetch`, `../read`, `pool samples`, `pool habits`, `choose <work> write`, `pal`, `run`, `check`,
+`ears`, `pack`. Songs go back to the loop point the game has. Additions of the arranger start with the second time round.
 
 ## One SNES game per track
 
