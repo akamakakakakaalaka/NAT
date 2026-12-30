@@ -170,7 +170,7 @@ class Extra:
                 if q not in pick or sum(s[1] in 'HORP' for s in L) >= 3: continue
                 for s, k, h, p, l in g['db'][pick[q][1]][2]:
                     r = grp(k); t = x.G.tick(b, s)
-                    if r in 'HORP' and h in x.P.S and 0 <= t < x.end: o.append(hit(t, h, p, r, ref * AMP[r] * float(np.clip(l / lv[r], .5, 1.3)), .35 if r in 'HO' else -.35)); x.info['hats'] = x.info.get('hats', 0) + 1
+                    if r in 'HORP' and h in x.P.S and 0 <= t < x.end: o.append(hit(t, h, p, r, ref * AMP[r] * float(np.clip(l / lv[r], .5, 1.3)), .45 if r in 'HO' else -.5)); x.info['hats'] = x.info.get('hats', 0) + 1
         F = []                                                           # fills: bars that end in toms or snares and are rare in their song
         for gg in x.P.pat:
             if gg['S'] != x.G.S or not .6 < gg['dur'] / x.G.dur < 1.65: continue
@@ -207,7 +207,7 @@ class Extra:
                 t = x.G.tick(b, s); z = x.chd(t + 1)
                 if not 0 <= t < x.end or not z or z[4] < .66 or z[5] < 2 or dg >= 3: continue
                 pc = (z[2] + (PT.MAJ if z[3] == 'maj' else PT.MIN)[dg]) % 12; kk = min((pc + 12 * e for e in range(3, 8)), key=lambda q: abs(q - min(ky, 76)))
-                o.append(note(t, max(t + 3, min(x.end, x.G.tick(b, s + min(d, x.G.S)))), kk, ref * .36 * float(np.clip(l / lm, .6, 1.3)), v['h'], 1.2, (-1) ** x.seed * .45, 'fig', rel=8., layer=1))
+                o.append(note(t, max(t + 3, min(x.end, x.G.tick(b, s + min(d, x.G.S)))), kk, ref * .36 * float(np.clip(l / lm, .6, 1.3)), v['h'], 1.2, (-1) ** x.seed * .65, 'fig', rel=8., layer=1))
         if o: x.info.update(figure=g['song'], fhome=LB.NAME[g['home']], fnotes=len(o))
         return o
     def pad(x, V, R, ref):
@@ -227,7 +227,7 @@ class Extra:
             for p, pc in zip(last, (pcs[1], pcs[2])): k = min((pc + 12 * e for e in range(4, 7)), key=lambda q: abs(q - p)); o2.append(k)
             if len(set(o2)) < 2: o2[1] += 12
             last = [min(max(k, 58), 76) for k in o2]
-            for j, k in enumerate(o2): o.append(note(t0, max(t0 + 4, t1 - 2), k, ref * .24, h, 1., (-.5, .5)[j], 'pad', rel=14., layer=1, slow=1))
+            for j, k in enumerate(o2): o.append(note(t0, max(t0 + 4, t1 - 2), k, ref * .24, h, 1., (-.7, .7)[j], 'pad', rel=14., layer=1, slow=1))
         if o: x.info['pad'] = len(o)
         return o
     def bass(x, N, V):
@@ -280,20 +280,26 @@ def arrange(P, g, X, s):
     if not N and not D: return None, info
     info['tune'] = round(tune(N, X), 2) if N else 0; V = cast(P, game, X, N, D, None); R, I, tot = roles([n for n in N], V, r['end']) if N else ({}, {}, 1); info['echo'] = echoes(N)
     x = Extra(P, dict(rows=r['rows'], end=r['end']), N, D, V, R, I, seed); info['ext'] = x.info; N = x.bass(N, V); ref = float(np.median([n['a'] for n in N if R.get(n['u']) == 'lead' and not n.get('cp')] or [n['a'] for n in N] or [d['a'] for d in D])); act = x.alive[:int(r['end'])].mean(); o = []
-    bk = sorted([u for u in R if R[u] == 'back'], key=lambda u: -I[u]['w']); PAN = {u: (-.45, .45, -.25, .25, -.6, .6)[i % 6] * (1 if seed & 1 else -1) for i, u in enumerate(bk)}; LP = {u: (0, .2, -.2)[i % 3] for i, u in enumerate([u for u in R if R[u] == 'lead'])}
+    bk = sorted([u for u in R if R[u] == 'back'], key=lambda u: -I[u]['w']); PAN = {u: (-.6, .6, -.35, .35, -.75, .75)[i % 6] * (1 if seed & 1 else -1) for i, u in enumerate(bk)}; LP = {u: (0, .3, -.3)[i % 3] for i, u in enumerate([u for u in R if R[u] == 'lead'])}
     for n in N:
         u = n['u']; role = R[u]; v = V[u]; pan = 0. if role == 'bass' else LP[u] if role == 'lead' else PAN[u]; pr = dict(bass=4.5, lead=5., back=3.)[role]; cp = n.get('cp')
-        if cp == 'echo': pr = 1.4; pan = -pan if abs(pan) > .1 else .5
+        if cp == 'echo': pr = 1.4; pan = -pan if abs(pan) > .1 else .7
         elif cp: pr = .8 if cp == 'twin' else 2.; pan = -pan if abs(pan) > .1 else pan
         if role == 'back' and n['a'] > ref * 1.6 and act > 2: n['a'] = ref * 1.6
         q = dict(n, h=v.h, prio=pr, pan=pan, role=role, v=v)
         if role == 'lead' and not cp and v.gm in SUST and not 16 <= v.gm <= 20 and n['z'] - n['t'] > 26 and not any(abs(b) > .08 for _, b in n['bend']): q['bend'] = vibrato(n, n['k'])
         o.append(q)
+    at = collections.defaultdict(list)                                   # the same key struck at the same moment by several channels: one of them carries it
+    for q in o: at[(int(round(q['t'])), q['k'])].append(q)
+    for L in at.values():
+        L.sort(key=lambda q: (-q['prio'], -q['a']))
+        for q in L[1:]:
+            if not q.get('cp'): q['cp'] = 'twin'; q['prio'] = .8
     cl = {}
     for d in D:
         v = V[d['u']]; k = grp(KEYS[d['cls']] if d['cls'] else v.dk); h = P.kit[d['cls']] if d['cls'] else v.h; key = P.S[h]['m0'] + 12 * math.log2(P.S[h]['med'] / 4096) if d['cls'] else v.native + (float(np.clip(d['k'] - v.x.midi, -14, 14)) if v.x.u['midi'] is not None and not v.x.u['fixed'] else 0)
         if v.e['P'][128:].sum() < .3 and not d['cls']: k = 'P'
-        pan = dict(K=0., S=0., H=.35, O=.35, C=-.4, R=-.35, T=float(np.clip((66 - (key - v.native + 66)) / 12, -.4, .4)), P=(-.4, .4, .2)[zlib.crc32(repr(d['u']).encode()) % 3])[k]; q = (int(round(d['t'])), h)
+        pan = dict(K=0., S=0., H=.45, O=.45, C=-.5, R=-.5, T=float(np.clip((v.native - key) / 12, -.5, .5)), P=(-.55, .55, .3)[zlib.crc32(repr(d['u']).encode()) % 3])[k]; q = (int(round(d['t'])), h)
         n = note(d['t'], d['t'] + min(d['room'], 200), key, d['a'], h, dict(K=4.6, S=4.7, H=2.2, O=2.4, C=3.2, R=2.3, T=3.4, P=2.1)[k], pan, 'drum', drum=1, g=k, v=v if not d['cls'] else None, add=0, lim=d['t'] + d['room'], ch=None)
         if q in cl:
             if cl[q]['a'] < n['a']: cl[q].update(n)
@@ -303,7 +309,7 @@ def arrange(P, g, X, s):
     if act <= 4.4 and N:                                                 # the tune doubled a little out of tune, a moment later, from the other side
         for n in [n for n in o if n['role'] == 'lead' and not n.get('cp')]:
             t = n['t'] + 1.5
-            if n['z'] - t > 3: lay.append(dict(n, t=t, det=.07, a=n['a'] * .4, prio=.6, pan=-.55 if n['pan'] >= 0 else .55, vol=[(max(t, a), b) for a, b in n['vol']], layer=1))
+            if n['z'] - t > 3: lay.append(dict(n, t=t, det=.07, a=n['a'] * .4, prio=.6, pan=-.8 if n['pan'] >= 0 else .8, vol=[(max(t, a), b) for a, b in n['vol']], layer=1))
         info['double'] = 1
     # performance: once, twice or three times round; what the SNES games add on top comes in the second time
     E = r['end']; sec = E / FPS; m = re.match(r'(?:(\d+):)?(\d+(?:\.\d+)?)', str(s['length'] or '')); tag = (int(m[1] or 0) * 60 + float(m[2])) if m else 2 * sec; once = tag < 1.45 * sec and sec < 40; times = 1 if once or sec > 100 else 3 if sec < 28 else 2; fade = 0 if once else 7.
