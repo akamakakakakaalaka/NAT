@@ -16,7 +16,7 @@ KEYS = dict(K=36, S=38, H=42, O=46, C=49, R=51, T=45)
 class Palette:
     """sounds, bars and echo of a game's own ten SNES games (pal.py)"""
     def __init__(p, W, game):
-        q = pickle.load(open(W + '/ten/pal/%s.pkl' % game, 'rb')); p.game = game; p.ten = q['ten']; p.S = q['S']; p.map = q['map']; p.E = q['E']; p.kit = {k: v[0] for k, v in q['kit'].items()}; p.sure = {k: v[1] for k, v in q['kit'].items()}; p.pad = q['pad']; p.X = {}; p.L = {}
+        q = pickle.load(open(W + '/ten/pal/%s.pkl' % game, 'rb')); p.game = game; p.ten = q['ten']; p.S = q['S']; p.map = q['map']; p.E = q['E']; p.kit = {k: v[0] for k, v in q['kit'].items()}; p.sure = {k: v[1] for k, v in q['kit'].items()}; p.pad = q['pad']; p.X = {}; p.L = {}; p.full = {}
         RS.PAT = q['pat']; RS.HOME = {}; p.pat = [dict(g, home=i) for i in p.ten for g in RS.pats(i)]; e = q['echo'] or (4, 58, 34)
         d, f, v = float(np.clip(e[0], 2.6, 6)), float(np.clip(e[1], 34, 76)), float(np.clip(e[2], 20, 46)); p.echo = {m: (int(round(np.clip(d + a, 2, 7))), int(np.clip(f * b, 24, 84)), int(np.clip(v * c, 16, 54))) for m, a, b, c in (('slow', .8, 1.22, 1.28), ('mid', 0, 1, 1), ('busy', -.8, .78, .72))}
         p.dsp = ctypes.CDLL(W + '/ten/dsp.so'); p.dsp.render.restype = ctypes.c_int
@@ -28,7 +28,10 @@ class Palette:
         """loudness of a sample at a key through an envelope, full volume"""
         q = (h, int(round(k / 2)), a)
         if q not in p.L:
-            x, ls = p.pcm(h); y = SN.play(x, len(x), ls, 4096 * min(4., 2 ** ((q[1] * 2 - p.S[h]['m0']) / 12)), 14000).astype(float) / 32768; ar, a2 = a; j = EN.ENV.index((ar & 0xf0, a2)); c = np.interp(np.arange(len(y)) / SPT, np.arange(EN.T) + .5, 10 ** (EN.DB[j] / 20)); t = EN.ATT[ar & 15]; c *= np.minimum(1, (np.arange(len(y)) + 1) / FS / t) if t > .003 else 1; p.L[q] = NT.loud(y * c, FS)
+            x, ls = p.pcm(h); r = lambda k: min(4., 2 ** ((k - p.S[h]['m0']) / 12)); ar, a2 = a; t = EN.ATT[ar & 15]; t = t if t > .003 else 0.; y = SN.play(x, len(x), ls, 4096 * r(q[1] * 2), int(14000 + t * FS)).astype(float) / 32768; z = np.arange(len(y)) / FS
+            c = np.interp((z - t) * FPS, np.arange(EN.T) + .5, 10 ** (EN.DB[EN.ENV.index((ar & 0xf0, a2))] / 20)) * (np.minimum(1, (z + 1 / FS) / t) if t else 1)          # the decay starts when the attack is up
+            if h not in p.full: p.full[h] = NT.loud(SN.play(x, len(x), ls, 4096, 14000).astype(float) / 32768, FS)
+            p.L[q] = max(NT.loud(y * c, FS), .1 * p.full[h])                                     # no sound is turned up by more than 20 dB
         return p.L[q]
 
 

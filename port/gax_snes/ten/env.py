@@ -32,8 +32,8 @@ def stretch(c, r, loop):
 
 
 def attack(c):
-    """seconds until a level curve is up (its window is two ticks wide)"""
-    c = np.asarray(c, float); m = c[:60].max(); i = int(np.nonzero(c >= .8 * m)[0][0]) if m > 0 else 0; return 0. if i <= 1 else (i - .5) / FPS / .8
+    """seconds until a level curve is up (its window is two ticks wide); a sound that starts within 10 dB of its peak is up at once, however it swells later"""
+    c = np.asarray(c, float); m = c[:60].max(); i = int(np.nonzero(c >= .8 * m)[0][0]) if m > 0 else 0; return 0. if i <= 1 or c[:2].max() >= .32 * m else (i - .5) / FPS / .8
 
 
 def fit(want, raw, length):
@@ -41,7 +41,7 @@ def fit(want, raw, length):
     n = int(np.clip(length, 6, T)); w = np.asarray(want, float); w = w[:T] if len(w) >= T else np.concatenate([w, np.full(T - len(w), w[-1])]); a, b = db(w), db(raw); ta = attack(w); tr = attack(raw); at = 15
     if ta > .02 and ta > tr * 1.3: at = min(range(16), key=lambda k: abs(math.log((ATT[k] + .004) / (ta + .004))))
     s = int(np.clip(max(ta, tr) * FPS + 1, 1, n - 3)); k = np.arange(s, n); W = 10 ** (np.maximum(a[k], -40) / 30) * np.linspace(1, .4, len(k)); W /= W.sum()
-    x = b[None, k] + DB[:, k - s]; x = np.maximum(x, -60); g = ((a[k] - x) * W).sum(1); d = np.maximum(x + g[:, None], -48) - a[k]; q = np.sqrt((d * d * W).sum(1)); j = int(q.argmin())
+    x = b[None, k] + DB[:, k - s]; x = np.maximum(x, -60); g = ((a[k] - x) * W).sum(1); d = np.maximum(x + g[:, None], -48) - a[k]; q = np.sqrt((d * d * W).sum(1)); over = (x + g[:, None]).max(1) - a[k].max(); j = int((q + .5 * np.maximum(over - 3, 0)).argmin())          # an envelope that is gone at once looks steady: its start gives it away
     c = np.zeros(T); c[k] = a[k] - (x[j] + g[j]); c[n:] = c[n - 1]; c[:s] = c[s]; c = np.where(a > -34, c, 0) - g[j] * 0
     return ENV[j][0] | at, ENV[j][1], c, float(q[j])
 
