@@ -471,21 +471,21 @@ def nice(S):
     return o
 
 
-def game(W, name, out, part='', wav=False, every=1):
+def game(W, name, out, part='', wav=False, every=1, only=None):
     P = Palette(W, name); g, X = NT.sounds(W, name, P.E); d = '%s/%s' % (out, name); os.makedirs(d, exist_ok=True); log = []; nm = nice(g['songs'])
     for i, s in enumerate(g['songs']):
-        if (part and part.lower() not in s['title'].lower()) or i % every: continue
+        if (part and part.lower() not in s['title'].lower()) or i % every or (only is not None and i not in only): continue
         try:
             A, info = arrange(P, g, X, s); info['name'] = nm[i]; info['i'] = i
             if A is None: info['empty'] = 1; log.append(info); continue
-            y, st = perform(P, A); info['st'] = st; y, info['ride'] = RD.ride(y, W, s['path'], A['fade']); y = master(y, A)
+            y, st = perform(P, A); info['st'] = st; y, info['ride'] = RD.ride(y, W, s['path'], A['fade'] or 4); y = master(y, A)
             if y is None: info['empty'] = 1; log.append(info); continue
             info['len'] = round(len(y) / FS, 1); f = '%s/%s.mp3' % (d, nm[i]); mp3(y, f + '.t.mp3', dict(title=s['title'], album=g['game'] + ' (SNES arrangement)', track=i + 1)); os.replace(f + '.t.mp3', f)
             if wav: np.save(f[:-4] + '.npy', (y * 32767).astype(np.int16))
         except Exception as e:
             import traceback; info = dict(title=s['title'], i=i, name=nm[i], fail=repr(e)[:200], tb=traceback.format_exc()[-900:])
         log.append(info)
-    if not part: json.dump(log, open(d + '.json', 'w'), default=str)
+    if not part and only is None: json.dump(log, open(d + '.json', 'w'), default=str)
     return log
 
 
