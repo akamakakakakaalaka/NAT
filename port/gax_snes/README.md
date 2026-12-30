@@ -1,6 +1,6 @@
 # GAX games (GBA) arranged for the Super Nintendo
 
-Two versions. **`ten/`** (below) is the current one: one shared palette from ten SNES games for the whole collection, MP3 only. The version in
+Two versions. **`ten/`** (below) is the current one: each game has ten SNES games of its own, MP3 only. The version in
 which every track is modelled on one SNES game, with real SPC files, is described after it.
 
 ## Every game with its own ten SNES games (`ten/`)
