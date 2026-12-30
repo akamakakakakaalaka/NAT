@@ -45,6 +45,7 @@
 "165": "Brandish",
 "170": "Breath of Fire",
 "184": "Bust-A-Move",
+"188": "California Games II",
 "193": "Captain America and the Avengers",
 "196": "Captain Tsubasa III - Koutei no Chousen",
 "199": "Captain Tsubasa V - Hasha no Shougou Champion",
@@ -96,7 +97,6 @@
 "370": "Eek! The Cat",
 "371": "Eien no Filena",
 "374": "Elite Soccer",
-"378": "Equinox",
 "383": "F-1 Grand Prix part II",
 "385": "F-1 ROC - Race of Champions",
 "386": "F-1 ROC II - Race of Champions",
@@ -121,7 +121,6 @@
 "451": "GT Racing",
 "471": "Gargoyles",
 "483": "George Foreman's KO Boxing",
-"488": "Ghoul Patrol",
 "508": "Gradius III",
 "519": "Gunple - Strange World Gunman's Proof",
 "539": "Harvest Moon",
@@ -135,14 +134,15 @@
 "598": "Hunchback of Notre Dame",
 "604": "HyperZone",
 "609": "Illusion of Gaia",
+"614": "Incredible Crash Dummies, The",
 "615": "Incredible Hulk, The",
 "616": "Indiana Jones' Greatest Adventures",
 "619": "International Superstar Soccer Deluxe",
 "620": "International Superstar Soccer",
-"621": "International Tennis Tour",
 "624": "Iron Commando - Kotetsu no Senshi",
 "629": "Izzy's Quest for the Olympic Rings",
 "642": "Jaleco Rally Big Run - The Supreme 4WD Challenge",
+"643": "James Bond Jr.",
 "644": "James Pond 3 - Operation Starfish",
 "646": "Jammit",
 "648": "Jelly Boy",
@@ -197,7 +197,6 @@
 "869": "Math Blaster - Episode One",
 "871": "Maui Mallard in Cold Shadow",
 "878": "Mega Man X",
-"881": "Mega-Lo-Mania",
 "884": "Metal Combat - Falcon's Revenge",
 "885": "Metal Marines",
 "890": "Metal Warriors",
@@ -405,7 +404,6 @@
 "1701": "U.N. Squadron",
 "1703": "Uchuu Race - Astro Go! Go!",
 "1706": "Ultima - The False Prophet",
-"1715": "Ultraman",
 "1717": "Umihara Kawase",
 "1719": "Uncharted Waters - New Horizons",
 "1722": "Undercover Cops",
@@ -417,8 +415,10 @@
 "1735": "Vortex",
 "1743": "Waku Waku Ski Wonder Shoot",
 "1755": "Wayne's World",
+"1757": "WeaponLord",
 "1758": "Wedding Peach",
 "1759": "Wheel of Fortune - Deluxe Edition",
+"1760": "Where in Time Is Carmen Sandiego",
 "1765": "Wild Guns",
 "1768": "Wings 2 - Aces High",
 "1771": "Winter Gold",
@@ -438,8 +438,7 @@
 "1846": "Zool - Ninja of the ''Nth'' Dimension",
 "1847": "Zoop",
 "1852": "Batman - Revenge of the Joker",
-"1877": "Star Fox 2",
-"1757": "WeaponLord"
+"1877": "Star Fox 2"
 },
 "picks": {
 "Action Man - Robot Atak": [
@@ -454,6 +453,18 @@
 890,
 683
 ],
+"American Dragon - Jake Long": [
+1632,
+326,
+1215,
+1798,
+22,
+1655,
+784,
+1248,
+471,
+1661
+],
 "An American Tail - Fievel's Gold Rush": [
 46,
 1384,
@@ -465,6 +476,18 @@
 1172,
 1667,
 893
+],
+"Baldurs Gate - Dark Alliance": [
+344,
+12,
+165,
+1778,
+1419,
+287,
+16,
+1002,
+1706,
+616
 ],
 "Barbie and the Magic of Pegasus": [
 124,
@@ -524,7 +547,7 @@
 983,
 1509,
 41,
-984
+1338
 ],
 "Bibi Blocksberg - Der magische Hexenkreis": [
 826,
@@ -667,7 +690,7 @@
 1215,
 1157,
 1338,
-1180,
+1661,
 1733
 ],
 "Comix Zone": [
@@ -699,7 +722,7 @@
 1083,
 1145,
 367,
-930,
+1664,
 1112,
 1846,
 715,
@@ -742,6 +765,18 @@
 1724,
 1343
 ],
+"Crash Nitro Kart (Japanese additions)": [
+1500,
+1379,
+1377,
+135,
+1176,
+1703,
+899,
+1107,
+1724,
+1343
+],
 "Dark Arena": [
 312,
 41,
@@ -752,7 +787,7 @@
 313,
 1019,
 1244,
-1605
+683
 ],
 "Dexter's Laboratory - Deesaster Strikes!": [
 366,
@@ -848,7 +883,7 @@
 1632,
 644,
 984,
-1256
+1177
 ],
 "Disney's Kim Possible 3 - Team Possible": [
 1661,
@@ -878,7 +913,7 @@
 126,
 94,
 95,
-1152,
+1631,
 861,
 1665,
 853,
@@ -951,7 +986,7 @@
 36,
 1312,
 1079,
-893,
+616,
 1641,
 1236,
 786,
@@ -993,6 +1028,18 @@
 216,
 27,
 802
+],
+"F-18 Super Hornet": [
+1701,
+1698,
+8,
+1571,
+295,
+72,
+802,
+1389,
+201,
+27
 ],
 "F1 2002": [
 390,
@@ -1049,7 +1096,7 @@
 1576,
 1646,
 885,
-881,
+1503,
 728,
 1644,
 1643
@@ -1059,7 +1106,7 @@
 20,
 1036,
 893,
-1085,
+367,
 1667,
 21,
 1663,
@@ -1074,9 +1121,33 @@
 930,
 1083,
 1112,
-1814,
+309,
 1310,
 1129
+],
+"Ghost Rider": [
+1176,
+1462,
+287,
+1419,
+312,
+1339,
+1346,
+1174,
+204,
+725
+],
+"Golden Nugget Casino": [
+1731,
+1416,
+353,
+1417,
+911,
+751,
+1291,
+1759,
+206,
+1578
 ],
 "Happy Feet": [
 280,
@@ -1089,6 +1160,18 @@
 1664,
 1505,
 1682
+],
+"Harry Potter - Quidditch World Cup": [
+591,
+1568,
+1567,
+1569,
+786,
+616,
+1641,
+1235,
+930,
+1061
 ],
 "Harry Potter and the Goblet of Fire": [
 591,
@@ -1130,7 +1213,7 @@
 1161,
 1582,
 72,
-1335,
+440,
 1139,
 658,
 1546,
@@ -1234,6 +1317,18 @@
 126,
 1291
 ],
+"Lizzie McGuire 2 - Lizzie Diaries Special Edition": [
+94,
+95,
+861,
+1665,
+365,
+142,
+1758,
+853,
+126,
+1291
+],
 "M&M's Blast!": [
 244,
 211,
@@ -1269,6 +1364,18 @@
 893,
 811,
 1036
+],
+"Maya The Bee": [
+1699,
+1094,
+1293,
+1505,
+1310,
+930,
+1085,
+735,
+648,
+1352
 ],
 "Maya the Bee - The Great Adventure": [
 1699,
@@ -1310,7 +1417,7 @@
 1845,
 20,
 21,
-488,
+367,
 202,
 1233,
 19,
@@ -1386,7 +1493,7 @@
 1845,
 1179,
 50,
-1172,
+651,
 893,
 28
 ],
@@ -1394,7 +1501,7 @@
 50,
 366,
 1157,
-651,
+1846,
 1085,
 1655,
 1845,
@@ -1423,7 +1530,7 @@
 1631,
 1318,
 1317,
-1715,
+1581,
 261
 ],
 "Rayman - Raving Rabbids": [
@@ -1437,6 +1544,30 @@
 1682,
 365,
 1298
+],
+"Road Rash Jailbreak": [
+1176,
+135,
+701,
+1144,
+441,
+1671,
+1672,
+134,
+1528,
+765
+],
+"Roland Garros 2002 - Next Generation Tennis": [
+48,
+1573,
+278,
+1441,
+279,
+659,
+646,
+1448,
+14,
+1755
 ],
 "SSX 3": [
 1724,
@@ -1455,7 +1586,7 @@
 1771,
 1669,
 1440,
-1743,
+1505,
 1012,
 629,
 1391,
@@ -1479,8 +1610,8 @@
 1845,
 20,
 202,
-488,
-1667,
+893,
+1129,
 50,
 651,
 430,
@@ -1508,13 +1639,13 @@
 1234,
 309,
 1682,
-244
+1503
 ],
 "Shrek 2": [
 727,
 728,
 811,
-1061,
+1236,
 124,
 1310,
 1814,
@@ -1528,7 +1659,7 @@
 811,
 36,
 124,
-1310,
+609,
 598,
 1503,
 1352,
@@ -1539,7 +1670,7 @@
 811,
 809,
 1352,
-1061,
+1641,
 1505,
 786,
 815,
@@ -1547,6 +1678,18 @@
 1129
 ],
 "Sigma Star Saga": [
+1361,
+221,
+72,
+1139,
+1509,
+1360,
+508,
+439,
+1335,
+440
+],
+"Sigma Star Saga (Prototypes)": [
 1361,
 221,
 72,
@@ -1576,7 +1719,7 @@
 1349,
 1348,
 685,
-284,
+725,
 1242,
 471,
 1798,
@@ -1591,7 +1734,7 @@
 1717,
 644,
 1157,
-1179,
+310,
 1085
 ],
 "SpongeBob SquarePants - Creature from the Krusty Krab": [
@@ -1613,7 +1756,7 @@
 244,
 1664,
 1391,
-1172,
+309,
 367,
 310,
 1733
@@ -1629,6 +1772,18 @@
 1310,
 1577,
 1157
+],
+"Spy Kids Challenger": [
+643,
+22,
+1760,
+1338,
+1798,
+367,
+1503,
+878,
+1178,
+614
 ],
 "Spyro Orange - The Cortex Conspiracy": [
 1388,
@@ -1690,6 +1845,18 @@
 1177,
 725
 ],
+"Teen Titans 2 - The Brotherhood's Revenge": [
+1631,
+1215,
+1373,
+1317,
+657,
+907,
+685,
+1256,
+1346,
+284
+],
 "That's So Raven": [
 126,
 94,
@@ -1700,7 +1867,7 @@
 580,
 1839,
 1682,
-1291
+1664
 ],
 "The Ant Bully": [
 1293,
@@ -1714,12 +1881,24 @@
 616,
 1682
 ],
+"The Cat in the Hat": [
+50,
+1036,
+1667,
+893,
+366,
+1505,
+1060,
+1682,
+1085,
+244
+],
 "The Polar Express": [
 280,
 579,
 1061,
 1649,
-591,
+786,
 578,
 1682,
 1680,
@@ -1794,9 +1973,21 @@
 646,
 914,
 125,
-1755,
+941,
 942,
 1180
+],
+"Tony Hawk's Downhill Jam": [
+1724,
+1176,
+1152,
+1771,
+914,
+1669,
+1180,
+943,
+1248,
+188
 ],
 "Tony Hawk's Pro Skater 2": [
 1724,
@@ -1846,6 +2037,18 @@
 1724,
 122
 ],
+"Tony Hawk's Underground 2": [
+1176,
+1152,
+126,
+1724,
+646,
+122,
+1346,
+1631,
+1376,
+941
+],
 "Top Gear Rally": [
 1673,
 1671,
@@ -1857,6 +2060,18 @@
 387,
 1678,
 1597
+],
+"Top Spin 2": [
+1573,
+48,
+278,
+1441,
+279,
+1448,
+946,
+1291,
+397,
+1010
 ],
 "Trick Star": [
 1724,
@@ -1888,7 +2103,19 @@
 861,
 365,
 1665,
-580,
+646,
+853,
+1755,
+1291,
+126
+],
+"Unfabulous (Prototypes)": [
+94,
+95,
+861,
+365,
+1665,
+646,
 853,
 1755,
 1291,
@@ -1916,235 +2143,7 @@
 1174,
 657,
 1605,
-1339
-],
-"American Dragon - Jake Long": [
-1632,
-326,
-1215,
-1798,
-22,
-1655,
-784,
-1248,
-471,
-905
-],
-"Maya The Bee": [
-1699,
-1094,
-1293,
-1505,
-1310,
-930,
-1085,
-735,
-648,
-1352
-],
-"Roland Garros 2002 - Next Generation Tennis": [
-48,
-1573,
-278,
-1441,
-279,
-659,
-621,
-1448,
-14,
-1755
-],
-"Teen Titans 2 - The Brotherhood's Revenge": [
-1631,
-1215,
-1373,
-1317,
-657,
-907,
-685,
-1256,
-1346,
-284
-],
-"The Cat in the Hat": [
-50,
-1036,
-1667,
-893,
-366,
-1505,
-1060,
-1682,
-1085,
-244
-],
-"Crash Nitro Kart (Japanese additions)": [
-1500,
-1379,
-1377,
-135,
-1176,
-1703,
-899,
-1107,
-1724,
-1343
-],
-"Sigma Star Saga (Prototypes)": [
-1361,
-221,
-72,
-1139,
-1509,
-1360,
-508,
-439,
-1335,
-440
-],
-"Lizzie McGuire 2 - Lizzie Diaries Special Edition": [
-94,
-95,
-861,
-1665,
-365,
-142,
-1758,
-853,
-126,
-1291
-],
-"Unfabulous (Prototypes)": [
-94,
-95,
-861,
-365,
-1665,
-580,
-853,
-1755,
-1291,
-126
-],
-"Baldurs Gate - Dark Alliance": [
-344,
-12,
-165,
-1778,
-1419,
-287,
-16,
-1002,
-1706,
-378
-],
-"F-18 Super Hornet": [
-1701,
-1698,
-8,
-1571,
-295,
-72,
-802,
-1389,
-201,
-27
-],
-"Ghost Rider": [
-1176,
-1462,
-287,
-1419,
-312,
-1339,
-1346,
-1174,
-204,
 725
-],
-"Golden Nugget Casino": [
-1731,
-1416,
-353,
-1417,
-911,
-751,
-1291,
-1759,
-206,
-1578
-],
-"Harry Potter - Quidditch World Cup": [
-591,
-1568,
-1567,
-1569,
-786,
-616,
-1641,
-1235,
-1814,
-1061
-],
-"Road Rash Jailbreak": [
-1176,
-135,
-701,
-1144,
-441,
-1671,
-1672,
-134,
-1724,
-765
-],
-"Spy Kids Challenger": [
-1661,
-22,
-1725,
-1338,
-1798,
-367,
-1503,
-878,
-1178,
-1215
-],
-"Tony Hawk's Downhill Jam": [
-1724,
-1176,
-1152,
-1771,
-914,
-1669,
-1180,
-943,
-1248,
-1755
-],
-"Tony Hawk's Underground 2": [
-1176,
-1152,
-126,
-1724,
-646,
-122,
-1346,
-1631,
-1376,
-941
-],
-"Top Spin 2": [
-1573,
-48,
-278,
-1441,
-279,
-1448,
-946,
-1291,
-397,
-1010
 ]
 }
 }

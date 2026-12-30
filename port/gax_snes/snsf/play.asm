@@ -28,6 +28,10 @@ start:  clrp
         mov $fa,#133
         mov a,$fd
         mov $f1,#1
+;gap<
+        mov $fc,#GAP
+        mov $f1,#5
+;gap>
         mov y,#WARM             ; echo memory is clean before echo writes start
 .w0:    mov a,$fd
         beq .w0
@@ -49,6 +53,10 @@ main:   call !get
         mov $f3,a
         bra main
 .kon:   mov reg,a
+;gap< at least GAP/64000 s after the last key-on, as in the game
+.k0:    mov a,$ff
+        beq .k0
+;gap>
         mov x,#24               ; key-off has to stay for two samples before it is taken back
 .k1:    dec x
         bne .k1
@@ -57,6 +65,10 @@ main:   call !get
         mov a,reg
         mov $f2,#$4c
         mov $f3,a
+;gap<
+        mov $f1,#1
+        mov $f1,#5
+;gap>
         bra main
 .wait:  setc
         sbc a,#$7f

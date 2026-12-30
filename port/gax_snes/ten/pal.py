@@ -58,19 +58,21 @@ def tens(game):
     return I, S, pat, use
 
 
-def everyone(Q, w, home, ten, least=.035, loss=.07):
-    """first choice of every sound; a SNES game that would hardly be heard gets the sounds it does nearly as well as the best"""
-    pick = Q.argmax(1); top = Q.max(1); tot = w.sum(); own = {i: np.array([i in h for h in home]) for i in ten}
+def everyone(Q, ch, w, home, ten, least=.035, loss=(.06, .1, .15)):
+    """first choice of every sound among the chosen samples; a SNES game that would hardly be heard gets the sounds it does nearly as well as the best,
+    if need be with a sample that was not chosen"""
+    ch = np.array(ch); pick = ch[Q[:, ch].argmax(1)]; top = Q[:, ch].max(1); tot = w.sum(); own = {i: np.array([i in h for h in home]) for i in ten}
     share = lambda: {i: sum(w[e] * own[i][pick[e]] / len(home[pick[e]]) for e in range(len(Q))) / tot for i in ten}
-    for i in sorted(ten, key=lambda i: share()[i]):
-        if not own[i].any(): continue
-        q = np.where(own[i], Q, 0); j = q.argmax(1); d = top - q.max(1); s = share()
-        for e in np.argsort(d):
-            if s[i] >= least or d[e] > loss: break
-            if i in home[pick[e]]: continue
-            o = max(home[pick[e]], key=lambda x: s[x])
-            if s[o] - w[e] / tot < least: continue
-            pick[e] = j[e]; s = share()
+    for lim in loss:
+        for i in sorted(ten, key=lambda i: share()[i]):
+            if not own[i].any(): continue
+            q = np.where(own[i], Q, 0); j = q.argmax(1); d = top - q.max(1); s = share()
+            for e in np.argsort(d + .02 * (w > 2 * least * tot)):
+                if s[i] >= least: break
+                if d[e] > lim or i in home[pick[e]]: continue
+                o = max(home[pick[e]], key=lambda x: s[x])
+                if s[o] - w[e] / tot < least: continue
+                pick[e] = j[e]; s = share()
     return pick, share()
 
 
@@ -88,7 +90,7 @@ def one(a):
     F = part((E, {h: {k: S[h][k] for k in ('raw', 'loop', 'key')} for h in K}, K, M, ok)); Q = M * (.45 + .55 * F); w = np.array([e['n'] * min(40, e['dur']) for e in E], float) ** .7; w /= w.sum(); dr = np.array([e['drum'] for e in E]); home = [tuple(S[h]['uses']) for h in K]; out = {}; X = {}; info = dict(n=len(E), cand=len(K)); share = collections.Counter(); first = np.zeros(len(E))
     for nme, sel, n in (('melodic', ~dr, nm), ('drums', dr, nd)):
         if not sel.any(): continue
-        ch, sh = cover(Q[sel], w[sel], min(n, len(K))); q = Q[np.ix_(sel, ch)]; pick, s = everyone(q, w[sel], [home[j] for j in ch], I); info[nme] = round(sh, 3)
+        ch, sh = cover(Q[sel], w[sel], min(n, len(K))); pick, s = everyone(Q[sel], ch, w[sel], home, I); ch += [int(j) for j in sorted(set(pick)) if j not in ch]; pick = [ch.index(j) for j in pick]; q = Q[np.ix_(sel, ch)]; info[nme] = round(sh, 3)
         for i, v in s.items(): share[i] += v * w[sel].sum()
         for e, r, p in zip(np.nonzero(sel)[0], q, pick):
             c = sorted(range(len(ch)), key=lambda j: (j != p, -r[j]))[:8]; L = []; first[e] = r[p]

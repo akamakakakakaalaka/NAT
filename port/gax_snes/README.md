@@ -50,7 +50,7 @@ data in `work/snes` and `work/gm` and use `tools/gsf2wav`.
 | `outl.py`, `own.json` | every track unlike the rest of its game gets an SNES game of its own: all sets ranked by how well their sounds and songs match it, then one picked by hand from the best |
 | `idx.py`, `idxjson.py`, `fetch.py` | list of the SNES sets; polite download of the chosen ones |
 | `emu/spc.c` | SPC700 and S-DSP emulator: renders a file or logs every key-on with its registers |
-| `emu/snsf.c`, `snsf/` | SNSF to SPC, see below |
+| `emu/snsf.c`, `snsf/`, `rom/` | SNSF or cartridge to SPC, see below |
 | `emu/brr.c`, `read.py`, `snd.py` | SPC sets as notes; all unique samples with true pitch, level curve and use |
 | `clss.py`, `click.py`, `ssheet.py`, `usheet.py` | what each sample is (networks and nearest labelled sounds of `gax/gm`), defective recordings, review sheets |
 | `tune.py`, `part.py`, `settle.py` | the pitch of every sample: loop length for short loops, its own strong partials otherwise, then the tuning of its game; a partial that stands alone (timpani) is the pitch one hears |
@@ -74,6 +74,26 @@ note while the song plays, so a snapshot of the sound chip goes silent. `emu/sns
 and records each write to the sound chip together with the sample behind each key-on. `snsf/bake.py` sorts the writes into video frames, finds the
 loop, compresses the list and writes an SPC with the game's own samples and `snsf/play.asm` as its player.
 All 40 songs loop; the spectrum over 30 s correlates 0.89 to 0.97 with the console run.
+
+## SPC sets straight from the cartridge
+
+Four sets of the collection existed as recordings only: California Games II, James Bond Jr., The Incredible Crash Dummies and Where in Time Is Carmen Sandiego.
+An SPC file is a copy of the sound chip's 64 KB; it plays on only if the chip reads the score by itself. In these games the score stays in the cartridge:
+
+| Game | What the main processor does while the music plays | Effect on a normal snapshot |
+|---|---|---|
+| Crash Dummies, James Bond Jr. (one family of sound program) | reads a list of commands every video frame and sends each note | silence after less than two seconds |
+| Carmen Sandiego | runs the whole sequencer and sends notes, bends and volumes in nine of ten frames | one chord hangs |
+| California Games II | feeds a standard MIDI file to a MIDI player on the chip through a buffer of 128 bytes | the song breaks off when the buffer is empty |
+
+`rom/songs.py` has a small start-up program for every song (for `emu/snsf.c`, `STUB=` and `HIJACK=`), so that the game's own code plays it. `rom/onchip.py` then moves the
+score into the sound chip's memory: for the first two games a reader of 118 bytes hands the commands to the game's sound program, for California Games II the MIDI file
+is read from memory instead of from the buffer. Sound program, samples and score stay the game's. Carmen Sandiego's songs are lists of the chip writes (`snsf/bake.py`);
+notes of a chord keep their distance of 0.6 to 0.8 ms, because equal samples that start together get louder. `rom/make.py` writes all 59 files.
+
+Check against the console run: all notes of the 36 songs and speed versions of the first two games have the same sample and pitch and none is missing; the same for nine of
+the ten California Games II songs (Jet Surfing asks for more than eight voices now and then, and a few milliseconds decide which note is left out).
+Carmen Sandiego's spectrum correlates .96 to .997. The files play in a second emulator (libgme) as well.
 
 ## Rules of the arranger
 

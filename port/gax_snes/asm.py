@@ -116,7 +116,9 @@ pop y EE
 clrc 60
 setc 80
 clrp 20
-nop 00''')
+nop 00
+di C0
+ei A0''')
 def asm(src,org,sym=None):
     """-> bytes, symbols. labels 'name:', equates 'name = expr', db/dw, ; comments"""
     L=[]; S=dict(sym or {})
