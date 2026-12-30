@@ -30,7 +30,7 @@ def one(a):
     try: x = gba(W, path, s); y = wav(['ffmpeg', '-v', 'error', '-i', mp, '-t', str(s + 1), '-f', 's16le', '-ac', '2', '-ar', '32000', '-'])
     except Exception as e: return dict(g=g, i=i, err=repr(e)[:90])
     if len(x) < 32768 or len(y) < 32000: return dict(g=g, i=i, err='short')
-    A, B = feat(x, 32768, tn), feat(y, 32000); nc = lambda q: q - q.mean(1, keepdims=True); h8 = {c: corr(nc(A[0][max(0, c):]), nc(B[0][max(0, -c):])) for c in range(-10, 31)}; best = max((corr(A[1][max(0, l):], B[1][max(0, -l):]) + h8[int(round(l / FR * 8))], l) for l in range(-70, 71 if not path or 'Underground 2' not in path else 200)); l = best[1]; lag = (corr(A[1][max(0, l):], B[1][max(0, -l):]), l); c = int(round(l / FR * 8)); a, b = A[0][max(0, c):], B[0][max(0, -c):]; tr = [corr(a - a.mean(1, keepdims=True), np.roll(b, q, 1) - b.mean(1, keepdims=True)) for q in range(12)]; kb = int(np.argmax(tr))
+    A, B = feat(x, 32768, tn), feat(y, 32000); nc = lambda q: q - q.mean(1, keepdims=True); h8 = {c: corr(nc(A[0][max(0, c):]), nc(B[0][max(0, -c):])) for c in range(-10, 31)}; best = max((corr(A[1][max(0, l):], B[1][max(0, -l):]) + h8[int(round(l / FR * 8))], l) for l in range(-70, 71)); l = best[1]; lag = (corr(A[1][max(0, l):], B[1][max(0, -l):]), l); c = int(round(l / FR * 8)); a, b = A[0][max(0, c):], B[0][max(0, -c):]; tr = [corr(a - a.mean(1, keepdims=True), np.roll(b, q, 1) - b.mean(1, keepdims=True)) for q in range(12)]; kb = int(np.argmax(tr))
     lv = [corr(np.log(A[2][max(0, l):, j] + .02), np.log(B[2][max(0, -l):, j] + .02)) for j in range(3)]; return dict(g=g, i=i, name=os.path.basename(mp)[:-4], harm=round(tr[0], 3), key=kb, kh=round(tr[kb], 2), on=round(lag[0], 3), lag=l, lv=[round(q, 2) for q in lv], band=[round(float(q), 1) for q in B[3] - A[3]], ab=[round(float(q), 1) for q in B[3]])
 
 
@@ -39,7 +39,7 @@ def main(W, out, n, part='', sl='0/1'):
     for p in sorted(glob.glob(out + '/*.json')):
         g = os.path.basename(p)[:-5]
         if part.lower() not in g.lower(): continue
-        S = pickle.load(open('%s/gba/%s.pkl' % (W, g), 'rb'))['songs']; R = [r for r in json.load(open(p)) if 'st' in r and r['st']['notes'] > 12]; random.seed(4); R = R if len(R) <= n else sorted(random.sample(R, n), key=lambda r: r['i']); J += [(W, g, S[r['i']]['path'], '%s/%s/%s.mp3' % (out, g, r['name']), r['sec'] * r['times'], r['i'], float(r.get('tune', 0))) for r in R]
+        S = pickle.load(open('%s/gba/%s.pkl' % (W, g), 'rb'))['songs']; R = [r for r in json.load(open(p)) if 'st' in r and r['st']['notes'] > 12]; random.seed(4); R = R if len(R) <= n else sorted(random.sample(R, n), key=lambda r: r['i']); J += [(W, g, S[r['i']]['path'], '%s/%s/%s.mp3' % (out, g, r['name']), r['len'], r['i'], float(r.get('tune', 0))) for r in R]
     with Pool(4) as p: X = p.map(one, J[i0::m], chunksize=1)
     json.dump(X, open(out + '/check.js', 'w')); G = [r for r in X if 'harm' in r]; h = np.array([r['harm'] for r in G]); print(len(X), 'tracks', len(X) - len(G), 'without result', [r for r in X if 'err' in r][:3])
     print('key right', np.mean([r['key'] == 0 for r in G]).round(3), 'harmony p10/50/90', np.percentile(h, [10, 50, 90]).round(2), 'attacks', np.percentile([r['on'] for r in G], [10, 50, 90]).round(2), 'level curves low/mid/high', np.median([r['lv'] for r in G], 0).round(2), 'p10', np.percentile([r['lv'] for r in G], 10, axis=0).round(2)); print('octave balance against the original (45 Hz up)', np.median([r['band'] for r in G], 0).round(1), 'own', np.median([r['ab'] for r in G], 0).round(1))

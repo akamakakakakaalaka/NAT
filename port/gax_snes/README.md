@@ -1,5 +1,30 @@
 # GAX games (GBA) arranged for the Super Nintendo
 
+Two versions. **`ten/`** (below) is the current one: one shared palette from ten SNES games for the whole collection, MP3 only. The version in
+which every track is modelled on one SNES game, with real SPC files, is described after it.
+
+## One palette from ten SNES games (`ten/`)
+
+2,079 tracks of 137 games. The ten games stand together as one sound set and one book of habits. Tune, chords, bass line, beat and the attack, decay and
+release of every note come from the GBA game. Sounds, stereo picture, echo, drum grooves, bass rhythms, backing figures and vibrato come from the ten.
+
+| file | what it does |
+|---|---|
+| `gba.py`, `xm.py` | GAX songs note by note, every instrument played by itself and measured |
+| `stream.py`, `bp.py` | songs that are recordings: split into stems, beat laid on the grid on which the game strings its loops together, notes and hits written out, a sound per stem with its level curve and release |
+| `heard.py`, `feats.py` | what every GBA sound is; onsets and notes inside recordings |
+| `match.py`, `pal.py` | how well each SNES sample stands in for each GBA sound; the palette (120 melodic samples, 48 drums) and eight candidates per GBA sound |
+| `phrase.py`, `notes.py` | recorded riffs, chords, drum loops and arpeggio macros written out as notes and hits; release measured |
+| `lib.py` | grooves, bass lines, figures, levels and echo of the ten games |
+| `env.py` | the measured level curve of a GBA sound turned into ADSR and GAIN settings of the SNES chip |
+| `make.py` | the arranger; eight voices with priorities; DSP with 32 kHz, BRR samples, gaussian filter and echo; mastering |
+| `run.py`, `check.py`, `ears.py`, `look.py`, `pack.py` | all games; every version against the sound of its original; silence, clipping and holes; what became of each instrument; one zip per game |
+
+Order: `gba`, `heard`, `stream`, `match <work> table`, `pal`, `lib`, `run`, `check`, `ears`, `pack`. Songs go back to the loop point the game has.
+Additions of the arranger start with the second time round.
+
+## One SNES game per track
+
 2,011 tracks of 127 games that use Shin'en's GAX engine (and of 4 prototypes), arranged for the SNES sound chip. Every track is a real SPC
 file: 8 voices, 64 KB of memory, BRR samples, hardware echo, played by the sound program in `drv.asm`.
 

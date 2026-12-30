@@ -215,13 +215,14 @@ def playing(f, R, songs, frames=240):
     return more[0] if len(more) == 1 else None
 
 
-def load_set(d, probe=True, pool=None, mend=True):
+def load_set(d, probe=True, pool=None, mend=True, deep=True):
     """the songs of a set, each with the file that plays it.
     A minigsf holds a pointer to its song, or a song header of its own; when it only holds a song number, run it and see.
     Samples of optimised sets are repaired (gaxmend.py), with the help of pool, the samples of other sets."""
     import gaxmend
-    ms = sorted(glob.glob(glob.escape(d) + '/**/*.minigsf', recursive=True)) or sorted(glob.glob(glob.escape(d) + '/**/*.gsf', recursive=True))
-    libs = sorted(glob.glob(glob.escape(d) + '/**/*.gsflib', recursive=True), key=os.path.getsize)
+    sub = '/**/' if deep else '/'
+    ms = sorted(glob.glob(glob.escape(d) + sub + '*.minigsf', recursive=True)) or sorted(glob.glob(glob.escape(d) + sub + '*.gsf', recursive=True))
+    libs = sorted(glob.glob(glob.escape(d) + sub + '*.gsflib', recursive=True), key=os.path.getsize)
     if not ms: return None
     whole = lambda f: (lambda R: setattr(R, 'opt', gaxmend.optimised(R)) or R)(Rom(bytes(image(f))))
     R = whole(libs[-1]) if libs else None; songs = []; lost = []; seen = {}

@@ -258,7 +258,10 @@ def cast(P, game, X, N, D, I):
     for n in N: W[n['u']] += n['a'] ** .7 * min(48, n['z'] - n['t'])
     for d in D: W[d['u']] += d['a'] ** .7 * 10
     for u, _ in W.most_common():
-        e = P.E[(game, u)]; L = P.map[(game, u)]; b = L[0]
+        e = P.E[(game, u)]; L = P.map[(game, u)]
+        if not X[u].drum:                                   # a sample cannot be read more than four times as fast: one that reaches the notes goes first
+            K = np.array([n['k'] for n in N if n['u'] == u]); L = sorted(L, key=lambda c: -(c[1] - .3 * float((K - P.S[c[0]]['m0'] > 23.9).mean()))) if len(K) else L
+        b = L[0]
         for c in L:
             if c[1] < L[0][1] - .06: break
             o = used.get(c[0])
@@ -311,15 +314,19 @@ def arrange(P, g, X, s):
             t = n['t'] + 1.5
             if n['z'] - t > 3: lay.append(dict(n, t=t, det=.07, a=n['a'] * .4, prio=.6, pan=-.8 if n['pan'] >= 0 else .8, vol=[(max(t, a), b) for a, b in n['vol']], layer=1))
         info['double'] = 1
-    # performance: once, twice or three times round; what the SNES games add on top comes in the second time
-    E = r['end']; sec = E / FPS; m = re.match(r'(?:(\d+):)?(\d+(?:\.\d+)?)', str(s['length'] or '')); tag = (int(m[1] or 0) * 60 + float(m[2])) if m else 2 * sec; once = tag < 1.45 * sec and sec < 40; times = 1 if once or sec > 100 else 3 if sec < 28 else 2; fade = 0 if once else 7.
-    info.update(once=bool(once), times=times, sec=round(sec, 1), act=round(float(act), 1), roles={str(k): v for k, v in R.items()}); full = E * times + fade * FPS; Q = []
-    for c in range(times + (fade > 0)):
-        t0 = c * E
+    # performance: the song, then its loop once or more (from the loop point the game has); what the SNES games add on top comes in the second time
+    E = r['end']; LS, once = form(s, N, D, E); times = 1; sec = E / FPS; fade = 0 if once else 7.; full = min(E, max([n['z'] for n in o] + [0]) + 40) if once else E
+    if not once:
+        ls = (E - LS) / FPS; times = 1 if sec > 100 else 1 + max(1, int(math.ceil((32 if sec < 28 else 20) / ls - .2))) if ls < 28 else 2; full = E + (times - 1) * (E - LS) + fade * FPS
+    info.update(once=bool(once), times=times, sec=round(sec, 1), loop=round(LS / FPS, 1), act=round(float(act), 1), roles={str(k): v for k, v in R.items()}); Q = []; c = 0
+    while c * (E - LS) + (LS if c else 0) < full and c < 60:
+        t0 = c * (E - LS)
         for n in o + (lay if c > 0 or times == 1 else []):
             if n.get('layer') and times == 1 and n['t'] < min(E / 3, 900): continue
-            if t0 + n['t'] >= full: continue
+            if c and n['t'] < LS - 1 or t0 + n['t'] >= full: continue
             m = dict(n); m['t'] += t0; m['z'] += t0; m['lim'] = n['lim'] + t0; m['bend'] = [(a + t0, b) for a, b in n['bend']]; m['vol'] = [(a + t0, b) for a, b in n['vol']]; Q.append(m)
+        c += 1
+        if once: break
     info['kits'] = sorted({v.h[:6] for v in V.values()}); info['err'] = round(float(np.mean([v.shape(v.x.midi, 40)[3] for v in V.values() if not v.drum] or [0])), 1)
     slow = not D or act < 3 and len(o) / sec < 7; busy = len(o) / sec > 16; info['set'] = 'slow' if slow else 'busy' if busy else 'mid'
     return dict(Q=Q, full=full + (0 if fade else 90), fade=fade, once=once, mood=info['set'], V=V), info
@@ -411,8 +418,19 @@ def mp3(y, o, tags):
     subprocess.run(a + [o], input=(y * 32767).astype('<i2').tobytes(), check=True)
 
 
+def form(s, N, D, E):
+    """loop point in ticks, and whether the piece plays only once (a jingle: nothing new after the loop point, a long silence at the end, or a length tag that says so)"""
+    LS = float(s.get('loop') or 0); LS = LS if 0 < LS < E - 60 else 0.; T = sorted([n['t'] for n in N] + [d['t'] for d in D]); sec = E / FPS
+    if not T: return LS, True
+    if s.get('once') or (LS and not any(t >= LS - 1 for t in T)): return 0., True
+    last = max([min(n['z'], E) for n in N] + [d['t'] + 12 for d in D]); m = re.match(r'(?:(\d+):)?(\d+(?:\.\d+)?)', str(s['length'] or '')); tag = (int(m[1] or 0) * 60 + float(m[2])) if m else 2 * sec
+    return LS, bool(sec < 40 and (tag < 1.45 * sec or (sec < 11 and re.search(r'jingle|fanfare|victory|timeout|cunning|stage clear|level complete', s['title'], re.I)) or (sec < 26 and last < .8 * E and T[-1] < .7 * E) or len(set(T)) < 3))
+
+
 def nice(S):
-    """file names: the track's own number if the set has them, otherwise its place in the game"""
+    """file names: as in the set if its files are named "01. Title", otherwise the track's own number or its place in the game"""
+    F = [re.sub(r'\.(mini)?gsf$', '', s.get('file') or '') for s in S]
+    if S and sum(bool(re.match(r'\d{2,3}\. \S', f)) for f in F) > .9 * len(F) and len(set(F)) == len(F): return F
     own = sum(bool(re.match(r'\d{1,3}\b', s['title'])) for s in S) > .7 * len(S); w = max(2, len(str(len(S)))); seen = set(); o = []
     for i, s in enumerate(S):
         a = re.sub(r'[\\/:*?"<>|\x00-\x1f]', '_', s['title']).strip() or 'Track'; n = a if own and re.match(r'\d{1,3}\b', a) else '%0*d %s' % (w, i + 1, a)

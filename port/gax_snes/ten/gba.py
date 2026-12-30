@@ -1,6 +1,6 @@
 """GAX songs out of GSF sets, note by note, and every instrument measured as it sounds -> gba/<game>.pkl
 
-usage: gba.py <work dir> [i/n] [part of a game name]
+usage: gba.py <work dir> [i/n] [part of a game name]        with <work>/user/*/<Game (year) [developer] [publisher]>/ those sets are read instead
 Reads <work>/gsf/<set>/ and <work>/proto/. A record: dict(game, songs=[...], inst={(iset, ins): ...})
 song: title, file, rows, end, loop, rows, notes [dict(ch, t, off, z, ins, k, vol, vols, bend)]  (ticks of 1/59.7275 s; k = GAX note)
 inst: what the instrument does by itself: steps of its macro, sample data, sound at its usual key, measured level curves
@@ -41,11 +41,12 @@ def measure(u):
 
 
 def load(d):
-    r = G.load_set(d, probe=True)
+    r = G.load_set(d, probe=True, deep=not os.path.isdir(os.path.dirname(d.rstrip("/")) + "/../../user"))
     if not r: return None
-    out = []; seen = set(); N = []; S = []
+    out = []; seen = set(); N = []; S = []; dup = []
     for s in r['songs']:
-        if s.get('dup') or not G.usable(s): continue
+        if s.get('dup'): dup.append((title(s['file'], s['tags']), os.path.basename(s['file']), s['file'], os.path.basename(s['dup']))); continue
+        if not G.usable(s): continue
         q = T.voices(s)
         for L in q['chans']:
             for v in L:
@@ -65,10 +66,24 @@ def load(d):
     for s, q in zip(S, N):
         notes = [dict(ch=v['ch'], t=v['t0'], off=v['off'], z=v['end'], aud=v['aud'], ins=(s['iset'], v['ins']), k=v['note'], vol=v['vol'], vols=v['vols'], bend=v['bend'], cut=v['cut']) for L in q['chans'] for v in L if (s['iset'], v['ins']) in inst]
         out.append(dict(title=title(s['file'], s['tags']) if s.get('file') else 'song %x' % s['addr'], name=s['name'], file=os.path.basename(s.get('file') or ''), path=s.get('file'), rows=q['rows'], end=q['end'], loop=q['loop'], nch=s['nch'], notes=notes, echo=s.get('echo'), ver=s['ver'], length=s['tags'].get('length') if s.get('tags') else None))
-    return dict(songs=out, inst=inst, lost=[os.path.basename(f) for f in r['lost']], extra=len(r['extra']))
+    return dict(songs=out, inst=inst, lost=[os.path.basename(f) for f in r['lost']], extra=len(r['extra']), dup=dup, files=r['minis'])
+
+
+def short(d):
+    """name of a game: its folder without year and companies"""
+    return re.sub(r'\s+', ' ', re.sub(r'\s*(\((19|20)\d\d\).*|\[.*)$', '', os.path.basename(d.rstrip('/')))).strip()
+
+
+def mine(W):
+    """the sets handed over as folders: main set, and sub-folders (prototypes, other regions) as sets of their own"""
+    L = []
+    for d in sorted(glob.glob(W + '/user/*/*/')):
+        L.append((short(d), d)); L += [('%s (%s)' % (short(d), os.path.basename(q.rstrip('/'))), q) for q in sorted(glob.glob(glob.escape(d) + '*/'))]
+    return L
 
 
 def sets(W):
+    if os.path.isdir(W + '/user'): return mine(W)
     have = json.load(open(W + '/../idx/gsf_have.json')); L = []
     for g, v in have.items():
         d = W + '/gsf/' + v[1][:-3]
@@ -87,7 +102,7 @@ def main():
         try: r = load(d)
         except Exception: print('FAILED', g); traceback.print_exc(); continue
         r['game'] = g; pickle.dump(r, open(o + '.t', 'wb'), 4); os.replace(o + '.t', o)
-        print('%-60s %3d songs %6d notes %3d instruments, lost %s' % (g, len(r['songs']), sum(len(s['notes']) for s in r['songs']), len(r['inst']), r['lost'][:4]), flush=True)
+        print('%-60s %3d songs %6d notes %3d instruments, %3d files, %d the same as another, lost %s' % (g, len(r['songs']), sum(len(s['notes']) for s in r['songs']), len(r['inst']), r.get('files', 0), len(r.get('dup', [])), r['lost'][:4]), flush=True)
 
 
 if __name__ == '__main__': main()
