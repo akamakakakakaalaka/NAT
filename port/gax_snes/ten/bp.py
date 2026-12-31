@@ -22,7 +22,8 @@ def raw(y, sr):
     for i in range(0, len(W), 8):
         r = s.run(['StatefulPartitionedCall:1', 'StatefulPartitionedCall:2', 'StatefulPartitionedCall:0'], {'serving_default_input_2:0': np.array(W[i:i + 8], np.float32)[..., None]})
         for a, b in zip(A, r): a.append(b)
-    k = OV // HOP // 2; m = int(np.ceil(n0 / HOP)); return [np.concatenate([x[:, k:-k].reshape(-1, x.shape[2]) if False else x[:, k:-k].reshape(-1, x.shape[-1]) for x in a])[:m] for a in A]
+    m = int(np.ceil(n0 / HOP)); p = np.arange(m) * HOP; w = np.minimum(p // hop, len(W) - 1); q = np.round((p - w * hop + OV // 2) / HOP).astype(int)      # every frame from the window it lies in, at its true time: a window's hop is no whole number of frames
+    A = [np.concatenate(a) for a in A]; return [a[w, np.minimum(q, a.shape[1] - 1)].reshape(m, a.shape[-1]) for a in A]
 
 
 def track(F, O, on=.5, fr=.3, least=6):

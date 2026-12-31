@@ -203,6 +203,12 @@ Tools, the GHX format and the findings: [`port/iridion_ghx/`](port/iridion_ghx/R
 rules come from tunes that exist in two versions: 42 songs of *Pocket 1&2* (GBA) against their GBC originals, and three full/PSG-only
 pairs in *Pocket 3* and *6*. Tools, checks and findings: [`port/ppk_gbc/`](port/ppk_gbc/README.md).
 
+## Three Nicktoons DS soundtracks on Natsume's GBA driver
+
+All 73 tracks of *Nicktoons: Battle for Volcano Island*, *Nicktoons: Attack of the Toybots* and *SpongeBob SquarePants featuring Nicktoons: Globs of Doom* (DS, music by
+Natsume) arranged for the sound driver of Natsume's GBA games. Each track is modelled on one song of one of 14 of those games: its drum pattern, bass figure, stabs, echo voices, instruments
+and mix carry the DS tune and chords. Tools, checks and the table of models: [`port/nick_natsume/`](port/nick_natsume/README.md).
+
 ## Konami KCEJ "GUN" driver
 
 *Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki* (the one GUN-driver game missing from JoshW's
