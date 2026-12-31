@@ -154,6 +154,7 @@ def drum(p, key, o):
         t = np.arange(int(min(3., e['a'] + e['h'] + e['d'] if e['s'] > 60 else 3.) * rate))
         if lp: a, b = lp; t = np.where(t >= b, a + (t - a) % (b - a), t)
         y = y[t[t < len(y)]]; y = y * 10 ** (-fall(e, np.arange(len(y)) / rate) / 20)
+    if o.get('reverse'): y = y * 10 ** (o['reverse'] * np.arange(len(y)) / rate / 20); y = (y / np.abs(y).max())[::-1].astype(np.float32)
     if o.get('repeat'): y, n = pattern(y, rate, o['repeat'])
     if o.get('ring'): y, (a, b) = autoloop(y, rate, 300.); t = np.arange(int(3 * rate)); y = y[np.where(t >= b, a + (t - a) % (b - a), t)]                 # rings on: its tail runs round a loop and dies away
     if o.get('decay'): y = y * 10 ** (-3 * np.arange(len(y)) / rate / o['decay'])
