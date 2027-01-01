@@ -9,6 +9,7 @@ _s = importlib.util.spec_from_file_location('hachi_build', P + '/hachi_mp2k/buil
 
 
 def cap(f, sec, W):
+    sec += float(X.load(f)[3].get('skip', 0))                                # a set that boots its game first
     with tempfile.NamedTemporaryFile(dir=W) as t: subprocess.run([X.G2W, f, '/dev/null', '32000', '%.2f' % sec, '0', '--deep', t.name], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); return np.fromfile(t.name, X.DT)
 
 

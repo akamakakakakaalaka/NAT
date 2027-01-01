@@ -11,7 +11,7 @@ model gets the DS tune, dressed like the model's lead; voices that echo, double 
 Time: ticks, 48 a quarter. Nothing from any game is stored in this file."""
 import collections, bisect, re
 import numpy as np
-import music as M
+import music as M, sound
 from ds import top
 PSG = (36, 95)
 
@@ -246,11 +246,11 @@ class Arr:
             v = [x for x in cut(V[s])]
             for x in v:
                 if x['e'] > t1 and s != ld and not x.get('ds'): x['e'] = t1
-            self.out[s] += v
+            self.out[s] += [dict(x, vol=sec.get('vol', 0)) for x in v]
         for s in (3, 9):
             if s in mute or 'dr' in mute: continue
             if s == 9 and 9 in V: continue
-            self.out[s] += [dict(t=t0 + x['t'], e=min(t1, t0 + x['e']), key=x['key'], src=x, drum=1) for x in B.dr[s] if t0 + x['t'] < t1]
+            self.out[s] += [dict(t=t0 + x['t'], e=min(t1, t0 + x['e']), key=x['key'], src=x, drum=1, vol=sec.get('vol', 0)) for x in B.dr[s] if t0 + x['t'] < t1]
         self.log.append('%3d-%-3d %-22s bar %3d  tune %s second %s%s | %s%s' % (sec['b0'] + 1, sec['b1'], B.m.game[:16] + ' %d' % B.m.n, sec['mb'] + 1, sec.get('tune') or '-', sec.get('second') or '-', ''.join(sec.get('more') or ()), B.text(), ' put %s' % put if put else ''))
     def leadsof(self, m):
         c = collections.Counter()
@@ -274,20 +274,42 @@ class Arr:
                         break
         return n
 
+    def band(self):
+        """models from several games: the drums of all of them are played on the kit of the one with the most bars. -> f(slot, game, key) = (game, key)"""
+        c = collections.Counter(); N = self.sp.get('nat')
+        for x in self.sp['sec']: c[x['m'].game] += x['b1'] - x['b0']
+        if not N or len(c) < 2: return lambda s, g, k: (g, k)
+        home = c.most_common(1)[0][0]; use = {s: collections.Counter(x['key'] for v in (self.out[s],) for x in v if x.get('drum') and x['src']['g'] == home) for s in (3, 9)}; like = {'K': 'KT', 'T': 'KT', 'S': 'SP', 'P': 'SP', 'H': 'H', 'C': 'C'}; memo = {}
+        every = {s: {x['key'] for m in {id(q['m']): q['m'] for q in self.sp['sec'] if q['m'].game == home}.values() for x in m.v.get(s, []) if x['drum'] or s == 3} | set(use[s]) for s in (3, 9)}
+        def f(s, g, k):
+            if g == home: return g, k
+            if (s, g, k) not in memo:
+                d = N[g].drum(s, k); best = (0, None)
+                for q in every[s]:
+                    e = N[home].drum(s, q)
+                    if d and e and e['k'] in like[d['k']]: best = max(best, (sound.alike(d, e) + (.1 if use[s][q] else 0), q))
+                memo[(s, g, k)] = (home, best[1]) if best[0] >= .5 else (g, k); self.log.append('      kit %d: %s %d -> %s (%.2f)' % (s, g[:14], k, best[1] if best[0] >= .5 else 'stays', best[0]))
+            return memo[(s, g, k)]
+        return f
+
     def events(self):
         for sec in self.sp['sec']: self.section(sec)
+        kit = self.band()
         self.moved = self.rub(); q = self.q; F = lambda t: int(round((t + self.lead) * q / 48)); end = F(self.nb * 192); loop = None if self.lb is None else F(self.lb * 192); E = {}
         for s, v in self.out.items():
             v = cut(v); o = []
             for i, x in enumerate(v):
-                src = x['src']; st = dict(src['st'], d=self.sp['donor'][src['g']]); a, b = F(x['t']), F(x['e']); b = min(b, end)
-                if x.get('drum') or src['drum']: k = x['key']
+                src = x['src']; a, b = F(x['t']), F(x['e']); b = min(b, end); g, k = (kit(s, src['g'], x['key']) if x.get('drum') or src['drum'] else (src['g'], 0)); st = dict(src['st'], d=self.sp['donor'][g])
+                if x.get('drum') or src['drum']: pass
                 else:
                     if x.get('dl'): st['level'] = max(1, min(15, st['level'] + x['dl']))
                     k = x['key'] - src['off'] - st['transpose']; lo, hi = (PSG if s < 3 else (12, 115)); tr = st['transpose']
                     while k + tr < lo: k += 12
                     while k + tr > hi: k -= 12
                 if b - a < 1: continue
+                if x.get('vol'):                                                # this stretch louder or softer, in dB: the samples as a copy at that volume, the chip voices by their level
+                    if s >= 8: st['gain'] = round(10 ** (x['vol'] / 20), 3)
+                    else: st['level'] = max(1, min(15, round(st['level'] * 10 ** (x['vol'] / 20)))) if st['level'] else 0
                 if b - a < src['len'] and not src['drum']:                    # shorter than the model's note: its gate and its echo would eat it
                     if s >= 8 and st.get('env') and st['env'][3] > (b - a) // 4: st['env'] = (*st['env'][:3], (b - a) // 4)
                     if s < 3 and st.get('opt') and b - a <= 6: st['opt'] = 0

@@ -7,6 +7,7 @@ Each game's build of the driver leaves out the commands its own songs don't use,
 (EA pan, FA long notes, F8 fine tune, pitched noise), so its image plays the songs.
 Nothing from any game is stored in this file."""
 import os, sys, struct
+import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H); sys.path[:0] = [H, P]
 from donor import Donor, B
 FPS = 16777216 / 280896; KIT_LO, KIT_N = 0, 128; FIRST = 1; HOST = 'Harukanaru'
@@ -26,7 +27,7 @@ class Host:
         k = (D.name, a, gain)
         if k not in self.smp:
             sz, r, f, root, lf, ls = D.head(a); raw = D.img[a - B + 16:a - B + 16 + sz + 64]
-            if gain != 1.: raw = bytes(max(-128, min(127, round((x - 256 if x > 127 else x) * gain))) & 255 for x in raw)
+            if gain != 1.: raw = np.frombuffer(raw, np.int8).astype(float); raw = np.clip(np.round(raw * min(gain, max(1., 126 / max(1, np.abs(raw[:sz]).max())))), -128, 127).astype(np.int8).tobytes()        # louder only as far as the eight bits go
             blob = struct.pack('<IHBBII', sz, r, f, root, lf, ls) + raw; q = next((v for (n, b, g), v in self.smp.items() if self.d[v - B:v - B + len(blob)] == blob), None); self.smp[k] = q or self.add(blob)
         return self.smp[k]
     def instrument(self, D, n, gain=1.):

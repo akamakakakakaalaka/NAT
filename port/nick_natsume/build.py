@@ -7,7 +7,7 @@ config.json (your own files; nothing of them is in this repository):
   titles   pickle made by titles.py (the three streamed title tracks written down as notes)"""
 import functools, glob, json, os, pickle, struct, sys, types, warnings, zlib
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H); sys.path[:0] = [H, P + '/hachi_mp2k', os.path.dirname(P) + '/analysis/drvstats']
-import donor, ds, host, songs, arr
+import donor, ds, host, sdat, songs, arr, sound
 from extract import load as gsf
 warnings.filterwarnings('ignore')
 LIB = {'VI': 'volcano_natsume.gsflib', 'TB': 'toybots_natsume.gsflib', 'GD': 'globs_natsume.gsflib'}
@@ -26,13 +26,13 @@ def names(d, g):
 
 class World:
     def __init__(self, cfg):
-        P = pickle.load(open(cfg['pool'], 'rb')); self.D = donor.load(P); self.MS = {(m.game, m.n): m for m in pickle.load(open(cfg['models'], 'rb'))}; self.ds = ds.load(cfg['ds']); self.T = songs.table()
+        P = pickle.load(open(cfg['pool'], 'rb')); self.D = donor.load(P); self.MS = {(m.game, m.n): m for m in pickle.load(open(cfg['models'], 'rb'))}; self.ds = ds.load(cfg['ds']); self.T = songs.table(); self.N = {g: sound.Nat(D) for g, D in self.D.items()}; self.Q = sound.DS({g: sdat.load(glob.glob(os.path.join(cfg['ds'], d, '*.2sflib'))[0]) for g, d in ds.GAMES.items()})
         f = sorted(glob.glob(glob.escape(cfg['host']) + '/*.minigsf'))[0]; self.host = next(d for k, d in self.D.items() if k.startswith(host.HOST)); self.sel = gsf(f)[1]
         for m in self.MS.values():                                    # the songs' numbers in the games themselves, and their names in the sets (some song lists were found an entry or two late)
             m.num = m.n + (P[m.game]['table'] - self.D[m.game].songs) // 4; m.label = names(P[m.game]['set'], m.game).get(m.num) if m.num != m.n else ('"%s"' % m.title if m.title else None)
         if cfg.get('titles') and os.path.exists(cfg['titles']): self.ds.update({k: types.SimpleNamespace(**v) for k, v in pickle.load(open(cfg['titles'], 'rb')).items()})
     def plan(self, k):
-        r = ds.Read(self.ds[k]); sp = songs.layout(r, self.T[k], self.MS, self.D); A = arr.Arr(r, sp); return A
+        r = ds.Read(self.ds[k]); sp = songs.layout(r, self.T[k], self.MS, self.D); sp['nat'] = self.N; A = arr.Arr(r, sp); return A
 
 
 def psf(p, data, tags):

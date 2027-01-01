@@ -36,8 +36,9 @@ def check(mini, E, lp, end, Ho, img):
             q, i = Ho.key(s, key, st)
             if q is None: continue
             exp = Ho.kit[q] if st['mode'] == 2 else Ho.ins[i]; m = X.nat_sample(img, int(d[src][c]), cache); n += 1
-            if not m or 'hdr' not in m: continue
-            same = m['hdr'] == exp or img[m['hdr'] - host.B + 16:m['hdr'] - host.B + 80] == img[exp - host.B + 16:exp - host.B + 80]; ok += same
+            inside = exp + 8 <= int(d[src][c]) <= exp + 8 + struct.unpack_from('<I', img, exp - host.B)[0] + 32
+            if not inside and (not m or 'hdr' not in m): continue
+            same = inside or m['hdr'] == exp or img[m['hdr'] - host.B + 16:m['hdr'] - host.B + 80] == img[exp - host.B + 16:exp - host.B + 80]; ok += same
             sel = (hw[c, 15] >> (10 + 4 * k)) & 1; tm = hw[c, 19 if sel else 17]; hz = 16777216 / max(1, 65536 - tm); _, rate, fine, root = struct.unpack_from('<IHBB', img, exp - host.B); kk = q if st['mode'] == 2 else key + st['transpose']; pok += abs(12 * np.log2(hz / (rate * 2 ** ((kk - root) / 12)))) < .6
         res[s] = [ok / max(1, n), pok / max(1, n)]
     return off, res, len(d)
