@@ -29,26 +29,26 @@ TRACKS = '''
 VI TITLE   |01 Title Screen                            |Te39:15,7,11,15,19 Te8:12| b17-20=ds
 VI SYS01   |02 Main Menu                               |Te18:13,25,29 Te68:5 Te18:21|
 VI MINI0   |03 Minigame Menu                           |Na50:13 Na46:5 Na51:3|
-VI MINI1   |04 Minigame                                |Ax9:21,21 Ax15:5 Ha8:23,19| b1-8=ds
-VI WMAP    |05 Island Map                              |Wf16:17,21 Wf6:22|
+VI MINI1   |04 Minigame                                |Ax9:21,21 Ha8:23,23,19| b1-8=ds
+VI WMAP    |05 Island Map                              |Wf7:5,5 Wf6:22| b1-8=ds
 VI DEM00_0 |06 The Chosen Ones Arrive                  |An16:5 An29:5,5,9,9,1|
 VI DEM00_1 |07 Danger                                  |Bu3:5 Na57:18,22|
 VI DEM00_2 |08 The Wise Old Crab                       |An4:5 An29:5 An4:1|
-VI ST100   |09 Green Hill, Act 1                       |Ss12:21 X821:5 Ss12:9 X821:5,9,13 Ss12:5 Na11:5| t1-4=A v29-32=1
+VI ST100   |09 Green Hill, Act 1                       |Na24:9 Na23:1 Na8:1 Na23:5,9 Na24:9 Na8:1 Na11:5| t1-4=A b1-4=ds b9-12=ds b25-28=ds
 VI ST101   |10 Green Hill, Act 2 (Creepy Cave)         |Rw27:2 Ss12:17,17 Te73:1,1,1,1,1,5 Ss13:5| v37-40=-1
 VI ST200   |11 Tropical Jungle, Act 1                  |Wf7:25,29 Wf12:5,1,5,9,13,17,1| b3-26=ds b31-34=ds
 VI ST201   |12 Tropical Jungle, Act 2 (Deep Jungle)    |Te14:4,4,4,8,4,8,8 Te18:33,21,25|
 VI DEM03   |13 Jimmy Drops In                          |An9:57,89 An19:5,9| b13-16=ds
 VI DEM05   |14 Jimmy's Theme                           |Ky6:13,13 Te7:50,54|
-VI ST300   |15 Sandbar, Act 1                          |Ft1:13,13 Ft12:31,31 Ft1:13,21,25,21|
-VI ST301   |16 Sandbar, Act 2 (Separated Ocean)        |Dt9:5,1,5 Te39:7,11,11,15 Na34:25 Na61:12 Na34:25,25 Na61:12| b1-8=ds v29-32=2 v37-44=3 v45-48=1
+VI ST300   |15 Sandbar, Act 1                          |Te35:29,29,21,25,29 Te67:5,1,5| b1-20=ds
+VI ST301   |16 Sandbar, Act 2 (Separated Ocean)        |Dt9:1,5,9 Te39:7,11,11,15 Ft15:9,1,5,1,5| b1-12=ds
 VI DEM04   |17 Tucker's Theme                          |Te59:1,5 Te6:8| b1-4=ds
 VI ST400   |18 Riverbank, Act 1                        |Bu9:5,9,25,9,13,25 Rw7:1,5| b1-12=ds v25-30=1
-VI ST401   |19 Riverbank, Act 2 (Waterfall Caverns)    |Ss11:1,5 Ft7:27,31 Hk7:29,29 Ft6:9,9 Ft11:8,8| b33-40=ds v1-8=-4 v17-24=3
+VI ST401   |19 Riverbank, Act 2 (Waterfall Caverns)    |Mo9:5,9 Ft7:27,31 Mo9:5,9 Ft6:9,9 Ft11:8,8| b1-8=ds b17-24=ds b33-40=ds
 VI ST500   |20 Vortex Volcano, Act 1                   |Ax20:2,2,2 Te33:25,25,5,9| b1-4=ds
 VI ST501   |21 Vortex Volcano, Act 2 (Inside the Volcano)|Ss32:5,1 Hk7:25 Te28:33,33,25,29,33,37,41,41,41,41| b13-52=ds
-VI BOS00   |22 Boss Battle                             |Te96:13 Te7:54,14,54,14,54,14,18,54,58,58|
-VI BOS01   |23 Final Battle; Mawgu Battle              |Rw31:4,8 Rw16:13,13,17,21|
+VI BOS00   |22 Boss Battle                             |Te39:7 Te7:54,14,54,14,54,14,18,54,58,58|
+VI BOS01   |23 Final Battle; Mawgu Battle              |Rw31:4,8 Rw16:13,17,13,17|
 VI DEM00_3 |24 Dramatic Cutscene                       |Ss11:5,9,1 Ss10:1|
 VI DEM01   |25 Normal Cutscene                         |Mo15:1,5 Ft10:17,21| v1-8=2 v9-16=-2
 VI DEM02   |26 Creepy Cutscene                         |Hk16:5 An12:5,1,5,1| s9-18=AB
@@ -56,21 +56,21 @@ VI STCLR   |27 Level Complete!                         |Ns14:9 Sp7:21|
 VI VALUE0  |28 Level Results                           |Ky11:5 Ky5:21,17,17| t1-8=C s1-8=BE
 VI BOB     |29 Powerful SpongeBob                      |Ky8:25,25,29 Ky10:27| b1-6=ds
 VI DANNY   |30 Powerful Danny                          |Sp2:1,1,1 Sp3:3|
-VI TIMMY   |31 Powerful Timmy                          |X83:5 Ha8:7,23|
+VI TIMMY   |31 Powerful Timmy                          |X83:5 X829:12,16|
 VI CREDIT  |32 Credits                                 |Wf6:10,14,14,2 Wf16:17 Wf6:14,14 Wf16:9 Wf6:26,30,10,14|
 VI GOVER   |33 Game Over                               |Na57:10 Na13:33,37,25| b1-2=ds
 VI ST000   |34 Jingle #01                              |Bu2:9|
-TB TITLE   |01 Opening                                 |Na22:1 Te18:21,25,29,33,9 Na14:2|
+TB TITLE   |01 Opening                                 |Na22:1,5,9 Na14:18 Na23:21,17 Na14:2| b5-12=ds
 TB ST02    |02 Amity Park                              |Wf16:5,5 Sp4:29,9,13,9,13,17,13,17,17| t29-32=B t37-40=B
 TB SYSTEM  |03 Main Menu                               |Ft0:5,13,21,25 Ft7:27,11| b21-22=ds
 TB MAP     |04 Stage Select                            |Ft6:1,1,1,9 Te9:29,21,29|
-TB ST01    |05 Bikini Bottom                           |Ss18:9 Ha5:1 Wf14:5,5,5 Wf15:21,25 Wf16:9,13 Ss18:9|
+TB ST01    |05 Bikini Bottom                           |Ss18:9 Ha5:1 Wf15:9,13,17,21,25,21,25 Ss18:9| b9-20=ds
 TB ST03    |06 Retroville                              |Ft9:37,33 Te7:58,58,42 Te18:21,21,21,21,25 Te7:14,18 Te18:33| t37-40=A v1-8=-1
-TB ST04    |07 Fairy World                             |X829:4,4 X88:9,1,5 X829:4,16,16,20| t25-28=A
+TB ST04    |07 Fairy World                             |X88:1,5,9,1,5 X829:4,16,16,20| t25-28=A
 TB ST05    |08 Pupununu Village                        |Wf7:9,13,13,17,13 Wf9:5,13 Te59:1,1| b5-20=ds
 TB RIDE    |09 Riding Stage                            |Te7:34,38 Ft9:33,37,33,37 Te7:54,58,42,6,6,10,14| v9-24=-1
-TB BOSS    |10 Boss                                    |Te8:16,4,4,8,4 Dt3:43,47,43,47 Te18:25,29,33| t35-38=E s35-38=J b35-38=ds
-TB FBOSS   |11 Final Boss                              |Sp7:5,13,17,5 Te57:1,5 Na50:1| v25-26=2
+TB BOSS    |10 Boss                                    |Dt7:6 Dt6:21,21,25,25 Dt3:43,47,43,47 Dt7:10,26,2| t35-38=E s35-38=J b35-38=ds
+TB FBOSS   |11 Final Boss                              |Sp7:5,5,9,13 Te57:1,5 Na50:1| v25-26=2
 TB CLEAR   |12 Boss Defeated                           |Ns2:1 An12:1| b1-4=ds
 TB DEMO1   |13 Cutscene 1                              |Mo13:15,19,23 Na48:5,9|
 TB DEMO2   |14 Cutscene 2                              |Te9:5 Te72:9,9,13,13,9,13|
@@ -78,25 +78,25 @@ TB DEMO3   |15 Cutscene 3                              |Te35:21,25,29 Rw5:11,15|
 TB DEMO4   |16 Cutscene 4                              |Te18:25,29,5 Na12:7,23|
 TB DEMO5   |17 Cutscene 5                              |Ss16:9,13,9,13 Ns13:9,13| t21-22=E
 TB DEMO6   |18 Cutscene 6                              |X822:5 X810:2,6,10 X822:9|
-TB DEMO7   |19 Riding Stage Completed                  |Te72:9,13 Te39:11|
-TB ENDING  |20 Credits                                 |Ns14:1 Ns13:13,17 Ns12:5,5,9,13 Ns8:5 Ns12:5,9,13,17,5|
+TB DEMO7   |19 Riding Stage Completed                  |Te39:3 Te18:21,9|
+TB ENDING  |20 Credits                                 |Ns14:1 Ns8:1,13 Ns12:5,5,9,13,17,5,9,13,17,5|
 TB GOVER   |21 Game Over                               |Ft11:24 Ss16:9 Hk29:21|
 GD TITLE   |01 Title Screen                            |Na29:1,5 Te27:21,25| b5-8=ds v9-14=-1
 GD SYSTEM  |02 Main Menu                               |Ns17:9,13 Ns7:15|
 GD MAP     |03 World Selection                         |Ft11:4,24 X88:1,5|
-GD DEMO1   |04 Cutscene 1                              |Hk8:13,1 Ax25:5 Hk8:1| b9-12=ds
+GD DEMO1   |04 Cutscene 1                              |Hk8:1,13 Ax25:5,5| b9-16=ds
 GD DEMO2   |05 Cutscene 2                              |Ns13:1,9,13,21,13,17,13 Hk29:21|
 GD DEMO3   |06 Cutscene 3                              |Bu10:5,9 Rw23:9,13| v9-14=1
 GD DEMO4   |07 Cutscene 4                              |Na50:17 Te33:5,5,5|
-GD DEMO5   |08 Boss Cutscene                           |X811:9,13,25 X827:11,15 X811:25,9,13,13| v13-20=3
+GD DEMO5   |08 Boss Cutscene                           |X811:9,13,25 X827:11,15 X811:25,9,13,13| v13-20=4
 GD TUTO    |09 Tutorial                                |Te43:5,1 Te4:29 Te43:1 Te4:29| b1-6=ds b11-14=ds
 GD ST01    |10 World 1 - Bikini Bottom                 |Te9:21,41 Rw6:1,1 X88:1,5,1 Ns13:5,9,13| t9-16=D s9-16=AE
-GD ST02    |11 World 2 - Amity Park                    |Ss12:17,1,5,9,9 Te9:17,21 Te101:5,1 Te9:29,17,29,29 Ss6:1| t8-11=K t12-14=B t15-15=K t20-27=B t52-53=B b1-7=ds v52-55=-4
-GD ST03    |12 World 3 - Pupununu Village              |X820:13,13 An24:1 X88:1,5 Na34:25,25 Na14:30,34,6| t29-32=E v9-12=-3 v13-20=-3 v21-28=2
+GD ST02    |11 World 2 - Amity Park                    |Ss12:17,1,5,9,9 Te9:17,21 Te101:5,1 Te9:29,17,29,29 Ss6:1| t8-11=K t12-14=B t15-15=K t20-27=B t52-53=B b1-7=ds v52-55=-5
+GD ST03    |12 World 3 - Pupununu Village              |Na34:1,9,13,25 Na8:1 Na14:18,22,26,30,6| t29-32=E b9-20=ds b29-36=ds
 GD ST04    |13 World 4 - Retroville                    |Wf11:17,21,25,65 Wf15:1,5,9,13,17,21,25| b25-36=ds
 GD ST05    |14 World 5 - Planet Irk                    |Dt5:21,5 Dt6:25,29 Dt7:10,2,6 Dt3:15 Dt6:21,25 Dt3:39,43 Dt5:9| t12-19=I s12-19=EJ t28-31=F s28-31=I t44-47=I s44-47=B b8-11=ds b16-19=ds b24-27=ds b48-51=ds
-GD BOSS    |15 Boss Battle                             |Dt6:1,5,9,33,1,5,9,13 Dt20:9,13,9,13,25,9,13,13,17|
-GD FBOSS   |16 Final Boss - Globulous Maximus          |X814:16 X811:25 Dt6:5,9,21,25,29,33,21,25 Ha12:11,15 X811:13,25| b9-24=ds b33-40=ds
+GD BOSS    |15 Boss Battle                             |Dt6:1,5,9,33,1,5,9,13 Te7:6,10,6,10,54,58 Dt20:9,13 Te68:13|
+GD FBOSS   |16 Final Boss - Globulous Maximus          |Dt6:1 X811:25 Dt6:5,9,21,25,29,33,21,25,29,17,21,25| b9-24=ds b33-40=ds b53-56=ds
 GD ENDING  |17 Credits                                 |Rw4:1 Rw28:4 Rw31:4,8 Sp7:5,13,13,5,5|
 GD GOVER   |18 Game Over!                              |Te4:17 Sp22:11,15|
 '''

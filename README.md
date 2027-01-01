@@ -206,7 +206,7 @@ pairs in *Pocket 3* and *6*. Tools, checks and findings: [`port/ppk_gbc/`](port/
 ## Three Nicktoons DS soundtracks on Natsume's GBA driver
 
 All 73 tracks of *Nicktoons: Battle for Volcano Island*, *Nicktoons: Attack of the Toybots* and *SpongeBob SquarePants featuring Nicktoons: Globs of Doom* (DS, music by
-Natsume) arranged for the sound driver of Natsume's GBA games. Each track is modelled on one to five songs of those games, as many as its sections need: their drum patterns, bass figures, stabs, echo
+Natsume) arranged for the sound driver of Natsume's GBA games. Each track is modelled on one to four songs of those games, as many as its sections need: their drum patterns, bass figures, stabs, echo
 voices, instruments and mix carry the DS tune and chords. Tools, checks and the table of models: [`port/nick_natsume/`](port/nick_natsume/README.md).
 
 ## Konami KCEJ "GUN" driver
