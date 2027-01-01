@@ -12,9 +12,9 @@ EMU = os.environ.get('SPCEMU', os.path.join(os.path.dirname(H), 'gax_snes/emu/sp
 def play(r):
     loop = r['loop'] is not None; t = r['one'] + r['rep'] + (FADE if loop else 4.); y = np.frombuffer(subprocess.run([EMU, 'render', r['file'], '-', '%.2f' % t], capture_output=True).stdout, '<i2').reshape(-1, 2).astype(np.float32); return y, loop
 def measure(a):
-    x, r = a; y, loop = play(r); m = np.abs(y).max(1); n = int((r['one'] + r['rep']) * FS); b = m[:n // 1600 * 1600].reshape(-1, 1600).max(1); q = b < 60; hole = z = 0
+    x, r = a; y, loop = play(r); m = np.abs(y).max(1); n = int((r['one'] + r['rep']) * FS); b = m[:n // 1600 * 1600].reshape(-1, 1600).max(1); q = b < 60; hole = z = 0; q = q if loop or q.all() else q[:int(np.flatnonzero(~q)[-1]) + 1]
     for i, v in enumerate(q):
-        z = z + 1 if v and i > 4 else 0; hole = max(hole, z if i < len(q) - 1 or loop else 0)
+        z = z + 1 if v and i > 4 else 0; hole = max(hole, z)
     k = np.flatnonzero(m > 40); return x, dict(peak=float(m.max() / 32768), clip=float((m >= 32767).mean()), rms=float(20 * np.log10(np.sqrt((y[:n] ** 2).mean()) / 32768 + 1e-9)), hole=hole * .05, ring=float((k[-1] - n) / FS) if len(k) else 0., secs=len(y) / FS)
 def encode(a):
     x, r, gain, o, tg = a; y, loop = play(r); y = y * gain

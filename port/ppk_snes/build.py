@@ -60,9 +60,9 @@ def echo_of(W, A):
     return home, dict(mask=0, l=e['evl'], r=e['evr'], edl=min(e['edl'], 5), efb=e['efb']) if e['edl'] and (e['evl'] or e['evr']) and e['eon'] else None
 
 
-def make(W, k, n, p):
+def make(W, k, n, p, gain=None):
     """a plan -> dict(spc, E, A, loop, end, tempo, secs, info)"""
-    s = ppk.Song(k, n, p.get('z', 1)); r = ppk.Read(s); P = [(W.M[tuple(map(int, x[2].split(':')))], x[3]) for x in p['plan']]; A = arr.Arr(r, plan.layout(r, P, [tuple(x[:2]) for x in p['plan']], p.get('own', ()))); E, loop, end, tp = A.events(); home, ec = echo_of(W, A)
+    s = ppk.Song(k, n, p.get('z', 1)); r = ppk.Read(s); P = [(W.M[tuple(map(int, x[2].split(':')))], x[3]) for x in p['plan']]; sp = plan.layout(r, P, [tuple(x[:2]) for x in p['plan']], p.get('own', ())); sp['gain'] = gain; A = arr.Arr(r, sp); E, loop, end, tp = A.events(); home, ec = echo_of(W, A)
     return finish(W, A, E, loop, end, tp, home, ec, tags(k, n, p, W))
 def tags(k, n, p, W):
     c = collections.Counter(); [c.update({int(x[2].split(':')[0]): x[1]}) for x in p['plan']]; return dict(title='%02d %s' % (n, ref.L[k][n - 1]['label']), game=ppk.NAME[k].replace('Kun ', '-kun '), comment='after ' + ', '.join(world.TITLE[i] for i, _ in c.most_common()))
@@ -86,12 +86,37 @@ def finish(W, A, E, loop, end, tp, home, ec, tg):
     return dict(spc=b, E=E, A=A, loop=loop, end=end, tempo=tp, one=one, rep=rep, info=dict(H.info, home=home, echo=ec, slim=S.changed, edl=lost))
 
 
+def loudness(q):
+    """the sections by model song: [(first section, last, level in dB as played, level of the Pocket song's notes there)]"""
+    import audio, tempfile
+    with tempfile.NamedTemporaryFile(suffix='.spc', dir='/dev/shm') as f: f.write(q['spc']); f.flush(); y, _ = audio.play(dict(file=f.name, one=q['one'], rep=0, loop=None))
+    A = q['A']; y = y.mean(1); y = y - np.convolve(y, np.ones(400) / 400, 'same') * .7; G = []; S = A.sp['sec']; r = A.r                       # the lowest notes count less, as for the ear
+    for i, s in enumerate(S):
+        if G and S[i - 1]['m'] is s['m']: G[-1][1] = i
+        else: G.append([i, i])
+    for g in G:
+        a, b = S[g[0]]['b0'] * r.bt, S[g[1]]['b1'] * r.bt; t = [seconds(q['tempo'], 0, max(0, int((x + r.lead) / 2))) for x in (a, b)]; z = y[int(t[0] * 32000) + 900:int(t[1] * 32000) + 900]; e = sum((x['vel'] * x['vol']) ** 2 * min(b, x['e'], x['t'] + 48) - (x['vel'] * x['vol']) ** 2 * max(a, x['t']) for v in r.P.values() for x in v if a <= x['t'] < b); g += [10 * np.log10(np.mean(z ** 2) + 1e-3) if len(z) else 0, 10 * np.log10(max(e, 1e-3) / (b - a)), b - a]
+    return G
+def balanced(W, k, n, p):
+    """where another model song takes over, the level may change only as it does in the Pocket song"""
+    q = make(W, k, n, p); S = q['A'].sp['sec']; q['jump'] = None
+    if len({id(s['m']) for s in S}) < 2: return q
+    G0 = [0.] * len(S)
+    for turn in range(3):
+        L = loudness(q); w = np.array([g[4] for g in L], float); off = np.array([g[2] for g in L]); src = np.array([g[3] for g in L]); src = np.clip(.5 * (src - np.average(src, weights=w)), -2.5, 2.5); d = off - src; d -= np.average(d, weights=w); q['jump'] = q['jump'] or float(np.abs(d).max())
+        if np.abs(d).max() < 1.2 or turn == 2: break
+        for g, x in zip(L, d):
+            for i in range(g[0], g[1] + 1): G0[i] = float(np.clip(G0[i] - x * 12.5 / 6.02, -22, 14))
+        j = q['jump']; q = make(W, k, n, p, [int(round(x)) for x in G0]); q['jump'] = j
+    q['left'] = float(np.abs(d).max()); return q
+
+
 _W = None
 def job(a):
     k, n, p, out = a
     try:
-        q = make(_W, k, n, p); d = os.path.join(out, k); f = os.path.join(d, '%02d %s.spc' % (n, ref.L[k][n - 1]['label'])); open(f, 'wb').write(q['spc']); E = {v: [{x: y for x, y in e.items() if x not in ('src', 'snd')} | dict(h=e['snd']['h'], tune=e['snd']['tune'], adsr=e['snd']['adsr'], spn=e['snd']['pan'], att=e['snd']['att']) for e in N] for v, N in q['E'].items()}
-        return (k, n), dict(file=f, E=E, loop=q['loop'], end=q['end'], tempo=q['tempo'], one=q['one'], rep=q['rep'], info=q['info'])
+        q = balanced(_W, k, n, p); d = os.path.join(out, k); f = os.path.join(d, '%02d %s.spc' % (n, ref.L[k][n - 1]['label'])); open(f, 'wb').write(q['spc']); E = {v: [{x: y for x, y in e.items() if x not in ('src', 'snd')} | dict(h=e['snd']['h'], tune=e['snd']['tune'], adsr=e['snd']['adsr'], spn=e['snd']['pan'], att=e['snd']['att']) for e in N] for v, N in q['E'].items()}
+        return (k, n), dict(file=f, E=E, loop=q['loop'], end=q['end'], tempo=q['tempo'], one=q['one'], rep=q['rep'], info=dict(q['info'], jump=q.get('jump'), left=q.get('left')))
     except Exception as e:
         import traceback; return (k, n), dict(err=repr(e) + traceback.format_exc()[-700:])
 
@@ -106,6 +131,7 @@ def main():
             R[x] = r
             if 'err' in r: print(x, r['err'], flush=True)
     ok = [r for r in R.values() if 'file' in r]; f = os.path.join(out, 'built.pkl'); old = pickle.load(open(f, 'rb')) if os.path.exists(f) else {}; old.update(R); pickle.dump(old, open(f, 'wb')); q = lambda k: np.percentile([r['info'][k] for r in ok], (5, 50, 95)).astype(int).tolist()
+    j = [(r['info']['jump'], r['info']['left']) for r in ok if r['info'].get('left') is not None]; print('level steps between models, dB: before %.1f, after %.1f (mean of the largest); above 2 dB: %d, %d' % (*np.mean(j, 0), *(np.array(j) > 2).sum(0))) if j else None
     print('built', len(ok), 'of', len(J), 'song bytes', q('song'), 'sample bytes', q('sample_bytes'), 'samples', q('samples'), 'free', q('free'), 'sounds replaced in', sum(bool(r['info']['slim']) for r in ok), 'songs', collections.Counter(min(9, len(r['info']['slim'])) for r in ok), 'echo', sum(r['info']['echo'] is not None for r in ok))
 
 

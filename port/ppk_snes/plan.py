@@ -13,6 +13,7 @@ The plan of a track names a passage for every passage of the song. Its value:
   - SWAP for a change of model, more inside a section than between two, more again when the same tune gets another sound      - TIE when a section comes back on another song
   - MIX for every further game the models come from                - AGAIN for every pair of places with the same four bars
   - PRICE for every further model song
+  - HERE, ALL, SPOT for models that other tracks already have: the tracks are planned in turns, each knowing what the others took, and then all once more
 So a model song has to earn its place, and the number of songs is where one more stops paying. The best plans of every track are then really arranged (arrange.py), and the chords, rubs, rhythm and voices that
 come out decide between them. Derived from port/nick_natsume/fit.py."""
 import collections, json, math, os, sys, pickle
@@ -24,6 +25,7 @@ import arrange as arr, world, look, ppk, pocket, sound, ref, music as M
 from world import tpl, grid, hits
 from ds import top
 PRICE, GOON, SWAP, CON, TIE, MIX, AGAIN, OUTSIDE = .20, .22, .20, 2.2, .35, .30, .05, .9
+HERE, ALL, SPOT, MOST = .13, .012, .05, .85            # a passage loses this much for every other track of the same Pocket game modelled on its song, for every other track at all, for every other use of the same four bars; at most MOST
 WT = dict(drums=1.3, kit=.35, bass=.8, comp=.5, harm=1.1, busy=.7, voic=.35, tune=.9, lead=.7, time=.9, form=.35, rich=.35)
 FIG = ('hits', 'bass', 'back', 'busy', 'tune', 'chord', 'rub', 'rubds', 'voices', 'voicem', 'model')
 
@@ -97,9 +99,10 @@ class Unit:
 
 
 class Track:
-    def __init__(self, W, refs, k, n, z=1, used=None, now=()):
+    def __init__(self, W, refs, k, n, z=1, used=None):
         self.id = '%s:%02d' % (k, n); self.W = W; s = ppk.Song(k, n, z); r = self.r = ppk.Read(s); self.lb = 0 if s.loop is None else max(0, int(round((s.ls - r.lead) / r.bt))); st, lab = passages(r, self.lb); A = arr.Arr(r, dict(sec=[])); self.feel = A.feel; self.ref = R = refs[(A.feel, r.beats)]; lab = self.split(st, lab); self.st, self.lab = st, lab; self.U = [Unit(A, b, n) for b, n in st]; self.q = 60 / (s.rate() * 60 / 24); self.X = np.array([self.score(u) for u in self.U]); ids, inv = R.song; self.ids = ids; self.inv = inv
-        self.bias = np.array([min(6, (used or {}).get(i, 0)) for i in ids]) * -.05 + np.array([.15 * (i in now) for i in ids]); self.now = set(now); S = np.full((len(st), len(ids)), -9.); [np.maximum.at(S[i], inv, self.X[i]) for i in range(len(st))]; self.S = S; self.w = np.array([n / 4 for _, n in st]) * (2 if r.nb <= 8 else 1)
+        if used: a, b, c = used; pen = np.array([HERE * a.get(i, 0) + ALL * b.get(i, 0) for i in ids])[inv] + SPOT * np.array([c.get((i, int(t)), 0) for i, t in zip(R.ids, R.at)]); self.pen0 = np.minimum(MOST, pen); self.X = self.X - self.pen0
+        self.bias = np.zeros(len(ids)); S = np.full((len(st), len(ids)), -9.); [np.maximum.at(S[i], inv, self.X[i]) for i in range(len(st))]; self.S = S; self.w = np.array([n / 4 for _, n in st]) * (2 if r.nb <= 8 else 1)
     def split(self, st, lab):
         """a track that is one and the same section all through: the repeats count as sections of their own (the music grows from one to the next)"""
         if len(set(lab)) >= 3 or len(st) < 4: return lab
@@ -119,7 +122,7 @@ class Track:
     def ready(self, top=24, per=14):
         R = self.ref; W = self.w[:, None]; C = set(np.argsort(-((self.S * W).sum(0) + self.bias))[:top].tolist())
         for z in set(self.lab): g = np.array(self.lab) == z; C |= set(np.argsort(-((self.S[g] * W[g]).sum(0) + self.bias))[:per].tolist())
-        C |= {i for i, x in enumerate(self.ids) if x in self.now}; J = np.flatnonzero(np.isin(self.inv, list(C))); best = (self.X[:, J]).max(0)
+        J = np.flatnonzero(np.isin(self.inv, list(C))); best = (self.X[:, J]).max(0)
         if len(J) > 900: J = np.sort(J[np.argsort(-best)[:900]])
         self.J = J; self.X2 = self.X[:, J] * W; self.sj = self.inv[J]; self.aj = R.at[J]; n = len(J); self.gj = np.array([self.ids[s][0] for s in self.sj]); ng = lambda a: a[:, None] != a[None]; be = self.r.beats; f = lambda dr, bs, cp: np.concatenate([(dr * np.array([1.2, 1.2, .8, .5])).reshape(len(dr), -1) * .8, bs * 1.1, cp * .8], 1); F = f(R.dr[J], R.bass[J], R.comp[J]); F /= np.linalg.norm(F, axis=1, keepdims=True) + 1e-9; self.cm = 1 - F @ F.T
         def like(k): T = np.array([x if x is not None else np.full(14, np.nan) for x in (getattr(R.B[j], k) for j in J)]); Hh, E = np.maximum(T[:, :10], -30), T[:, 10:]; return np.nan_to_num(np.exp(-(sum(np.abs(Hh[:, i, None] - Hh[None, :, i]) for i in range(10)) / 140 + sum(np.abs(E[:, i, None] - E[None, :, i]) for i in range(4)) / 88)), nan=.5)
@@ -181,11 +184,11 @@ class Track:
 _R = None
 TRY = 12
 def job(a):
-    k, n, used, now = a; W, refs = _R; best = None
+    k, n, used = a; W, refs = _R; best = None
     try:
         bpm = ppk.Song(k, n).rate() * 60 / 24; Z = (1, 2) if bpm < 80 else (1,)
         for z in Z:
-            t = Track(W, refs, k, n, z, used, now); c = t.curve(); more = len(set(t.lab)) > 1 and len(c) > 1; C = sorted((x for q, v in c.items() if q > 1 or not more for x in v[:max(4, TRY // 3)]), key=lambda x: -x[0])[:TRY]; Hh = []
+            t = Track(W, refs, k, n, z, used); c = t.curve(); more = len(set(t.lab)) > 1 and len(c) > 1; C = sorted((x for q, v in c.items() if q > 1 or not more for x in v[:max(4, TRY // 3)]), key=lambda x: -x[0])[:TRY]; Hh = []
             for x in C:
                 Hh.append((*t.hear(x[1]), x[1])); low = [i for i, (j, u) in enumerate(zip(x[1], t.U)) if u.parts['bass'][t.J[j]] < .5 and u.bass.sum() >= 2 * u.n]
                 if low: Hh.append((*t.hear(x[1], low), x[1]))
@@ -200,16 +203,31 @@ def prepare(sets=world.MAIN + world.OTHER):
 
 
 def main():
+    """-o file: where the plans go (tracks that are not planned now keep theirs, and count); -rounds N: how often every track is planned (default 2)"""
     global TRY
-    a = sys.argv[1:]
-    if '-try' in a: i = a.index('-try'); TRY = int(a[i + 1]); del a[i:i + 2]
-    o = a[a.index('-o') + 1] if '-o' in a else None; want = [x for x in a if x[0] != '-' and x != o]; J = [(k, i + 1) for k in ppk.GAMES for i in range(len(ref.L[k]))]; J = [(k, n) for k, n in J if not want or '%s:%d' % (k, n) in want or k in want]; prepare(); ppk.learned(); own = {}; res = {}
-    if '-1' in a and o and os.path.exists(o): own = {tuple(x.split(':')): {tuple(map(int, p[2].split(':'))) for p in v['plan']} for x, v in json.load(open(o)).items() if 'plan' in v}; own = {(k, int(n)): v for (k, n), v in own.items()}
-    used = {k: collections.Counter(i for (g, n), v in own.items() if g == k for i in v) for k in ppk.GAMES}
+    a = sys.argv[1:]; opt = {}
+    for k, d in (('-try', TRY), ('-rounds', 2), ('-o', None)):
+        if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
+        else: opt[k] = d
+    TRY = int(opt['-try']); o = opt['-o']; J = [(k, i + 1) for k in ppk.GAMES for i in range(len(ref.L[k]))]; J = [(k, n) for k, n in J if not a or '%s:%d' % (k, n) in a or k in a]; prepare(); ppk.learned(); res = {}
+    own = {(x.split(':')[0], int(x.split(':')[1])): v for x, v in json.load(open(o)).items() if 'plan' in v} if o and os.path.exists(o) else {}
+    [own.pop(x, None) for x in J]; use = lambda v: ({tuple(map(int, q[2].split(':'))) for q in v['plan']}, {(tuple(map(int, q[2].split(':'))), q[3]) for q in v['plan']})
+    def used(x):
+        here, every, spot = collections.Counter(), collections.Counter(), collections.Counter()
+        for (g, n), v in own.items():
+            if (g, n) == x: continue
+            m, p = use(v); every.update(m); spot.update(p)
+            if g == x[0]: here.update(m)
+        return here, every, spot
+    order = sorted(J, key=lambda x: (x[1] * .6180339 % 1, x[0])); step = 24                  # all games side by side, 24 tracks at a time
     with Pool(4) as p:
-        for x, r in p.imap_unordered(job, [(k, n, {i: c - (i in own.get((k, n), ())) for i, c in used[k].items()}, tuple(own.get((k, n), ()))) for k, n in J], chunksize=2):
-            res[x] = r
-            if 'err' in r: print(x, r['err'], flush=True)
+        for turn in range(int(opt['-rounds'])):
+            for i in range(0, len(order), step):
+                for x, r in p.imap_unordered(job, [(*x, used(x)) for x in order[i:i + step]]):
+                    res[x] = r
+                    if 'err' in r: print(x, r['err'], flush=True)
+                    else: own[x] = r
+                print('round', turn + 1, min(len(order), i + step), 'of', len(order), file=sys.stderr, flush=True)
     R = {'%s:%d' % x: res[x] for x in J}; ok = [r for r in R.values() if 'plan' in r]; print('tracks', len(ok), 'means', {q: round(float(np.nanmean([x['fig'][q] for x in ok])), 3) for q in FIG}, 'value', round(np.mean([x['value'] for x in ok]), 3), 'score', round(np.mean([x['score'] for x in ok]), 3))
     c = collections.Counter(p[2] for x in ok for p in x['plan']); g = collections.Counter(); [g.update({int(i.split(':')[0]): n}) for i, n in c.items()]; z = sum(g.values()); print('songs a track', collections.Counter(x['n'] for x in ok), 'different songs', len(c), 'double time', sum(x['z'] == 2 for x in ok)); print('games', {world.SHORT[i]: round(n / z, 3) for i, n in g.most_common()}, 'from the six %.3f' % (sum(n for i, n in g.items() if i in world.MAIN) / z))
     if len(J) <= 12:

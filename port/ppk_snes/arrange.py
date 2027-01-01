@@ -143,7 +143,7 @@ class Arr(N.Arr):
         S = [x for x in (B.v.get(s) or []) if not B.soft(s, x)] or [dict(x, g=B.m.game, m=x['t']) for x in B.m.v.get(s) or [] if not x['drum'] and x['h'][:6] not in FX] or home or []
         if not v or not S: return []
         c = collections.Counter(); [c.update({snd(x): min(96, x['e'] - x['t'])}) for x in S]; w = c.most_common(1)[0][0]; S = [x for x in S if snd(x) == w]; med = np.median([x['key'] for x in S]); lo, hi = min(x['key'] for x in S), max(x['key'] for x in S); cap = int(S[0]['true'] - S[0]['n']['pitch'] - S[0]['snd']['tune'] + PITCH + TOP)
-        mk = np.median([x['key'] for x in v]); mx = max(x['key'] for x in v); mn = min(x['key'] for x in v); sh = min(range(-60, 61, 12), key=lambda d: abs(mk + d - med) + .8 * max(0, mx + d - hi - 5) + .8 * max(0, lo - 7 - mn - d) + (.1 if d < 0 else 0) + 40 * (mx + d > cap)) + 12 * up; o = []; q = self.q; ms = B.m.fq * 60 / 48
+        mk = np.median([x['key'] for x in v]); mx = max(x['key'] for x in v); mn = min(x['key'] for x in v); sh = min(range(-60, 61, 12), key=lambda d: abs(mk + d - med) + .8 * max(0, mx + d - hi - 5) + .8 * max(0, lo - 7 - mn - d) + .22 * abs(d) + (.1 if d < 0 else 0) + 40 * (mx + d > cap)) + 12 * up; o = []; q = self.q; ms = B.m.fq * 60 / 48
         gv = np.mean([x['vel'] * x['vol'] for x in v]) if 'vel' in v[0] else 0
         for i, x in enumerate(v):
             ln = (x['e'] - x['t']) * q / 48; src = min(S, key=lambda y: (abs(np.log(max(.5, (y['e'] - y['t']) * ms) / max(ln, .5))) + .04 * abs(y['key'] - x['key'] - sh) + .5 * (y['lev'] < .6 * B.use.get(s, 0) if s in getattr(B, 'use', {}) else 0))); dl = 0
@@ -161,7 +161,7 @@ class Arr(N.Arr):
         return o
 
     def section(self, sec):
-        bt = self.bt; B = Block(sec['m'], sec['mb'], sec['b1'] - sec['b0'], sec.get('lead'), self.sp.get('feel') or self.feel); t0, t1 = sec['b0'] * bt, sec['b1'] * bt; V = {}; tune = sec.get('tune'); T = self.line(tune, sec['b0'], sec['b1']) if tune else []; ld = B.lead; used = set()
+        bt = self.bt; B = Block(sec['m'], sec['mb'], sec['b1'] - sec['b0'], sec.get('lead'), self.sp.get('feel') or self.feel); self.first = getattr(self, 'first', B); t0, t1 = sec['b0'] * bt, sec['b1'] * bt; V = {}; tune = sec.get('tune'); T = self.line(tune, sec['b0'], sec['b1']) if tune else []; ld = B.lead; used = set()
         if tune and ld is None: c = self.leadsof(sec['m']); ld = max(c, key=c.get); B.job.pop(ld, None)
         two = self.line(sec['second'], sec['b0'], sec['b1']) if sec.get('second') else []
         if ld is not None and T: V[ld] = self.wear(T, B, ld, sec.get('up', 0))
@@ -200,6 +200,7 @@ class Arr(N.Arr):
             v = [x for x in cut(V[s])]
             for x in v:
                 if x['e'] > t1 and s != ld and not x.get('ds'): x['e'] = t1
+            for x in v: x['sec'] = len(self.log)
             self.out[s] += v
         self.log.append('%3d-%-3d %-34s bar %3d  tune %s second %s%s | %s' % (sec['b0'] + 1, sec['b1'], B.m.name()[:34], sec['mb'] + 1, sec.get('tune') or '-', sec.get('second') or '-', ''.join(sec.get('more') or ()), B.text()))
     def leadsof(self, m):
@@ -232,7 +233,7 @@ class Arr(N.Arr):
     def events(self):
         """-> {voice: [note]}, loop tick, end tick, [(tick, tempo value)], in driver ticks"""
         for sec in self.sp['sec']: self.section(sec)
-        self.breaks(); self.close(); kit = self.kit(); self.moved = self.rub(); F = lambda t: int(round((t + self.lead) / 2)); end = F(self.nb * self.bt); loop = None if self.lb is None else F(self.lb * self.bt); E = {}
+        self.pickup(); self.breaks(); self.close(); kit = self.kit(); self.moved = self.rub(); F = lambda t: int(round((t + self.lead) / 2)); end = F(self.nb * self.bt); loop = None if self.lb is None else F(self.lb * self.bt); E = {}
         for s, v in self.out.items():
             v = cut(v); o = []
             for i, x in enumerate(v):
@@ -244,6 +245,29 @@ class Arr(N.Arr):
         tp = [(max(0, t // 2), int(round(v * 256 / 125))) for t, v in self.r.s.tempo]; d = {}; [d.__setitem__(t, v) for t, v in tp if t < end]; tp = sorted(d.items())
         if not tp or tp[0][0] > 0: tp = [(0, tp[0][1] if tp else 100)] + tp
         return E, loop, end, tp
+
+    def pickup(self):
+        """what the Pocket song plays before its first bar line: its drums on the model's kit, its bass on the model's bass"""
+        B = self.first; m = B.m; D = [x for x in self.r.D if x['t'] < -3]; L = [x for x in self.line(self.r.bass, 0, 1, False) if x['t'] < -3] if self.r.bass else []
+        if L:
+            s = next((s for s, j in B.job.items() if j[0] == 'bass'), None)
+            if s is not None and not any(x['t'] < -3 for x in self.out[s]): self.out[s] = [dict(x, e=min(x['e'], 0)) for x in self.wear(L, B, s)] + self.out[s]
+        if not D: return
+        C = collections.defaultdict(list); like = {'K': 'KTP', 'T': 'TKSP', 'S': 'SPT', 'P': 'PSHT', 'H': 'HPCS', 'C': 'CHS'}; z = np.median([x['vel'] * x['vol'] for x in self.r.D])
+        for w, src in [(2., [(s, x) for s, v in B.dr.items() for x in v]), (1., [(s, dict(x, g=m.game, m=x['t'])) for s, v in m.v.items() for x in v if x['drum']])]:
+            for s, x in src: C[x['drum']].append((w, s, x))
+        pick = {}
+        for k in {x['k'] for x in D}:
+            for q in like[k]:
+                if C.get(q): w = max(c[0] for c in C[q]); n = collections.Counter((c[1], dkey(c[2])) for c in C[q] if c[0] == w).most_common(1)[0][0]; pick[k] = max(((c[1], c[2]) for c in C[q] if c[0] == w and (c[1], dkey(c[2])) == n), key=lambda c: c[1]['lev']); break
+        on = {}
+        for x in sorted(D, key=lambda x: 'SCTKPH'.index(x['k'])):
+            if x['k'] not in pick: continue
+            s, src = pick[x['k']]; t = x['t']
+            if any(abs(t - y) < 3 for y in on.get(s, ())): s = next((q for q in (*B.dr, *range(8)) if not any(abs(t - y) < 3 for y in on.get(q, ())) and not any(y['t'] <= t + 3 and y['e'] > t for y in self.out[q])), None)
+            if s is None or any(y['t'] <= t + 3 and y['e'] > t for y in self.out[s]): continue
+            on.setdefault(s, []).append(t); self.out[s].append(dict(t=t, e=min(0, t + 24) if t < -6 else 0, key=src['key'], src=src, drum=1, dl=int(np.clip(round(12.5 * np.log2(max(.05, x['vel'] * x['vol'] / z))), -12, 4))))
+        for s in on: self.out[s].sort(key=lambda x: x['t'])
 
     def breaks(self):
         """where the whole Pocket song stops for a beat or longer, everything stops"""
@@ -290,9 +314,9 @@ class Arr(N.Arr):
         for v in self.out.values(): v.sort(key=lambda x: x['t'])
 
     def note(self, x, src, a, b):
-        n = src['n']; r = src['snd']['rec']; S = dict(h=src['h'], brr=src['snd']['brr'], tune=src['snd']['tune'], adsr=tuple(r[3:5]), pan=r[5], att=r[6]); vel = max(1, min(127, n['vel'] + n['lv'])); tv = n['tvol'] if n['tvol'] is not None else 255; o = dict(t=a, e=b, snd=S, vel=vel, tvol=tv, src=src)
+        n = src['n']; r = src['snd']['rec']; S = dict(h=src['h'], brr=src['snd']['brr'], tune=src['snd']['tune'], adsr=tuple(r[3:5]), pan=r[5], att=r[6]); g = self.sp.get('gain') if self else None; vel = max(1, min(127, n['vel'] + n['lv'] + (g[x.get('sec', 0 if a * 2 < self.bt else -1)] if g else 0))); tv = n['tvol'] if n['tvol'] is not None else 255; o = dict(t=a, e=b, snd=S, vel=vel, tvol=tv, src=src, sec=x.get('sec'))
         if x.get('drum'):
-            o.update(drum=True, pitch=n['pitch']); e = n['env'] or (None, None); S['adsr'] = tuple(y if z is None else z for z, y in zip(e, S['adsr'])); S['pan'] = n['pan'] if isinstance(n['pan'], int) else S['pan']; sl = n.get('slide')
+            o.update(drum=True, pitch=n['pitch'], vel=max(1, min(127, vel + x.get('dl', 0)))); e = n['env'] or (None, None); S['adsr'] = tuple(y if z is None else z for z, y in zip(e, S['adsr'])); S['pan'] = n['pan'] if isinstance(n['pan'], int) else S['pan']; sl = n.get('slide')
             if sl: o['slide'] = (sl[0], sl[1], sl[2] - n['raw'] if not n['perc'] else sl[2] - 60, sl[3])
             return o
         k = x['key']; d = k - src['key']; p = n['pitch'] + d; lim = PITCH - src['snd']['tune'] + TOP
