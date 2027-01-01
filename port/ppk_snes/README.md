@@ -27,7 +27,7 @@ A passage from one of these is used only where it fits clearly better than every
 | `arrange.py` | the arranger: lays the model's bars over the Pocket song, carries each voice from the model's chords to the song's, gives the tune to the model's lead voice; pickups, stops and endings of the Pocket song |
 | `pack.py` | notes -> byte code of the driver, tables, samples, SPC file |
 | `build.py` | builds the files; evens out the level where one model takes over from another; fits the sounds into the memory |
-| `look.py`, `chk.py`, `audio.py` | the checks below, and MP3s |
+| `look.py`, `chk.py`, `gaps.py`, `like.py`, `audio.py` | the checks below, and MP3s |
 | `zips.py` | one or more zips per game, with a list of every track's models |
 
 No music, samples or driver code is in this directory; everything is read from your own rips (`$KON`, `$KCEO`, see `build.py`).

@@ -131,6 +131,7 @@ class Model:
                 if not i: continue
                 t, e = (n['T'] - f) * k, (n['T'] - f + min(n['G'], n['L'])) * k
                 if t < -2 or n['T'] >= end or not lev(n, x): continue
+                if n['perc'] and n['pitch'] >= 96: n = dict(n, pitch=n['pitch'] - 96)                          # a transposition of 96 wraps to none (Biker Mice, Staff)
                 key = i['root'] + n['pitch'] + x['tune'] - PITCH; dr = dn = None
                 if i['isdrum'] or n['perc']: dr, dn = G.hit(x, n)
                 o.append(dict(t=float(t), e=float(max(e, t + 1)), key=int(round(key)) if not dr else n['raw'] if n['perc'] else 1000 + int(n['pitch'] + .5), true=key, drum=dr, h=x['h'], snd=x, lev=lev(n, x), len=n['L'] * k, n=n, sl=n.get('slide'), hit=dn))

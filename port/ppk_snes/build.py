@@ -103,7 +103,7 @@ def balanced(W, k, n, p):
     if len({id(s['m']) for s in S}) < 2: return q
     G0 = [0.] * len(S)
     for turn in range(3):
-        L = loudness(q); w = np.array([g[4] for g in L], float); off = np.array([g[2] for g in L]); src = np.array([g[3] for g in L]); src = np.clip(.5 * (src - np.average(src, weights=w)), -2.5, 2.5); d = off - src; d -= np.average(d, weights=w); q['jump'] = q['jump'] or float(np.abs(d).max())
+        L = loudness(q); w = np.array([g[4] for g in L], float); off = np.array([g[2] for g in L]); w[off < off.max() - 30] = 1e-9; src = np.array([g[3] for g in L]); src = np.clip(.5 * (src - np.average(src, weights=w)), -2.5, 2.5); d = off - src; d -= np.average(d, weights=w); d[w < 1e-6] = 0; q['jump'] = q['jump'] or float(np.abs(d).max())
         if np.abs(d).max() < 1.2 or turn == 2: break
         for g, x in zip(L, d):
             for i in range(g[0], g[1] + 1): G0[i] = float(np.clip(G0[i] - x * 12.5 / 6.02, -22, 14))

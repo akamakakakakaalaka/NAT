@@ -77,7 +77,20 @@ def layout(r, P, st, own=()):
             if not hasattr(r, 'sec2'): r.sec2 = {}
             if key not in r.sec2: r.sec2[key] = seconds(r, t, c, e)
             w = [L[k] for k in r.sec2[key]]; sec.append(dict(b0=c, b1=e, m=m, mb=mb + c - b, tune=L[t] if t else None, second=w[0] if w else None, more=w[1:], bass=L['bass'] if i in own and 'bass' in L else 'model'))
-    return dict(sec=sec)
+    d = direct(r)
+    return dict(sec=sec, direct=d)
+def direct(r):
+    """stings of a few seconds, drums alone, a single line, a drone: no backing patterns"""
+    s = r.s; secs = s.end / 2 / s.rate(); return not r.P or len(r.P) == 1 and not r.D or s.loop is None and secs < 3.6 or held(r)
+def held(r):
+    """a drone: three parts or more that hold their notes for two bars"""
+    return not r.D and sum(sum(x['e'] - x['t'] for x in v if x['e'] - x['t'] >= 1.8 * r.bt) > .6 * r.nb * r.bt for v in r.P.values()) >= 3
+def dies(W, k, n, p):
+    """share of the half bars with notes in which a plan is (nearly) silent: sounds that fade under long notes"""
+    import build, gaps, tempfile
+    q = build.make(W, k, n, p)
+    with tempfile.NamedTemporaryFile(suffix='.spc', dir='/dev/shm') as f: f.write(q['spc']); f.flush(); x, m, bad = gaps.one(((k, n), p['z'], dict(q, file=f.name, rep=0, loop=None)))
+    return len(bad) / max(1, m)
 
 
 # ---------------------------------------------------------------- how well a passage fits
@@ -178,7 +191,7 @@ class Track:
     def hear(self, a, own=()):
         """a plan really arranged -> (value, [(song, bar)], passages, figures of look.py, passages with the original bass)"""
         R = self.ref; L = [int(self.J[x]) for x in a]; P = [(R.ids[j], int(R.at[j])) for j in L]; A = arr.Arr(self.r, layout(self.r, [(self.W.M[i], b) for i, b in P], self.st, own)); A.events(); q = look.look(A, (grid, hits)); n = len({m for m, _ in P}); v = (self.raw(a) - PRICE * (n - 1)) / self.w.sum(); g = lambda k, w, d=.5: w * (q[k] if np.isfinite(q[k]) else d)
-        return v + 1.5 * q['chord'] - 4 * max(0, q['rub'] - .012) - .35 * max(0, min(3.5, q['voicem']) - q['voices']) + .6 * q['model'] + g('hits', 1.) + g('bass', .7) + g('back', .7) + g('busy', .6), P, L, q, list(own)
+        return v + 1.5 * q['chord'] - 4 * max(0, q['rub'] - .012) - 12 * max(0, q['rub'] - q['rubds'] - .03) - .35 * max(0, min(3.5, q['voicem']) - q['voices']) + .6 * q['model'] + g('hits', 1.) + g('bass', .7) + g('back', .7) + g('busy', .6), P, L, q, list(own)
 
 
 _R = None
@@ -188,10 +201,13 @@ def job(a):
     try:
         bpm = ppk.Song(k, n).rate() * 60 / 24; Z = (1, 2) if bpm < 80 else (1,)
         for z in Z:
-            t = Track(W, refs, k, n, z, used); c = t.curve(); more = len(set(t.lab)) > 1 and len(c) > 1; C = sorted((x for q, v in c.items() if q > 1 or not more for x in v[:max(4, TRY // 3)]), key=lambda x: -x[0])[:TRY]; Hh = []
+            t = Track(W, refs, k, n, z, used); c = t.curve(most=1 if direct(t.r) else 8); more = len(set(t.lab)) > 1 and len(c) > 1; C = sorted((x for q, v in c.items() if q > 1 or not more for x in v[:max(4, TRY // 3)]), key=lambda x: -x[0])[:TRY]; Hh = []; slow = direct(t.r) and t.r.P and np.median([x['e'] - x['t'] for v in t.r.P.values() for x in v if x['vel'] * x['vol'] > .4] or [0]) >= 96
+            if slow:                                                              # long notes: does the sound last? the best passage of each of many songs
+                t.ready(160, 60); o = np.argsort(-t.X2.sum(0)); f = [int(o[i]) for i in sorted(np.unique(t.sj[o], return_index=True)[1])][:130]; C = [(0, (j,) * len(t.U), 0) for j in f]
             for x in C:
                 Hh.append((*t.hear(x[1]), x[1])); low = [i for i, (j, u) in enumerate(zip(x[1], t.U)) if u.parts['bass'][t.J[j]] < .5 and u.bass.sum() >= 2 * u.n]
                 if low: Hh.append((*t.hear(x[1], low), x[1]))
+            if slow: Hh = [(h[0] - 6 * dies(W, k, n, dict(z=z, own=h[4], plan=[(b, m, '%d:%d' % i, at) for (b, m), (i, at) in zip(t.st, h[1])])), *h[1:]) for h in Hh]
             v, P, L, q, own, a = max(Hh, key=lambda x: x[0])
             if best is None or v > best['value'] + .1: best = dict(value=round(float(v), 3), z=z, n=len({m for m, _ in P}), plan=[(b, m, '%d:%d' % i, at) for (b, m), (i, at) in zip(t.st, P)], own=own, lab=t.lab, parts=[{k2: round(float(v2[j]), 2) for k2, v2 in u.parts.items()} for u, j in zip(t.U, L)], score=float(np.average([t.X[i][j] for i, j in enumerate(L)], weights=t.w)), fig={f: round(float(q[f]), 3) for f in FIG}, heard=len(Hh), bpm=round(bpm * z, 1), beats=t.r.beats)
     except Exception as e:
@@ -203,13 +219,13 @@ def prepare(sets=world.MAIN + world.OTHER):
 
 
 def main():
-    """-o file: where the plans go (tracks that are not planned now keep theirs, and count); -rounds N: how often every track is planned (default 2)"""
+    """-o file: where the plans go (tracks that are not planned now keep theirs, and count); -rounds N: how often every track is planned (default 2); -direct: only the stings"""
     global TRY
     a = sys.argv[1:]; opt = {}
     for k, d in (('-try', TRY), ('-rounds', 2), ('-o', None)):
         if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
         else: opt[k] = d
-    TRY = int(opt['-try']); o = opt['-o']; J = [(k, i + 1) for k in ppk.GAMES for i in range(len(ref.L[k]))]; J = [(k, n) for k, n in J if not a or '%s:%d' % (k, n) in a or k in a]; prepare(); ppk.learned(); res = {}
+    lone = '-direct' in a; a = [x for x in a if x != '-direct']; TRY = int(opt['-try']); o = opt['-o']; J = [(k, i + 1) for k in ppk.GAMES for i in range(len(ref.L[k]))]; J = [(k, n) for k, n in J if not a or '%s:%d' % (k, n) in a or k in a]; prepare(); ppk.learned(); res = {}; J = [x for x in J if direct(ppk.Read(ppk.Song(*x)))] if lone else J
     own = {(x.split(':')[0], int(x.split(':')[1])): v for x, v in json.load(open(o)).items() if 'plan' in v} if o and os.path.exists(o) else {}
     [own.pop(x, None) for x in J]; use = lambda v: ({tuple(map(int, q[2].split(':'))) for q in v['plan']}, {(tuple(map(int, q[2].split(':'))), q[3]) for q in v['plan']})
     def used(x):
