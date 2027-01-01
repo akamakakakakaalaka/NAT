@@ -31,7 +31,7 @@ def check(mini, E, lp, end, Ho, img):
         if not E.get(s): continue
         ok = n = pok = 0; cache = {}
         for a, b, key, st in ev(E[s]):
-            c = off + a + min(2, b - a - 1)
+            c = off + a + min(2, b - a - 2)                       # a note sounds one frame less than it is written
             if c >= len(d) or b - a < 3: continue
             q, i = Ho.key(s, key, st)
             if q is None: continue
@@ -45,7 +45,7 @@ def check(mini, E, lp, end, Ho, img):
 
 
 def main():
-    W = build.World(json.load(open(sys.argv[1]))); want = [a for a in sys.argv[3:] if a[0] != '-']; J = []
+    W = build.World(json.load(open(sys.argv[1]))); want = [a for a in sys.argv[3:] if a[0] != '-']; J = []; W.share()
     for g in ('VI', 'TB', 'GD'):
         K = [k for k in W.T if k.startswith(g) and k in W.ds and (not want or any(k.startswith(w) for w in want))]
         if K: R, Ho, n = build.make(W, g, K, os.path.join(sys.argv[2], g)); img = X.rom_image(R[0][0]); J += [(x, Ho, img) for x in R]

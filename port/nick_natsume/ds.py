@@ -53,7 +53,7 @@ class Read:
     def __init__(self, s, lead=None):
         lead = int(s.ls % 192) if lead is None else lead; lead = 0 if lead < 6 or lead > 186 else lead          # the loop point stands on a bar line: what is left over is the pickup
         self.s = s; self.id = s.id; self.bt = 192; self.lead = lead                    # lead: ticks before the first bar line
-        self.nb = int(np.ceil((s.end - lead) / 192 - 1e-6)); P = {k: [dict(x, t=x['t'] - lead, e=x['e'] - lead) for x in v] for k, v in s.parts.items()}; self.P = P; self.D = [dict(x, t=x['t'] - lead, e=x['e'] - lead) for x in s.drums]
+        self.nb = max(1, int(np.ceil((s.end - lead - 6) / 192))); P = {k: [dict(x, t=x['t'] - lead, e=x['e'] - lead) for x in v] for k, v in s.parts.items()}; self.P = P; self.D = [dict(x, t=x['t'] - lead, e=x['e'] - lead) for x in s.drums]
         pit = [(x['t'], x['e'], x['key'], (x['vel'] * x['vol']) ** .5) for v in P.values() for x in v]; self.key = M.key_of(pit); self.scale = {(self.key[0] + i) % 12 for i in (M.MINOR if self.key[1] else M.MAJOR)}
         self.ch = M.chords(pit, self.nb * 4, scale=self.scale); self.F = {}
         for k, v in P.items():

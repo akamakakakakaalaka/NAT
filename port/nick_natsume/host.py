@@ -13,6 +13,16 @@ from donor import Donor, B
 FPS = 16777216 / 280896; KIT_LO, KIT_N = 0, 128; FIRST = 1; HOST = 'Harukanaru'
 
 
+def scaled(s, f):
+    """a noise script with all its levels times f"""
+    o = bytearray(s); i = 0
+    while i < len(o) and o[i] != 0xFF:
+        if o[i] in (0xE1, 0xE2): i += 2; continue
+        if o[i] & 0xF0 == 0xD0 and o[i] & 15: o[i] = 0xD0 | max(1, min(15, round((o[i] & 15) * f)))
+        i += 1
+    return bytes(o)
+
+
 class Host:
     def __init__(self, D):
         """D: the Donor whose image plays the songs"""
@@ -28,15 +38,24 @@ class Host:
         if k not in self.smp:
             sz, r, f, root, lf, ls = D.head(a); raw = D.img[a - B + 16:a - B + 16 + sz + 64]
             if gain != 1.: raw = np.frombuffer(raw, np.int8).astype(float); raw = np.clip(np.round(raw * min(gain, max(1., 126 / max(1, np.abs(raw[:sz]).max())))), -128, 127).astype(np.int8).tobytes()        # louder only as far as the eight bits go
-            blob = struct.pack('<IHBBII', sz, r, f, root, lf, ls) + raw; q = next((v for (n, b, g), v in self.smp.items() if self.d[v - B:v - B + len(blob)] == blob), None); self.smp[k] = q or self.add(blob)
+            blob = struct.pack('<IHBBII', sz, r, f, root, lf, ls) + raw; q = next((v for v in self.smp.values() if self.d[v - B:v - B + len(blob)] == blob), None); self.smp[k] = q or self.add(blob)
         return self.smp[k]
     def instrument(self, D, n, gain=1.):
         a = self.sample(D, D.ins(n), gain)
         if a not in self.ins: self.ins.append(a); assert len(self.ins) < 256
         return self.ins.index(a)
-    def drum(self, D, key, gain=1.):
-        """kit key of another game -> a key of the new kit"""
-        a = D.drum(key); k = ('d', self.sample(D, a, gain), D.head(a)[3] - key, D.pan(key))
+    def both(self, D, a, key, gain, b, key2, gain2):
+        """two drums that fall together -> one sample, at the play rate of the quicker one"""
+        k = (D.name, a, key, gain, b, key2, gain2)
+        if k not in self.smp:
+            V = []
+            for a_, q, g in ((a, key, gain), (b, key2, gain2)): x, r, root, _ = D.pcm(a_); V.append((x.astype(float) * g, r * 2 ** ((q - root) / 12)))
+            hz = max(r for _, r in V); n = int(min(1.2 * hz, max(len(x) * hz / r for x, r in V))); y = sum(np.interp(np.arange(n) * r / hz, np.arange(len(x)), x, right=0) for x, r in V); y *= min(1, 150 / max(1, np.abs(y).max())); f = n // 8; y[n - f:] *= np.linspace(1, 0, f)
+            sz, r, fn, root, lf, ls = D.head(a); rate = int(round(hz * 2 ** ((root - key) / 12))); self.smp[k] = self.add(struct.pack('<IHBBII', n, min(65535, rate), 0, root, 0, 0) + np.clip(np.round(y), -128, 127).astype(np.int8).tobytes() + bytes(64))
+        return self.smp[k]
+    def drum(self, D, key, gain=1., mix=None):
+        """kit key of another game -> a key of the new kit; mix: (key, gain) of a second drum at the same moment"""
+        a = D.drum(key); k = ('d', self.both(D, a, key, gain, D.drum(mix[0]), *mix) if mix else self.sample(D, a, gain), D.head(a)[3] - key, D.pan(key))
         if k not in self.keys: q = self.free(key, self.kit, D.pan(key), a and D.head(a)[3]); self.keys[k] = q; self.kit[q] = self.shifted(k[1], q + k[2])
         return self.keys[k]
     def shifted(self, a, root):
@@ -51,9 +70,11 @@ class Host:
             q = want + d
             if 0 <= q < KIT_N and q not in used and (q not in self.kit and q not in self.nz or self.par[q] == pan) and 0 <= (root if root is not None else want) + d < 128: self.par[q] = pan; return q
         raise ValueError('kit full')
-    def noise(self, D, key):
+    def noise(self, D, key, dim=0):
+        """noise drum of another game -> a key of the new kit; dim: dB louder or softer (the script's own levels: the voice has none besides)"""
         s = D.noise(key)
         if s is None: return None
+        if dim: s = scaled(s, 10 ** (dim / 20))
         k = ('n', s, D.pan(key))
         if k not in self.keys: q = self.free(key, self.nz, D.pan(key)); self.keys[k] = q; self.nz[q] = self.scr.setdefault(s, None) or self.add(s, 1); self.scr[s] = self.nz[q]
         return self.keys[k]
@@ -65,7 +86,7 @@ class Host:
     def key(self, slot, key, st):
         """(key, instrument or wave number) in the new tables"""
         D = st['d']
-        if st['mode'] == 2 or slot == 3: return (self.noise(D, key) if slot == 3 else self.drum(D, key, st.get('gain', 1.)) if D.drum(key) else None), 0
+        if st['mode'] == 2 or slot == 3: return (self.noise(D, key, st.get('dim', 0)) if slot == 3 else self.drum(D, key, st.get('gain', 1.), st.get('mix')) if D.drum(key) else None), 0
         if slot == 2: return key, self.wave(D, st['ins'])
         if slot in (8, 9): return (key, self.instrument(D, st['ins'], st.get('gain', 1.))) if D.ins(st['ins']) else (None, 0)
         return key, 0
