@@ -43,7 +43,7 @@ Track names are KHInsider's, matched to the 2SF files by length and use.
 
 - **The driver.** 114 of the songs used as models, written back through the host and compared with their own rips on the sound registers: 94 agree in level, pitch, duty, noise, wave shape, sample,
   sample volume and rate throughout, within two frames. In the others one voice differs for a part of the song. The six that differ most were looked at one by one: five differ only in bars that are not
-  used here or after the song's own loop, in the sixth the comparison does not recognise one sample's header.
+  used here or after the song's own loop, in the sixth the comparison takes data inside a sample for its header, while the bytes that play are the same.
 - **Notes.** Every note of the DS tune is in the arrangement. 98 % of the bars have a tune; the others are intros and breaks. Pitch classes against the DS song: 0.81 (cosine per beat).
   Semitone clashes: 1.3 % of the time (DS originals 9.7 %, models 3.7 %).
 - **Close to the DS song.** Likeness of the rhythm, bar by bar, against the earlier version with one model song a track: drums 0.54 (0.37), bass 0.75 (0.52), backing 0.64 (0.49), notes a bar 0.70 (0.63).
