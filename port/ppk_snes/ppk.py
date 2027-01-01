@@ -27,7 +27,7 @@ class Song:
             for x in N:
                 g = x.gate if x.gate else x.len; g = min(g, x.len) if g < 250 else x.len
                 if x.net <= 0 or x.t >= r.end or x.t < 0: continue
-                v.append(dict(t=x.t * z, e=max(x.t * z + 2, (x.t + g) * z), key=int(round(x.midi)), vel=(x.net / 15) ** .5, vol=(x.net / 15) ** .5 * (.62 if psg else 1.), trk=t, prog=x.inst[:2] if x.inst else t, sec=x.sec, ln=x.len * z, slide=x.slide, vib=x.vib))
+                v.append(dict(t=x.t * z, e=max(x.t * z + 2, (x.t + g) * z), key=int(round(x.midi)), vel=(x.net / 15) ** .5, vol=(x.net / 15) ** .5 * (.62 if psg else 1.), trk=t, prog=x.inst[:2] if x.inst else t, sec=x.sec, ln=x.len * z, slide=x.slide, vib=x.vib, pan=x.pan))
             if v: self.parts[t] = sorted(v, key=lambda x: x['t'])
         for x in r.drums:
             if 0 <= x.t < r.end: lv = max(.2, min(1, (x.vol * 8 + (x.dvol or 0)) * (x.inst[2] or 0) / 127 / 8 / 12)); self.drums.append(dict(t=x.t * z, e=x.t * z + 12, k=DK[x.sec], vel=lv, vol=1., key=x.pitch, prog=x.inst[:2]))
