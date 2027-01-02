@@ -102,6 +102,17 @@ def join(keep):
     return (sp, own, kits)
 
 
+FT = None
+def near(i):
+    """gun_sf/gather.py's, with the transforms of all recordings made once in each worker: there are thousands here"""
+    global FT
+    if FT is None: FT = np.fft.rfft(G.FP, 4096).astype(np.complex64)
+    r = np.fft.irfft(FT[i + 1:] * np.conj(FT[i]), 4096, axis=1); r = np.maximum(r[:, :200].max(1), r[:, -200:].max(1)); return [(i, i + 1 + int(j), float(r[j])) for j in np.flatnonzero(r > .8)]
+
+
+G.near = near
+
+
 def main(out, caps, sets, raw=None):
     keep = []; seen = collections.defaultdict(set); st = collections.defaultdict(collections.Counter)
     dirs = {os.path.basename(os.path.dirname(f)): os.path.dirname(f) for f in glob.glob(glob.escape(sets) + '/**/*.gsflib', recursive=True)}

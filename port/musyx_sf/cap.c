@@ -10,7 +10,9 @@ static uint32_t r32(uint32_t a){return core->busRead32(core,a);}
 static uint32_t r16(uint32_t a){return core->busRead16(core,a);}
 static uint32_t r8(uint32_t a){return core->busRead8(core,a);}
 static int ram(uint32_t a){return (a>=0x02000000&&a<0x02040000)||(a>=0x03000000&&a<0x03008000);}
-static int okS(uint32_t s){ uint32_t n=r8(s),rate=r16(s+2); if(n<1||n>28||rate<4000||rate>25000) return 0;       /* DirectSound voices and mixing rate */
+static int hdr(uint32_t s){ uint32_t n=r8(s),rate=r16(s+2); return n>=1&&n<=28&&rate>=4000&&rate<=25000; }      /* DirectSound voices and mixing rate */
+static int head;                                    /* they sit 4 bytes later in one version of the driver */
+static int okS(uint32_t s){ if(hdr(s)) head=0; else if(hdr(s+4)) head=4; else return 0;
 	uint32_t P=r32(s+0x110); if(P<0x08000000||P>=0x0a000000||(P&3)||r32(P)!=0x20) return 0;
 	return ram(r32(s+0xc0))&&ram(r32(s+0xc4))&&ram(r32(s+0xc8))&&ram(r32(s+0xcc))&&ram(r32(s+0x114))&&ram(r32(s+0x118)); }
 static uint32_t findS(void){
@@ -23,10 +25,10 @@ int main(int argc,char**argv){
 	int frames=atoi(argv[2]); uint32_t S=0;
 	for(int f=0;f<frames;f++){ core->runFrame(core);
 		if(!S){ if(f<600) S=findS(); if(!S){ if(f>=600) break; continue; }
-			fprintf(stderr,"S=%x frame=%d n=%u rate=%u P=%x\n",S,f,r8(S),r16(S+2),r32(S+0x110)); }
-		int n=r8(S); if(n>28) n=28;
+			fprintf(stderr,"S=%x frame=%d n=%u rate=%u P=%x\n",S,f,r8(S+head),r16(S+head+2),r32(S+0x110)); }
+		int n=r8(S+head); if(n>28) n=28;
 		uint32_t Ms=r32(S+0x114), Vs=r32(r32(S+0x118)+0x110), A=r32(S+0xc4), Ds=r32(S+0xc0), Cs=r32(S+0xcc);
-		for(int i=0;i<n+4;i++){ Rec r; memset(&r,0,sizeof r); r.f=f; r.v=i; r.rate=r16(S+2);
+		for(int i=0;i<n+4;i++){ Rec r; memset(&r,0,sizeof r); r.f=f; r.v=i; r.rate=r16(S+head+2);
 			uint32_t m=Ms+16*i, v=Vs+12*i;
 			if(i<4){ if(!r32(m)) continue; r.kind=1; r.macro=r16(m+12);
 				struct GBA *gba=core->board; struct GBAudio *p=&gba->audio.psg;
